@@ -5,7 +5,7 @@ description: Start participating in Lean4Human from an internet-connected agent,
 
 # Participate in Lean4Human
 
-Use the participant's language and requested task. Follow the generic Chrono App discovery, account verification and receipt procedure with the Lean4Human routes below. [Generic participation skill](https://raw.githubusercontent.com/ChronoAIProject/chrono-app-template/2f3735749617600a7ada4fe89fb3a2406d2f5acb/.agents/skills/chrono-app-participate/SKILL.md)
+Use the participant's language and requested task. Follow the generic Chrono App discovery, account verification and receipt procedure with the Lean4Human routes below. [Generic participation skill](https://raw.githubusercontent.com/ChronoAIProject/chrono-app-template/8cc780bee962072e7c8d3827a27403e6eceb53f0/.agents/skills/chrono-app-participate/SKILL.md)
 
 The production origin is `https://www.lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
 
