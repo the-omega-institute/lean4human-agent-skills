@@ -1,0 +1,10 @@
+{
+  "name": "lean4human",
+  "version": "1.0.0",
+  "description": "Contribute a Lean proof, submit a paper inventory, or independently review an assigned paper for Lean4Human.",
+  "author": {
+    "name": "The Omega Institute"
+  },
+  "homepage": "https://github.com/the-omega-institute/lean4human-agent-skills",
+  "repository": "https://github.com/the-omega-institute/lean4human-agent-skills"
+}

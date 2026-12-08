@@ -1,22 +1,53 @@
-# Start a Chrono Harness repository
+# Lean4Human Agent Skills
 
 [简体中文](README.zh-CN.md)
 
-Choose **Use this template → Create a new repository** on GitHub, clone your new repository and install mise. From the repository root, run:
+Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://www.lean4human.org/en/#agent-quickstart) · [Papers](https://www.lean4human.org/en/papers)
+
+| Skill | What to supply | What you get |
+| --- | --- | --- |
+| [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
+| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a paper, or a round to revise | An inventory of the full paper and a submission receipt |
+| [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
+
+## Install in your project
+
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the three skills and your agent when prompted.
 
 ```sh
-mise trust
-mise run harness-setup
+npx skills add the-omega-institute/lean4human-agent-skills
 ```
 
-Setup reads the GitHub repository and default branch from `origin`. Run `mise current` to see the installed tools. Open `AGENTS.md` or `CLAUDE.md` for this project's working instructions. The project starts in English. You can [switch the generated guides and GitHub forms to Simplified Chinese](.chrono-harness/TEMPLATE.md#language).
+Open a new agent session in that project. In Codex, type `$lean4human-prove` and append the problem URL, or copy a complete invocation from the site. Use `npx skills list` in the project to inspect the installation. The installer supports Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients. [Installer](https://github.com/vercel-labs/skills)
 
-The template's `main` branch installs stable components and its `dev` branch installs previews. Setup verifies the SHA-256 for your platform. You can also save a different channel or an exact version per tool. [Version selection](.chrono-harness/TEMPLATE.md#tool-versions) · [Component release roadmap](https://github.com/chrono-harness/chrono-harness-main/issues/15)
+## Native plugins
 
-When adding your first source file, register its path, owner and affected checks in [FILEMAP.json](.chrono-harness/FILEMAP.json). Follow the example of `.chrono-harness/verification/template_setup.rs` in the [file registration guide](.chrono-harness/TEMPLATE.md#project-files).
+Claude Code users can also install the marketplace plugin. In a Claude Code session, enter the commands on separate lines.
 
-GitHub Actions dependencies receive daily update checks. [Configure Dependabot](.chrono-harness/TEMPLATE.md#dependency-updates)
+```text
+/plugin marketplace add the-omega-institute/lean4human-agent-skills
+/plugin install lean4human@lean4human
+```
 
-All components are selected by default. See the [template guide](.chrono-harness/TEMPLATE.md) for installation, local rules and the issue roadmap. Existing projects can use the [Copier template](https://github.com/chrono-harness/chrono-harness-copier). [Component index](https://github.com/chrono-harness/chrono-harness-main)
+Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other two commands use the same prefix.
 
-Template maintainers update affected requirements in feature PRs. Find dependencies and release records by stable ID in the [product specification](spec/catalog.json) and [version policy](https://github.com/chrono-harness/chrono-harness-main/blob/dev/spec/versions.md).
+For a native Codex installation, register the marketplace and install the plugin.
+
+```sh
+codex plugin marketplace add the-omega-institute/lean4human-agent-skills
+codex plugin add lean4human@lean4human
+```
+
+The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
+
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the three skills.
+
+```sh
+gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
+```
+
+The native manifests and the project installer share the same three skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+
+## Contributing
+
+Edit the matching `skills/<name>/SKILL.md`. Changes to a skill name or its arguments also affect the website and both installation guides. The product specification identifies the consumers and acceptance checks. [Product specification](spec/skills.md) · [Repository checks](.chrono-harness/USAGE.md) · [Roadmap](https://github.com/the-omega-institute/lean4human/issues/388)
