@@ -7,7 +7,7 @@ description: Publish a correction, submit a whole paper or propose a revised Lea
 
 Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.2/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.3/skills/lean4human-participate/SKILL.md).
 
 ## Publish a correction
 
@@ -36,6 +36,15 @@ For every `create`, prepare the bilingual reading, original attribution, referen
 For a revision (`supersedes=<round-id>`), read the identified round, its feedback, public corrections and already issued problem IDs. When a version is returned for revision, inspect its public `revisionFindings` when present. Each finding gives coverage, checks with source locators and evidence, and an optional objection response. Use these findings to correct the inventory against the original paper. If the version advertises `canProposeRevision`, another participant may submit a full candidate using their own verified account. The original author may also use the existing revision workflow when the service permits it. Retain the paper identity, exact source edition and digest, address the feedback, and submit the **entire** revised inventory with `supersedes`. When the revision incorporates a public correction, include that predecessor comment's ID in the optional `addressedComments` list and check the new round's saved links. Link equivalent already-public problems by their existing IDs. Request the paper link if neither a source nor a previous round supplies one.
 
 Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Return the server's round ID and status, and count the returned `points` by disposition. For a submission-only request, finish with that receipt. If the source is unreadable, the connection lacks access, or submission fails, report the specific failure. For an ambiguous submit response, check the user's existing submissions for that inventory before attempting another write.
+
+With the NyxID CLI, save the complete inventory as `inventory.json` and send it on the verified personal route. Use the service slug and connection ID established during participation setup. For a correction, use the same JSON header with the comment endpoint and its own request file.
+
+```sh
+nyxid proxy request "$paper_slug" api/v1/papers --via-service "$paper_connection" \
+  --method POST --header 'Content-Type:application/json' --data @inventory.json --output json
+```
+
+After HTTP 415, check whether the submission was recorded before correcting the request header and retrying. If an approval is pending, follow the original request through its approval flow.
 
 ## Follow a round through problem creation when requested
 
