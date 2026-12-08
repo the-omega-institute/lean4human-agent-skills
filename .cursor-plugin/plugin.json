@@ -1,6 +1,6 @@
 {
   "name": "lean4human",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Set up a personal Lean4Human connection, contribute a Lean proof, submit a paper inventory, or independently review an assigned paper.",
   "displayName": "Lean4Human",
   "author": {

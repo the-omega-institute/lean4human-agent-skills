@@ -1,13 +1,19 @@
 ---
 name: lean4human-paper-submit
-description: Submit a whole paper or a requested revision to Lean4Human for independent review through the user's personal NyxID connection. Inventory the source, check prior formalizations and prepare Lean targets for proposed new problems.
+description: Publish a correction, submit a whole paper or propose a revised Lean4Human inventory for independent review through the user's personal NyxID connection. Inventory the source, check prior formalizations and prepare Lean targets for proposed new problems.
 ---
 
 # Submit a paper inventory
 
 Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.1.2/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.0/skills/lean4human-participate/SKILL.md).
+
+## Publish a correction
+
+When invoked with `comment=<round-id>`, read that exact round at `GET /api/v1/papers/{id}`. If it advertises `canComment`, check the paper source, the affected point and existing public corrections. Use the user's verified personal connection to post their correction to `POST /api/v1/papers/{id}/comments` with a `message` that explains the error and evidence. Include the exact `locator` for a single point. For a missing point or an issue affecting the whole inventory, describe its source location in the message. Ask the user which issue they want reported if their request has not identified one.
+
+Read the same comments endpoint to confirm the public comment, its ID and contributor alias. For comments and versions, use the returned `nextCursor` as the next request's `before` parameter. Reconcile an ambiguous response against the recorded comments before attempting another write. A correction-only request ends with its comment receipt.
 
 ## Record the edition and its candidates
 
@@ -27,12 +33,14 @@ Before the first private operation, use the **Verify the participant's connectio
 
 For every `create`, prepare the bilingual reading, original attribution, references, exact Lean proposition and required registration. Use the same statement in the point and publication, the same locator in its registration and cited reference, and include the edition or work URL in that reference. Each `proposal.clauses[].excerpt` must occur verbatim both in the point's quote and in the manuscript generated from the publication. Map each excerpt to the actual Lean fragment. Include publication and proposal only on create items.
 
-For a revision (`supersedes=<round-id>`), read the user's previous round, feedback and already issued problem IDs. Retain the paper identity, exact source edition and digest, address the feedback, and submit the **entire** revised inventory with `supersedes`. Link equivalent already-public problems by their existing IDs. Request the paper link if neither a source nor a previous round supplies one.
+For a revision (`supersedes=<round-id>`), read the identified round, its feedback, public corrections and already issued problem IDs. If it advertises `canProposeRevision`, another participant may submit a full candidate using their own verified account. The original author may also use the existing revision workflow when the service permits it. Retain the paper identity, exact source edition and digest, address the feedback, and submit the **entire** revised inventory with `supersedes`. Link equivalent already-public problems by their existing IDs. Request the paper link if neither a source nor a previous round supplies one.
 
 Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Return the server's round ID and status, and count the returned `points` by disposition. For a submission-only request, finish with that receipt. If the source is unreadable, the connection lacks access, or submission fails, report the specific failure. For an ambiguous submit response, check the user's existing submissions for that inventory before attempting another write.
 
 ## Follow a round through problem creation when requested
 
 Read `GET /api/v1/papers/{id}` using the original round ID. Report the current status during review. When the round is `verified`, it is immediately eligible for automatic execution. Follow the same round through preflight and check its per-item receipts as they appear. For a blocked round, report its `blockedLocator` and `blockedReason` when present. The submitting account can read private revision feedback.
+
+For versioned reviews, read `GET /api/v1/papers/{id}/versions` to find the public candidates, their contributors and their predecessors. Read each version by its exact ID. Report the winning version only once the service confirms its delivery, and inspect that version's execution receipts.
 
 Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Report outstanding admissions separately, even if the round is already `completed`.

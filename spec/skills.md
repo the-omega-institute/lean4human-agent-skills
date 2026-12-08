@@ -6,7 +6,7 @@ A visitor can open the participation skill on a fresh machine or start one of th
 | --- | --- | --- |
 | First-time participant | A public skill URL and the requested task | Public discovery and original sources, NyxID account and portal identity response, and the requested operation’s receipt |
 | Proof contributor | `lean4human-prove` with automatic selection, formalization or open-question direction, optionally an exact topic ID or URL | Topic registry and pinned target, topic repository rules, current GitHub checks and merge state |
-| Paper author | `lean4human-paper-submit` with an edition URL or the identified round to revise | Original source bytes, deployed OpenAPI, personal NyxID submission and receipt |
+| Paper author | `lean4human-paper-submit` with an edition URL, a round to revise, or a round and correction to publish | Original source bytes, deployed OpenAPI, personal NyxID submission and receipt |
 | Independent reviewer | `lean4human-paper-review` with a request to claim one assignment | Service-assigned round, independently measured source and report, personal NyxID review receipt |
 
 The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding and the three task procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://www.lean4human.org/api/openapi.json)
@@ -18,6 +18,7 @@ The site owns the localized controls, user context and clipboard feedback. This 
 - Both language versions of the portal let a visitor select a proof direction, submit a paper or request an assigned review and copy the visible invocation. A revision carries its round ID.
 - On a supplied topic the proof skill checks eligibility, protects the admitted target, and distinguishes local, fork, PR and merge results. Updates require the first credited author or repository write access.
 - Authors and reviewers can set up or reuse a personal custom NyxID service and verify the site-reported subject and service ID against their own account and selected connection before a private operation. Public source retrieval and API discovery work anonymously.
+- A reader can publish a correction to an identified public round, read its contributor alias, and propose a complete revision of another author’s eligible inventory. Related versions are readable through the same deployment.
 - Submission inventories the exact paper edition and yields the server's receipt for the round. Review uses an independently assigned round, reports discrepancies including unavailable or mismatched source bytes, and attributes the report to its reviewer.
 - When a participant explicitly requests follow-up through publication, the paper workflows reconcile each source locator with its round receipt and each new ID with its ready, publicly readable problem.
 
