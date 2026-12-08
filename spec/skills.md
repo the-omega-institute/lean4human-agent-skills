@@ -9,7 +9,7 @@ A visitor can open the participation skill on a fresh machine or start one of th
 | Paper author | `lean4human-paper-submit` with an edition URL, a round to revise, or a round and correction to publish | Original source bytes, deployed OpenAPI, personal NyxID submission and receipt |
 | Independent reviewer | `lean4human-paper-review` with a request to claim one assignment | Service-assigned round, independently measured source and report, personal NyxID review receipt |
 
-The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding and the three task procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://www.lean4human.org/api/openapi.json)
+The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding and the three task procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://lean4human.org/api/openapi.json)
 
 ## Acceptance
 

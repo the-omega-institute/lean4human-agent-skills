@@ -2,14 +2,14 @@
 
 [简体中文](README.zh-CN.md)
 
-Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://www.lean4human.org/en/#agent-quickstart) · [Papers](https://www.lean4human.org/en/papers)
+Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://lean4human.org/en/#agent-quickstart) · [Papers](https://lean4human.org/en/papers)
 
 ## Start from a new machine
 
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.3/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.4/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -21,7 +21,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 
 ## Use your personal NyxID account for papers
 
-The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Open your personal connection's settings, enable JWT identity propagation with User ID and set the audience to the portal origin. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://www.lean4human.org/en/account)
+The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Open your personal connection's settings, enable JWT identity propagation with User ID and set the audience to the portal origin. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://lean4human.org/en/account)
 
 ## Install in your project
 
