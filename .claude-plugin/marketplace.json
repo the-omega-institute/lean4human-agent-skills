@@ -1,0 +1,14 @@
+{
+  "name": "lean4human",
+  "description": "Lean4Human contributor skills for proofs, paper submission and independent review.",
+  "owner": {
+    "name": "The Omega Institute"
+  },
+  "plugins": [
+    {
+      "name": "lean4human",
+      "source": "./",
+      "description": "Contribute a Lean proof, submit a paper inventory, or independently review an assigned paper for Lean4Human."
+    }
+  ]
+}

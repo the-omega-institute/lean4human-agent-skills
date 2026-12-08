@@ -1,24 +1,53 @@
-# Chrono Harness 仓库起点
+# Lean4Human Agent Skills
 
 [English](README.md)
 
-点击 GitHub 的 **Use this template → Create a new repository**，创建并克隆你的仓库。安装 mise 后，在仓库根目录执行以下命令。
+用自己的编程 Agent 参与 Lean4Human。在网站上选择任务，复制调用内容，粘贴到工作目录里的 Agent 会话。证明使用你的 GitHub 账号，论文投稿和独立核验使用你的个人 NyxID 连接。[参与证明](https://www.lean4human.org/zh/#agent-quickstart) · [论文](https://www.lean4human.org/zh/papers)
+
+| 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
+| --- | --- | --- |
+| [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
+| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
+| [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
+
+## 安装到当前项目
+
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择三项技能和你使用的 Agent。
 
 ```sh
-mise trust
-mise run harness-setup
+npx skills add the-omega-institute/lean4human-agent-skills
 ```
 
-本仓的 `main` 分支使用已发布的正式组件，供创建新仓时使用。`dev` 分支使用组件开发线发布的预览版。各分支将通道写入安装配置，检出对应提交即可复现该通道。安装时按通道查询发行并校验当前平台的 SHA-256。可用 Copier 为各工具分别保存正式版、测试版或精确标签，也可在单次安装时覆盖这些选择。[混合选版与单次覆盖示例](.chrono-harness/TEMPLATE.zh-CN.md#保存各工具的版本选择) · [默认工具发行进度](https://github.com/chrono-harness/chrono-harness-main/issues/15)
+在该项目中开启新的 Agent 会话。使用 Codex 时，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。在项目中运行 `npx skills list` 可查看安装结果。安装工具支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent Skills 客户端。[安装工具](https://github.com/vercel-labs/skills)
 
-首次安装会从 origin 识别 GitHub 仓库与默认分支。运行 `mise current` 查看实际采用的版本。AI 打开根目录的 AGENTS.md 或 CLAUDE.md 即可阅读默认工作规则。
+## 原生插件
 
-添加第一个业务文件时，在 [FILEMAP.json](.chrono-harness/FILEMAP.json) 登记它的路径、负责方和受影响的检查。可对照模板的 `.chrono-harness/verification/template_setup.rs`，按[文件登记说明](.chrono-harness/TEMPLATE.zh-CN.md#添加业务文件)把源码连到实际测试。
+Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入下面两行命令。
 
-GitHub Actions 依赖默认每日检查。频率、更新范围和自动合并可按仓库调整。[设置或停用 Dependabot](.chrono-harness/TEMPLATE.zh-CN.md#依赖更新)
+```text
+/plugin marketplace add the-omega-institute/lean4human-agent-skills
+/plugin install lean4human@lean4human
+```
 
-默认安装全部组件。工具选装、增补本仓指令和 Issue 路线图见[使用说明](.chrono-harness/TEMPLATE.zh-CN.md)。已有项目使用 [Copier 配方](https://github.com/chrono-harness/chrono-harness-copier)。组件清单和开发入口见 [Chrono Harness](https://github.com/chrono-harness/chrono-harness-main)。
+安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。另两项技能沿用同一个命令前缀。
 
-模板维护者在功能 PR 中更新相应条款。可按稳定 ID 查阅依赖及已登记的版本记录。[chrono-harness-template 的产品规范](spec/catalog.json) · [版本与发布规范](https://github.com/chrono-harness/chrono-harness-main/blob/dev/spec/versions.md)
+使用 Codex 原生插件时，先登记市场，再安装插件。
 
-语言选项保存在 Copier 答案中。首次设置并提交后，可按[切换项目语言](.chrono-harness/TEMPLATE.zh-CN.md#language)切换工作指南和贡献表单。
+```sh
+codex plugin marketplace add the-omega-institute/lean4human-agent-skills
+codex plugin add lean4human@lean4human
+```
+
+原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
+
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看三个技能。
+
+```sh
+gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
+```
+
+各宿主原生清单和项目安装工具均从同一组技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+
+## 维护
+
+修改相应的 `skills/<name>/SKILL.md`。修改技能标识或参数时，须核对站点调用和两种语言的安装说明。产品规范列出了实际使用方和验收方式。[产品规范](spec/skills.md) · [仓库检查](.chrono-harness/USAGE.md) · [路线图](https://github.com/the-omega-institute/lean4human/issues/388)
