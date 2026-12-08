@@ -10,6 +10,10 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a paper, or a round to revise | An inventory of the full paper and a submission receipt |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
+## Use your personal NyxID account for papers
+
+The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Open your personal connection's settings, enable JWT identity propagation with User ID and set the audience to the portal origin. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://www.lean4human.org/en/account)
+
 ## Install in your project
 
 With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the three skills and your agent when prompted.
