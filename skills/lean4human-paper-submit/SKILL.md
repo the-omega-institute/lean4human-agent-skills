@@ -5,7 +5,30 @@ description: Submit a whole paper or a requested revision to Lean4Human for inde
 
 # Submit a paper inventory
 
-Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Discover `submitPaperInventory` on the user's personal NyxID connection to Lean4Human. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
+Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
+
+## Connect the participant's account
+
+Read public paper and problem listings, schemas and original papers without credentials. For private operations, use the participant's personal NyxID identity. With the CLI, check `nyxid whoami` and inspect `nyxid service list --output json`. Select the service for the exact portal HTTPS origin with `credential_source.type` equal to `personal`. If the participant already has a working signed connection, use it. Confirm it with the identity call below. A publicly listed catalog service is optional.
+
+When no matching connection exists, add a personal custom service. Set the origin to the deployed site the user intends to use and choose an unused personal slug.
+
+```sh
+paper_origin=https://www.lean4human.org
+paper_slug=lean4human
+nyxid service add --custom --terminal --slug "$paper_slug" --label Lean4Human --endpoint-url "$paper_origin" --auth-method none --openapi-spec-url "$paper_origin/api/nyxid/openapi.json"
+```
+
+For an existing connection, set `paper_slug` to its actual personal slug. Take its connection ID from NyxID's service list. Open its details at `https://nyxid.ai/keys/<connection-id>` in the participant's account. Set identity propagation to **JWT**, enable **User ID**, and set **JWT Audience** to the exact portal origin. In the commands below replace the quoted placeholder with that connection ID. Use the same personal NyxID login for each step.
+
+```sh
+paper_connection='YOUR_CONNECTION_ID'
+nyxid service update "$paper_connection" --inject-delegation-token true --delegation-token-scope account:read --forward-access-token false
+nyxid service show "$paper_connection" --output json
+nyxid proxy request "$paper_slug" api/v1/me --via-service "$paper_connection" --output json
+```
+
+Check the saved endpoint, JWT audience, identity and delegation settings. With the same credentials the agent will use for the task, call `getMyIdentity` through the selected connection. Check that the returned `subject` matches the participant and `serviceId` matches that connection's ID. Use the verified route and credentials for the remaining private calls. A personal Agent Key can be restricted to this service. NyxID does not issue account delegation for guest or operation-scoped keys. If verification fails, report the observed error and its cause when known, and preserve the participant's existing key restrictions.
 
 ## Record the edition and its candidates
 

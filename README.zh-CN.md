@@ -10,6 +10,10 @@
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
+## 用自己的 NyxID 参与论文投稿和核验
+
+公共论文目录、原文和 OpenAPI 都可匿名查阅。投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。打开个人连接详情，选择 JWT 身份传播，开启 User ID，并将 JWT Audience 设为门户源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://www.lean4human.org/zh/account)
+
 ## 安装到当前项目
 
 安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择三项技能和你使用的 Agent。
