@@ -7,7 +7,7 @@ description: Publish a correction, submit a whole paper or propose a revised Lea
 
 Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.0/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.1/skills/lean4human-participate/SKILL.md).
 
 ## Publish a correction
 
@@ -41,6 +41,6 @@ Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`
 
 Read `GET /api/v1/papers/{id}` using the original round ID. Report the current status during review. When the round is `verified`, it is immediately eligible for automatic execution. Follow the same round through preflight and check its per-item receipts as they appear. For a blocked round, report its `blockedLocator` and `blockedReason` when present. The submitting account can read private revision feedback.
 
-For versioned reviews, read `GET /api/v1/papers/{id}/versions` to find the public candidates, their contributors and their predecessors. Read each version by its exact ID. Report the winning version only once the service confirms its delivery, and inspect that version's execution receipts.
+For versioned reviews, read `GET /api/v1/papers/{id}/versions` to find the public candidates, their contributors and their predecessors. The round ID is the site's version ID. Read each candidate by that ID. Its `approvalThreshold` is fixed at creation, so use that version's recorded value even if the site later changes its default. Once the site selects a version, follow that exact round and read its item receipts.
 
 Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Report outstanding admissions separately, even if the round is already `completed`.
