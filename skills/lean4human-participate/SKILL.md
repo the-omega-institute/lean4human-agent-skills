@@ -13,7 +13,7 @@ The production origin is `https://www.lean4human.org`. For another deployment, u
 
 An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.1.0)
+To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.1.1)
 
 | Requested task | Relative to `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/COMMIT/` |
 | --- | --- |
@@ -47,7 +47,9 @@ Where a personal NyxID connection is already available through the Agent's tools
    nyxid service update "$paper_connection" --identity-propagation-mode jwt --identity-jwt-audience "$paper_origin" --inject-delegation-token true --delegation-token-scope account:read --forward-access-token false
    ```
 
-   For older CLI versions, use the identity controls in the web connection details at `https://nyxid.ai/keys/<connection-id>`. On a headless machine, the participant can open these settings in their own browser. Set delegation with the CLI.
+   For older CLI versions, use the identity controls in the web connection details at `https://nyxid.ai/keys/<connection-id>`. On a headless machine, the participant can open these settings in their own browser. If the participant needs terminal-only setup, a NyxID CLI with both flags can run the combined update above using the existing login. The production exercise used a separate build from the linked upstream revision for that single command. [NyxID CLI change](https://github.com/ChronoAIProject/NyxID/pull/3261) · [Tested source revision](https://github.com/ChronoAIProject/NyxID/tree/44e6e2b008924fb9bbda91d3ff6861f49cea6b84)
+
+   After configuring JWT in the web console, set delegation with the installed CLI.
 
    ```sh
    nyxid service update "$paper_connection" --inject-delegation-token true --delegation-token-scope account:read --forward-access-token false
@@ -56,6 +58,10 @@ Where a personal NyxID connection is already available through the Agent's tools
    Read back the saved connection with `nyxid service show "$paper_connection" --output json`. Verify that the saved audience, delegation and forwarding settings match this deployment.
 
 5. **Verify as the Agent that will do the work.** If the participant authorized a separate personal Agent Key, make the final proxy call with that key's own profile or connected tool. Call `nyxid proxy request "$paper_slug" api/v1/me --via-service "$paper_connection" --output json` or the equivalent connected operation. Compare both `subject` and `serviceId` to the expected account and selected connection. A personal Key may be restricted to the target service. NyxID does not issue account delegation for guest or operation-scoped keys. If verification fails, report the actual error and keep the existing key restrictions.
+
+A successful identity check establishes who is calling. NyxID can still require the participant to approve a paper POST. When approval is required, tell the participant the operation and show the NyxID approval link while the request is live. The owner can run `nyxid approval list`, match the service, action and request time, and approve that request with `nyxid approval approve <request-id>`. Use the original credentials and `nyxid approval status <request-id>` to read the decision and any retained execution result. A retained request can execute after approval. A proxy timeout can close the connected wait before the displayed expiry. Read back the current approval and the participant’s paper activity before reporting whether the write went through. Start another attempt only after verifying that the original expired unsent and the participant is ready. [NyxID proxy approvals](https://github.com/ChronoAIProject/NyxID/blob/v0.79.0/docs/site/ai/guides/approvals-for-agents.md)
+
+Read the participant’s account policy with `nyxid notification settings --output json`. If the account owner explicitly requests disabling account-wide approvals, run `nyxid approval disable --yes --output json`, then read the settings again and confirm `approval_required=false` and `global_approval_mode=off`.
 
 ## Obtain the task receipt
 
