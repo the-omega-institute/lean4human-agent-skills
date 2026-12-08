@@ -33,6 +33,6 @@ Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`
 
 ## Follow a round through problem creation when requested
 
-Read `GET /api/v1/papers/{id}` using the original round ID. Report the current status during review. Once verified, use the returned `executeAfter` when planning the next check. For a blocked round, report its `blockedLocator` and `blockedReason` when present. The submitting account can read private revision feedback.
+Read `GET /api/v1/papers/{id}` using the original round ID. Report the current status during review. When the round is `verified`, it is immediately eligible for automatic execution. Follow the same round through preflight and check its per-item receipts as they appear. For a blocked round, report its `blockedLocator` and `blockedReason` when present. The submitting account can read private revision feedback.
 
 Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Report outstanding admissions separately, even if the round is already `completed`.
