@@ -7,7 +7,7 @@ description: Submit a whole paper or a requested revision to Lean4Human for inde
 
 Use the paper URL or edition supplied by the user. The default site is `https://www.lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.1.0/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.1.1/skills/lean4human-participate/SKILL.md).
 
 ## Record the edition and its candidates
 
@@ -29,4 +29,10 @@ For every `create`, prepare the bilingual reading, original attribution, referen
 
 For a revision (`supersedes=<round-id>`), read the user's previous round, feedback and already issued problem IDs. Retain the paper identity, exact source edition and digest, address the feedback, and submit the **entire** revised inventory with `supersedes`. Link equivalent already-public problems by their existing IDs. Request the paper link if neither a source nor a previous round supplies one.
 
-Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Return the server's round ID and status, and count the returned `points` by disposition. Stop at successful submission. The service assigns independent reviewers and later creates eligible problems. If the source is unreadable, the connection lacks access, or submission fails, report the specific failure. For an ambiguous submit response, check the user's existing submissions for that inventory before attempting another write.
+Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Return the server's round ID and status, and count the returned `points` by disposition. For a submission-only request, finish with that receipt. If the source is unreadable, the connection lacks access, or submission fails, report the specific failure. For an ambiguous submit response, check the user's existing submissions for that inventory before attempting another write.
+
+## Follow a round through problem creation when requested
+
+Read `GET /api/v1/papers/{id}` using the original round ID. Report the current status during review. Once verified, use the returned `executeAfter` when planning the next check. For a blocked round, report its `blockedLocator` and `blockedReason` when present. The submitting account can read private revision feedback.
+
+Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Report outstanding admissions separately, even if the round is already `completed`.
