@@ -4,8 +4,17 @@
 
 Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://www.lean4human.org/en/#agent-quickstart) · [Papers](https://www.lean4human.org/en/papers)
 
+## Start from a new machine
+
+Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
+
+```text
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.1.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+```
+
 | Skill | What to supply | What you get |
 | --- | --- | --- |
+| [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a paper, or a round to revise | An inventory of the full paper and a submission receipt |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
@@ -16,7 +25,7 @@ The public paper directory, original paper and OpenAPI can be read anonymously. 
 
 ## Install in your project
 
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the three skills and your agent when prompted.
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the four skills and your agent when prompted.
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -33,7 +42,7 @@ Claude Code users can also install the marketplace plugin. In a Claude Code sess
 /plugin install lean4human@lean4human
 ```
 
-Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other two commands use the same prefix.
+Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other three commands use the same prefix.
 
 For a native Codex installation, register the marketplace and install the plugin.
 
@@ -44,13 +53,13 @@ codex plugin add lean4human@lean4human
 
 The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
 
-Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the three skills.
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the four skills.
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-The native manifests and the project installer share the same three skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests and the project installer share the same four skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 

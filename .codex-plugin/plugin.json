@@ -1,7 +1,7 @@
 {
   "name": "lean4human",
-  "version": "1.0.1",
-  "description": "Contribute a Lean proof, submit a paper inventory, or independently review an assigned paper for Lean4Human.",
+  "version": "1.1.0",
+  "description": "Set up a personal Lean4Human connection, contribute a Lean proof, submit a paper inventory, or independently review an assigned paper.",
   "author": {
     "name": "The Omega Institute"
   },

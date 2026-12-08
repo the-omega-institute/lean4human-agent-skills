@@ -4,8 +4,17 @@
 
 用自己的编程 Agent 参与 Lean4Human。在网站上选择任务，复制调用内容，粘贴到工作目录里的 Agent 会话。证明使用你的 GitHub 账号，论文投稿和独立核验使用你的个人 NyxID 连接。[参与证明](https://www.lean4human.org/zh/#agent-quickstart) · [论文](https://www.lean4human.org/zh/papers)
 
+## 从新机器开始
+
+把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
+
+```text
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.1.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+```
+
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
 | --- | --- | --- |
+| [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
@@ -16,7 +25,7 @@
 
 ## 安装到当前项目
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择三项技能和你使用的 Agent。
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择四项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -33,7 +42,7 @@ Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入�
 /plugin install lean4human@lean4human
 ```
 
-安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。另两项技能沿用同一个命令前缀。
+安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。另三项技能沿用同一个命令前缀。
 
 使用 Codex 原生插件时，先登记市场，再安装插件。
 
@@ -44,7 +53,7 @@ codex plugin add lean4human@lean4human
 
 原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
-Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看三个技能。
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看四个技能。
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
