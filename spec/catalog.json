@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "repository": "chrono-harness/chrono-harness-template",
+  "requirements": [
+    {
+      "id": "template/install-new-template-host",
+      "title": "从绿色模板首次安装",
+      "behavior": "用户通过 GitHub 模板创建新仓并克隆，安装 mise 后即可从已生成的宿主配置完成首次安装。",
+      "acceptance": [
+        "在未安装 Python 的新检出执行登记的 harness-setup，可从工作树外的安装目录运行所选发行工具。",
+        "main 的首次安装和 CI 使用正式发布的 Chrono 组件，dev 使用组件开发线发布的预览版。",
+        "绿色模板的分发树不含安装工作流或宿主启用选项。专用验收仓对固定正式提交执行 Ubuntu 与 macOS 首次安装，并核对真实宿主绑定。"
+      ],
+      "requires": [
+        "main/component-ownership",
+        "distribution/verified-tool-install"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/65",
+        "https://github.com/chrono-harness/chrono-harness-template/issues/164"
+      ]
+    },
+    {
+      "id": "template/default-file-registration",
+      "title": "新仓首次登记文件并执行受影响的检查",
+      "behavior": "维护者从 GitHub 模板创建新项目后，可以从 README 找到机器登记，把新源码连到实际测试。默认检查从提交中的登记读取文件和操作。",
+      "acceptance": [
+        "首次检出中包含默认配置实际选中的 FILEMAP.json 和对应的测试操作。",
+        "修改首次设置的源码会运行对应证明。新增文件漏登时，检查指出具体路径。"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/135"
+      ]
+    },
+    {
+      "id": "template/default-rust-proofs",
+      "title": "为 Rust 业务登记生产证明",
+      "behavior": "维护者和 AI agent 登记 Rust 生产单元时，模板默认要求把实际业务的 Verus 证明加入受影响的检查。",
+      "acceptance": [
+        "缺少可由该生产单元源码触发的证明操作时，检查报出单元 ID。",
+        "有证明的 Rust 单元在变更时执行已登记的 Verus 操作；其他语言沿用自己的验证计划。",
+        "根指南提供从业务契约、源码登记到检查结果的开发步骤。"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/152"
+      ]
+    },
+    {
+      "id": "template/project-language",
+      "title": "新仓默认英文，可选简体中文",
+      "behavior": "使用 GitHub 模板新建仓库时可直接阅读英文或中文，后续由 Copier 保存项目语言。",
+      "acceptance": [
+        "默认 README、根指南和贡献表单以英文开箱可读，README 提供简体中文入口。",
+        "更新为简体中文并再次运行安装后，使用说明、规则和贡献表单均采用中文。"
+      ],
+      "requires": [
+        "copier/project-language"
+      ],
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/155"
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.14",
+      "change": "changed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/164"
+      ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.16",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/175",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/173",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/174",
+        "https://github.com/chrono-harness/chrono-harness-template/actions/runs/47871834736"
+      ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.17",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/178",
+        "https://github.com/chrono-harness/chrono-harness-template/pull/179",
+        "https://github.com/chrono-harness/chrono-harness-green-dependency-acceptance/pull/32"
+      ]
+    },
+    {
+      "requirement": "template/install-new-template-host",
+      "tag": "v0.1.18",
+      "change": "fixed",
+      "state": "ready",
+      "evidence": [
+        "https://github.com/chrono-harness/chrono-harness-template/issues/178",
+        "https://github.com/chrono-harness/chrono-harness-template/actions/runs/47900906534"
+      ]
+    }
+  ]
+}

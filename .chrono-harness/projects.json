@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "status": "active",
+  "owners": [
+    "host",
+    "rust-proof-policy",
+    "rust-proof-policy-tests"
+  ],
+  "projects": [],
+  "scripts": [
+    {
+      "id": "rust-proof-policy",
+      "language": "python",
+      "path": ".chrono-harness/verification/rust_projects.py",
+      "test_script": "rust-proof-policy-tests",
+      "actions": {
+        "validate": {
+          "operation": "validate.rust-proofs",
+          "tool": "python3",
+          "argv": [
+            "-E",
+            "-S",
+            "-B",
+            "-X",
+            "pycache_prefix=/dev/null",
+            ".chrono-harness/verification/rust_projects.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rust-proof-policy-tests",
+      "language": "python",
+      "path": ".chrono-harness/verification/test_rust_projects.py",
+      "tests_for": "rust-proof-policy",
+      "actions": {
+        "execute": {
+          "operation": "test.rust-proof-policy",
+          "tool": "python3",
+          "argv": [
+            "-E",
+            "-S",
+            "-B",
+            "-X",
+            "pycache_prefix=/dev/null",
+            ".chrono-harness/verification/test_rust_projects.py"
+          ]
+        }
+      }
+    }
+  ]
+}
