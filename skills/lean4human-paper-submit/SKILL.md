@@ -7,7 +7,7 @@ description: Publish a correction, submit a whole paper or propose a revised Lea
 
 Use the paper URL or edition supplied by the user. The default site is `https://lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.4/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.2.5/skills/lean4human-participate/SKILL.md).
 
 ## Publish a correction
 
@@ -18,7 +18,7 @@ Read the same comments endpoint to confirm the public comment, its ID and contri
 ## Record the edition and its candidates
 
 1. Follow a supplied landing page to its fixed edition file. Use the public HTTPS link to that file as `sourceUrl` so independent reviewers can retrieve the same bytes. Download the exact edition and compute lowercase hexadecimal SHA-256 over the original file bytes. Record the work's stable citation URL in `paperIdentity`, the edition's public HTTPS link in `sourceUrl`, and the measured digest in `sourceSha256`.
-2. Read the body and appendices. In source order, record every formalization candidate with a unique locator (section, page or item number), verbatim quotation and a precise statement of quantifiers, definitions, hypotheses and conclusion. Preserve its source category in `form` using `proved-in-source`, `conjecture`, `open-question`, `definition` or `other`.
+2. Read the body and appendices. In source order, record every formalization candidate with a unique locator (section, page or item number), verbatim quotation and a precise statement of quantifiers, definitions, hypotheses and conclusion. Classify the exact statement in the selected edition. When a later section of that edition fully proves or refutes it, choose `proved-in-source` and cite both the question and the answer. Credit later publications in references. For a special case or an exercise, identify how the selected source presents that particular claim. Record one primary `form` using `proved-in-source`, `conjecture`, `open-question`, `definition` or `other`.
 3. For each item, search the Lean4Human Problems catalogue, Mathlib and relevant external formalizations. Compare scope, hypotheses and conclusion. In `searchEvidence` record where and what you searched, the theorem or problem found, and the coverage it provides. Explain the disposition in `reason`.
 
 | Disposition | Evidence to supply |
@@ -30,6 +30,8 @@ Read the same comments endpoint to confirm the public comment, its ID and contri
 | `create` | Explain the distinct value and search evidence that justify an independent target. Supply `publication` and `proposal`. |
 
 ## Prepare new targets and submit
+
+The reviewed point supplies the new problem’s primary form. If you include a primary form in `publication.tags`, use the point’s value. Preserve supplemental descriptive tags.
 
 For every `create`, prepare the bilingual reading, original attribution, references, exact Lean proposition and required registration. Use the same statement in the point and publication, the same locator in its registration and cited reference, and include the edition or work URL in that reference. Each `proposal.clauses[].excerpt` must occur verbatim both in the point's quote and in the manuscript generated from the publication. The publication manuscript already includes the verbatim `point.quote`. Keep the original formula there and the mathematical claim in `publication.statement`. Write `publication.source` and its translations as attribution prose. References identify the authors, work, edition and location, such as “Sándor and Gryszka (2025), Theorem 12, inequality (14).” Preserve mathematical notation in genuine titles. Before submission, read the source paragraph followed by the references as a visitor would. Remove any copied equation, theorem statement or proof from those fields. Map each excerpt to the actual Lean fragment. Include publication and proposal only on create items.
 
@@ -54,4 +56,4 @@ Read `GET /api/v1/papers/{id}` using the original round ID. Report the current s
 
 For versioned reviews, read `GET /api/v1/papers/{id}/versions` to find the public candidates, their contributors and their predecessors. The round ID is the site's version ID. Read each candidate by that ID. Its `approvalThreshold` is fixed at creation, so use that version's recorded value even if the site later changes its default. Once the site selects a version, follow that exact round and read its item receipts.
 
-Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Report outstanding admissions separately, even if the round is already `completed`.
+Match each `planResults` receipt to its source locator and disposition. A `local` receipt identifies the existing problem. For `external` and `derived`, compare `target` to the cited theorem or parent locator. For each `create`, record its permanent `problemId`. Publication is ready once `publicationStage` is `ready` and the anonymous `GET /api/v1/problems/{problemId}` returns that same ID. Check that its primary `form` tag matches the approved point. Report outstanding admissions separately, even if the round is already `completed`.
