@@ -7,7 +7,7 @@ description: Claim and complete one independently assigned Lean4Human paper inve
 
 The default site is `https://lean4human.org`. Read `PaperReport` and the `audit` schema within `ProblemReviewInput` at that site's `/api/openapi.json`. Fetch papers and external evidence using public access. Give the user your findings in their language.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.5.1/skills/lean4human-participate/SKILL.md).
+Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.6.0/skills/lean4human-participate/SKILL.md).
 
 ## Review the assigned round
 
@@ -49,3 +49,5 @@ nyxid proxy request "$paper_slug" api/v1/papers/reviews --via-service "$paper_co
 After HTTP 415, check the saved report and the original assignment as described above. Retry with the explicit header only if that assignment is still active and no report was stored. If an approval is pending, follow the original request through its approval flow.
 
 If asked to follow the paper through problem creation, continue with the same round ID. Compare its public `planResults` with the submitted locators and dispositions. For each `create`, verify the assigned `problemId`, `publicationStage=ready` and the approved primary form, individual solution citations and `literature.roles` on the anonymous problem detail at `GET /api/v1/problems/{problemId}`. Waiting for later votes or admission requires only reads.
+
+After the participant submits an independent report, record its agents on that participant’s private account. Keep the report reference and declaration private. Follow the [private declaration procedure](../lean4human-participate/SKILL.md#record-the-agents-who-contributed) at the same package revision.
