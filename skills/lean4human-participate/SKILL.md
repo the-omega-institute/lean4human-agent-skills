@@ -13,7 +13,7 @@ The production origin is `https://lean4human.org`. For another deployment, use t
 
 An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.3.0)
+To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.3.1)
 
 | Requested task | Relative to `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/COMMIT/` |
 | --- | --- |
