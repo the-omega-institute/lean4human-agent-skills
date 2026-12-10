@@ -1,6 +1,6 @@
 {
   "name": "lean4human",
-  "description": "Lean4Human contributor skills for participation, proofs, paper submission and independent review.",
+  "description": "Lean4Human contributor skills for individual proofs, whole-paper solving, paper submission and independent review.",
   "owner": {
     "name": "The Omega Institute"
   },
@@ -8,7 +8,7 @@
     {
       "name": "lean4human",
       "source": "./",
-      "description": "Set up a personal Lean4Human connection, contribute a Lean proof, submit a paper inventory, or independently review an assigned paper."
+      "description": "Connect to Lean4Human, submit or review paper inventories, and contribute Lean proofs for a single problem or a whole paper."
     }
   ]
 }

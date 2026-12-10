@@ -1,21 +1,38 @@
 # Contributor skills
 
-A visitor can open the participation skill on a fresh machine or start one of the three contribution workflows from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests and the project installer load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
+A visitor can open the participation skill on a fresh machine, invoke whole-paper automation in their agent, or start a single contribution from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests and the project installer load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
 
 | Consumer | Invocation inputs | Authority for task decisions and results |
 | --- | --- | --- |
 | First-time participant | A public skill URL and the requested task | Public discovery and original sources, NyxID account and portal identity response, and the requested operation’s receipt |
+| Whole-paper contributor | `lean4human-auto` with a combined claim-and-solve request, `round=auto`, an exact round ID or an earlier work record | Independent review assignment and private readback, edition and ordered publication receipts, each admitted topic, GitHub proof checks and public proof receipts |
 | Proof contributor | `lean4human-prove` with automatic selection, formalization or open-question direction, optionally an exact topic ID or URL | Topic registry and pinned target, topic repository rules, current GitHub checks and merge state |
 | Paper author | `lean4human-paper-submit` with an edition URL, a round to revise, or a round and correction to publish | Original source bytes, deployed OpenAPI, personal NyxID submission and receipt |
 | Independent reviewer | `lean4human-paper-review` with a request to claim one assignment | Service-assigned round, independently measured source and report, personal NyxID review receipt |
 
-The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding and the three task procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://lean4human.org/api/openapi.json)
+The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding, whole-paper orchestration and the three individual contribution procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://lean4human.org/api/openapi.json)
+
+## Whole-paper workflow
+
+The single-topic proof workflow chooses one eligible problem. A whole-paper contributor needs to account for every source point, even when publication, review or one proof is still pending. The new skill coordinates the existing producers. It uses their existing identities, receipts and costs and adds only a private, resumable record in the participant’s workspace.
+
+| Stage and owner | Input and decision | Output used by the next stage |
+| --- | --- | --- |
+| Personal review service and review skill | The combined invocation requests one independent assignment on the participant’s verified account. The reviewer returns the report under the original assignment. | A saved review receipt and round ID bind the public work. A successful empty assignment permits public selection. |
+| Public paper service | A supplied round stays fixed. Directory selection follows pagination until a round has actionable proof work. | Ordered points and publication receipts for one edition connect each source locator to its disposition. |
+| Participant’s coordinator | Join by round, exact locator and disposition. Reconcile the fixed edition, every source subquestion and ambiguous or missing mappings. | Unique admitted targets go to proof workers. Each remains linked to all source rows. External evidence and parent derivations stay attached to their own rows. |
+| Topic repository and proof skill | A worker receives the exact eligible frozen target. The topic’s Lean contract, prechecks and proof CI determine which submission passes. | The PR, head, check and merge feed the coordinator. Independently owned tasks can continue while another waits. |
+| Coordinator and public proof service | Reconcile original handles on resume. Compare the merged proof or disproof with the target’s public receipt. | The participant receives coverage, results and reproducible next steps. Publication of a round and acceptance of a mathematical result have separate evidence. |
+
+Only independent paper review has a server assignment. A public proof run can use the existing paper directory, topic eligibility and PR checks without a proof reservation API. The package’s existing sibling skills own all private report and proof writes. The coordinator has no service credentials of its own. It reuses the participant’s private record until the run is reconciled or handed off. Per-run proof cost depends on the mathematics and is unmeasured. [Paper API](https://lean4human.org/api/openapi.json) · [Roadmap](https://github.com/the-omega-institute/lean4human-agent-skills/issues/40)
 
 ## Acceptance
 
-- A fresh project installation discovers exactly the four documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
+- A fresh project installation discovers exactly the five documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
 - The English and Chinese installation guides publish a one-line URL prompt. An agent can fetch onboarding, submission and review at the same fixed commit without a repository checkout or a package manager. The published release resolves to the validated commit.
 - Both language versions of the portal let a visitor select a proof direction, submit a paper or request an assigned review and copy the visible invocation. A revision carries its round ID.
+- A combined run with an assignment returns its original review and retains the assigned round. A successful empty assignment can select a public round. An explicit round begins with public reads. A failed claim retains its original status.
+- In a mixed round every source row has an outcome. Shared topics produce one proof workflow, with separate evidence for external declarations and parent derivations. Resuming a pending PR reconciles the original head and check. Completed inventory execution, verified submissions awaiting merge, and public acceptance are reported separately.
 - On a supplied topic the proof skill checks eligibility, protects the admitted target, and distinguishes local, fork, PR and merge results. Updates require the first credited author or repository write access.
 - Proof PR readers can identify the author's optional toolchain, model and scaffold disclosures under “Author-reported tools / 作者自报”. Omissions, conflicting reports and corrections have the same verification and first-solution rules. The topic checks the pinned proof and the portal binds the verified receipt to the merged PR and contributor.
 - When trureturing fully answers a question posed as open, a participant with verified GitHub write access to `the-omega-institute/trureturing` can submit it under the usual proof or paper rules. With absent or unverified write access, new work on the solved item requires the user's explicit authorization covering that item or batch. Until then, discovery skips it, a specified topic returns the cited answer, and a whole-paper inventory records it while continuing with unresolved subquestions.
