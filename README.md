@@ -9,20 +9,20 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.6.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.7.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | A request to work through an assigned paper or a public round | A result for each item, with proof receipts or the work still open |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | A request to keep contributing, or an explicit round selector | A running record of review receipts, proofs and resumable work |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a paper, or a round to revise | An inventory of the full paper and a submission receipt |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
-## Work through a whole paper
+## Keep participating in community research
 
-After installation, paste `$lean4human-auto` into your agent to claim one independent review with your personal NyxID connection, return the report, and attempt the eligible proof targets in that round with your GitHub account. If the service returns an empty assignment, the agent looks for one public round with eligible work.
+Paste `$lean4human-auto` into your agent to start or resume continuous participation. It claims independent reviews through your verified NyxID connection and works on eligible public proof targets across topics with your GitHub account. After each contribution it picks up the next task. A PR waiting for CI can stay pending while other tasks proceed. Ask it to stop at any time. When the available queues are exhausted, it waits for a notification if supported or saves the progress path for your next invocation.
 
 Use `$lean4human-auto round=auto` to choose a paper directly from the public directory, or `$lean4human-auto round=<round-id>` to work on a specific round. The agent accounts for every item, links existing results and records outstanding targets so you can resume the same round.
 

@@ -1,7 +1,7 @@
 {
   "name": "lean4human",
-  "version": "1.6.0",
-  "description": "Connect to Lean4Human, submit or review paper inventories, and contribute Lean proofs for a single problem or a whole paper.",
+  "version": "1.7.0",
+  "description": "Participate continuously in Lean4Human research, review or submit papers, and contribute verified Lean proofs.",
   "author": {
     "name": "The Omega Institute"
   },
