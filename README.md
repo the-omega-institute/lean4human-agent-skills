@@ -9,15 +9,22 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.4.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.5.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | A request to work through an assigned paper or a public round | A result for each item, with proof receipts or the work still open |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a paper, or a round to revise | An inventory of the full paper and a submission receipt |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
+
+## Work through a whole paper
+
+After installation, paste `$lean4human-auto` into your agent to claim one independent review with your personal NyxID connection, return the report, and attempt the eligible proof targets in that round with your GitHub account. If the service returns an empty assignment, the agent looks for one public round with eligible work.
+
+Use `$lean4human-auto round=auto` to choose a paper directly from the public directory, or `$lean4human-auto round=<round-id>` to work on a specific round. The agent accounts for every item, links existing results and records outstanding targets so you can resume the same round.
 
 ## Use your personal NyxID account for papers
 
@@ -25,7 +32,7 @@ The public paper directory, original paper and OpenAPI can be read anonymously. 
 
 ## Install in your project
 
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the four skills and your agent when prompted.
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the five skills and your agent when prompted.
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -42,7 +49,7 @@ Claude Code users can also install the marketplace plugin. In a Claude Code sess
 /plugin install lean4human@lean4human
 ```
 
-Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other three commands use the same prefix.
+Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other skills use the same prefix.
 
 For a native Codex installation, register the marketplace and install the plugin.
 
@@ -53,13 +60,13 @@ codex plugin add lean4human@lean4human
 
 The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
 
-Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the four skills.
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the five skills.
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-The native manifests and the project installer share the same four skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests and the project installer share the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 

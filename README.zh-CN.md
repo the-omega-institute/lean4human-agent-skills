@@ -9,15 +9,22 @@
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.4.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v1.5.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 自动领一篇论文，或指定公开轮次 | 按原文逐项列出解答回执、引用依据和待处理题目 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
+
+## 自动处理一篇论文
+
+安装后，把 `$lean4human-auto` 粘贴给 Agent。它会用你的个人 NyxID 连接领取一次独立核验任务，交回报告，再用你的 GitHub 账号逐题尝试该轮次中可投稿的证明。服务返回空派单时，Agent 会在公开目录中寻找一篇有题可做的论文。
+
+输入 `$lean4human-auto round=auto` 可直接从公开目录选一篇。输入 `$lean4human-auto round=<轮次ID>` 可指定论文轮次。Agent 按原文逐项列出已有解答、投稿进展和待处理题目，方便从同一轮次续做。
 
 ## 用自己的 NyxID 参与论文投稿和核验
 
@@ -25,7 +32,7 @@
 
 ## 安装到当前项目
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择四项技能和你使用的 Agent。
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择五项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -42,7 +49,7 @@ Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入�
 /plugin install lean4human@lean4human
 ```
 
-安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。另三项技能沿用同一个命令前缀。
+安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。其他技能沿用同一个命令前缀。
 
 使用 Codex 原生插件时，先登记市场，再安装插件。
 
@@ -53,7 +60,7 @@ codex plugin add lean4human@lean4human
 
 原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
-Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看四个技能。
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看五个技能。
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
