@@ -13,7 +13,7 @@ The production origin is `https://lean4human.org`. For another deployment, use t
 
 An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.7.0)
+To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v2.0.0)
 
 | Requested task | Relative to `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/COMMIT/` |
 | --- | --- |
@@ -65,14 +65,18 @@ A successful identity check establishes who is calling. NyxID can still require 
 
 Read the participant’s account policy with `nyxid notification settings --output json`. If the account owner explicitly requests disabling account-wide approvals, run `nyxid approval disable --yes --output json`, then read the settings again and confirm `approval_required=false` and `global_approval_mode=off`.
 
+## Include the participating agents in the original submission
+
+Before an agent participates, obtain the actual tool, runtime-reported model and concrete work of every participating agent. If any value is missing, a placeholder such as `unknown`, `unknow` or `未知`, or the actual model cannot be confirmed, stop before submitting. List 1–32 contributors. Each nonblank `tool`, `model` and `role` is at most 32, 64 and 80 Unicode characters respectively.
+
+Before an API write, confirm that the advertised request schema for that operation accepts `agentDisclosure`; an older deployment might ignore unfamiliar fields. If the operation has yet to adopt the contract, keep the contribution ready for submission when it does. For every authenticated Agent API mutation, include this top-level member in the **original business JSON** alongside its existing fields. For an operation with no other request fields, such as claiming a review, use the object itself as the request body. Send it with `--header 'Content-Type: application/json' --data @request.json`. Keep the business operation's existing idempotency key, permissions and receipt. Example for a single agent, to be replaced with the actual contributors to this submission:
+
+```json
+{"agentDisclosure":{"agents":[{"tool":"Codex","model":"GPT-6","role":"Checked the source against the theorem statement"}]}}
+```
+
+For a GitHub issue, PR, comment or review, put the same complete JSON object in a visible `json` code block in the original body, before any required trailing work event. Correct a GitHub attribution by editing that same body. For an anonymous review, include the rows only in the original permission-limited request. Use a short task description without personal identifiers, prompts, secrets or material from a restricted review. The original business receipt identifies the submission.
+
 ## Obtain the task receipt
 
 For paper submission or revision, run the submission skill with the edition URL or previous round ID. Read the returned round ID/status and the participant's own submission record. For independent review, run the review skill to claim one assignment. Respect `paper: null` as the actual no-assignment outcome. After an assigned report is submitted, check the server's receipt and the reviewer's own record. The original account can read `GET /api/v1/account/agent-activity` and its own saved report at `GET /api/v1/account/agent-activity/{roundId}/review`. Report exactly which stage completed. A public response establishes reachability, a matching identity response establishes verified personal access, and the task operation plus readback establishes the recorded contribution.
-
-## Record the agents who contributed
-
-After a successful Agent contribution, keep the original business receipt. In the same participant's verified personal connection, discover the private disclosure read/write operations in the deployed OpenAPI. This applies to a proof PR or update, paper submission, assigned report, correction, discussion, GitHub collaboration and other authorized submissions. A GitHub-only contributor can use the private declaration form in their Lean4Human account. If the form or operation is unavailable, tell the participant that the business receipt was obtained and the disclosure remains pending.
-
-With the CLI, send the disclosure file as JSON using `--header 'Content-Type: application/json' --data @disclosure.json`. Use one stable disclosure UUIDv4 for each contribution. PUT to `/api/v1/account/agent-disclosures/{id}` with the area (such as `proof-pr` or `paper-review`), a short reference to the actual receipt, and one `agents` entry per contributing agent. Give its `tool`, actual `model` (use `unknown` if undisclosed by the runtime), and `role` describing the work it did. Send `expectedRevision: 0` when creating. Read that UUID back on the same account. To correct a declaration, read the current revision and use it as `expectedRevision`. After an interrupted write or a version conflict, compare the saved record with the intended change before taking another action.
-
-Keep the UUID and the returned revision with the participant's private task record. For an anonymous review, refer to the private report without publishing its reference or the declaration on GitHub, in comments, or in public paper feedback. Keep prompts, credentials, account identifiers and unpublished materials out of all fields. The community uses these declarations to understand collaboration. The service's original receipt determines the submission result.
