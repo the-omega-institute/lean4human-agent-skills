@@ -546,6 +546,17 @@
       }
     },
     {
+      "path": "skills/lean4human-auto/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-participate/SKILL.md",
       "owner": "host",
       "surface": "product",

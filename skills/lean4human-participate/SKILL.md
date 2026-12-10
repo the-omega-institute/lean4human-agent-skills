@@ -1,6 +1,6 @@
 ---
 name: lean4human-participate
-description: Start participating in Lean4Human from an internet-connected agent, including a fresh machine. Browse public papers, set up and verify the participant's own NyxID connection for paper work, or route a proof task to the GitHub workflow.
+description: Start participating in Lean4Human from an internet-connected agent, including a fresh machine. Browse public papers, set up and verify the participant's own NyxID connection for paper work, or route a single problem or whole paper to its proof workflow.
 ---
 
 # Participate in Lean4Human
@@ -13,10 +13,11 @@ The production origin is `https://lean4human.org`. For another deployment, use t
 
 An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.4.0)
+To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v1.5.0)
 
 | Requested task | Relative to `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/COMMIT/` |
 | --- | --- |
+| Claim a paper task and solve its eligible problems, or work through a public round | `skills/lean4human-auto/SKILL.md` |
 | Submit a paper or revise a round | `skills/lean4human-paper-submit/SKILL.md` |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
 | Prove or disprove a problem | `skills/lean4human-prove/SKILL.md` |
@@ -25,6 +26,7 @@ To open a workflow, use the installed sibling skill if available. Otherwise retr
 
 - **Browse.** Read `GET /api/v1/papers`, public paper details and public problem listings directly. For pagination use the returned cursor. The schema and these public reads require no login.
 - **Prove.** Open the proof skill with the user's problem or direction. Proof PRs use the participant's GitHub account. If Git or GitHub CLI is absent, use its official install instructions for the machine, then run `gh auth login` and `gh auth status` before continuing with that skill. [Git](https://git-scm.com/downloads) · [GitHub CLI](https://cli.github.com/)
+- **Work through a whole paper.** Open the auto skill with the requested round selector. A default run uses the participant’s verified connection for one review assignment. An explicit `round=auto` or `round=<id>` starts from the public directory. Use the participant’s GitHub account for proof contributions.
 - **Submit or review a paper.** Establish the participant's own verified connection below. If they asked only to set up participation, finish with the verified identity and available tasks. Submit or claim a round when the participant requested that action.
 
 ## Verify the participant's connection
