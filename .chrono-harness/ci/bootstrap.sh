@@ -42,8 +42,11 @@ if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     hosted=true
     while IFS= read -r program; do
         name=${program#"$bin"/}
-        case "$name" in */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;; esac
-        set -- "$@" "http:$name"
+        case "$name" in
+            */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;;
+            cargo|rustc) ;;
+            *) set -- "$@" "http:$name" ;;
+        esac
     done <<EOF
 $programs
 EOF
@@ -57,11 +60,18 @@ runner_selected=false
 while IFS= read -r program; do
     case "${program#"$bin"/}" in */*|""|.|..) echo "Invalid tool path: $program" >&2; exit 1 ;; esac
     name=${program##*/}
+    case "$name" in
+        cargo|rustc) tool=rust ;;
+        *) tool="http:$name" ;;
+    esac
     if [ "${1:-}" = --installed ]; then
-        selected=$(mise ls --current --json "http:$name")
+        selected=$(mise ls --current --json "$tool")
         if [ "$(printf '%s\n' "$selected" | jq -er 'length')" = 0 ]; then continue; fi
     fi
-    installed=$(mise which "$name")
+    case "$tool" in
+        rust) installed=$(rustup which --toolchain "$(mise current rust)" "$name") ;;
+        *) installed=$(mise which "$name") ;;
+    esac
     if [ -e "$program" ] && [ ! -L "$program" ]; then
         echo "A file already occupies the registered tool path: $program" >&2
         exit 1

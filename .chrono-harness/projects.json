@@ -152,7 +152,8 @@
           "operation": "test.research-watch",
           "tool": "cargo",
           "argv": [
-            "+1.95.0",
+            "--config",
+            "build.rustc=\"./.chrono-harness/bin/rustc\"",
             "test",
             "--locked",
             "--manifest-path",

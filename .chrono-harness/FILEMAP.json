@@ -1859,6 +1859,16 @@
             "from": "environment:HOME",
             "kind": "runtime-input",
             "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-rustc",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
           }
         ]
       },
@@ -2767,6 +2777,16 @@
           },
           {
             "from": "environment:HOME",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-rustc",
             "kind": "runtime-input",
             "to": "script:research-watch-tests"
           }

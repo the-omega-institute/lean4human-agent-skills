@@ -925,6 +925,18 @@
         "location": ".chrono-harness/bin/verus",
         "presence": "present",
         "sha256": "f11f8a863103a3c8fcaf27e6189edfdba31081516591365b5e29b0a66f570451"
+      },
+      {
+        "id": "pinned-rust-cargo",
+        "location": ".chrono-harness/bin/cargo",
+        "presence": "present",
+        "sha256": "c512bff73c86143b557463f021d0c3d5b0490d97d65040ba59ea2b3427784758"
+      },
+      {
+        "id": "pinned-rust-rustc",
+        "location": ".chrono-harness/bin/rustc",
+        "presence": "present",
+        "sha256": "b829b733131d4e1673eeebd1f34d06ae1e9ff4977b051313cf42e2a9e79ecf1c"
       }
     ],
     "credential_environment": [
@@ -1282,7 +1294,9 @@
           "tool:cargo",
           "tool:rustc",
           "environment:PATH",
-          "environment:HOME"
+          "environment:HOME",
+          "input:pinned-rust-cargo",
+          "input:pinned-rust-rustc"
         ]
       }
     ]
@@ -1425,20 +1439,18 @@
     },
     {
       "id": "cargo",
-      "program": "cargo",
+      "program": ".chrono-harness/bin/cargo",
       "resolution": "PATH-once",
       "version_argv": [
-        "+1.95.0",
         "--version"
       ],
       "expected_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)"
     },
     {
       "id": "rustc",
-      "program": "rustc",
+      "program": ".chrono-harness/bin/rustc",
       "resolution": "PATH-once",
       "version_argv": [
-        "+1.95.0",
         "--version"
       ],
       "expected_version": "rustc 1.95.0 (59807616e 2026-04-14)"
