@@ -42,6 +42,7 @@ impl Task {
 struct Config {
     tasks: BTreeSet<Task>,
     state: PathBuf,
+    slug: Option<String>,
     service: Option<String>,
     subject: Option<String>,
     once: bool,
@@ -67,6 +68,13 @@ impl Config {
                     config.tasks.insert(task);
                 }
                 "--state-dir" => config.state = value()?.into(),
+                "--nyxid-slug" => {
+                    let slug = value()?;
+                    if !valid_id(&slug) || slug.starts_with('-') {
+                        return Err("--nyxid-slug requires a valid service slug".into());
+                    }
+                    config.slug = Some(slug);
+                }
                 "--nyxid-service" => config.service = Some(value()?),
                 "--nyxid-subject" => config.subject = Some(value()?),
                 "--once" => config.once = true,
@@ -80,6 +88,7 @@ impl Config {
         if config.ack.is_some() {
             if !config.tasks.is_empty()
                 || config.once
+                || config.slug.is_some()
                 || config.service.is_some()
                 || config.subject.is_some()
             {
@@ -212,7 +221,7 @@ fn personal_json(
             .args([
                 "proxy",
                 "request",
-                "lean4human",
+                config.slug.as_deref().unwrap_or("lean4human"),
                 path,
                 "--method",
                 "GET",
@@ -434,7 +443,7 @@ fn main() -> Result<()> {
     if args == ["--help"] {
         println!(
             "lean4human-research-watch --task review|proof [--task ...] \
-  --state-dir ABSOLUTE_PATH [--once] [--nyxid-service ID --nyxid-subject ID]\n\
+  --state-dir ABSOLUTE_PATH [--once] [--nyxid-slug SLUG --nyxid-service ID --nyxid-subject ID]\n\
   lean4human-research-watch --state-dir ABSOLUTE_PATH --ack EVENT_ID"
         );
         return Ok(());
