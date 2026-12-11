@@ -1246,6 +1246,24 @@
           "tool:verus",
           "input:proof-verus-launcher"
         ]
+      },
+      {
+        "id": "verify-discovery-decisions",
+        "consumer": "script:discovery-decisions",
+        "kind": "verus-verification",
+        "inputs": [
+          "tool:verus",
+          "input:proof-verus-launcher"
+        ]
+      },
+      {
+        "id": "verify-discovery-decisions-tests",
+        "consumer": "script:discovery-decisions-tests",
+        "kind": "verus-verification",
+        "inputs": [
+          "tool:verus",
+          "input:proof-verus-launcher"
+        ]
       }
     ]
   },
@@ -1447,7 +1465,8 @@
     "units": {
       "rust-proof-policy": {
         "tests": [
-          "test:rust-proof-policy-tests"
+          "test:rust-proof-policy-tests",
+          "test:discovery-decisions-tests"
         ],
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
       }

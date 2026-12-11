@@ -9,7 +9,7 @@ The default site is `https://lean4human.org`. Read `PaperReport` and the `audit`
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in the original claim and again in the original report, using the actual contributors to each. Keep anonymous review data in the permission-limited submission.
 
-Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.0.0/skills/lean4human-participate/SKILL.md).
+For unattended research, reuse a verified personal connection. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.0/skills/lean4human-participate/SKILL.md).
 
 ## Review the assigned round
 
@@ -48,6 +48,6 @@ nyxid proxy request "$paper_slug" api/v1/papers/reviews --via-service "$paper_co
   --method POST --header 'Content-Type:application/json' --data @report.json --output json
 ```
 
-After HTTP 415, check the saved report and the original assignment as described above. Retry with the explicit header only if that assignment is still active and no report was stored. If an approval is pending, follow the original request through its approval flow.
+After HTTP 415, check the saved report and the original assignment as described above. Retry with the explicit header only if that assignment is still active and no report was stored. If approval is pending, retain the original request and resume from its outcome. An unattended run continues other authorized work meanwhile.
 
 If asked to follow the paper through problem creation, continue with the same round ID. Compare its public `planResults` with the submitted locators and dispositions. For each `create`, verify the assigned `problemId`, `publicationStage=ready` and the approved primary form, individual solution citations and `literature.roles` on the anonymous problem detail at `GET /api/v1/problems/{problemId}`. Waiting for later votes or admission requires only reads.

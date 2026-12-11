@@ -22,6 +22,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
         }
       ],
       "verification": {
@@ -85,6 +89,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
         }
       ],
       "verification": {
@@ -112,6 +120,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
         }
       ],
       "verification": {
@@ -128,6 +140,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
         }
       ],
       "verification": {
@@ -218,6 +234,10 @@
         {
           "kind": "test-execution",
           "to": "test:rust-proof-policy-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
         }
       ],
       "verification": {
@@ -263,6 +283,27 @@
       "surface": "test",
       "cost": "unmeasured",
       "edges": []
+    },
+    {
+      "path": ".chrono-harness/verification/discovery_scenarios.rs",
+      "owner": "discovery-decisions-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "operation": "verify.discovery-scenarios",
+            "path": ".chrono-harness/verification/discovery_scenarios.rs"
+          }
+        ]
+      }
     },
     {
       "path": ".chrono-harness/verification/observe_linux_link.py",
@@ -550,10 +591,36 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [],
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
       "verification": {
         "role": "data",
         "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/references/discovery.rs",
+      "owner": "discovery-decisions",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "operation": "verify.discovery-decisions",
+            "path": "skills/lean4human-auto/references/discovery.rs"
+          }
+        ]
       }
     },
     {
@@ -583,7 +650,12 @@
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
-      "edges": [],
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
       "verification": {
         "role": "data",
         "roots": []
@@ -868,6 +940,16 @@
       "from": "input:proof-verus-launcher",
       "kind": "runtime-input",
       "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "script:discovery-decisions",
+      "kind": "test-execution",
+      "to": "test:discovery-decisions-tests"
+    },
+    {
+      "from": "script:discovery-decisions-tests",
+      "kind": "test-execution",
+      "to": "test:discovery-decisions-tests"
     }
   ],
   "configuration_edges": {
@@ -1600,6 +1682,26 @@
             "from": "input:python-stdlib-weakref.py",
             "kind": "runtime-input",
             "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions-tests"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions-tests"
           }
         ]
       },
@@ -2460,6 +2562,26 @@
             "from": "input:python-stdlib-weakref.py",
             "kind": "runtime-input",
             "to": "script:rust-proof-policy-tests"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions-tests"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:discovery-decisions-tests"
           }
         ]
       }
@@ -2472,6 +2594,14 @@
         "test.rust-proof-policy"
       ],
       "timeout_seconds": 30,
+      "output_limit_bytes": 65536
+    },
+    "test:discovery-decisions-tests": {
+      "operations": [
+        "verify.discovery-decisions",
+        "verify.discovery-scenarios"
+      ],
+      "timeout_seconds": 60,
       "output_limit_bytes": 65536
     }
   },
@@ -2487,6 +2617,10 @@
   "test_costs": [
     {
       "test": "rust-proof-policy-tests",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "discovery-decisions-tests",
       "cost": "unmeasured"
     }
   ]

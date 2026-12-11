@@ -1,6 +1,6 @@
 ---
 name: lean4human-participate
-description: Start participating in Lean4Human from an internet-connected agent, including a fresh machine. Browse public papers, set up and verify the participant's own NyxID connection for paper work, or start continuous research participation, a single proof or a public paper round.
+description: Start participating in Lean4Human. Route external open-question recommendations and submissions, ongoing research, paper reviews and proofs. Set up the participant's own connection when requested.
 ---
 
 # Participate in Lean4Human
@@ -13,11 +13,12 @@ The production origin is `https://lean4human.org`. For another deployment, use t
 
 An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-To open a workflow, use the installed sibling skill if available. Otherwise retrieve its raw Markdown over HTTPS. When this skill was opened at a 40-character Git commit, use that same commit for every sibling. For an installation or release-tag link, read the top-level `sha` from the public release commit, then replace `COMMIT` below with that full SHA. A browser or the Agent's HTTP reader suffices. [Release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v2.0.0)
+Use skills from the same installation. For a raw Markdown entry, resolve the sibling paths below against the same source repository and full commit. A release-tag URL can be pinned by reading the top-level `sha` at `https://api.github.com/repos/OWNER/REPO/commits/TAG` for that URL. This also works with a candidate's fork and commit.
 
-| Requested task | Relative to `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/COMMIT/` |
+| Requested task | Relative to the root of that revision |
 | --- | --- |
 | Keep taking community research tasks, or work through one specified public round | `skills/lean4human-auto/SKILL.md` |
+| Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Submit a paper or revise a round | `skills/lean4human-paper-submit/SKILL.md` |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
 | Prove or disprove a problem | `skills/lean4human-prove/SKILL.md` |
@@ -25,13 +26,16 @@ To open a workflow, use the installed sibling skill if available. Otherwise retr
 ## Choose the access needed
 
 - **Browse.** Read `GET /api/v1/papers`, public paper details and public problem listings directly. For pagination use the returned cursor. The schema and these public reads require no login.
-- **Prove.** Open the proof skill with the user's problem or direction. Proof PRs use the participant's GitHub account. If Git or GitHub CLI is absent, use its official install instructions for the machine, then run `gh auth login` and `gh auth status` before continuing with that skill. [Git](https://git-scm.com/downloads) · [GitHub CLI](https://cli.github.com/)
-- **Participate continuously.** Open the auto skill with no selector to keep taking independent reviews and eligible public proof tasks across rounds. An explicit `round=auto` or `round=<id>` limits work to one public round. The review service uses the verified personal connection and proof contributions use the participant’s GitHub account.
+- **Discover.** Send a request without a paper link to the auto skill. A recommendation uses public reads. “Find and submit” enables one whole-paper submission by default. Return the selected question's source locator with its round receipt. Preserve any user-requested follow-up through publication or proof.
+- **Prove.** Open the proof skill with the user's problem or direction. Proof PRs use the participant's GitHub account. In unattended research check the available `git` and `gh` clients and current GitHub identity. If a dependency or login is missing, defer the dependent operation. For explicitly requested setup, use the official installation and login instructions. [Git](https://git-scm.com/downloads) · [GitHub CLI](https://cli.github.com/)
+- **Participate continuously.** Open the auto skill with no selector to rotate external discovery, independent reviews and eligible public proofs. Use the participant's existing verified personal connection for paper writes. An explicit `round=auto` or `round=<id>` limits work to one public round.
 - **Submit or review a paper.** Establish the participant's own verified connection below. If they asked only to set up participation, finish with the verified identity and available tasks. Submit or claim a round when the participant requested that action.
 
 ## Verify the participant's connection
 
 Where a personal NyxID connection is already available through the Agent's tools, use it to call `getMyIdentity` before configuring anything. Check the returned `subject` against the participant's NyxID account and `serviceId` against the selected service. For a catalog connection use the site-advertised canonical service ID. A successful double match allows the paper workflow to proceed with those exact credentials.
+
+**Unattended research uses existing access.** Resolve identity and connection ambiguity from the run's recorded origin, account, connection ID and available identity evidence. If the match is missing or still ambiguous, record which write is blocked and continue independent work. For a pending approval keep its original handle and reconcile its state and execution result on resume. Missing agent attribution blocks the affected write too. Keep the research run free of user questions, setup prompts, approval requests to the user and account-setting changes. The setup and approval instructions below are for a separate interactive onboarding request.
 
 1. **Install the client when needed.** Check `command -v nyxid`. A fresh macOS, Linux or WSL machine can install the NyxID CLI from its official prebuilt release. Use the active OS and CPU architecture. On a minimal Ubuntu 24.04 arm64 installation, install the system packages `curl`, `ca-certificates` and `libdbus-1-3` with the machine's package manager. The released CLI needs `libdbus-1.so.3` to start. Follow the official install manifest's CLI step. Its default user-scoped install does not need a local NyxID server. Verify `nyxid --version` and inspect `nyxid service update --help`. A user with only a browser can open the official downloads and install instructions before returning to the Agent. [CLI install manifest](https://raw.githubusercontent.com/ChronoAIProject/NyxID/v0.79.0/skills/INSTALL.md) · [Official release binaries and SHA-256 files](https://github.com/ChronoAIProject/NyxID/releases/tag/v0.79.0)
 2. **Establish the user's own account.** Run `nyxid whoami`. If there is no session, use `nyxid login` and let the participant create or select their own account in NyxID. On a headless machine use `nyxid login --no-wait --output json`, give the participant the returned verification URL and user code, then run `nyxid login resume <request-id>` after they approve. Check `nyxid whoami` again. Keep passwords, bearer tokens and Agent Keys in NyxID.
