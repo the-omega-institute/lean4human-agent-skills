@@ -35,7 +35,7 @@ The [verified decision reference](references/discovery.rs) models the actions al
 
 ## Wait for a task
 
-For a continuous run on `https://lean4human.org`, use the pinned [research watcher](scripts/research-watch/Cargo.toml) release through mise. Its binaries run on macOS arm64 and Linux x86-64 and use `curl`. Review waiting also needs the `nyxid` CLI and a personal connection verified by the review skill. Reconcile any active assignment before waiting for another one. If mise, the release or another required tool is unavailable, save the idle record and its wake conditions. For another site, use its available completion signal or preserve the same handoff.
+For a continuous run on `https://lean4human.org`, use the pinned research watcher when idle. Its binaries run on macOS arm64 and Linux x86-64 and use `curl`. Review waiting also needs the `nyxid` CLI and a personal connection verified by the review skill. Reconcile any active assignment before waiting for another one. For another site, use its available completion signal or preserve the same handoff. If the watcher is unavailable, save the idle record and its wake conditions.
 
 Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. For the official installation, use the command below. A fork installation uses its own repository in `watch_tool` when it publishes the same tagged version.
 
@@ -43,6 +43,8 @@ Set `watch_state` to a private, stable subdirectory of the run record for its si
 watch_tool='github:the-omega-institute/lean4human-agent-skills[version_prefix=research-watch-v]@0.1.0'
 mise install "$watch_tool"
 ```
+
+You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.1.0). Extract `lean4human-research-watch`, check that `--version` reports `0.1.0`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
 
 Use `--task review`, `--task proof`, or both flags to select the sources within the run’s scope. Take `review_service` and `review_subject` from the verified personal connection. Omit the NyxID arguments for proof-only waiting.
 
