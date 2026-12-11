@@ -46,6 +46,14 @@ mise install "$watch_tool"
 
 You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.1.0). Extract `lean4human-research-watch`, check that `--version` reports `0.1.0`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
 
+To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](scripts/research-watch/Cargo.toml). Run the commands below and use `"$watch_bin"` as the executable for waiting and acknowledgment.
+
+```sh
+cargo build --locked --release --manifest-path "$watch_manifest" --target-dir "$watch_state/build"
+watch_bin="$watch_state/build/release/lean4human-research-watch"
+"$watch_bin" --version
+```
+
 Use `--task review`, `--task proof`, or both flags to select the sources within the run’s scope. Take `review_service` and `review_subject` from the verified personal connection. Omit the NyxID arguments for proof-only waiting.
 
 ```sh
