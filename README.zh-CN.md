@@ -30,7 +30,9 @@
 
 ## 用自己的 NyxID 参与论文投稿和核验
 
-公共论文目录、原文和 OpenAPI 都可匿名查阅。投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
+无需登录即可浏览。用 `GET /api/v1/paper-works` 检索已测绘的文献作品，再用 `GET /api/v1/paper-works/{id}` 查看该作品的公开轮次和已就绪题目。已公开的知识边分为新建题目、关联本站题目、锚定外部结果和同篇条目推导四类。`GET /api/v1/papers` 提供轮次列表，`GET /api/v1/leaderboard` 提供社区荣誉。[OpenAPI](https://lean4human.org/api/openapi.json)
+
+投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
 
 ## 安装到当前项目
 
