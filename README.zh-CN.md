@@ -6,10 +6,10 @@
 
 ## 从新机器开始
 
-把下面一句话复制给可联网的 Agent。每次开始任务，技能会核对官方 Git 提交，落后时拉取，首次使用时克隆，然后读取该提交的技能。只有浏览器或 HTTPS 客户端时，也可以直接读取同一版本。
+把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/main/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.2/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -32,6 +32,16 @@
 
 公共论文目录、原文和 OpenAPI 都可匿名查阅。投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
 
+## 安装到当前项目
+
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择五项技能和你使用的 Agent。
+
+```sh
+npx skills add the-omega-institute/lean4human-agent-skills
+```
+
+在该项目中开启新的 Agent 会话。使用 Codex 时，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。在项目中运行 `npx skills list` 可查看安装结果。安装工具支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent Skills 客户端。[安装工具](https://github.com/vercel-labs/skills)
+
 ## 原生插件
 
 Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入下面两行命令。
@@ -41,7 +51,7 @@ Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入�
 /plugin install lean4human@lean4human
 ```
 
-安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。其他技能沿用同一个命令前缀。要开启自动更新，打开 `/plugin`，在 **Marketplaces → lean4human** 中启用自动更新。
+安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。其他技能沿用同一个命令前缀。
 
 使用 Codex 原生插件时，先登记市场，再安装插件。
 
@@ -50,15 +60,15 @@ codex plugin marketplace add the-omega-institute/lean4human-agent-skills
 codex plugin add lean4human@lean4human
 ```
 
-原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。要开启自动更新，在 Codex 配置已有的 `[marketplaces.lean4human]` 中设置 `auto_update = true`。Codex 会在列出插件时检查该市场。
+原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
 Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看五个技能。
 
 ```sh
-gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills --auto-update
+gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-各宿主原生清单从同一组技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+各宿主原生清单和项目安装工具均从同一组技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## 维护
 
