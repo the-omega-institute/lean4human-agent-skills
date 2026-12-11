@@ -1,0 +1,72 @@
+name: Release research watcher
+
+on:
+  push:
+    tags: ["research-watch-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test on ${{ matrix.platform }}
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+          - runner: macos-15
+            platform: darwin-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    env:
+      WATCH_MANIFEST: skills/lean4human-auto/scripts/research-watch/Cargo.toml
+      WATCH_PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
+        with:
+          toolchain: 1.95.0
+      - name: Test and package the tagged binary
+        shell: bash
+        run: |
+          cargo test --locked --manifest-path "$WATCH_MANIFEST" --target-dir "$RUNNER_TEMP/watch-target"
+          cargo build --locked --release --manifest-path "$WATCH_MANIFEST" --target-dir "$RUNNER_TEMP/watch-target"
+          release_dir="$RUNNER_TEMP/watch-target/release"
+          expected="lean4human-research-watch ${GITHUB_REF_NAME#research-watch-v}"
+          test "$("$release_dir/lean4human-research-watch" --version)" = "$expected"
+          mkdir -p dist
+          tar -czf "dist/lean4human-research-watch-$WATCH_PLATFORM.tar.gz" \
+            -C "$release_dir" lean4human-research-watch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-watch-${{ matrix.platform }}
+          path: dist/lean4human-research-watch-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: research-watch-*
+          merge-multiple: true
+          path: dist
+      - name: Publish the tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/lean4human-research-watch-linux-x86_64.tar.gz \
+            dist/lean4human-research-watch-darwin-arm64.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
+            --title "Lean4Human research watcher ${GITHUB_REF_NAME#research-watch-v}" \
+            --notes "Precompiled research watcher for macOS arm64 and Linux x86-64. The lean4human-auto skill pins this version for mise."

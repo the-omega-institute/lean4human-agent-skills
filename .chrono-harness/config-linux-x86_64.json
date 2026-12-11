@@ -852,6 +852,18 @@
         "location": ".chrono-harness/bin/verus",
         "presence": "present",
         "sha256": "c5911ee43c7a92c49a48d2c8646c604d252a38c71c87bda88ad4d33eb9e7e0fc"
+      },
+      {
+        "id": "pinned-rust-cargo",
+        "location": ".chrono-harness/bin/cargo",
+        "presence": "present",
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      {
+        "id": "pinned-rust-rustc",
+        "location": ".chrono-harness/bin/rustc",
+        "presence": "present",
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
       }
     ],
     "credential_environment": [
@@ -1165,6 +1177,28 @@
           "tool:verus",
           "input:proof-verus-launcher"
         ]
+      },
+      {
+        "id": "verify-research-watch",
+        "consumer": "script:research-watch",
+        "kind": "verus-verification",
+        "inputs": [
+          "tool:verus",
+          "input:proof-verus-launcher"
+        ]
+      },
+      {
+        "id": "test-research-watch",
+        "consumer": "script:research-watch-tests",
+        "kind": "cargo-test",
+        "inputs": [
+          "tool:cargo",
+          "tool:rustc",
+          "environment:PATH",
+          "environment:HOME",
+          "input:pinned-rust-cargo",
+          "input:pinned-rust-rustc"
+        ]
       }
     ]
   },
@@ -1303,6 +1337,24 @@
         "--version"
       ],
       "expected_version": "Verus\n  Version: 0.2026.04.24.f8e1704\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.95.0-x86_64-unknown-linux-gnu"
+    },
+    {
+      "id": "cargo",
+      "program": ".chrono-harness/bin/cargo",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)"
+    },
+    {
+      "id": "rustc",
+      "program": ".chrono-harness/bin/rustc",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "rustc 1.95.0 (59807616e 2026-04-14)"
     }
   ],
   "semantic_fields": [],
@@ -1367,7 +1419,8 @@
       "rust-proof-policy": {
         "tests": [
           "test:rust-proof-policy-tests",
-          "test:discovery-decisions-tests"
+          "test:discovery-decisions-tests",
+          "test:research-watch-tests"
         ],
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
       }

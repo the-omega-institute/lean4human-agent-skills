@@ -26,6 +26,10 @@
         {
           "kind": "test-execution",
           "to": "test:discovery-decisions-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
         }
       ],
       "verification": {
@@ -93,6 +97,10 @@
         {
           "kind": "test-execution",
           "to": "test:discovery-decisions-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
         }
       ],
       "verification": {
@@ -124,6 +132,10 @@
         {
           "kind": "test-execution",
           "to": "test:discovery-decisions-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
         }
       ],
       "verification": {
@@ -144,6 +156,10 @@
         {
           "kind": "test-execution",
           "to": "test:discovery-decisions-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
         }
       ],
       "verification": {
@@ -238,6 +254,10 @@
         {
           "kind": "test-execution",
           "to": "test:discovery-decisions-tests"
+        },
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
         }
       ],
       "verification": {
@@ -539,6 +559,18 @@
       "edges": []
     },
     {
+      "path": ".github/workflows/research-watch-release.yml",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ]
+    },
+    {
       "path": "AGENTS.md",
       "owner": "host",
       "surface": "instruction-policy",
@@ -621,6 +653,91 @@
             "path": "skills/lean4human-auto/references/discovery.rs"
           }
         ]
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/scripts/research-watch/Cargo.toml",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/scripts/research-watch/Cargo.lock",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/scripts/research-watch/src/main.rs",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/scripts/research-watch/src/policy.rs",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "operation": "verify.research-watch",
+            "path": "skills/lean4human-auto/scripts/research-watch/src/policy.rs"
+          }
+        ]
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/scripts/research-watch/src/tests.rs",
+      "owner": "research-watch-tests",
+      "surface": "test",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
       }
     },
     {
@@ -950,6 +1067,16 @@
       "from": "script:discovery-decisions-tests",
       "kind": "test-execution",
       "to": "test:discovery-decisions-tests"
+    },
+    {
+      "from": "script:research-watch",
+      "kind": "test-execution",
+      "to": "test:research-watch-tests"
+    },
+    {
+      "from": "script:research-watch-tests",
+      "kind": "test-execution",
+      "to": "test:research-watch-tests"
     }
   ],
   "configuration_edges": {
@@ -1702,6 +1829,46 @@
             "from": "input:proof-verus-launcher",
             "kind": "runtime-input",
             "to": "script:discovery-decisions-tests"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:research-watch"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:research-watch"
+          },
+          {
+            "from": "tool:cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "tool:rustc",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "environment:PATH",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "environment:HOME",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-rustc",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
           }
         ]
       },
@@ -2582,6 +2749,46 @@
             "from": "input:proof-verus-launcher",
             "kind": "runtime-input",
             "to": "script:discovery-decisions-tests"
+          },
+          {
+            "from": "tool:verus",
+            "kind": "runtime-input",
+            "to": "script:research-watch"
+          },
+          {
+            "from": "input:proof-verus-launcher",
+            "kind": "runtime-input",
+            "to": "script:research-watch"
+          },
+          {
+            "from": "tool:cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "tool:rustc",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "environment:PATH",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "environment:HOME",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-cargo",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
+          },
+          {
+            "from": "input:pinned-rust-rustc",
+            "kind": "runtime-input",
+            "to": "script:research-watch-tests"
           }
         ]
       }
@@ -2603,6 +2810,14 @@
       ],
       "timeout_seconds": 60,
       "output_limit_bytes": 65536
+    },
+    "test:research-watch-tests": {
+      "operations": [
+        "verify.research-watch",
+        "test.research-watch"
+      ],
+      "timeout_seconds": 180,
+      "output_limit_bytes": 65536
     }
   },
   "cost_models": {
@@ -2621,6 +2836,10 @@
     },
     {
       "test": "discovery-decisions-tests",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "research-watch-tests",
       "cost": "unmeasured"
     }
   ]

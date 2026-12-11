@@ -6,7 +6,9 @@
     "rust-proof-policy",
     "rust-proof-policy-tests",
     "discovery-decisions",
-    "discovery-decisions-tests"
+    "discovery-decisions-tests",
+    "research-watch",
+    "research-watch-tests"
   ],
   "projects": [],
   "scripts": [
@@ -107,6 +109,58 @@
             "version": "0.2026.04.24.f8e1704",
             "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
           }
+        }
+      }
+    },
+    {
+      "id": "research-watch",
+      "language": "rust",
+      "path": "skills/lean4human-auto/scripts/research-watch/src/main.rs",
+      "test_script": "research-watch-tests",
+      "actions": {
+        "verify": {
+          "operation": "verify.research-watch",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/verify.research-watch.rlib,dep-info=.chrono-harness/state/verify.research-watch.rlib.d",
+            "skills/lean4human-auto/scripts/research-watch/src/policy.rs",
+            "-o",
+            ".chrono-harness/state/verify.research-watch.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        }
+      }
+    },
+    {
+      "id": "research-watch-tests",
+      "language": "rust",
+      "path": "skills/lean4human-auto/scripts/research-watch/src/tests.rs",
+      "tests_for": "research-watch",
+      "actions": {
+        "execute": {
+          "operation": "test.research-watch",
+          "tool": "cargo",
+          "argv": [
+            "--config",
+            "build.rustc=\"./.chrono-harness/bin/rustc\"",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "skills/lean4human-auto/scripts/research-watch/Cargo.toml",
+            "--target-dir",
+            ".chrono-harness/state/research-watch"
+          ]
         }
       }
     }
