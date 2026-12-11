@@ -40,11 +40,11 @@ For a continuous run on `https://lean4human.org`, use the pinned research watche
 Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. For the official installation, use the command below. A fork installation uses its own repository in `watch_tool` when it publishes the same tagged version.
 
 ```sh
-watch_tool='github:the-omega-institute/lean4human-agent-skills[version_prefix=research-watch-v]@0.1.0'
+watch_tool='github:the-omega-institute/lean4human-agent-skills[version_prefix=research-watch-v]@0.1.1'
 mise install "$watch_tool"
 ```
 
-You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.1.0). Extract `lean4human-research-watch`, check that `--version` reports `0.1.0`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
+You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.1.1). Extract `lean4human-research-watch`, check that `--version` reports `0.1.1`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
 
 To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](scripts/research-watch/Cargo.toml). Run the commands below and use `"$watch_bin"` as the executable for waiting and acknowledgment.
 
@@ -54,11 +54,11 @@ watch_bin="$watch_state/build/release/lean4human-research-watch"
 "$watch_bin" --version
 ```
 
-Use `--task review`, `--task proof`, or both flags to select the sources within the run’s scope. Take `review_service` and `review_subject` from the verified personal connection. Omit the NyxID arguments for proof-only waiting.
+Use `--task review`, `--task proof`, or both flags to select the sources within the run’s scope. Take `review_slug`, `review_service` and `review_subject` from the verified personal connection. Omit the NyxID arguments for proof-only waiting.
 
 ```sh
 mise exec "$watch_tool" -- lean4human-research-watch --state-dir "$watch_state" --task review \
-  --nyxid-service "$review_service" --nyxid-subject "$review_subject"
+  --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
 Codex, Claude Code and AGY can start the same command with their shell tool. Use the client’s background completion notification or one blocking wait. Keep one active waiter for this run. The process checks immediately and then every 10 minutes. When it sees a new candidate it writes one JSON line with `task`, `id` and `event_id`, then exits. The proof signal covers the latest 50 unproved entries. Ordinary proof discovery still follows the full catalogue cursor. `--once` runs a single check for troubleshooting and returns no event when no candidate is available.
