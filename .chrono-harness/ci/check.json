@@ -32,7 +32,8 @@
     "units": {
       "rust-proof-policy": {
         "tests": [
-          "test:rust-proof-policy-tests"
+          "test:rust-proof-policy-tests",
+          "test:discovery-decisions-tests"
         ],
         "report_path": ".chrono-harness/state/rust-proof-policy/check.json"
       }

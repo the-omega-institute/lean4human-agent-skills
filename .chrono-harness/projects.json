@@ -4,7 +4,9 @@
   "owners": [
     "host",
     "rust-proof-policy",
-    "rust-proof-policy-tests"
+    "rust-proof-policy-tests",
+    "discovery-decisions",
+    "discovery-decisions-tests"
   ],
   "projects": [],
   "scripts": [
@@ -45,6 +47,66 @@
             "pycache_prefix=/dev/null",
             ".chrono-harness/verification/test_rust_projects.py"
           ]
+        }
+      }
+    },
+    {
+      "id": "discovery-decisions",
+      "language": "rust",
+      "path": "skills/lean4human-auto/references/discovery.rs",
+      "test_script": "discovery-decisions-tests",
+      "actions": {
+        "verify": {
+          "operation": "verify.discovery-decisions",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/verify.discovery-decisions.rlib,dep-info=.chrono-harness/state/verify.discovery-decisions.rlib.d",
+            "skills/lean4human-auto/references/discovery.rs",
+            "-o",
+            ".chrono-harness/state/verify.discovery-decisions.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        }
+      }
+    },
+    {
+      "id": "discovery-decisions-tests",
+      "language": "rust",
+      "path": ".chrono-harness/verification/discovery_scenarios.rs",
+      "tests_for": "discovery-decisions",
+      "actions": {
+        "execute": {
+          "operation": "verify.discovery-scenarios",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/verify.discovery-scenarios.rlib,dep-info=.chrono-harness/state/verify.discovery-scenarios.rlib.d",
+            ".chrono-harness/verification/discovery_scenarios.rs",
+            "-o",
+            ".chrono-harness/state/verify.discovery-scenarios.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
         }
       }
     }

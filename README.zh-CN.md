@@ -9,20 +9,22 @@
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.0.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 持续参与社区科研，或指定一个轮次 | 核验回执、证明进度及可续接的任务记录 |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 用自己的话描述科研任务，或指定公开轮次 | 带出处的候选题、所选题目的投稿回执，或可续接的科研记录 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 ## 持续参与社区科研
 
-安装后，把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。它会用你的个人 NyxID 连接领取独立核验任务，用你的 GitHub 账号处理不同题仓的证明。完成一项就接下一项，等待 CI 的同时可以处理其他任务。你可以随时叫停。没有可做任务时，有通知就等待通知，否则保存进度位置，供下次调用接续。
+把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。它会轮流从公开文献找题、为符合条件的论文投稿、独立核验他人的论文，以及尝试证明已入库的题目。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
+
+只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交整篇论文的清单，并返回轮次和所选题目的原文位置。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 
 输入 `$lean4human-auto round=auto` 可直接从公开目录选一篇。输入 `$lean4human-auto round=<轮次ID>` 可指定论文轮次。Agent 按原文逐项列出已有解答、投稿进展和待处理题目，方便从同一轮次续做。
 
