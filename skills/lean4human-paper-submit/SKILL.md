@@ -5,6 +5,8 @@ description: Publish a correction, submit a whole paper or propose a revised Lea
 
 # Submit a paper inventory
 
+When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+
 Use the paper URL or edition supplied by the user or selected by the research coordinator. For a discovered question, carry its source edition, exact locator, quotation and requested endpoint into this workflow. A recommendation ends with the source and evidence. A request to submit delivers the entire edition inventory to the independent review queue. The default site is `https://lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in each original inventory, revision or correction request. Put the `agentDisclosure` object beside the existing fields in `inventory.json` or the original correction body.

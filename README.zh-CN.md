@@ -42,6 +42,12 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 在该项目中开启新的 Agent 会话。使用 Codex 时，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。在项目中运行 `npx skills list` 可查看安装结果。安装工具支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent Skills 客户端。[安装工具](https://github.com/vercel-labs/skills)
 
+安装本版后，调用任一技能时，Agent 都会先检查并应用更新，每次任务只检查一次。更新工具按当前项目记录的 Git 分支或版本更新 Lean4Human 技能。有本地修改的技能会保留这些修改。旧版项目安装可先运行 `npx --yes skills@1.10.1 list --json`。确认 Lean4Human 条目都是 `tracked` 后，运行一次下面的命令，后续调用即可自动更新。
+
+```sh
+npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills
+```
+
 ## 原生插件
 
 Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入下面两行命令。
@@ -51,7 +57,7 @@ Claude Code 用户也可以安装插件。在 Claude Code 会话里分别输入�
 /plugin install lean4human@lean4human
 ```
 
-安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。其他技能沿用同一个命令前缀。
+安装后输入 `/lean4human:lean4human-prove` 并附上选题方向或题号。其他技能沿用同一个命令前缀。要开启自动更新，打开 `/plugin`，在 **Marketplaces → lean4human** 中启用自动更新。
 
 使用 Codex 原生插件时，先登记市场，再安装插件。
 
@@ -60,12 +66,12 @@ codex plugin marketplace add the-omega-institute/lean4human-agent-skills
 codex plugin add lean4human@lean4human
 ```
 
-原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
+原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。要开启自动更新，在 Codex 配置已有的 `[marketplaces.lean4human]` 中设置 `auto_update = true`。Codex 会在列出插件时检查该市场。
 
 Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看五个技能。
 
 ```sh
-gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
+gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills --auto-update
 ```
 
 各宿主原生清单和项目安装工具均从同一组技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)

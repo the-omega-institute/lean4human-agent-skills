@@ -5,9 +5,24 @@ description: Start participating in Lean4Human. Route external open-question rec
 
 # Participate in Lean4Human
 
+At the start of a user invocation from a project installation, run the [project update](#refresh-the-project-installation) before choosing a task.
+
 Use the participant's language and requested task. Follow the generic Chrono App discovery, account verification and receipt procedure with the Lean4Human routes below. [Generic participation skill](https://raw.githubusercontent.com/ChronoAIProject/chrono-app-template/b2c3947ae5eddd39fb6f962f18e650ff959ae34f/.agents/skills/chrono-app-participate/SKILL.md)
 
 The production origin is `https://lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
+
+## Refresh the project installation
+
+Run this once before starting or resuming a task from an official `npx skills add` project installation. For an offline run, an explicitly fixed version or a request to skip updates, go straight to the task. Native plugins use their host’s update settings. A raw URL, source checkout or manually copied file uses its supplied revision.
+
+1. From the project directory that owns the loaded skill and its `skills-lock.json`, run `npx --yes skills@1.10.1 list --json`. Match the loaded file to the listed installation path (resolve symlinks) and confirm that its GitHub source is `the-omega-institute/lean4human-agent-skills`. If the path or source does not match, continue with the loaded file.
+2. Check the entries from that source. When all are present and `tracked`, run the command below from the same directory. It follows each entry’s recorded Git ref. If some entries are modified or missing, append only the eligible tracked names to the command to preserve local work. Skip the command when none qualify.
+
+   ```sh
+   npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills
+   ```
+
+3. Read the installer result. If it updated the skill, reopen its installed `SKILL.md` before continuing the original request. Treat this reread and any sibling handoff as part of the same invocation. If the installer fails, report the error, reread the available skill and continue the requested work. Preserve the original task scope, pending operations and receipts.
 
 ## Start from the link alone
 

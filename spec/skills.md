@@ -34,6 +34,7 @@ The [Rust decision model](../skills/lean4human-auto/references/discovery.rs) giv
 ## Acceptance
 
 - A fresh project installation discovers exactly the five documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
+- Starting any project-installed skill refreshes this repository’s tracked skills from their recorded refs once per user invocation. The agent reads the updated instructions before continuing. A modified installation, offline run or failed update preserves the participant’s work. Sibling calls reuse the result. Native plugin hosts manage their own updates and fixed-URL invocations use the supplied revision.
 - The English and Chinese installation guides publish a one-line URL prompt. An agent can fetch onboarding, submission and review at the same fixed commit without a repository checkout or a package manager. The published release resolves to the validated commit.
 - Both language versions of the portal let a visitor select a proof direction, submit a paper or request an assigned review and copy the visible invocation. A revision carries its round ID.
 - The bare invocation returns reviews and processes eligible public proof tasks across multiple rounds. A pending proof PR leaves independent work available. An empty assignment or interrupted write retains its distinct status. An exhausted run waits for a new signal or preserves an idle record. Stopping or resuming respects the original task identifiers, receipts and scope.
