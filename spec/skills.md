@@ -1,6 +1,6 @@
 # Contributor skills
 
-A visitor can open the participation skill on a fresh machine, invoke continuous community research from the home page, or start a single contribution from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
+A visitor can open the participation skill on a fresh machine, invoke continuous community research from the home page, or start a single contribution from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests and the project installer load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
 
 | Consumer | Invocation inputs | Authority for task decisions and results |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The [Rust decision model](../skills/lean4human-auto/references/discovery.rs) giv
 
 ## Acceptance
 
-- A native plugin installation discovers the five documented skill IDs. Each entry loads its own body from the official `main` commit at task start. A current checkout is reused, a stale clean checkout fast-forwards, and a standalone copy can clone the repository. Sibling calls use the same commit. Local edits, explicit pins and offline use are preserved.
+- A fresh project installation discovers exactly the five documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
 - The English and Chinese installation guides publish a one-line URL prompt. An agent can fetch onboarding, submission and review at the same fixed commit without a repository checkout or a package manager. The published release resolves to the validated commit.
 - Both language versions of the portal let a visitor select a proof direction, submit a paper or request an assigned review and copy the visible invocation. A revision carries its round ID.
 - The bare invocation returns reviews and processes eligible public proof tasks across multiple rounds. A pending proof PR leaves independent work available. An empty assignment or interrupted write retains its distinct status. An exhausted run waits for a new signal or preserves an idle record. Stopping or resuming respects the original task identifiers, receipts and scope.

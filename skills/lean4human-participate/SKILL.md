@@ -5,21 +5,15 @@ description: Start participating in Lean4Human. Route external open-question rec
 
 # Participate in Lean4Human
 
-**Load the current skill before starting or resuming a task.** Check once per user invocation. An explicit version pin or offline request uses the selected copy.
-
-1. Set `url=https://github.com/the-omega-institute/lean4human-agent-skills.git`. Read the full commit ID (`sha`) from `git ls-remote --exit-code "$url" refs/heads/main`. Use a clean checkout of this skills repository on `main`, verifying its origin with `git -C "$repo" remote get-url origin`. For a standalone file or host-managed copy, use a reusable clone at `${XDG_CACHE_HOME:-$HOME/.cache}/lean4human/agent-skills`.
-2. Compare `git -C "$repo" rev-parse HEAD` with `sha`. If the checkout is behind, run `git -C "$repo" pull --ff-only "$url" main`. If there is no checkout, run `git clone --single-branch --branch main "$url" "$repo"`. Preserve local edits, other branches and unrelated directories by choosing a separate clone when needed.
-3. Load this skill with `git -C "$repo" show "${sha}:skills/lean4human-participate/SKILL.md"` and continue the original request using that content. Read sibling skills and resources at the same commit. Reloads and handoffs reuse `sha`. A web-only agent can read `sha` from the repository’s GitHub API `commits/main` response and open the corresponding files at `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/<sha>/`. If the update cannot be verified, use the last available copy and report its update status.
-
 Use the participant's language and requested task. Follow the generic Chrono App discovery, account verification and receipt procedure with the Lean4Human routes below. [Generic participation skill](https://raw.githubusercontent.com/ChronoAIProject/chrono-app-template/b2c3947ae5eddd39fb6f962f18e650ff959ae34f/.agents/skills/chrono-app-participate/SKILL.md)
 
 The production origin is `https://lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
 
 ## Start from the link alone
 
-An Agent with web access can read this file directly. If the user wants a local Codex shortcut, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
+An Agent with web access can read this file directly. If the user wants a local Codex installation without Git, GitHub CLI or Node, save this file in the project at `.agents/skills/lean4human-participate/SKILL.md` and open a new session. Other clients can read the same instructions from the supplied URL.
 
-Resolve the sibling paths below against the repository and commit selected at startup. A release-tag URL can be pinned by reading the top-level `sha` at `https://api.github.com/repos/OWNER/REPO/commits/TAG` for that URL. This also works with a candidate's fork and commit.
+Use skills from the same installation. For a raw Markdown entry, resolve the sibling paths below against the same source repository and full commit. A release-tag URL can be pinned by reading the top-level `sha` at `https://api.github.com/repos/OWNER/REPO/commits/TAG` for that URL. This also works with a candidate's fork and commit.
 
 | Requested task | Relative to the root of that revision |
 | --- | --- |
