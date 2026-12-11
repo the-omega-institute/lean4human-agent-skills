@@ -48,7 +48,8 @@ if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
 $programs
 EOF
     mise trust
-    mise install "$@"
+    # The registered Verus executable and Cargo tests share the pinned Rust toolchain.
+    mise install rust "$@"
 fi
 
 ci_selected=false
