@@ -559,6 +559,18 @@
       "edges": []
     },
     {
+      "path": ".github/workflows/research-watch-release.yml",
+      "owner": "research-watch",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:research-watch-tests"
+        }
+      ]
+    },
+    {
       "path": "AGENTS.md",
       "owner": "host",
       "surface": "instruction-policy",

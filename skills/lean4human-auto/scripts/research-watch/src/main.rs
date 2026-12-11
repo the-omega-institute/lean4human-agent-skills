@@ -427,6 +427,10 @@ fn run(config: &Config) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
+    if args == ["--version"] {
+        println!("lean4human-research-watch {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     if args == ["--help"] {
         println!(
             "lean4human-research-watch --task review|proof [--task ...] \
