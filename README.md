@@ -9,7 +9,7 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -42,7 +42,7 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 Open a new agent session in that project. In Codex, type `$lean4human-prove` and append the problem URL, or copy a complete invocation from the site. Use `npx skills list` in the project to inspect the installation. The installer supports Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients. [Installer](https://github.com/vercel-labs/skills)
 
-With this version installed, invoking any of the five skills checks for updates once and applies them before starting your task. The installer follows the Git ref recorded for each Lean4Human skill in this project. Skills with local edits keep those edits. For an older project installation, run `npx --yes skills@1.10.1 list --json`. If the Lean4Human entries all show `tracked`, run the following once to enable updates on future invocations.
+With this version installed, invoking any of the five skills checks for updates once and applies them before starting your task. The installer follows the Git ref recorded for each Lean4Human skill in this project. Skills with local edits keep those edits. For an older project installation tracking the default branch, run `npx --yes skills@1.10.1 list --json`. If the Lean4Human entries all show `tracked`, run the following once to enable updates on future invocations.
 
 ```sh
 npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills

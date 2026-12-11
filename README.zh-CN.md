@@ -9,7 +9,7 @@
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.1/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -42,7 +42,7 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 在该项目中开启新的 Agent 会话。使用 Codex 时，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。在项目中运行 `npx skills list` 可查看安装结果。安装工具支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent Skills 客户端。[安装工具](https://github.com/vercel-labs/skills)
 
-安装本版后，调用任一技能时，Agent 都会先检查并应用更新，每次任务只检查一次。更新工具按当前项目记录的 Git 分支或版本更新 Lean4Human 技能。有本地修改的技能会保留这些修改。旧版项目安装可先运行 `npx --yes skills@1.10.1 list --json`。确认 Lean4Human 条目都是 `tracked` 后，运行一次下面的命令，后续调用即可自动更新。
+安装本版后，调用任一技能时，Agent 都会先检查并应用更新，每次任务只检查一次。更新工具按当前项目记录的 Git 分支或版本更新 Lean4Human 技能。有本地修改的技能会保留这些修改。跟踪默认分支的旧版项目安装可先运行 `npx --yes skills@1.10.1 list --json`。确认 Lean4Human 条目都是 `tracked` 后，运行一次下面的命令，后续调用即可自动更新。
 
 ```sh
 npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills
