@@ -42,6 +42,12 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 Open a new agent session in that project. In Codex, type `$lean4human-prove` and append the problem URL, or copy a complete invocation from the site. Use `npx skills list` in the project to inspect the installation. The installer supports Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients. [Installer](https://github.com/vercel-labs/skills)
 
+With this version installed, invoking any of the five skills checks for updates once and applies them before starting your task. The installer follows the Git ref recorded for each Lean4Human skill in this project. Skills with local edits keep those edits. For an older project installation, run `npx --yes skills@1.10.1 list --json`. If the Lean4Human entries all show `tracked`, run the following once to enable updates on future invocations.
+
+```sh
+npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills
+```
+
 ## Native plugins
 
 Claude Code users can also install the marketplace plugin. In a Claude Code session, enter the commands on separate lines.
@@ -51,7 +57,7 @@ Claude Code users can also install the marketplace plugin. In a Claude Code sess
 /plugin install lean4human@lean4human
 ```
 
-Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other skills use the same prefix.
+Invoke the plugin skill as `/lean4human:lean4human-prove` with a direction or topic. The other skills use the same prefix. To enable automatic plugin updates, open `/plugin`, select **Marketplaces → lean4human**, and turn on auto-update.
 
 For a native Codex installation, register the marketplace and install the plugin.
 
@@ -60,12 +66,12 @@ codex plugin marketplace add the-omega-institute/lean4human-agent-skills
 codex plugin add lean4human@lean4human
 ```
 
-The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
+The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`. For automatic updates, set `auto_update = true` in the existing `[marketplaces.lean4human]` table in your Codex configuration. Codex checks that marketplace when listing plugins.
 
 Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the five skills.
 
 ```sh
-gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
+gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills --auto-update
 ```
 
 The native manifests and the project installer share the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)

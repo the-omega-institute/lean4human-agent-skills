@@ -5,6 +5,8 @@ description: Keep participating in Lean4Human research. Find published open math
 
 # Participate continuously in community research
 
+When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+
 The bare `$lean4human-auto` invocation starts or resumes continuous participation on the chosen site (default `https://lean4human.org`). Complete actual contributions in the participant’s language and pick up the next task within their authorization. A paper, proof attempt, PR or review receipt is a checkpoint in this run. Honor an explicit task limit, deadline, stop or narrower request.
 
 Use the installed [paper submission](../lean4human-paper-submit/SKILL.md), [paper review](../lean4human-paper-review/SKILL.md), [proof](../lean4human-prove/SKILL.md) and [participation](../lean4human-participate/SKILL.md) procedures. For a raw-file installation resolve siblings against the same full commit. A standalone copy can resolve the [release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v2.1.0) once. The site’s `/api/openapi.json` describes its deployed operations.

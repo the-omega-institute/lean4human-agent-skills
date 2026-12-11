@@ -5,6 +5,8 @@ description: Find an eligible Lean4Human topic on GitHub, formalize a written re
 
 # Contribute a Lean solution
 
+When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+
 Read the requested mode and optional exact-case problem ID, GitHub repository URL or Lean4Human problem link. A specified topic limits the search to that topic. Preserve any supplied target key, baseline SHA and file paths and check them against the topic before editing. Report in the user's language.
 
 | Invocation | Selection |

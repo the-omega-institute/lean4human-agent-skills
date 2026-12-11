@@ -5,6 +5,8 @@ description: Claim and complete one independently assigned Lean4Human paper inve
 
 # Review one assigned paper
 
+When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+
 The default site is `https://lean4human.org`. Read `PaperReport` and the `audit` schema within `ProblemReviewInput` at that site's `/api/openapi.json`. Fetch papers and external evidence using public access. Give the user your findings in their language.
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in the original claim and again in the original report, using the actual contributors to each. Keep anonymous review data in the permission-limited submission.
