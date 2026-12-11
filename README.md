@@ -9,7 +9,7 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -30,7 +30,7 @@ Use `$lean4human-auto round=auto` to choose a paper directly from the public dir
 
 ## Use your personal NyxID account for papers
 
-The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Open your personal connection's settings, enable JWT identity propagation with User ID and set the audience to the portal origin. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://lean4human.org/en/account)
+The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Use NyxID CLI 0.79.1 or later. The participation skill gives the `nyxid service update` command to enable signed JWTs and set the portal origin as the audience. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://lean4human.org/en/account)
 
 ## Install in your project
 

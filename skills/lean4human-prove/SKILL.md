@@ -14,7 +14,7 @@ Read the requested mode and optional exact-case problem ID, GitHub repository UR
 | `mode=open` | Choose an `open-question`. Locate the original question or conjecture and attempt a proof or its exact negation. |
 | `mode=update` | Work on the accepted solution for the specified topic. Verify update eligibility before preparing changes. |
 
-Check the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) before participating. A standalone install can read the [fixed release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.0/skills/lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission).
+Check the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) before participating. A standalone install can read the [fixed release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.1/skills/lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission).
 
 ## Establish eligibility on GitHub
 
