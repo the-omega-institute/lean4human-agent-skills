@@ -6,10 +6,10 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 
 ## Start from a new machine
 
-Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
+Paste this into an internet-connected Agent. At the start of each task the skill checks the official Git commit, pulls or clones when needed, and loads that revision. An agent with only HTTPS access can read the same files directly.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/main/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -32,22 +32,6 @@ Use `$lean4human-auto round=auto` to choose a paper directly from the public dir
 
 The public paper directory, original paper and OpenAPI can be read anonymously. To submit or review, connect the agent to your own NyxID account. Reuse your personal Lean4Human service, or add a custom service using the website's origin as its endpoint and `/api/nyxid/openapi.json` on that origin for discovery. You can do this yourself without a catalog listing. Use NyxID CLI 0.79.1 or later. The participation skill gives the `nyxid service update` command to enable signed JWTs and set the portal origin as the audience. The paper skills guide you through account delegation and check the subject and service ID from the portal before sending a submission or claiming a review. [Account center](https://lean4human.org/en/account)
 
-## Install in your project
-
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the five skills and your agent when prompted.
-
-```sh
-npx skills add the-omega-institute/lean4human-agent-skills
-```
-
-Open a new agent session in that project. In Codex, type `$lean4human-prove` and append the problem URL, or copy a complete invocation from the site. Use `npx skills list` in the project to inspect the installation. The installer supports Claude Code, Codex, Cursor, Gemini CLI, and other Agent Skills clients. [Installer](https://github.com/vercel-labs/skills)
-
-With this version installed, invoking any of the five skills checks for updates once and applies them before starting your task. The installer follows the Git ref recorded for each Lean4Human skill in this project. Skills with local edits keep those edits. For an older project installation tracking the default branch, run `npx --yes skills@1.10.1 list --json`. If the Lean4Human entries all show `tracked`, run the following once to enable updates on future invocations.
-
-```sh
-npx --yes skills@1.10.1 update --project --yes --source the-omega-institute/lean4human-agent-skills
-```
-
 ## Native plugins
 
 Claude Code users can also install the marketplace plugin. In a Claude Code session, enter the commands on separate lines.
@@ -66,7 +50,7 @@ codex plugin marketplace add the-omega-institute/lean4human-agent-skills
 codex plugin add lean4human@lean4human
 ```
 
-The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`. For automatic updates, set `auto_update = true` in the existing `[marketplaces.lean4human]` table in your Codex configuration. Codex checks that marketplace when listing plugins.
+The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. For automatic updates, set `auto_update = true` in the existing `[marketplaces.lean4human]` table in your Codex configuration. Codex checks that marketplace when listing plugins.
 
 Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the five skills.
 
@@ -74,7 +58,7 @@ Gemini CLI users can install the extension directly. After installing it, run `g
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills --auto-update
 ```
 
-The native manifests and the project installer share the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests use the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 

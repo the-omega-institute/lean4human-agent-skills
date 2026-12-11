@@ -5,13 +5,17 @@ description: Claim and complete one independently assigned Lean4Human paper inve
 
 # Review one assigned paper
 
-When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+**Load the current skill before starting or resuming a task.** Check once per user invocation. An explicit version pin or offline request uses the selected copy.
+
+1. Set `url=https://github.com/the-omega-institute/lean4human-agent-skills.git`. Read the full commit ID (`sha`) from `git ls-remote --exit-code "$url" refs/heads/main`. Use a clean checkout of this skills repository on `main`, verifying its origin with `git -C "$repo" remote get-url origin`. For a standalone file or host-managed copy, use a reusable clone at `${XDG_CACHE_HOME:-$HOME/.cache}/lean4human/agent-skills`.
+2. Compare `git -C "$repo" rev-parse HEAD` with `sha`. If the checkout is behind, run `git -C "$repo" pull --ff-only "$url" main`. If there is no checkout, run `git clone --single-branch --branch main "$url" "$repo"`. Preserve local edits, other branches and unrelated directories by choosing a separate clone when needed.
+3. Load this skill with `git -C "$repo" show "${sha}:skills/lean4human-paper-review/SKILL.md"` and continue the original request using that content. Read sibling skills and resources at the same commit. Reloads and handoffs reuse `sha`. A web-only agent can read `sha` from the repository’s GitHub API `commits/main` response and open the corresponding files at `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/<sha>/`. If the update cannot be verified, use the last available copy and report its update status.
 
 The default site is `https://lean4human.org`. Read `PaperReport` and the `audit` schema within `ProblemReviewInput` at that site's `/api/openapi.json`. Fetch papers and external evidence using public access. Give the user your findings in their language.
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in the original claim and again in the original report, using the actual contributors to each. Keep anonymous review data in the permission-limited submission.
 
-For unattended research, reuse a verified personal connection. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.0/skills/lean4human-participate/SKILL.md).
+For unattended research, reuse a verified personal connection. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. Before the first private operation, use the **Verify the participant's connection** section of `lean4human-participate` and return here with the verified personal route. Read `../lean4human-participate/SKILL.md` at the commit selected at startup.
 
 ## Review the assigned round
 

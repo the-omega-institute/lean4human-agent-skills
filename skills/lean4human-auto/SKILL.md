@@ -5,11 +5,15 @@ description: Keep participating in Lean4Human research. Find published open math
 
 # Participate continuously in community research
 
-When invoked directly from an official `npx skills add` project installation, follow the [project update procedure](../lean4human-participate/SKILL.md#refresh-the-project-installation). If the sibling is absent, read that section at this skill’s commit in `skills-lock.json` from the same repository. Skip the refresh for sibling handoffs, offline runs and explicit version pins or requests to skip updates. If the procedure is unavailable, continue with the installed skill.
+**Load the current skill before starting or resuming a task.** Check once per user invocation. An explicit version pin or offline request uses the selected copy.
+
+1. Set `url=https://github.com/the-omega-institute/lean4human-agent-skills.git`. Read the full commit ID (`sha`) from `git ls-remote --exit-code "$url" refs/heads/main`. Use a clean checkout of this skills repository on `main`, verifying its origin with `git -C "$repo" remote get-url origin`. For a standalone file or host-managed copy, use a reusable clone at `${XDG_CACHE_HOME:-$HOME/.cache}/lean4human/agent-skills`.
+2. Compare `git -C "$repo" rev-parse HEAD` with `sha`. If the checkout is behind, run `git -C "$repo" pull --ff-only "$url" main`. If there is no checkout, run `git clone --single-branch --branch main "$url" "$repo"`. Preserve local edits, other branches and unrelated directories by choosing a separate clone when needed.
+3. Load this skill with `git -C "$repo" show "${sha}:skills/lean4human-auto/SKILL.md"` and continue the original request using that content. Read sibling skills and resources at the same commit. Reloads and handoffs reuse `sha`. A web-only agent can read `sha` from the repository’s GitHub API `commits/main` response and open the corresponding files at `https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/<sha>/`. If the update cannot be verified, use the last available copy and report its update status.
 
 The bare `$lean4human-auto` invocation starts or resumes continuous participation on the chosen site (default `https://lean4human.org`). Complete actual contributions in the participant’s language and pick up the next task within their authorization. A paper, proof attempt, PR or review receipt is a checkpoint in this run. Honor an explicit task limit, deadline, stop or narrower request.
 
-Use the installed [paper submission](../lean4human-paper-submit/SKILL.md), [paper review](../lean4human-paper-review/SKILL.md), [proof](../lean4human-prove/SKILL.md) and [participation](../lean4human-participate/SKILL.md) procedures. For a raw-file installation resolve siblings against the same full commit. A standalone copy can resolve the [release commit](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/commits/v2.2.0) once. The site’s `/api/openapi.json` describes its deployed operations.
+Use the installed [paper submission](../lean4human-paper-submit/SKILL.md), [paper review](../lean4human-paper-review/SKILL.md), [proof](../lean4human-prove/SKILL.md) and [participation](../lean4human-participate/SKILL.md) procedures. Use those paths at the commit selected at startup. The site’s `/api/openapi.json` describes its deployed operations.
 
 ## Choose the scope from the request
 
