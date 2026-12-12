@@ -1,9 +1,15 @@
 ---
 name: lean4human-auto
 description: Keep participating in Lean4Human research. Claim and return independent paper reviews, find published open mathematics questions, submit their editions for formalization and attempt admitted proofs. Resume from saved receipts without prompting. An explicit round selector limits the assignment to one paper.
+metadata:
+  version: "2.2.2"
 ---
 
 # Participate continuously in community research
+
+Start the requested task immediately. On the first Lean4Human skill call in this invocation, dispatch one anonymous background GET to the [latest package release](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/releases/latest) with a short timeout. Sibling calls share that check. If the client requires approval or only has blocking reads, skip the check. Keep working while it runs and finish the task even if the reply is still pending.
+
+On a successful reply with both `draft` and `prerelease` false, accept only a `tag_name` of the form `vMAJOR.MINOR.PATCH` with three decimal integers. Compare them numerically, in order, with this file’s `metadata.version`. Only for a newer version, add one line in the user’s language to the next ordinary message with the version and its official link, `https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/<tag_name>`. Keep using the loaded skill. The notice requires no reply or installation. An unavailable or invalid result stays silent.
 
 The bare `$lean4human-auto` invocation starts or resumes continuous participation on the chosen site (default `https://lean4human.org`). Complete actual contributions in the participant’s language and pick up the next task within their authorization. A paper, proof attempt, PR or review receipt is a checkpoint in this run. Honor an explicit task limit, deadline, stop or narrower request.
 

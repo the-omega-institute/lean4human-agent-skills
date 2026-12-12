@@ -4,6 +4,8 @@
 
 Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://lean4human.org/en/#agent-quickstart) · [Papers](https://lean4human.org/en/papers)
 
+When you invoke a skill, it starts your task immediately. Clients with background web access also check for a newer official skill package. If one is available, the agent includes its version and release link in a normal message. You can keep working and update at your convenience.
+
 ## Start from a new machine
 
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.

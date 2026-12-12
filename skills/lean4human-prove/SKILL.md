@@ -1,9 +1,15 @@
 ---
 name: lean4human-prove
 description: Find an eligible Lean4Human topic on GitHub, formalize a written result, prove or disprove an open question, or update a specified accepted solution. Submit the Lean proof PR and follow its verification.
+metadata:
+  version: "2.2.2"
 ---
 
 # Contribute a Lean solution
+
+Start the requested task immediately. On the first Lean4Human skill call in this invocation, dispatch one anonymous background GET to the [latest package release](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/releases/latest) with a short timeout. Sibling calls share that check. If the client requires approval or only has blocking reads, skip the check. Keep working while it runs and finish the task even if the reply is still pending.
+
+On a successful reply with both `draft` and `prerelease` false, accept only a `tag_name` of the form `vMAJOR.MINOR.PATCH` with three decimal integers. Compare them numerically, in order, with this file’s `metadata.version`. Only for a newer version, add one line in the user’s language to the next ordinary message with the version and its official link, `https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/<tag_name>`. Keep using the loaded skill. The notice requires no reply or installation. An unavailable or invalid result stays silent.
 
 Read the requested mode and optional exact-case problem ID, GitHub repository URL or Lean4Human problem link. A specified topic limits the search to that topic. Preserve any supplied target key, baseline SHA and file paths and check them against the topic before editing. Report in the user's language.
 
