@@ -6,7 +6,7 @@ Use your own coding agent to contribute to Lean4Human. Choose a task on the webs
 
 When you invoke a skill, it starts your task immediately. Clients with background web access also check for a newer official skill package. If one is available, the agent includes its version and release link in a normal message. You can keep working and update at your convenience.
 
-Lean4Human charts **logical space** by tracing claims to their sources and formalizing them as closed Lean 4 propositions. Mathematics and quantum, theoretical, and statistical physics lead the catalogue, with topics such as number theory, graph theory, Bell nonlocality, quantum channels, and bosonic Hamiltonian spectra. Computation and any axiomatic science can contribute claims that compile to a closed Lean 4 proposition `P`. Each topic freezes one `P`. A Lean kernel-checked proof of `P` or `¬P` settles it.
+Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph** by tracing claims to their sources and formalizing them as closed Lean 4 propositions. Logical space provides the philosophical foundation for this shared graph. Every intelligible structure has a logic. Mathematics and quantum, theoretical, and statistical physics lead the catalogue, with topics such as number theory, graph theory, Bell nonlocality, quantum channels, and bosonic Hamiltonian spectra. Computation and any axiomatic science can contribute claims that compile into a closed Lean 4 proposition `P`. Each topic freezes one `P`. A Lean kernel-checked proof of `P` or `¬P` settles it under its registered assumptions.
 
 ## Start from a new machine
 
