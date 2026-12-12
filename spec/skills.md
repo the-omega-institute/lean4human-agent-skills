@@ -20,6 +20,8 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 
 The default home-page call starts a participant-side coordinator. A fresh run first attempts an independent paper review, then rotates through public revisions, external discovery and submission, admitted proofs and further reviews. Each submission uses the existing sibling skill, personal identity and owning service. A private record persists the origin, account, scope, identities, write intentions, original receipts, discovery position and pending handles across task boundaries. A public round selector binds the run to that one round.
 
+A bare continuous invocation authorizes eligible review claims and reports, public inventory submissions and revisions, and proof contributions within the participant's existing account access. Give one startup notice of that scope and the ability to narrow or stop the run. Continue after the notice and honor later restrictions before new writes. A saved narrower scope still applies on resume.
+
 An invocation that includes public paper writes authorizes CC BY 4.0 for the participant's own original explanations within that run. The agent gives one startup notice with the contribution terms and opt-out and carries the choice across sibling skills. An opt-out leaves the affected work in draft. The paper service records the license with the original write and receipt.
 
 | Producer | Input and decision | Output and consumer |
@@ -43,7 +45,8 @@ All six entry points can be installed individually, including as a single Markdo
 
 ## Acceptance
 
-- Starting a publishing run gives one CC BY 4.0 notice before any paper write. Each eligible inventory, revision or correction in scope can use the recorded default. A scoped opt-out keeps the affected work in draft across resumption and siblings. A read-only, review-only or proof-only request keeps its selected scope.
+- Starting a continuous run gives one scope notice before any write and proceeds without a reply. An eligible public revision in a bare run can proceed under the same recorded scope. Resuming after an explicit restriction preserves that restriction. A permission or approval error blocks its own operation.
+- Starting a publishing run includes one CC BY 4.0 notice before any paper write. Each eligible inventory, revision or correction in scope can use the recorded default. A scoped opt-out keeps the affected work in draft across resumption and siblings. A read-only, review-only or proof-only request keeps its selected scope.
 - When a leading approximation predicts a smaller grid penalty at one phase, test whether its error controls that comparison. A pilot that finds the opposite ordering in the original objective preserves both outcomes and identifies the remaining proof obligation. A local search cannot certify a global optimum.
 - On a client with background reads, invoking any skill starts both the requested work and one anonymous release check. A sibling in the same invocation reuses that check. A higher stable package version produces one optional release link in an ordinary message. An equal or older version, an unrelated tag, a failed read or a client requiring a prompt produces no notice. A slow check never delays the task or its final response. The invocation uses the selected installation throughout.
 
