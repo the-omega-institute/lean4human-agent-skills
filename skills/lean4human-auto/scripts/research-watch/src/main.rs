@@ -6,14 +6,19 @@ use std::collections::BTreeSet;
 use std::env;
 use std::error::Error;
 use std::fs::{self, File, OpenOptions};
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
+use std::net::{TcpStream, ToSocketAddrs};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
+use tungstenite::{protocol::WebSocketConfig, stream::MaybeTlsStream, Message, WebSocket};
 
 const ORIGIN: &str = "https://lean4human.org";
+const LIVE: &str = "wss://lean4human.org/api/v1/research/live";
+const CONNECT_TIMEOUT: Duration = Duration::from_secs(20);
+const IDLE_TIMEOUT: Duration = Duration::from_secs(60);
 const INTERVAL: Duration = Duration::from_secs(600);
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -46,6 +51,7 @@ struct Config {
     service: Option<String>,
     subject: Option<String>,
     once: bool,
+    http: bool,
     ack: Option<String>,
 }
 
@@ -78,6 +84,7 @@ impl Config {
                 "--nyxid-service" => config.service = Some(value()?),
                 "--nyxid-subject" => config.subject = Some(value()?),
                 "--once" => config.once = true,
+                "--http" => config.http = true,
                 "--ack" => config.ack = Some(value()?),
                 _ => return Err(format!("unknown option {flag}").into()),
             }
@@ -88,6 +95,7 @@ impl Config {
         if config.ack.is_some() {
             if !config.tasks.is_empty()
                 || config.once
+                || config.http
                 || config.slug.is_some()
                 || config.service.is_some()
                 || config.subject.is_some()
@@ -120,7 +128,7 @@ struct PaperPage {
     next_cursor: Option<String>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, PartialEq, Deserialize)]
 struct Paper {
     id: String,
     status: String,
@@ -157,7 +165,7 @@ struct History {
     seen: BTreeSet<String>,
 }
 
-fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> {
+fn paper_candidates(public: &[Paper], activity: Vec<Paper>) -> Vec<Candidate> {
     // The site issues at most one independent assignment to this account.
     // The client handling it owns the original claim receipt and report.
     if activity.iter().any(|paper| paper.assignment.is_some()) {
@@ -169,7 +177,7 @@ fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> 
         .map(|paper| paper.id)
         .collect();
     public
-        .into_iter()
+        .iter()
         .filter(|p| {
             valid_id(&p.id)
                 && matches!(p.status.as_str(), "pending" | "adjudicating")
@@ -178,7 +186,7 @@ fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> 
         .map(|p| Candidate {
             task: Task::Review,
             event_id: format!("review:{}:{}", p.id, p.status),
-            id: p.id,
+            id: p.id.clone(),
         })
         .collect()
 }
@@ -268,23 +276,30 @@ fn papers(mut fetch: impl FnMut(Option<&str>) -> Result<Value>) -> Result<Vec<Pa
     }
 }
 
-fn review(
+fn personal_activity(
     config: &Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
-) -> Result<Vec<Candidate>> {
+) -> Result<Vec<Paper>> {
     let identity = personal_json(config, "api/v1/me", execute)?;
     if identity["subject"].as_str() != config.subject.as_deref()
         || identity["serviceId"].as_str() != config.service.as_deref()
     {
         return Err("existing NyxID connection failed subject or service ID comparison".into());
     }
-    let activity = papers(|before| {
+    papers(|before| {
         let mut path = "api/v1/account/agent-activity".to_owned();
         if let Some(before) = before {
             path.push_str(&format!("?before={before}"));
         }
         personal_json(config, &path, execute)
-    })?;
+    })
+}
+
+fn review(
+    config: &Config,
+    execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
+) -> Result<Vec<Candidate>> {
+    let activity = personal_activity(config, execute)?;
     let mut available = Vec::new();
     for status in ["adjudicating", "pending"] {
         available.extend(papers(|before| {
@@ -295,7 +310,7 @@ fn review(
             public_json(&path, execute)
         })?);
     }
-    Ok(paper_candidates(available, activity))
+    Ok(paper_candidates(&available, activity))
 }
 
 fn proofs(execute: &mut impl FnMut(&mut Command) -> io::Result<Output>) -> Result<Vec<Candidate>> {
@@ -303,18 +318,117 @@ fn proofs(execute: &mut impl FnMut(&mut Command) -> io::Result<Output>) -> Resul
         "/api/v1/problems?status=unproved&limit=50",
         execute,
     )?)?;
-    Ok(latest
-        .problems
-        .into_iter()
+    Ok(proof_candidates(&latest.problems))
+}
+
+fn proof_candidates(problems: &[Problem]) -> Vec<Candidate> {
+    problems
+        .iter()
         .filter(|p| {
             p.status == "unproved" && p.problem_id.starts_with("L4H-") && valid_id(&p.problem_id)
         })
         .map(|p| Candidate {
             task: Task::Proof,
             event_id: format!("proof:{}", p.problem_id),
-            id: p.problem_id,
+            id: p.problem_id.clone(),
         })
-        .collect())
+        .collect()
+}
+
+fn connect() -> Result<WebSocket<MaybeTlsStream<TcpStream>>> {
+    let deadline = Instant::now() + CONNECT_TIMEOUT;
+    let stream = ("lean4human.org", 443)
+        .to_socket_addrs()?
+        .find_map(|addr| {
+            let budget = deadline.saturating_duration_since(Instant::now());
+            TcpStream::connect_timeout(&addr, budget.min(Duration::from_secs(5))).ok()
+        })
+        .ok_or("could not connect to the research feed")?;
+    stream.set_write_timeout(Some(CONNECT_TIMEOUT))?;
+    stream.set_read_timeout(Some(CONNECT_TIMEOUT))?;
+    let options = WebSocketConfig::default()
+        .max_message_size(Some(8 * 1024 * 1024))
+        .max_frame_size(Some(8 * 1024 * 1024));
+    // Upgrade the fixed origin directly. Never follow a redirect or send private headers.
+    let (socket, _) = tungstenite::client_tls_with_config(LIVE, stream, Some(options), None)?;
+    let MaybeTlsStream::Rustls(stream) = socket.get_ref() else {
+        return Err("research feed requires TLS".into());
+    };
+    stream.get_ref().set_read_timeout(Some(IDLE_TIMEOUT))?;
+    Ok(socket)
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+enum Snapshot {
+    Research {
+        papers: Vec<Paper>,
+        problems: Vec<Problem>,
+    },
+}
+
+fn wait_for_event<S: Read + Write>(
+    config: &Config,
+    history: &History,
+    open: impl FnOnce() -> Result<WebSocket<S>>,
+    execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
+    mut now: impl FnMut() -> Instant,
+) -> Result<Option<Candidate>> {
+    if !config.http {
+        if let Ok(mut socket) = open() {
+            let mut papers = None;
+            let mut last_review = now();
+            loop {
+                let (changed, problems) = match socket.read() {
+                    Ok(Message::Text(text)) => {
+                        let Ok(Snapshot::Research {
+                            papers: rows,
+                            problems,
+                        }) = serde_json::from_str(&text)
+                        else {
+                            break;
+                        };
+                        let changed = papers.as_ref() != Some(&rows);
+                        papers = Some(rows);
+                        (changed, problems)
+                    }
+                    Ok(Message::Ping(_)) => {
+                        // Tungstenite queues the corresponding pong on read.
+                        if socket.flush().is_err() {
+                            break;
+                        }
+                        (false, Vec::new())
+                    }
+                    Ok(Message::Pong(_)) => (false, Vec::new()),
+                    _ => break,
+                };
+                let time = now();
+                let Some(rows) = &papers else {
+                    if time.duration_since(last_review) >= IDLE_TIMEOUT {
+                        break;
+                    }
+                    continue;
+                };
+                let check_review =
+                    policy::recheck_review(changed, time.duration_since(last_review) >= INTERVAL);
+                if check_review {
+                    last_review = time;
+                }
+                let outcome = find_event(config, history, |config, task| match task {
+                    Task::Review if check_review => {
+                        Ok(paper_candidates(rows, personal_activity(config, execute)?))
+                    }
+                    Task::Review => Ok(Vec::new()),
+                    Task::Proof => Ok(proof_candidates(&problems)),
+                });
+                if config.once || matches!(outcome, Ok(Some(_))) {
+                    return outcome;
+                }
+            }
+        }
+        eprintln!("Research WebSocket unavailable, using HTTP for this check.");
+    }
+    find_event(config, history, |config, task| task.fetch(config, execute))
 }
 
 fn private_file(path: &Path) -> io::Result<File> {
@@ -418,9 +532,13 @@ fn run(config: &Config) -> Result<()> {
     }
     loop {
         let started = Instant::now();
-        match find_event(config, &history, |config, task| {
-            task.fetch(config, &mut Command::output)
-        }) {
+        match wait_for_event(
+            config,
+            &history,
+            connect,
+            &mut Command::output,
+            Instant::now,
+        ) {
             Ok(Some(event)) => {
                 history.pending = Some(event.clone());
                 save(&config.state, &history)?;
@@ -443,7 +561,7 @@ fn main() -> Result<()> {
     if args == ["--help"] {
         println!(
             "lean4human-research-watch --task review|proof [--task ...] \
-  --state-dir ABSOLUTE_PATH [--once] [--nyxid-slug SLUG --nyxid-service ID --nyxid-subject ID]\n\
+  --state-dir ABSOLUTE_PATH [--once] [--http] [--nyxid-slug SLUG --nyxid-service ID --nyxid-subject ID]\n\
   lean4human-research-watch --state-dir ABSOLUTE_PATH --ack EVENT_ID"
         );
         return Ok(());

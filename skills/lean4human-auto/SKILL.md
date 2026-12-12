@@ -53,11 +53,11 @@ For a continuous run on `https://lean4human.org`, use the pinned research watche
 Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. For the official installation, use the command below. A fork installation uses its own repository in `watch_tool` when it publishes the same tagged version.
 
 ```sh
-watch_tool='github:the-omega-institute/lean4human-agent-skills[version_prefix=research-watch-v]@0.1.1'
+watch_tool='github:the-omega-institute/lean4human-agent-skills[version_prefix=research-watch-v]@0.2.0'
 mise install "$watch_tool"
 ```
 
-You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.1.1). Extract `lean4human-research-watch`, check that `--version` reports `0.1.1`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
+You can also download the matching archive from the [research watcher release](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.2.0). Extract `lean4human-research-watch`, check that `--version` reports `0.2.0`, and use the absolute path of the extracted binary in place of `mise exec "$watch_tool" -- lean4human-research-watch` in the commands below. For a fork installation, use the same tag in the fork that supplied the skill.
 
 To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](scripts/research-watch/Cargo.toml). Run the commands below and use `"$watch_bin"` as the executable for waiting and acknowledgment.
 
@@ -74,7 +74,11 @@ mise exec "$watch_tool" -- lean4human-research-watch --state-dir "$watch_state" 
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
-Codex, Claude Code and AGY can start the same command with their shell tool. Use the client’s background completion notification or one blocking wait. Keep one active waiter for this run. The process checks immediately and then every 10 minutes. When it sees a new candidate it writes one JSON line with `task`, `id` and `event_id`, then exits. The proof signal covers the latest 50 unproved entries. Ordinary proof discovery still follows the full catalogue cursor. `--once` runs a single check for troubleshooting and returns no event when no candidate is available.
+Codex, Claude Code and AGY can start the same command with their shell tool. Use the client’s background completion notification or one blocking wait. Keep one active waiter for this run. The watcher opens `wss://lean4human.org/api/v1/research/live` and receives the current public candidates and subsequent changes. Review waiting checks personal activity through NyxID when paper candidates change and every 10 minutes while idle. Keep credentials off the public socket.
+
+If the connection fails, times out or returns an incompatible frame, the watcher checks the original HTTP endpoints and tries WebSocket again on the next check. Pass `--http` to use only the original immediate and ten-minute checks. Add `--once` to either mode for a single check that returns no event when no candidate is available.
+
+When the watcher sees a new candidate it writes one JSON line with `task`, `id` and `event_id`, then exits. The proof signal covers the latest 50 unproved entries. Ordinary proof discovery still follows the full catalogue cursor.
 
 Save the event and the next operation in the private run record, then acknowledge it with `mise exec "$watch_tool" -- lean4human-research-watch --state-dir "$watch_state" --ack "$event_id"`. An interrupted delivery returns the saved event again. A review event prompts the review skill to make one claim. Use the actual claim receipt even if the service assigns a different round or returns `paper: null`. A proof event prompts the proof skill to check that topic’s current eligibility. Record the result, rotate through the remaining work, and start a fresh wait when idle. On a stop or timeout, use the client’s cancellation or stop handling and preserve the original handle and run record for resumption.
 
