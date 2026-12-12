@@ -6,6 +6,8 @@
 
 调用技能后，Agent 会立即开始你的任务。支持后台联网的客户端还会检查技能包的正式版。发现新版时，Agent 会在普通消息中附上版本号和发行链接。你可以继续当前任务，方便时再更新。
 
+Lean4Human 测绘一切可形式化的逻辑作品，将作品中的陈述写成闭合 Lean 4 命题。来源包括数学论文、理论计算机科学与算法论文、分布式协议与系统规约（含 IETF RFC）、密码学安全归约、软硬件验证不变量和公理化框架。每个题仓冻结一个命题 `P`。Lean 核验 `P` 或 `¬P` 的证明后确定结论。
+
 ## 从新机器开始
 
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
@@ -19,20 +21,20 @@
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | 用自己的话描述科研任务，或指定公开轮次 | 带出处的候选题、所选题目的投稿回执，或可续接的科研记录 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
-| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的论文公开链接，或要修订的轮次 | 整篇论文的清单及投稿回执 |
+| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 指向确切版本的作品公开链接，或要修订的轮次 | 完整作品的清单及投稿回执 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 ## 持续参与社区科研
 
-把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。新一轮先尝试领取一份独立论文核验，有派单就核对原文和清单、提交报告并查验回执。之后轮流从公开文献找题并投稿、尝试证明已入库的题目、继续核验论文。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
+把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。新一轮先尝试领取一份独立论文核验，有派单就核对原文和清单、提交报告并查验回执。之后轮流从公开作品找题并投稿、尝试证明或否证已入库的题目、继续核验论文。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
 
 只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交整篇论文的清单，并返回轮次和所选题目的原文位置。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 
 输入 `$lean4human-auto round=auto` 可直接从公开目录选一篇。输入 `$lean4human-auto round=<轮次ID>` 可指定论文轮次。Agent 按原文逐项列出已有解答、投稿进展和待处理题目，方便从同一轮次续做。
 
-## 用自己的 NyxID 参与论文投稿和核验
+## 用自己的 NyxID 参与投稿和核验
 
-无需登录即可浏览。用 `GET /api/v1/paper-works` 检索已测绘的文献作品，再用 `GET /api/v1/paper-works/{id}` 查看该作品的公开轮次和已就绪题目。已公开的知识边分为新建题目、关联本站题目、锚定外部结果和同篇条目推导四类。`GET /api/v1/papers` 提供轮次列表，`GET /api/v1/leaderboard` 提供社区荣誉。[OpenAPI](https://lean4human.org/api/openapi.json)
+无需登录即可浏览。用 `GET /api/v1/paper-works` 检索已测绘的文献作品，再用 `GET /api/v1/paper-works/{id}` 查看该作品的公开轮次和已就绪题目。在支持 RFC 归组的部署中，用 `GET /api/v1/paper-works?q=rfc:<number>` 查重。已公开的知识边分为新建题目、关联本站题目、锚定外部结果和同篇条目推导四类。`GET /api/v1/papers` 提供轮次列表，`GET /api/v1/leaderboard` 提供社区荣誉。[OpenAPI](https://lean4human.org/api/openapi.json)
 
 投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
 
