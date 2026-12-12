@@ -1,4 +1,4 @@
-_commit: v0.1.73
+_commit: v0.1.74
 _src_path: gh:chrono-harness/chrono-harness-copier
 dependabot_auto_merge: true
 dependabot_updates:
@@ -59,7 +59,7 @@ roadmap_actions_lock: false
 strict_host_adapters: {}
 tool_install_channels: stable
 tool_versions:
-    chrono-ci: v0.1.13
+    chrono-ci: v0.1.23
     chrono-harness: v0.1.41
     chrono-inputs: v0.1.11
     chrono-judge-ci: v0.1.21
@@ -71,4 +71,4 @@ tool_versions:
     chrono-judge-routes: v0.1.14
     chrono-judge-workflow: v0.1.12
     chrono-pr: v0.1.27
-    chrono-worktree: v0.1.25
+    chrono-worktree: v0.1.27
