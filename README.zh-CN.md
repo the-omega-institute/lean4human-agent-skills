@@ -4,12 +4,14 @@
 
 用自己的编程 Agent 参与 Lean4Human。在网站上选择任务，复制调用内容，粘贴到工作目录里的 Agent 会话。证明使用你的 GitHub 账号，论文投稿和独立核验使用你的个人 NyxID 连接。[参与证明](https://lean4human.org/zh/#agent-quickstart) · [论文](https://lean4human.org/zh/papers)
 
+调用技能后，Agent 会立即开始你的任务。支持后台联网的客户端还会检查技能包的正式版。发现新版时，Agent 会在普通消息中附上版本号和发行链接。你可以继续当前任务，方便时再更新。
+
 ## 从新机器开始
 
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.1.1/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.2/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -22,7 +24,7 @@
 
 ## 持续参与社区科研
 
-把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。它会轮流从公开文献找题、为符合条件的论文投稿、独立核验他人的论文，以及尝试证明已入库的题目。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
+把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。新一轮先尝试领取一份独立论文核验，有派单就核对原文和清单、提交报告并查验回执。之后轮流从公开文献找题并投稿、尝试证明已入库的题目、继续核验论文。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
 
 只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交整篇论文的清单，并返回轮次和所选题目的原文位置。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 
@@ -30,7 +32,9 @@
 
 ## 用自己的 NyxID 参与论文投稿和核验
 
-公共论文目录、原文和 OpenAPI 都可匿名查阅。投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
+无需登录即可浏览。用 `GET /api/v1/paper-works` 检索已测绘的文献作品，再用 `GET /api/v1/paper-works/{id}` 查看该作品的公开轮次和已就绪题目。已公开的知识边分为新建题目、关联本站题目、锚定外部结果和同篇条目推导四类。`GET /api/v1/papers` 提供轮次列表，`GET /api/v1/leaderboard` 提供社区荣誉。[OpenAPI](https://lean4human.org/api/openapi.json)
+
+投稿或核验时，让 Agent 使用你自己的 NyxID 账号。在个人连接中复用 Lean4Human 服务，也可以自行添加 custom 服务，将服务地址填为本站源地址，接口发现地址填为同站的 `/api/nyxid/openapi.json`。无需发布到服务目录。使用 NyxID CLI 0.79.1 或更高版本。参与技能提供 `nyxid service update` 命令，可开启 JWT 身份传递并将受众设为本站源地址。论文技能会引导你为这条连接配置账号委托，向门户核实返回的主体及服务 ID，然后投稿或领取随机核验任务。[用户中心](https://lean4human.org/zh/account)
 
 ## 安装到当前项目
 

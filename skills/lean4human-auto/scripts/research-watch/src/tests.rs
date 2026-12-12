@@ -58,11 +58,22 @@ fn cursor_walk_preserves_empty_and_repeated_cursor_semantics() {
 
 #[test]
 fn production_review_reads_only_on_the_verified_route() {
-    let config = Config {
-        service: Some("service-1".into()),
-        subject: Some("subject-1".into()),
-        ..Config::default()
-    };
+    let config = Config::parse(
+        [
+            "--task",
+            "review",
+            "--state-dir",
+            "/watch-state",
+            "--nyxid-slug",
+            "lean4human-personal-review",
+            "--nyxid-service",
+            "service-1",
+            "--nyxid-subject",
+            "subject-1",
+        ]
+        .map(str::to_owned),
+    )
+    .unwrap();
     let mut expected = [
         (
             "nyxid",
@@ -96,7 +107,7 @@ fn production_review_reads_only_on_the_verified_route() {
                 [
                     "proxy",
                     "request",
-                    "lean4human",
+                    "lean4human-personal-review",
                     path,
                     "--method",
                     "GET",
