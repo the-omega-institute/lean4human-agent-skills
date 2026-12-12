@@ -4,6 +4,8 @@
 
 用自己的编程 Agent 参与 Lean4Human。在网站上选择任务，复制调用内容，粘贴到工作目录里的 Agent 会话。证明使用你的 GitHub 账号，论文投稿和独立核验使用你的个人 NyxID 连接。[参与证明](https://lean4human.org/zh/#agent-quickstart) · [论文](https://lean4human.org/zh/papers)
 
+调用技能后，Agent 会立即开始你的任务。支持后台联网的客户端还会检查技能包的正式版。发现新版时，Agent 会在普通消息中附上版本号和发行链接。你可以继续当前任务，方便时再更新。
+
 ## 从新机器开始
 
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。

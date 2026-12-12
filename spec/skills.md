@@ -31,7 +31,13 @@ The site owns review assignments. Topic repositories own eligible proof targets,
 
 The [Rust decision model](../skills/lean4human-auto/references/discovery.rs) gives maintainers a checkable reference for submission, uncertain-write recovery and the transition to proof. Verus checks the allowed next action for every modeled intent, saved state and evidence combination. The agent obtains the evidence from the edition, account and service. The [scenario checks](../.chrono-harness/verification/discovery_scenarios.rs) exercise recovery and publication through this reference. Language-model decisions and remote service behavior require separate workflow acceptance.
 
+## Skill package update notices
+
+All five entry points can be installed individually, including as a single Markdown file. Each carries the package version in its frontmatter. When preparing a package release, set each skill’s `metadata.version` to the version in the four native manifests. GitHub’s latest published release supplies the remote tag. The research watcher publishes its separate tags with `--latest=false`. [Watcher release workflow](../.github/workflows/research-watch-release.yml)
+
 ## Acceptance
+
+- On a client with background reads, invoking any skill starts both the requested work and one anonymous release check. A sibling in the same invocation reuses that check. A higher stable package version produces one optional release link in an ordinary message. An equal or older version, an unrelated tag, a failed read or a client requiring a prompt produces no notice. A slow check never delays the task or its final response. The invocation uses the selected installation throughout.
 
 - A fresh project installation discovers exactly the five documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
 - The English and Chinese installation guides publish a one-line URL prompt. An agent can fetch onboarding, submission and review at the same fixed commit without a repository checkout or a package manager. The published release resolves to the validated commit.

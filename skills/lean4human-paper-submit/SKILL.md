@@ -1,9 +1,15 @@
 ---
 name: lean4human-paper-submit
 description: Publish a correction, submit a whole paper or propose a revised Lean4Human inventory for independent review through the user's personal NyxID connection. Inventory the source, check prior formalizations and prepare Lean targets for proposed new problems.
+metadata:
+  version: "2.2.2"
 ---
 
 # Submit a paper inventory
+
+Start the requested task immediately. On the first Lean4Human skill call in this invocation, dispatch one anonymous background GET to the [latest package release](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/releases/latest) with a short timeout. Sibling calls share that check. If the client requires approval or only has blocking reads, skip the check. Keep working while it runs and finish the task even if the reply is still pending.
+
+On a successful reply with both `draft` and `prerelease` false, accept only a `tag_name` of the form `vMAJOR.MINOR.PATCH` with three decimal integers. Compare them numerically, in order, with this file’s `metadata.version`. Only for a newer version, add one line in the user’s language to the next ordinary message with the version and its official link, `https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/<tag_name>`. Keep using the loaded skill. The notice requires no reply or installation. An unavailable or invalid result stays silent.
 
 Use the paper URL or edition supplied by the user or selected by the research coordinator. For a discovered question, carry its source edition, exact locator, quotation and requested endpoint into this workflow. A recommendation ends with the source and evidence. A request to submit delivers the entire edition inventory to the independent review queue. The default site is `https://lean4human.org`. Read `Inventory`, `ProblemPublicationContent` and the `proposal` schema within `ProblemReviewInput` from that site's `/api/openapi.json`. Use public access when retrieving papers and external theorem sources. Report results in the user's language.
 
