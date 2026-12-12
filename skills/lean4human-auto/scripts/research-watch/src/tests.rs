@@ -1,6 +1,7 @@
 use super::*;
 use serde_json::json;
 use std::os::unix::process::ExitStatusExt;
+use tungstenite::protocol::Role;
 
 fn paper(value: Value) -> Paper {
     serde_json::from_value(value).unwrap()
@@ -15,16 +16,233 @@ fn candidate() -> Candidate {
 }
 
 #[test]
+fn http_is_opt_in_and_cannot_change_an_acknowledgement() {
+    let watch = ["--state-dir", "/private/watch", "--task", "proof"];
+    let parse = |args: &[&str]| Config::parse(args.iter().map(|arg| (*arg).to_owned()));
+    assert!(parse(&[&watch[..], &["--http", "--once"]].concat()).is_ok());
+    assert!(parse(&["--state-dir", "/private/watch", "--ack", "e", "--http"]).is_err());
+}
+
+fn feed(frames: impl IntoIterator<Item = Message>) -> WebSocket<io::Cursor<Vec<u8>>> {
+    let mut server = WebSocket::from_raw_socket(io::Cursor::new(Vec::new()), Role::Server, None);
+    for frame in frames {
+        server.send(frame).unwrap();
+    }
+    let mut wire = server.into_inner();
+    wire.set_position(0);
+    WebSocket::from_raw_socket(wire, Role::Client, None)
+}
+
+fn snapshot(papers: Value, problems: Value) -> Message {
+    Message::text(json!({"type":"research", "papers":papers, "problems":problems}).to_string())
+}
+
+fn proof_watch() -> Config {
+    Config::parse(["--state-dir", "/private/watch", "--task", "proof"].map(str::to_owned)).unwrap()
+}
+
+fn output(data: Value) -> io::Result<Output> {
+    Ok(Output {
+        status: std::process::ExitStatus::from_raw(0),
+        stdout: serde_json::to_vec(&data).unwrap(),
+        stderr: Vec::new(),
+    })
+}
+
+#[test]
+fn waits_on_the_same_socket_for_an_unseen_proof_without_any_external_read() {
+    let mut history = History::default();
+    history.seen.insert("proof:L4H-1".into());
+    let frame = |id| {
+        snapshot(
+            json!([{"id":"private-review-not-selected", "status":"pending"}]),
+            json!([{"problemId":id,"status":"unproved"}]),
+        )
+    };
+    let frames = [
+        frame("L4H-1"),
+        frame("L4H-1"),
+        Message::Ping(vec![1].into()),
+        frame("L4H-2"),
+    ];
+    let event = wait_for_event(
+        &proof_watch(),
+        &history,
+        || Ok(feed(frames)),
+        &mut |_| panic!("unexpected command"),
+        Instant::now,
+    )
+    .unwrap()
+    .unwrap();
+    assert_eq!(event.event_id, "proof:L4H-2");
+}
+
+#[test]
+fn once_uses_the_first_complete_snapshot_even_if_empty() {
+    let config = Config {
+        once: true,
+        ..proof_watch()
+    };
+    let frames = [
+        Message::Ping(Default::default()),
+        snapshot(json!([]), json!([])),
+    ];
+    assert_eq!(
+        wait_for_event(
+            &config,
+            &History::default(),
+            || Ok(feed(frames)),
+            &mut |_| panic!("unexpected command"),
+            Instant::now
+        )
+        .unwrap(),
+        None
+    );
+}
+
+#[test]
+fn default_recovers_from_transport_failures_and_http_skips_the_socket() {
+    for (http, frames) in [
+        (true, None),
+        (false, None),
+        (false, Some(vec![])),
+        (false, Some(vec![Message::text("invalid")])),
+        (
+            false,
+            Some(vec![Message::text(r#"{"type":"unavailable"}"#)]),
+        ),
+        (
+            false,
+            Some(vec![Message::text(r#"{"type":"research","papers":[]}"#)]),
+        ),
+        (
+            false,
+            Some(vec![snapshot(json!([]), json!([])), Message::Close(None)]),
+        ),
+    ] {
+        let config = Config {
+            http,
+            ..proof_watch()
+        };
+        let mut calls = 0;
+        let candidate = wait_for_event(
+            &config,
+            &History::default(),
+            || {
+                assert!(!http);
+                Ok(feed(
+                    frames
+                        .ok_or(io::ErrorKind::TimedOut)
+                        .map_err(io::Error::from)?,
+                ))
+            },
+            &mut |command| {
+                calls += 1;
+                assert_eq!(command.get_program(), "curl");
+                assert_eq!(
+                    command.get_args().last().unwrap(),
+                    "https://lean4human.org/api/v1/problems?status=unproved&limit=50"
+                );
+                output(json!({"problems":[{"problemId":"L4H-3", "status":"unproved"}]}))
+            },
+            Instant::now,
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(calls, 1);
+        assert_eq!(candidate.event_id, "proof:L4H-3");
+    }
+}
+
+fn review_watch() -> Config {
+    Config {
+        tasks: BTreeSet::from([Task::Review]),
+        service: Some("service-1".into()),
+        subject: Some("subject-1".into()),
+        ..Config::default()
+    }
+}
+
+#[test]
+fn rechecks_personal_activity_on_heartbeat_without_a_public_change() {
+    let public = snapshot(json!([{"id":"paper-1","status":"pending"}]), json!([]));
+    let frames = [public.clone(), public, Message::Ping(Default::default())];
+    let start = Instant::now();
+    let mut ticks = [
+        start,
+        start,
+        start + INTERVAL - Duration::from_secs(1),
+        start + INTERVAL,
+    ]
+    .into_iter();
+    let mut expected = [
+        (
+            "api/v1/me",
+            json!({"serviceId":"service-1","subject":"subject-1"}),
+        ),
+        (
+            "api/v1/account/agent-activity",
+            json!({"papers":[{"id":"active","status":"pending","assignment":{}}]}),
+        ),
+        (
+            "api/v1/me",
+            json!({"serviceId":"service-1","subject":"subject-1"}),
+        ),
+        ("api/v1/account/agent-activity", json!({"papers":[]})),
+    ]
+    .into_iter();
+    let event = wait_for_event(
+        &review_watch(),
+        &History::default(),
+        || Ok(feed(frames)),
+        &mut |command| {
+            let (path, response) = expected.next().unwrap();
+            assert_eq!(command.get_program(), "nyxid");
+            assert_eq!(command.get_args().nth(3).unwrap(), path);
+            output(response)
+        },
+        || ticks.next().unwrap(),
+    )
+    .unwrap();
+    assert_eq!(event, Some(candidate()));
+    assert!(expected.next().is_none());
+}
+
+#[test]
+fn wrong_account_is_not_a_transport_failure() {
+    let config = Config {
+        once: true,
+        ..review_watch()
+    };
+    let frame = snapshot(json!([{"id":"paper-1","status":"pending"}]), json!([]));
+    let mut calls = 0;
+    let error = wait_for_event(
+        &config,
+        &History::default(),
+        || Ok(feed([frame])),
+        &mut |command| {
+            calls += 1;
+            assert_eq!(command.get_program(), "nyxid");
+            output(json!({"serviceId":"service-1", "subject":"other-user"}))
+        },
+        Instant::now,
+    )
+    .unwrap_err();
+    assert_eq!(calls, 1);
+    assert!(error.to_string().contains("comparison"));
+}
+
+#[test]
 fn public_review_excludes_own_and_reviewed_versions() {
     let public = ["mine", "done", "new-paper", "invalid/id"]
         .into_iter()
         .map(|id| paper(json!({"id": id, "status": "pending"})))
-        .collect();
+        .collect::<Vec<_>>();
     let private = vec![
         paper(json!({"id": "mine", "status": "pending", "submission": {}})),
         paper(json!({"id": "done", "status": "pending", "review": {}})),
     ];
-    let tasks = paper_candidates(public, private);
+    let tasks = paper_candidates(&public, private);
     assert_eq!(tasks.len(), 1);
     assert_eq!(tasks[0].id, "new-paper");
 }
@@ -35,7 +253,7 @@ fn active_assignment_holds_review_dispatch() {
     let activity = vec![paper(
         json!({"id": "current", "status": "pending", "assignment": {}}),
     )];
-    assert!(paper_candidates(public, activity).is_empty());
+    assert!(paper_candidates(&public, activity).is_empty());
 }
 
 #[test]
