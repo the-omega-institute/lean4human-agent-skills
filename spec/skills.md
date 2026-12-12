@@ -41,6 +41,7 @@ All six entry points can be installed individually, including as a single Markdo
 
 ## Acceptance
 
+- When a leading approximation predicts a smaller grid penalty at one phase, test whether its error controls that comparison. A pilot that finds the opposite ordering in the original objective preserves both outcomes and identifies the remaining proof obligation. A local search cannot certify a global optimum.
 - On a client with background reads, invoking any skill starts both the requested work and one anonymous release check. A sibling in the same invocation reuses that check. A higher stable package version produces one optional release link in an ordinary message. An equal or older version, an unrelated tag, a failed read or a client requiring a prompt produces no notice. A slow check never delays the task or its final response. The invocation uses the selected installation throughout.
 
 - A fresh project installation discovers exactly the six documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
