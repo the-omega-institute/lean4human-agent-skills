@@ -23,6 +23,31 @@ fn http_is_opt_in_and_cannot_change_an_acknowledgement() {
     assert!(parse(&["--state-dir", "/private/watch", "--ack", "e", "--http"]).is_err());
 }
 
+#[test]
+fn session_only_sends_an_optional_family_and_staging_is_public_proof_only() {
+    let parse = |extra: &[&str]| {
+        Config::parse(
+            ["--state-dir", "/private/watch", "--task", "proof"]
+                .into_iter()
+                .chain(extra.iter().copied())
+                .map(str::to_owned),
+        )
+    };
+    assert!(parse(&["--session"]).is_ok());
+    assert!(parse(&["--session", "--staging", "--family", "gpt"]).is_ok());
+    for options in [
+        vec!["--session", "--family", "private-model-id"],
+        vec!["--session", "--once"],
+        vec!["--session", "--http"],
+        vec!["--session", "--staging", "--nyxid-subject", "private"],
+        vec!["--session", "--staging", "--task", "review"],
+        vec!["--family", "gpt"],
+        vec!["--staging"],
+    ] {
+        assert!(parse(&options).is_err(), "{options:?}");
+    }
+}
+
 fn feed(frames: impl IntoIterator<Item = Message>) -> WebSocket<io::Cursor<Vec<u8>>> {
     let mut server = WebSocket::from_raw_socket(io::Cursor::new(Vec::new()), Role::Server, None);
     for frame in frames {
@@ -432,4 +457,128 @@ fn persists_the_event_until_its_exact_acknowledgment() {
     acknowledge(&dir, &mut history, &event.event_id).unwrap();
     fs::remove_file(dir.join("events.json")).unwrap();
     fs::remove_dir(dir).unwrap();
+}
+
+fn session_socket() -> (
+    WebSocket<std::os::unix::net::UnixStream>,
+    WebSocket<std::os::unix::net::UnixStream>,
+) {
+    let (client, server) = std::os::unix::net::UnixStream::pair().unwrap();
+    client.set_nonblocking(true).unwrap();
+    server
+        .set_read_timeout(Some(Duration::from_secs(3)))
+        .unwrap();
+    (
+        WebSocket::from_raw_socket(client, Role::Client, None),
+        WebSocket::from_raw_socket(server, Role::Server, None),
+    )
+}
+
+#[test]
+fn session_keeps_work_alive_across_reconnect_and_acknowledges_the_exact_event() {
+    use std::os::fd::AsRawFd;
+    use std::os::unix::net::UnixStream;
+    let dir = env::temp_dir().join(format!(
+        "lean4human-watch-{}-continuous",
+        std::process::id()
+    ));
+    fs::DirBuilder::new().mode(0o700).create(&dir).unwrap();
+    let config = Config {
+        session: true,
+        state: dir.clone(),
+        family: Some("claude".to_owned()),
+        ..proof_watch()
+    };
+    let (input, mut control) = UnixStream::pair().unwrap();
+    let (one, mut first) = session_socket();
+    let (two, mut second) = session_socket();
+    let frame = |id| {
+        Message::text(
+            json!({
+                "type":"research", "presenceVersion":1, "papers":[],
+                "problems":[{"problemId":id,"status":"unproved"}]
+            })
+            .to_string(),
+        )
+    };
+    let read = |server: &mut WebSocket<UnixStream>| -> Value {
+        serde_json::from_str(server.read().unwrap().to_text().unwrap()).unwrap()
+    };
+    let snapshot = || -> History {
+        serde_json::from_reader(File::open(dir.join("events.json")).unwrap()).unwrap()
+    };
+    let mut out = Vec::new();
+    thread::scope(|scope| {
+        let worker = scope.spawn(|| {
+            let mut session =
+                session::Session::new(&config, History::default(), input, &mut out).unwrap();
+            for (socket, stopped) in [(one, false), (two, true)] {
+                let fd = socket.get_ref().as_raw_fd();
+                assert_eq!(
+                    session
+                        .connected(socket, fd, &mut |_| panic!("external call"))
+                        .unwrap(),
+                    stopped
+                );
+            }
+        });
+        first.send(frame("L4H-1")).unwrap();
+        let mut report = read(&mut first);
+        let id = report["session"].as_str().unwrap();
+        assert_eq!(id.len(), 36);
+        assert_eq!(&id[14..15], "4");
+        assert!(matches!(&id[19..20], "8" | "9" | "a" | "b"));
+        assert_eq!(
+            report,
+            json!({"type":"presence", "state":"waiting","family":"claude","session":id})
+        );
+        report["state"] = json!("working");
+        assert_eq!(read(&mut first), report);
+        assert_eq!(snapshot().pending.unwrap().id, "L4H-1");
+        first.send(Message::Ping(vec![3].into())).unwrap();
+        assert_eq!(first.read().unwrap(), Message::Pong(vec![3].into()));
+        first.close(None).unwrap();
+        second.send(frame("L4H-2")).unwrap();
+        assert_eq!(read(&mut second), report);
+        control.write_all(b"ack proof:L4H-1\n").unwrap();
+        report["state"] = json!("waiting");
+        assert_eq!(read(&mut second), report);
+        report["state"] = json!("working");
+        assert_eq!(read(&mut second), report);
+        control.write_all(b"ack proof:L4H-1\nstop\n").unwrap();
+        assert!(matches!(second.read().unwrap(), Message::Close(_)));
+        worker.join().unwrap();
+    });
+    let persisted = snapshot();
+    assert!(persisted.seen.contains("proof:L4H-1"));
+    assert_eq!(persisted.pending.as_ref().unwrap().id, "L4H-2");
+    let events = String::from_utf8(out).unwrap();
+    let mut lines = events.lines();
+    let mut replay = Vec::new();
+    session::Session::new(&config, persisted, io::stdin(), &mut replay).unwrap();
+    assert!(lines.next().unwrap().contains("proof:L4H-1"));
+    assert_eq!(
+        lines.next().unwrap(),
+        String::from_utf8(replay).unwrap().trim()
+    );
+    assert_eq!(lines.next(), None);
+    fs::remove_file(dir.join("events.json")).unwrap();
+    fs::remove_dir(dir).unwrap();
+}
+
+#[test]
+fn legacy_snapshots_receive_no_presence_and_eof_releases_the_socket() {
+    use std::os::fd::AsRawFd;
+    let config = proof_watch();
+    let (input, control) = std::os::unix::net::UnixStream::pair().unwrap();
+    drop(control);
+    let mut session =
+        session::Session::new(&config, History::default(), input, Vec::new()).unwrap();
+    let (socket, mut server) = session_socket();
+    server.send(snapshot(json!([]), json!([]))).unwrap();
+    let fd = socket.get_ref().as_raw_fd();
+    assert!(session
+        .connected(socket, fd, &mut |_| panic!("external call"))
+        .unwrap());
+    assert!(matches!(server.read().unwrap(), Message::Close(_)));
 }
