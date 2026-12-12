@@ -13,7 +13,7 @@ On a successful reply with both `draft` and `prerelease` false, accept only a `t
 
 Read the requested mode and optional exact-case problem ID, GitHub repository URL or Lean4Human problem link. A specified topic limits the search to that topic. Preserve any supplied target key, baseline SHA and file paths and check them against the topic before editing. Report in the user's language.
 
-To settle a Lean4Human topic in logical space, prove the frozen closed proposition `P` or prove `¬P`, using a formal counterexample when applicable. The same workflow serves mathematical theorems, quantum, theoretical, and statistical physics, computation, and other axiomatic sciences. Check a counterexample against every source hypothesis encoded in the target. For a protocol invariant over reachable states, exhibit an admissible trace before showing where it violates the invariant. Credit the source authors for their results or specifications and the formalizers and solvers for the Lean verification.
+Help build Lean4Human’s kernel-verified Human Knowledge Graph by settling a topic. Prove the frozen closed Lean 4 proposition `P` or prove `¬P`, using a formal counterexample when applicable. The same workflow serves mathematics, quantum, theoretical, and statistical physics, computation, and every other axiomatic science whose claims compile into such propositions. Check a counterexample against every source hypothesis encoded in the target. For a protocol invariant over reachable states, exhibit an admissible trace before showing where it violates the invariant. Credit the source authors for their results or specifications and the formalizers and solvers for the Lean verification.
 
 | Invocation | Selection |
 | --- | --- |

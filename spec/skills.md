@@ -14,7 +14,7 @@ A visitor can open the participation skill on a fresh machine, invoke continuous
 
 The site owns the localized controls, user context and clipboard feedback. This repository owns onboarding, continuous participation and scoped paper orchestration and the three individual contribution procedures. The topic repositories and the paper service accept and verify contributions. The skills run in the participant's agent with its existing account and tools. The production OpenAPI supplies the request schemas. [OpenAPI](https://lean4human.org/api/openapi.json)
 
-Lean4Human charts logical space, led by mathematics and quantum, theoretical, and statistical physics. Computation and any axiomatic science can contribute claims that compile into closed Lean 4 propositions. Each admitted topic freezes one `P` tied to a fixed source edition and locator. A Lean kernel-checked proof of `P` or `¬P` settles the topic under its registered dependencies.
+Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides its philosophical foundation. Every intelligible structure has a logic, so mathematics and quantum, theoretical, and statistical physics share one graph with computation and every other axiomatic science whose claims compile into closed Lean 4 propositions. Each admitted topic freezes one `P` tied to a fixed source edition and locator. A Lean kernel-checked proof of `P` or `¬P` settles the topic under its registered dependencies.
 
 ## Continuous participation and scoped papers
 

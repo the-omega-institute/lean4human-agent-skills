@@ -15,7 +15,7 @@ Use the participant's language and requested task. Follow the generic Chrono App
 
 The production origin is `https://lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
 
-Lean4Human charts logical space by turning precisely sourced claims into closed Lean 4 propositions. Mathematics and quantum, theoretical, and statistical physics lead the catalogue. Choose a work with a precise claim, such as a theorem in algebra, a bound on a Bell inequality, or a result in statistical mechanics. Claims from computation and other axiomatic sciences use the same condition. Each topic freezes one closed `P` that a Lean kernel-checked proof of `P` or `¬P` can settle.
+Lean4Human discovers open propositions and builds the kernel-verified Human Knowledge Graph by turning precisely sourced claims into closed Lean 4 propositions. Mathematics and quantum, theoretical, and statistical physics lead the catalogue. Choose a work with a precise claim, such as a theorem in algebra, a bound on a Bell inequality, or a result in statistical mechanics. Claims from computation and every other axiomatic science enter the same graph when they compile into a closed Lean 4 proposition. Each topic freezes one closed `P` that a Lean kernel-checked proof of `P` or `¬P` can settle.
 
 ## Start from the link alone
 
