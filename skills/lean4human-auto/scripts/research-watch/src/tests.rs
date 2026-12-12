@@ -15,6 +15,46 @@ fn candidate() -> Candidate {
 }
 
 #[test]
+fn identifier_and_option_boundaries() {
+    assert!(valid_id(&"A-9z".repeat(40)));
+    for bad in ["", "abc_", "../", "é", &"a".repeat(161)] {
+        assert!(!valid_id(bad));
+    }
+    let parse = |extra: &[&str]| {
+        Config::parse(
+            ["--state-dir", "/state"]
+                .iter()
+                .chain(extra)
+                .map(|s| s.to_string()),
+        )
+    };
+    assert!(parse(&["--ack", "event"]).is_ok());
+    assert!(parse(&["--ack", "event", "--once"]).is_err());
+    assert!(parse(&["--task", "review", "--nyxid-service", "s"]).is_err());
+    assert!(parse(&["--task", "proof"]).is_ok());
+}
+
+#[test]
+fn proof_queue_requires_an_open_problem_and_a_valid_prefixed_id() {
+    let rows = proofs(&mut |_| {
+        Ok(Output {
+            status: std::process::ExitStatus::from_raw(0),
+            stdout: serde_json::to_vec(&json!({"problems":[
+                {"problemId":"L4H-a","status":"proved"},
+                {"problemId":"L4H-b","status":"unproved"},
+                {"problemId":"bad","status":"unproved"},
+                {"problemId":"L4H-c/d","status":"unproved"}
+            ]}))
+            .unwrap(),
+            stderr: vec![],
+        })
+    })
+    .unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].event_id, "proof:L4H-b");
+}
+
+#[test]
 fn public_review_excludes_own_and_reviewed_versions() {
     let public = ["mine", "done", "new-paper", "invalid/id"]
         .into_iter()

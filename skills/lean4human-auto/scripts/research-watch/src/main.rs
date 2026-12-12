@@ -26,6 +26,7 @@ enum Task {
 }
 
 impl Task {
+    // verus-boundary 848bba47a53996182484498e40ccf3a7045027bdbba016b5b3ccf7c37ea1ac1e Dispatch the selected CLI operation to its network adapter.
     fn fetch(
         self,
         config: &Config,
@@ -50,6 +51,7 @@ struct Config {
 }
 
 impl Config {
+    // verus-boundary 9fd044cbc7352b4ccc6e5fe35531dc1166577f3fa5ac1720bff4463ead593992 Decode CLI arguments and report invalid option combinations to the caller.
     fn parse(args: impl IntoIterator<Item = String>) -> Result<Self> {
         let mut config = Self::default();
         let mut args = args.into_iter();
@@ -86,12 +88,13 @@ impl Config {
             return Err("--state-dir requires an absolute path".into());
         }
         if config.ack.is_some() {
-            if !config.tasks.is_empty()
-                || config.once
-                || config.slug.is_some()
-                || config.service.is_some()
-                || config.subject.is_some()
-            {
+            if !policy::ack_only(
+                !config.tasks.is_empty(),
+                config.once,
+                config.slug.is_some(),
+                config.service.is_some(),
+                config.subject.is_some(),
+            ) {
                 return Err("--ack is used with --state-dir alone".into());
             }
         } else {
@@ -157,6 +160,7 @@ struct History {
     seen: BTreeSet<String>,
 }
 
+// verus-boundary cc7a72623c7996f4691825f3273777e698ddbecc653cbe342e3567b9c0083d7d Translate public and account API rows into review events using the eligibility policy.
 fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> {
     // The site issues at most one independent assignment to this account.
     // The client handling it owns the original claim receipt and report.
@@ -171,9 +175,12 @@ fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> 
     public
         .into_iter()
         .filter(|p| {
-            valid_id(&p.id)
-                && matches!(p.status.as_str(), "pending" | "adjudicating")
-                && !visited.contains(&p.id)
+            policy::review_candidate(
+                valid_id(&p.id),
+                p.status == "pending",
+                p.status == "adjudicating",
+                visited.contains(&p.id),
+            )
         })
         .map(|p| Candidate {
             task: Task::Review,
@@ -183,10 +190,12 @@ fn paper_candidates(public: Vec<Paper>, activity: Vec<Paper>) -> Vec<Candidate> 
         .collect()
 }
 
+// verus-boundary d3326159f41971ce975f144896e6dd00def83c06e0fec7c9c738855711a5c536 Decode identifier bytes and pass length and alphabet facts to the policy.
 fn valid_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 160 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+    policy::valid_id(id.len(), id.bytes().take(160).all(policy::id_byte))
 }
 
+// verus-boundary f00b1f85c61d6efd295df33a7ce026d8c61a559a95a35b02761e359f4bb450fe Build a public HTTPS request and invoke curl.
 fn public_json(
     path: &str,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
@@ -209,6 +218,7 @@ fn public_json(
     )
 }
 
+// verus-boundary e270672e2902fac27192b9fe10c50c4fabd15204e3a9d44a8a7cdc87f15843f8 Forward the account request through the user's configured proxy.
 fn personal_json(
     config: &Config,
     path: &str,
@@ -235,6 +245,7 @@ fn personal_json(
     )
 }
 
+// verus-boundary 837e8524d552bf9ec4feed2cd7ffe71e79c95e831b5ec9f57286e0beeb192215 Read a subprocess exit status and decode its JSON stdout.
 fn read_json(
     command: &mut Command,
     operation: &str,
@@ -253,6 +264,7 @@ fn read_json(
         .map_err(|error| format!("{operation}: invalid JSON: {error}").into())
 }
 
+// verus-boundary a3fbaad9c0bb5b78962a19e018bb8ff348bdbccc69f19eb1a0395c0b53370975 Traverse API pages and reject malformed or repeated cursors.
 fn papers(mut fetch: impl FnMut(Option<&str>) -> Result<Value>) -> Result<Vec<Paper>> {
     let mut rows = Vec::new();
     let mut used = BTreeSet::new();
@@ -268,14 +280,16 @@ fn papers(mut fetch: impl FnMut(Option<&str>) -> Result<Value>) -> Result<Vec<Pa
     }
 }
 
+// verus-boundary c84b1abb566b7609b080993acdea4e05919a1fd8a69ef36488f77deef7fc6f26 Read the account identity and paper lists over the verified service route.
 fn review(
     config: &Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
 ) -> Result<Vec<Candidate>> {
     let identity = personal_json(config, "api/v1/me", execute)?;
-    if identity["subject"].as_str() != config.subject.as_deref()
-        || identity["serviceId"].as_str() != config.service.as_deref()
-    {
+    if !policy::verified_route(
+        identity["subject"].as_str() == config.subject.as_deref(),
+        identity["serviceId"].as_str() == config.service.as_deref(),
+    ) {
         return Err("existing NyxID connection failed subject or service ID comparison".into());
     }
     let activity = papers(|before| {
@@ -298,6 +312,7 @@ fn review(
     Ok(paper_candidates(available, activity))
 }
 
+// verus-boundary 21f610a6ac049f74b9d89c1f79e141346116c91f6736032d651b02dce4f00216 Translate the public problems response into eligible proof events.
 fn proofs(execute: &mut impl FnMut(&mut Command) -> io::Result<Output>) -> Result<Vec<Candidate>> {
     let latest: ProofPage = serde_json::from_value(public_json(
         "/api/v1/problems?status=unproved&limit=50",
@@ -307,7 +322,11 @@ fn proofs(execute: &mut impl FnMut(&mut Command) -> io::Result<Output>) -> Resul
         .problems
         .into_iter()
         .filter(|p| {
-            p.status == "unproved" && p.problem_id.starts_with("L4H-") && valid_id(&p.problem_id)
+            policy::proof_candidate(
+                p.status == "unproved",
+                p.problem_id.starts_with("L4H-"),
+                valid_id(&p.problem_id),
+            )
         })
         .map(|p| Candidate {
             task: Task::Proof,
@@ -317,6 +336,7 @@ fn proofs(execute: &mut impl FnMut(&mut Command) -> io::Result<Output>) -> Resul
         .collect())
 }
 
+// verus-boundary 8b15fa7f3460ee064e8dcc078ccd2f0fcec0eb8963780e08c926ee8480d29b5e Open a state file with private creation permissions.
 fn private_file(path: &Path) -> io::Result<File> {
     OpenOptions::new()
         .write(true)
@@ -326,6 +346,7 @@ fn private_file(path: &Path) -> io::Result<File> {
         .open(path)
 }
 
+// verus-boundary 55568bb34e75834e3b92f777dbb81131cdbb94f5d631cb166b0eab331ebc37ad Write, sync and atomically rename the serialized history.
 fn save(dir: &Path, history: &History) -> Result<()> {
     let path = dir.join("events.json.next");
     let mut file = private_file(&path)?;
@@ -337,6 +358,7 @@ fn save(dir: &Path, history: &History) -> Result<()> {
     Ok(())
 }
 
+// verus-boundary 51312347749976a82bd7d96c8ad8ad6af52abbc85daa8f7d8bfa7ae12050232c Read task queues and emit network errors while applying dispatch policy.
 fn find_event(
     config: &Config,
     history: &History,
@@ -368,6 +390,7 @@ fn find_event(
     }
 }
 
+// verus-boundary a1089d5e8ad8da5dbc95657b1bfc0b01ffe1d30fd8567fc206d98228aa3a71c8 Write one JSON event to stdout and flush it.
 fn emit(event: &Candidate) -> Result<()> {
     let mut out = io::stdout().lock();
     serde_json::to_writer(&mut out, event)?;
@@ -376,23 +399,23 @@ fn emit(event: &Candidate) -> Result<()> {
     Ok(())
 }
 
+// verus-boundary 1f5d881d201cbdd19dd192cc4cd2db82672e810b4e0281f32b83d5905d37d8f2 Apply the acknowledgment decision to persistent event history.
 fn acknowledge(dir: &Path, history: &mut History, event_id: &str) -> Result<()> {
-    if history.seen.contains(event_id) {
-        return Ok(());
-    }
-    if history
+    let pending = history
         .pending
         .as_ref()
-        .map(|event| event.event_id.as_str())
-        != Some(event_id)
-    {
-        return Err("event ID does not match the pending event".into());
+        .map(|event| event.event_id.as_str());
+    match policy::acknowledgment(history.seen.contains(event_id), pending == Some(event_id)) {
+        policy::Ack::AlreadySeen => return Ok(()),
+        policy::Ack::Reject => return Err("event ID does not match the pending event".into()),
+        policy::Ack::Record => {}
     }
     history.seen.insert(event_id.to_owned());
     history.pending = None;
     save(dir, history)
 }
 
+// verus-boundary 7cce27eeade62b9333485b611e40920d47b10166b34a4cb77187ccb000ab93d4 Lock and read the state directory, then drive timed network reads and durable delivery.
 fn run(config: &Config) -> Result<()> {
     fs::DirBuilder::new()
         .recursive(true)
@@ -434,6 +457,7 @@ fn run(config: &Config) -> Result<()> {
     }
 }
 
+// verus-boundary d5d6037163862a773089a15da4306687ff08b604caf7ed48065d7408ae10fd70 Read process arguments and print help, version or watcher results.
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
     if args == ["--version"] {
