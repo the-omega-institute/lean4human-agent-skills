@@ -1,0 +1,265 @@
+//! One foreground process owns the connection, run lock, and durable pending event.
+use super::*;
+use std::os::fd::{AsFd, AsRawFd, RawFd};
+
+fn session_id() -> Result<String> {
+    let mut bytes = [0u8; 16];
+    getrandom::fill(&mut bytes).map_err(|err| err.to_string())?;
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    let hex = format!("{:032x}", u128::from_be_bytes(bytes));
+    Ok(format!(
+        "{}-{}-{}-{}-{}",
+        &hex[..8],
+        &hex[8..12],
+        &hex[12..16],
+        &hex[16..20],
+        &hex[20..]
+    ))
+}
+
+// Wait on input, network, or a deadline without a timer thread or a file watcher.
+fn input_ready(input: RawFd, network: RawFd, deadline: Instant) -> io::Result<bool> {
+    let mut fds = [input, network].map(|fd| libc::pollfd {
+        fd,
+        events: libc::POLLIN,
+        revents: 0,
+    });
+    loop {
+        let ms = deadline
+            .saturating_duration_since(Instant::now())
+            .as_millis();
+        // SAFETY: the array is writable for exactly two pollfd records. A negative
+        // network descriptor disables that entry while waiting to reconnect.
+        let count = unsafe { libc::poll(fds.as_mut_ptr(), 2, ms.min(i32::MAX as u128) as i32) };
+        if count >= 0 {
+            return Ok(fds[0].revents != 0);
+        }
+        let error = io::Error::last_os_error();
+        if error.kind() != io::ErrorKind::Interrupted {
+            return Err(error);
+        }
+    }
+}
+
+pub(super) struct Session<'a, I, O> {
+    config: &'a Config,
+    history: History,
+    id: String,
+    input: I,
+    partial: Vec<u8>,
+    output: O,
+}
+
+impl<'a, I: Read + AsRawFd, O: Write> Session<'a, I, O> {
+    pub(super) fn new(
+        config: &'a Config,
+        history: History,
+        input: I,
+        mut output: O,
+    ) -> Result<Self> {
+        let id = session_id()?;
+        if let Some(event) = &history.pending {
+            emit(event, &mut output)?;
+        }
+        Ok(Self {
+            config,
+            history,
+            id,
+            input,
+            output,
+            partial: Vec::new(),
+        })
+    }
+
+    fn deliver(&mut self, event: Candidate) -> Result<()> {
+        self.history.pending = Some(event.clone());
+        save(&self.config.state, &self.history)?;
+        emit(&event, &mut self.output)
+    }
+
+    fn presence(&self) -> Message {
+        Message::text(
+            serde_json::json!({
+                "type":"presence",
+                "session":self.id,
+                "family":self.config.family.as_deref().unwrap_or("undisclosed"),
+                "state": if self.history.pending.is_some() {"working"} else {"waiting"}
+            })
+            .to_string(),
+        )
+    }
+
+    // Return true on a deliberate stop or when the controlling pipe closes.
+    fn control(&mut self) -> Result<bool> {
+        let mut bytes = [0; 512];
+        let len = self.input.read(&mut bytes)?;
+        for &byte in &bytes[..len] {
+            if byte == b'\n' {
+                let line = std::str::from_utf8(&self.partial)?.trim_end();
+                if line == "stop" {
+                    return Ok(true);
+                }
+                let event = line
+                    .strip_prefix("ack ")
+                    .ok_or("expected ack EVENT_ID or stop")?;
+                acknowledge(&self.config.state, &mut self.history, event)?;
+                self.partial.clear();
+            } else if self.partial.len() >= 512 {
+                return Err("control line too long".into());
+            } else {
+                self.partial.push(byte);
+            }
+        }
+        Ok(len == 0)
+    }
+
+    // A local persistence or control error is terminal. A transport failure
+    // leaves the current event intact and lets the same session reconnect.
+    pub(super) fn connected<S: Read + Write>(
+        &mut self,
+        mut socket: WebSocket<S>,
+        fd: RawFd,
+        execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
+    ) -> Result<bool> {
+        let mut last_review = Instant::now();
+        let mut expires = last_review + IDLE_TIMEOUT;
+        let mut papers = None;
+        let mut problems = Vec::new();
+        let mut report = false;
+        loop {
+            let mut review_due = false;
+            let mut proof_due = false;
+            match socket.read() {
+                Ok(Message::Text(text)) => {
+                    let Ok(Snapshot::Research {
+                        papers: rows,
+                        problems: latest,
+                        presence,
+                    }) = serde_json::from_str(&text)
+                    else {
+                        return Ok(false);
+                    };
+                    expires = Instant::now() + IDLE_TIMEOUT;
+                    let supported = presence == Some(1);
+                    if supported && !report && socket.send(self.presence()).is_err() {
+                        return Ok(false);
+                    }
+                    report = supported;
+                    review_due = papers.as_ref() != Some(&rows);
+                    papers = Some(rows);
+                    problems = latest;
+                    proof_due = true;
+                }
+                Ok(Message::Ping(_)) | Ok(Message::Pong(_)) => {
+                    if socket.flush().is_err() {
+                        return Ok(false);
+                    }
+                    if papers.is_some() {
+                        expires = Instant::now() + IDLE_TIMEOUT;
+                    }
+                }
+                Err(tungstenite::Error::Io(err)) if err.kind() == io::ErrorKind::WouldBlock => {
+                    if Instant::now() >= expires {
+                        return Ok(false);
+                    }
+                    if !input_ready(self.input.as_raw_fd(), fd, expires)? {
+                        continue;
+                    }
+                    let active = self.history.pending.is_some();
+                    if self.control()? {
+                        let _ = socket.close(None);
+                        return Ok(true);
+                    }
+                    if !active || self.history.pending.is_some() {
+                        continue;
+                    }
+                    if report && socket.send(self.presence()).is_err() {
+                        return Ok(false);
+                    }
+                    // The latest snapshot may have changed while the agent was working.
+                    review_due = true;
+                    proof_due = true;
+                }
+                _ => return Ok(false),
+            }
+            let Some(rows) = &papers else {
+                continue;
+            };
+            if self.history.pending.is_some() {
+                continue;
+            }
+            let check = policy::recheck_review(review_due, last_review.elapsed() >= INTERVAL);
+            if check {
+                last_review = Instant::now();
+            }
+            if let Ok(Some(event)) =
+                find_event(self.config, &self.history, |config, task| match task {
+                    Task::Review if check => {
+                        Ok(paper_candidates(rows, personal_activity(config, execute)?))
+                    }
+                    Task::Proof if proof_due => Ok(proof_candidates(&problems)),
+                    _ => Ok(Vec::new()),
+                })
+            {
+                self.deliver(event)?;
+                if report && socket.send(self.presence()).is_err() {
+                    return Ok(false);
+                }
+            }
+        }
+    }
+}
+
+pub(super) fn run(config: &Config, history: History) -> Result<()> {
+    // Read from the unbuffered descriptor. A buffered stdin can retain a complete
+    // control line after the operating system reports the descriptor as empty.
+    let mut session = Session::new(
+        config,
+        history,
+        File::from(io::stdin().as_fd().try_clone_to_owned()?),
+        io::stdout().lock(),
+    )?;
+    let host = if config.staging { STAGING } else { HOST };
+    let mut fallback = Instant::now();
+    let mut delay = Duration::from_secs(2);
+    loop {
+        let started = Instant::now();
+        match connect(host) {
+            Ok(socket) => {
+                let MaybeTlsStream::Rustls(stream) = socket.get_ref() else {
+                    unreachable!()
+                };
+                let tcp = stream.get_ref();
+                let fd = tcp.as_raw_fd();
+                tcp.set_nonblocking(true)?;
+                if session.connected(socket, fd, &mut Command::output)? {
+                    return Ok(());
+                }
+                if started.elapsed() >= IDLE_TIMEOUT {
+                    delay = Duration::from_secs(2);
+                }
+            }
+            Err(error) => eprintln!("Research connection unavailable: {error}"),
+        }
+        if !config.staging && session.history.pending.is_none() && Instant::now() >= fallback {
+            fallback = Instant::now() + INTERVAL;
+            if let Ok(Some(event)) = find_event(config, &session.history, |cfg, task| {
+                task.fetch(cfg, &mut Command::output)
+            }) {
+                session.deliver(event)?;
+            }
+        }
+        eprintln!(
+            "Research connection lost. Reconnecting in {} seconds.",
+            delay.as_secs()
+        );
+        let retry = Instant::now() + delay;
+        while input_ready(session.input.as_raw_fd(), -1, retry)? {
+            if session.control()? {
+                return Ok(());
+            }
+        }
+        delay = (delay * 2).min(IDLE_TIMEOUT);
+    }
+}

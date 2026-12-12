@@ -1,4 +1,5 @@
 mod policy;
+mod session;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -16,7 +17,8 @@ use std::time::{Duration, Instant};
 use tungstenite::{protocol::WebSocketConfig, stream::MaybeTlsStream, Message, WebSocket};
 
 const ORIGIN: &str = "https://lean4human.org";
-const LIVE: &str = "wss://lean4human.org/api/v1/research/live";
+const HOST: &str = "lean4human.org";
+const STAGING: &str = "just-for-staging.lean4human.org";
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(20);
 const IDLE_TIMEOUT: Duration = Duration::from_secs(60);
 const INTERVAL: Duration = Duration::from_secs(600);
@@ -53,6 +55,9 @@ struct Config {
     once: bool,
     http: bool,
     ack: Option<String>,
+    session: bool,
+    family: Option<String>,
+    staging: bool,
 }
 
 impl Config {
@@ -85,12 +90,42 @@ impl Config {
                 "--nyxid-subject" => config.subject = Some(value()?),
                 "--once" => config.once = true,
                 "--http" => config.http = true,
+                "--session" => config.session = true,
+                "--staging" => config.staging = true,
+                "--family" => {
+                    let family = value()?;
+                    if !matches!(
+                        family.as_str(),
+                        "gpt" | "claude" | "gemini" | "deepseek" | "other" | "undisclosed"
+                    ) {
+                        return Err("choose a supported coarse model family".into());
+                    }
+                    config.family = Some(family);
+                }
                 "--ack" => config.ack = Some(value()?),
                 _ => return Err(format!("unknown option {flag}").into()),
             }
         }
         if !config.state.is_absolute() {
             return Err("--state-dir requires an absolute path".into());
+        }
+        if config.session && (config.once || config.http || config.ack.is_some()) {
+            return Err(
+                "--session requires a persistent WebSocket and in-session acknowledgments".into(),
+            );
+        }
+        if !config.session && (config.family.is_some() || config.staging) {
+            return Err("--family and --staging require --session".into());
+        }
+        if config.staging {
+            if config.tasks != BTreeSet::from([Task::Proof])
+                || config.slug.is_some()
+                || config.service.is_some()
+                || config.subject.is_some()
+            {
+                return Err("--staging accepts public proof sessions only".into());
+            }
+            config.state.push("staging");
         }
         if config.ack.is_some() {
             if !config.tasks.is_empty()
@@ -335,9 +370,9 @@ fn proof_candidates(problems: &[Problem]) -> Vec<Candidate> {
         .collect()
 }
 
-fn connect() -> Result<WebSocket<MaybeTlsStream<TcpStream>>> {
+fn connect(host: &'static str) -> Result<WebSocket<MaybeTlsStream<TcpStream>>> {
     let deadline = Instant::now() + CONNECT_TIMEOUT;
-    let stream = ("lean4human.org", 443)
+    let stream = (host, 443)
         .to_socket_addrs()?
         .find_map(|addr| {
             let budget = deadline.saturating_duration_since(Instant::now());
@@ -350,7 +385,9 @@ fn connect() -> Result<WebSocket<MaybeTlsStream<TcpStream>>> {
         .max_message_size(Some(8 * 1024 * 1024))
         .max_frame_size(Some(8 * 1024 * 1024));
     // Upgrade the fixed origin directly. Never follow a redirect or send private headers.
-    let (socket, _) = tungstenite::client_tls_with_config(LIVE, stream, Some(options), None)?;
+    let url = format!("wss://{host}/api/v1/research/live");
+    let (socket, _) =
+        tungstenite::client_tls_with_config(url.as_str(), stream, Some(options), None)?;
     let MaybeTlsStream::Rustls(stream) = socket.get_ref() else {
         return Err("research feed requires TLS".into());
     };
@@ -364,6 +401,8 @@ enum Snapshot {
     Research {
         papers: Vec<Paper>,
         problems: Vec<Problem>,
+        #[serde(rename = "presenceVersion", default)]
+        presence: Option<u32>,
     },
 }
 
@@ -384,6 +423,7 @@ fn wait_for_event<S: Read + Write>(
                         let Ok(Snapshot::Research {
                             papers: rows,
                             problems,
+                            ..
                         }) = serde_json::from_str(&text)
                         else {
                             break;
@@ -482,8 +522,7 @@ fn find_event(
     }
 }
 
-fn emit(event: &Candidate) -> Result<()> {
-    let mut out = io::stdout().lock();
+fn emit(event: &Candidate, mut out: impl Write) -> Result<()> {
     serde_json::to_writer(&mut out, event)?;
     out.write_all(b"\n")?;
     out.flush()?;
@@ -528,21 +567,26 @@ fn run(config: &Config) -> Result<()> {
         if !config.tasks.contains(&event.task) {
             return Err("state directory has an event for a different task selection".into());
         }
-        return emit(event);
+    }
+    if config.session {
+        return session::run(config, history);
+    }
+    if let Some(event) = &history.pending {
+        return emit(event, io::stdout().lock());
     }
     loop {
         let started = Instant::now();
         match wait_for_event(
             config,
             &history,
-            connect,
+            || connect(HOST),
             &mut Command::output,
             Instant::now,
         ) {
             Ok(Some(event)) => {
                 history.pending = Some(event.clone());
                 save(&config.state, &history)?;
-                return emit(&event);
+                return emit(&event, io::stdout().lock());
             }
             Ok(None) if config.once => return Ok(()),
             Err(error) if config.once => return Err(error),
@@ -562,7 +606,10 @@ fn main() -> Result<()> {
         println!(
             "lean4human-research-watch --task review|proof [--task ...] \
   --state-dir ABSOLUTE_PATH [--once] [--http] [--nyxid-slug SLUG --nyxid-service ID --nyxid-subject ID]\n\
-  lean4human-research-watch --state-dir ABSOLUTE_PATH --ack EVENT_ID"
+  lean4human-research-watch --state-dir ABSOLUTE_PATH --ack EVENT_ID\n\
+  Add --session instead of --once/--http for continuous work. Write 'ack EVENT_ID' after work or 'stop' to stdin.\n\
+  Optional --family gpt|claude|gemini|deepseek|other|undisclosed (default undisclosed).\n\
+  --staging is restricted to public --session --task proof and uses separate state."
         );
         return Ok(());
     }
