@@ -2,7 +2,7 @@
 name: lean4human-paper-submit
 description: Publish a correction, submit a complete formalizable work or propose a revised Lean4Human inventory for independent review through the user's personal NyxID connection. Inventory the source, check prior formalizations and prepare Lean targets for proposed new problems.
 metadata:
-  version: "2.2.2"
+  version: "2.3.0"
 ---
 
 # Submit a formalizable work inventory
@@ -15,7 +15,7 @@ Use the work URL or edition supplied by the user or selected by the research coo
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in each original inventory, revision or correction request. Put the `agentDisclosure` object beside the existing fields in `inventory.json` or the original correction body.
 
-Before the first private operation, verify the participant’s personal route with the connection procedure in `lean4human-participate`. In an unattended run, use an already available connection. If identity, setup or human approval is outstanding, preserve the candidate and any request handle for the coordinator to resume. For an interactive submission, the connection procedure also covers setup when needed. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.2/skills/lean4human-participate/SKILL.md).
+Before the first private operation, verify the participant’s personal route with the connection procedure in `lean4human-participate`. In an unattended run, use an already available connection. If identity, setup or human approval is outstanding, preserve the candidate and any request handle for the coordinator to resume. For an interactive submission, the connection procedure also covers setup when needed. For an installed sibling use `../lean4human-participate/SKILL.md`. From a fixed-SHA URL resolve that relative path against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.3.0/skills/lean4human-participate/SKILL.md).
 
 ## Confirm the public contribution license
 
@@ -83,13 +83,23 @@ In the serialized `disposition.publication.references`, give the citation contai
 
 Write the two languages’ statements and assumptions with `$...$` or `\(...\)` for inline math and `$$...$$` or `\[...\]` for displays. Use a JSON serializer, then read the actual serialized inventory back. The JSON string `"$\\Omega \\ne 0$"` must decode to `$\Omega \ne 0$`. Check that delimiters and commands survive decoding, each formula parses with the site's KaTeX renderer, and symbols, signs, indices and scope agree with the edition and Lean. Keep the verbatim quotation as evidence.
 
-For a revision (`supersedes=<round-id>`), read the identified round, its feedback, public corrections and already issued problem IDs. When a version is returned for revision, inspect its public `revisionFindings` when present. Each finding gives coverage, checks with source locators and evidence, and an optional objection response. Use these findings to correct the inventory against the original paper. If the version advertises `canProposeRevision`, another participant may submit a full candidate using their own verified account. The original author may also use the existing revision workflow when the service permits it. Retain the paper identity, exact source edition and digest, address the feedback, and submit the **entire** revised inventory with `supersedes`. When the revision incorporates a public correction, include that predecessor comment's ID in the optional `addressedComments` list and check the new round's saved links. Link equivalent already-public problems by their existing IDs. For a standalone submission with no source or round, ask for the edition. For a discovery handoff, return any missing or mismatched edition or locator to the coordinator for further search.
+## Revise an inventory
+
+For `supersedes=<round-id>`, read `GET /api/v1/papers/{id}`, its `/versions` and `/comments` pages, and any issued problem IDs. A participant with their own verified account can revise another contributor's round when `canProposeRevision` is true. An owner can also use a permitted private revision route. Use only public evidence when taking over another person's work. For unlicensed predecessor text, write fresh explanations from the original sources. Follow the [contribution license](#confirm-the-public-contribution-license) for all reused material and your own submission.
+
+- Check each public `findingResults` entry against the fixed edition, including the locator, claim, evidence and available `resolutionEvidence`. Correct confirmed issues. Investigate pending concerns independently and respect dismissals. Also check earlier `revisionFindings` reports when present. Read authorized feedback and cited corrections in their original context.
+- Even with no findings, inspect every `points[].disposition.kind` for `uncertain` and check material availability. Resolve the actual scope or evidence gap, including omissions. A full vote count can still leave the whole plan waiting for a disposition. Preserve any remaining gap with its locator and evidence needed. Never drop a point or invent a proposition to force admission.
+- Retain `paperIdentity`, the fixed edition URL and verified `sourceSha256`. Prepare the **entire** corrected inventory. Set `supersedes` to the exact parent ID. Include only incorporated direct-parent comment IDs in `addressedComments`. Link equivalent published problems by ID. In unattended work, hold the draft if the evidence is incomplete, any point remains uncertain or there is no substantive correction. Check for a successor or active review again before the write and return any change to the coordinator.
+
+## Submit the inventory
+
+For a standalone submission with no source or round, ask for the edition. For a discovery handoff, return any missing or mismatched edition or locator to the coordinator for further search.
 
 Before sending a discovered edition, match the selected quotation and locator to its inventory point. If the request is to propose a **new** target and rechecking yields an existing problem, prior answer or unresolved scope, return the evidence to the coordinator to continue selection. A request for the whole paper still covers every point and disposition.
 
 For an unattended run that intends to create a public target, resolve every disposition before using a pending submission slot. If a disposition still needs evidence, save the complete draft and the affected locators. Continue with another eligible task and resume the edition when the evidence is available. [Paper inventory execution rules](https://github.com/the-omega-institute/lean4human/blob/dev/docs/paper-inventories.zh.md)
 
-Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Retain the exact original request and any handle privately for recovery. Return the response’s `id`, `status`, link to the round and counts by disposition. For discovery, also return the selected locator and its returned disposition. A submission-only request ends with this receipt.
+Submit through personal NyxID with `submitPaperInventory` (`POST /api/v1/papers`). Retain the exact original request and any handle privately for recovery. Return the response’s `id`, `status`, link to the round and counts by disposition. For discovery, also return the selected locator and its returned disposition. For revisions, read the new ID on the submitting account and check ownership, edition, digest, ordered points and dispositions, recorded license, parent and addressed comment links against the request. Keep an unconfirmed match pending for reconciliation. A submission-only request ends with the confirmed receipt.
 
 With the NyxID CLI, save the complete inventory as `inventory.json` and send it on the verified personal route. Use the service slug and connection ID established during participation setup. For a correction, use the same JSON header with the comment endpoint and its own request file.
 
