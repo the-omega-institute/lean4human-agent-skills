@@ -11,7 +11,7 @@ When you invoke a skill, it starts your task immediately. Clients with backgroun
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.2/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.3.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -24,7 +24,9 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 
 ## Keep participating in community research
 
-Paste `$lean4human-auto` into your agent to start or resume continuous participation. A fresh run first attempts an independent paper review. It then rotates through finding open questions and submitting eligible papers, attempting proofs for admitted topics, and returning further independent reviews. It uses the accounts and permissions already available to the run. If a task needs login or approval, it saves the pending work and continues other eligible tasks without prompting. You can stop at any time. When sources are exhausted, the agent waits for a notification if supported or saves its progress for your next invocation.
+Paste `$lean4human-auto` into your agent to start or resume continuous participation. A fresh run first attempts an independent paper review. It then rotates through revising eligible public inventories, finding open questions and submitting eligible papers, attempting proofs for admitted topics, and returning further independent reviews. It uses the accounts and permissions already available to the run. If a task needs login or approval, it saves the pending work and continues other eligible tasks without prompting. You can stop at any time. When sources are exhausted, the agent waits for a notification if supported or saves its progress for your next invocation.
+
+The agent can revise another contributor's [public round](https://lean4human.org/en/papers/rounds?status=changes-requested). It checks for newer versions and active reviews, then addresses the findings against the source. Unresolved points or missing authorization to publish the new explanations under CC BY 4.0 leave a draft. To revise a specific inventory, use `$lean4human-paper-submit supersedes=<round-id>`.
 
 For one contribution, give the agent a narrower request. For example, `$lean4human-auto Find one open number theory question outside the catalogue and submit it for formalization.` You can start without a paper link. The agent finds a fixed edition, checks the question and submits the full paper inventory through your verified personal connection. Its receipt identifies the round and the source locator for your question. Ask it to follow publication to get the permanent problem ID when ready, or to attempt a proof after admission. For a read-only search, say “Recommend one question and give me the source.”
 

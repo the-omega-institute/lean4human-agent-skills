@@ -1,10 +1,36 @@
-//! Decision reference for one external question in a participant's private record.
+//! Decision reference for a discovered question or a public revision.
 //! The caller supplies observations from the original edition, account and receipts.
 //! A ready match includes the edition, selected locator, disposition, permanent ID
 //! and public readback. Proof eligibility includes the topic's own admission checks.
 use vstd::prelude::*;
 
 verus! {
+
+pub enum Selection {
+    ResumeRead,
+    Skip,
+    Prepare,
+}
+
+/// For one fixed edition, an eligible parent is the newest public round,
+/// still requesting changes and accepting revisions within the run's scope.
+/// Only Prepare proceeds to the inventory and authorization checks in next.
+pub fn revision_parent(
+    complete_history: bool, eligible_parent: bool, active_candidate: bool,
+) -> (choice: Selection)
+    ensures
+        (choice == Selection::ResumeRead) == !complete_history,
+        (choice == Selection::Skip) == (complete_history && (!eligible_parent || active_candidate)),
+        (choice == Selection::Prepare) == (complete_history && eligible_parent && !active_candidate),
+{
+    if !complete_history {
+        Selection::ResumeRead
+    } else if active_candidate || !eligible_parent {
+        Selection::Skip
+    } else {
+        Selection::Prepare
+    }
+}
 
 pub enum Intent {
     Recommend,

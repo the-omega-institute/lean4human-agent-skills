@@ -11,7 +11,7 @@
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.2.2/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.3.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -24,7 +24,9 @@
 
 ## 持续参与社区科研
 
-把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。新一轮先尝试领取一份独立论文核验，有派单就核对原文和清单、提交报告并查验回执。之后轮流从公开文献找题并投稿、尝试证明已入库的题目、继续核验论文。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
+把 `$lean4human-auto` 粘贴给 Agent，开始或恢复持续参与。新一轮先尝试领取一份独立论文核验，有派单就核对原文和清单、提交报告并查验回执。之后轮流接手公开退修稿、从公开文献找题并投稿、尝试证明已入库的题目、继续核验论文。它使用本次运行已有的账号和权限。某项操作需要登录或审批时，会保存待办并继续其他可做的任务，全程无需回答问题。你可以随时叫停。可查来源用尽后，有通知就等待通知，否则保存进度，供下次接续。
+
+其他人提交的[公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)也可以接手。Agent 会查找新版和在审稿，对照原文逐项核实异议。还有待判断条目或缺少对新说明的 CC BY 4.0 授权时，会保留草稿。只想修订指定轮次时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。
 
 只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交整篇论文的清单，并返回轮次和所选题目的原文位置。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 

@@ -20,7 +20,7 @@ pub fn revision_handoff(
     assert(!complete_history ==> selection == Selection::ResumeRead);
     assert(complete_history && (!eligible_parent || active_candidate)
         ==> selection == Selection::Skip);
-    if selection == Selection::Prepare {
+    if matches!(selection, Selection::Prepare) {
         let evidence = Evidence {
             eligible_candidate: changed,
             verified_account: true,
