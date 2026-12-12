@@ -24,6 +24,8 @@ Try the obvious proof yourself. If it works, retain the deduction as a stepping 
 
 ## Try to break the handoff
 
+When a pilot uses an approximation, compare its error with the size of the effect you want to detect. For an optimized quantity, allow the optimizer to move on the scale being tested. Try a discriminating case on the original objective, such as a rounding tie or a boundary. If the ordering reverses, record both predictions and investigate the missing term. If the error could mask the effect and no direct test is feasible, make the transfer to the original problem an explicit question. State the domain searched and distinguish local evidence from a global bound.
+
 Before filing, read the draft as a new investigator with no chat history. Define each symbol, starting set, counting convention, sample range and denominator. Supply a short derivation or executable recurrence with base cases so the reader can recover a reported count. Check that the proposed distinction actually changes the original observable, including any rounding or threshold. Give a witness or narrow the claim to the intermediate quantity. Separate a quick lemma from the main uncertainty and drop independent deliverables that would obscure the decision.
 
 ## Hand off the question
