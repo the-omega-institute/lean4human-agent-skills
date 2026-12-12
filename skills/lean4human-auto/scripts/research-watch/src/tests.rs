@@ -16,6 +16,9 @@ fn candidate() -> Candidate {
 
 #[test]
 fn identifier_and_option_boundaries() {
+    for b in 0..=u8::MAX {
+        assert_eq!(policy::id_byte(b), b.is_ascii_alphanumeric() || b == b'-');
+    }
     assert!(valid_id(&"A-9z".repeat(40)));
     for bad in ["", "abc_", "../", "é", &"a".repeat(161)] {
         assert!(!valid_id(bad));

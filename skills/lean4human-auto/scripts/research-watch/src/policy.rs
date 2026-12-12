@@ -20,7 +20,8 @@ pub fn valid_id(length: usize, all_valid: bool) -> bool {
         || (97 <= b && b <= 122) || b == 45)
 ))]
 pub fn id_byte(b: u8) -> bool {
-    (b'0' <= b && b <= b'9') || (b'A' <= b && b <= b'Z') || (b'a' <= b && b <= b'z') || b == b'-'
+    // ASCII digits, uppercase and lowercase letters, and hyphen.
+    (48 <= b && b <= 57) || (65 <= b && b <= 90) || (97 <= b && b <= 122) || b == 45
 }
 
 #[cfg_attr(verus_keep_ghost, verus_spec(result =>
