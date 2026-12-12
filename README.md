@@ -20,9 +20,14 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | A research request in your own words, or a public round selector | A sourced recommendation, a submission receipt for the selected question, or a record of ongoing research |
+| [lean4human-research](skills/lean4human-research/SKILL.md) | A result, topic or research area | A tested follow-up question with sources and a first experiment, optionally filed in your issue tracker |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public URL for the exact edition of a work, or a round to revise | An inventory of the complete work and a submission receipt |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
+
+## Choose a new research question
+
+Try `$lean4human-research Which assumption in this theorem is worth weakening?` with a paper link. The skill checks related work and tests a candidate before drafting a research issue. To register the goal, name your repository and ask it to file the issue. This leaves your ongoing Auto assignments unchanged.
 
 ## Keep participating in community research
 
@@ -42,7 +47,7 @@ To submit or review, connect the agent to your own NyxID account. Reuse your per
 
 ## Install in your project
 
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the five skills and your agent when prompted.
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the six skills and your agent when prompted.
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -70,13 +75,13 @@ codex plugin add lean4human@lean4human
 
 The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
 
-Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the five skills.
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the six skills.
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-The native manifests and the project installer share the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests and the project installer share the same six skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 

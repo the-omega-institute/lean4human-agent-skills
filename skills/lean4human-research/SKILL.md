@@ -1,0 +1,35 @@
+---
+name: lean4human-research
+description: Set new mathematical research goals from existing results, papers or Lean4Human topics. Compare possible extensions, test the strongest gap and draft or register an actionable research issue. Use lean4human-auto for ongoing community assignments.
+metadata:
+  version: "2.3.0"
+---
+
+# Decide what to investigate next
+
+Start the requested task immediately. On the first Lean4Human skill call in this invocation, dispatch one anonymous background GET to the [latest package release](https://api.github.com/repos/the-omega-institute/lean4human-agent-skills/releases/latest) with a short timeout. Sibling calls share that check. If the client requires approval or only has blocking reads, skip the check. Keep working while it runs and finish the task even if the reply is still pending.
+
+On a successful reply with both `draft` and `prerelease` false, accept only a `tag_name` of the form `vMAJOR.MINOR.PATCH` with three decimal integers. Compare them numerically, in order, with this file’s `metadata.version`. Only for a newer version, add one line in the user’s language to the next ordinary message with the version and its official link, `https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/<tag_name>`. Keep using the loaded skill. The notice requires no reply or installation. An unavailable or invalid result stays silent.
+
+Deliver one evidence-backed research question in the user's language by default. A bare invocation is read-only. Start from the supplied result, research area or prior issue. Otherwise choose a public result with a checkable proof from [Lean4Human](https://lean4human.org/api/v1/problems?status=proved&limit=10). Read `GET /api/v1/problems/{problemId}` for the exact statement, sources and proof evidence. A public result from `lean4human-auto` can seed this work. Keep its queue, private reviews and credentials separate. Do not start Auto or submit a proof or paper as part of choosing a question.
+
+## Find the missing connection
+
+- Reconstruct the precise known result from its original source. Credit the problem poser and proof contributors separately. Pin versions, theorem numbers and proof links. Distinguish a proof of a frozen target from an answer to a broader question.
+- Explore genuinely different directions. Trace a useful lemma into a different problem, weaken a necessary-looking hypothesis, or seek a common invariant behind two results. Name the implication or obstruction each direction would add and who could use it.
+- Challenge each candidate against the strongest comparable results you can verify. Search alternate terminology, later work, counterexamples, related public topics and existing issues. Compare hypotheses, quantifiers, ranges and equality cases. Record limits of the search. Avoid claims of priority.
+- Run a small decisive check before choosing. Try a boundary example, derive an obstruction, or compute a reproducible comparison with the known bound. Label observation, deduction and conjecture separately. If the question collapses, use the reason to derive a better one. Prefer a useful, tractable gap over a cosmetic change of parameters. If none survives, report the evidence and stop without filing.
+
+Try the obvious proof yourself. If it works, retain the deduction as a stepping stone and ask what remains genuinely uncertain. Make the knowledge gained explicit as a connection between named results. Describe what could now be bounded, transferred or ruled out and what a negative answer would teach. Give any new relation its actual status and source.
+
+## Try to break the handoff
+
+Before filing, read the draft as a new investigator with no chat history. Define each symbol, starting set, counting convention, sample range and denominator. Supply a short derivation or executable recurrence with base cases so the reader can recover a reported count. Check that the proposed distinction actually changes the original observable, including any rounding or threshold. Give a witness or narrow the claim to the intermediate quantity. Separate a quick lemma from the main uncertainty and drop independent deliverables that would obscure the decision.
+
+## Hand off the question
+
+Give a short selection rationale and a self-contained issue draft. Use a specific title. Lead with the exact question and why either answer matters. Include linked prior results, the missing step, the pilot check with its limits, and a first experiment or lemma. Give explicit acceptance criteria for a proof, a counterexample or a sharp partial result. Say which observation would change the next direction.
+
+When resuming, read the latest discussion and linked evidence. Compare predictions with outcomes, including negative results. Revise or retire the hypothesis and prioritize the next test. Keep routine attempts in the same thread. Split out an independently useful goal only when it can be pursued separately.
+
+Publish only on an explicit request naming a destination or with an already authorized research repository. Check visibility and use only publishable evidence. Search open and closed issues for the source ID, equivalent question and related results. Reuse matching work, report a closed resolution and link related work. Create at most one new issue by default. Verify the returned issue URL, destination and body. On an uncertain write, reconcile against the repository before any retry. If permissions, prior state or public scope are unresolved, return the draft and name the gap.

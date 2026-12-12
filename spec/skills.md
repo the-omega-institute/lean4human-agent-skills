@@ -6,6 +6,7 @@ A visitor can open the participation skill on a fresh machine, invoke continuous
 | --- | --- | --- |
 | First-time participant | A public skill URL and the requested task | Public discovery and original sources, NyxID account and portal identity response, and the requested operation’s receipt |
 | Continuous research participant | `lean4human-auto` with no selector for ongoing participation, or with a public round selector for one paper | Independent review assignment and private readback, edition and ordered publication receipts, each admitted topic, GitHub proof checks and public proof receipts |
+| Research planner | `lean4human-research` with a seed or public discovery, optionally a destination | Public source, comparable result and pilot evidence justify the next question. The destination issue identifies a registered goal. |
 | Contributor starting without a paper | A natural-language request for an external recommendation, a submission, or follow-up through admission or proof | The cited edition and locator identify the selected question. The paper service owns the submission round and publication receipts. The topic owns proof acceptance. |
 | Proof contributor | `lean4human-prove` with automatic selection, formalization or open-question direction, optionally an exact topic ID or URL | Topic registry and pinned target, topic repository rules, current GitHub checks and merge state |
 | Work contributor | `lean4human-paper-submit` with an edition URL, a round to revise, or a round and correction to publish | Original source bytes, deployed OpenAPI, personal NyxID submission and receipt |
@@ -36,13 +37,14 @@ The [Rust decision model](../skills/lean4human-auto/references/discovery.rs) giv
 
 ## Skill package update notices
 
-All five entry points can be installed individually, including as a single Markdown file. Each carries the package version in its frontmatter. When preparing a package release, set each skill’s `metadata.version` to the version in the four native manifests. GitHub’s latest published release supplies the remote tag. The research watcher publishes its separate tags with `--latest=false`. [Watcher release workflow](../.github/workflows/research-watch-release.yml)
+All six entry points can be installed individually, including as a single Markdown file. Each carries the package version in its frontmatter. When preparing a package release, set each skill’s `metadata.version` to the version in the four native manifests. GitHub’s latest published release supplies the remote tag. The research watcher publishes its separate tags with `--latest=false`. [Watcher release workflow](../.github/workflows/research-watch-release.yml)
 
 ## Acceptance
 
 - On a client with background reads, invoking any skill starts both the requested work and one anonymous release check. A sibling in the same invocation reuses that check. A higher stable package version produces one optional release link in an ordinary message. An equal or older version, an unrelated tag, a failed read or a client requiring a prompt produces no notice. A slow check never delays the task or its final response. The invocation uses the selected installation throughout.
 
-- A fresh project installation discovers exactly the five documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
+- A fresh project installation discovers exactly the six documented IDs. Each installed entry opens the corresponding skill body. A native plugin installation reads the same files.
+- From a solved public topic, research compares alternatives and returns an actionable gap with a checkable pilot or explains why none survived. A draft leaves Auto and remote state unchanged. An authorized registration verifies its destination and reuses equivalent issues, including after an ambiguous write.
 - The English and Chinese installation guides publish a one-line URL prompt. An agent can fetch onboarding, submission and review at the same fixed commit without a repository checkout or a package manager. The published release resolves to the validated commit.
 - Both language versions of the portal let a visitor select a proof direction, submit a paper or request an assigned review and copy the visible invocation. A revision carries its round ID.
 - A fresh bare invocation attempts an independent review first. It submits the report for an assigned round and verifies private readback. An empty assignment or blocked review advances the rotation with its status recorded. Resuming gives an actionable saved assignment priority, then continues the saved rotation. A pending proof PR leaves independent work available. An exhausted run waits for a new signal or preserves an idle record. Stopping or resuming respects the original task identifiers, receipts and scope.
