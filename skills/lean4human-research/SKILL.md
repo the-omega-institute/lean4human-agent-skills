@@ -51,6 +51,8 @@ If a classification gives a count but its representatives are unavailable, try r
 
 For a counting argument, test ties and overlaps where one step affects several objects. Bound the multiplicity or prove the assignment is one-to-one. Recompute each group from the original input, preserving repeated values. Rebuild the total from disjoint groups with their multiplicities and reconcile any discrepancy before using an exhaustive search to exclude a case.
 
+When a table gives an exact maximum or minimum over a finite range, recompute each row from the stated inputs. Keep one admissible choice attaining each value and check it by substitution. Check the other choices for a better value. If you optimized a relaxation, say which constraints you dropped and what the bound implies for the original problem.
+
 When a conclusion turns on a difference of densities, write each count with its own denominator first. Convert to a common denominator and show the substitution, including any fiber sizes. Evaluate the leading term separately from the error before accepting a bound or an objection to it.
 
 When a pilot uses an approximation, compare its error with the size of the effect you want to detect. For an optimized quantity, allow the optimizer to move on the scale being tested. Try a discriminating case on the original objective, such as a rounding tie or a boundary. If the ordering reverses, record both predictions and investigate the missing term. If the error could mask the effect and no direct test is feasible, make the transfer to the original problem an explicit question. State the domain searched and distinguish local evidence from a global bound.
