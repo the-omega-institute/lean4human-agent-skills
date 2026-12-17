@@ -181,6 +181,8 @@ Use the verified local binary and the exact private state directory from the own
 If a watcher was never expected (single task, round selector or no supported client), say so from the run record. A missing binary, unsupported command, missing record or JSON `null` means evidence is unavailable. Never start, replace or message a session to fill a gap. Do not install software or call the network for this check.
 
 - Compare `run.mode` and `tasks` to the saved intent. Only interactive sessions can start now. Older local records may show other modes. `active` indicates whether the local process holds this snapshot. Report `phase`, `last_ready` and `last_failure` with their Unix times. A superseded watcher must stay stopped.
+- Check `run.last_disconnect` for the time, `duration_secs`, and `kind` (`peer_close`, `idle_timeout`, `transport_error` or `unknown`). A peer close alone gives no reason. Never infer expiry from 900 seconds. An authenticated `ready` sets `recovered_at` and clears the current failure.
+- For earlier events, read private `watch-<day>.jsonl` files in the same directory. The day number is the Unix timestamp divided by 86400, rounded down. The first lifecycle event at startup or on a new UTC day removes logs older than yesterday. A stopped watcher does no cleanup until it starts again. A log error prints a warning and leaves the session running. Keep this history local.
 - Read `work.candidate`, `candidate_pending`, and the private `dispatch.state` and `unresolved` flag independently of `work.claim`. A recommendation for A can lead to B, an empty response, or an uncertain result. Only an assigned receipt supplies the actual `round`. The latest records may concern different tasks or runs.
 - For pending or uncertain operations, preserve the original private receipt and request handle. Explain the next check against the owner's saved assignment and private readback. Never replay a write for diagnosis. A local `recorded` or `reconciled` disposition alone cannot establish acceptance. Keep the output, review IDs, assignment and identity private.
 
@@ -198,13 +200,13 @@ Keep the verified site, mode, subject, slug and service ID in the private run re
 
 **Scoped requests only.** The watcher runs `nyxid --access-token-env NYXID_API_KEY proxy request "$review_slug" api/v1/me --method GET --output json`. Keep that prefix for every private Lean4Human request, changing only the path and operation options. Omit `--via-service`. Keep the key value out of logs, arguments, saved state and handoff messages. If the same key is unavailable, stop.
 
-Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.8.1 cannot run continuous work. If a required upgrade is disabled, preserve the journal, stop and explain the requirement.
+Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.9.0 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
 
-For a fresh personal CLI start, set `watch_bin` to the absolute path of a verified `0.8.1` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](#handle-candidates-and-upgrades) and tag `research-watch-v0.8.1`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
+For a fresh personal CLI start, set `watch_bin` to the absolute path of a verified `0.9.0` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](#handle-candidates-and-upgrades) and tag `research-watch-v0.9.0`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
 
 For scoped mode, the [published 0.8.1 binary](https://github.com/the-omega-institute/lean4human-agent-skills/releases/tag/research-watch-v0.8.1) lacks `--catalog-key`. Require a verified watcher whose `"$watch_bin" --help` lists that option, including before any replacement. If unavailable and allowed, build from the same verified commit as these instructions and check the option again. If no suitable executable is available, preserve the journal and stop continuous work. Never drop the option to get a session.
 
-To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](scripts/research-watch/Cargo.toml). Require `--version` to match the manifest.
+To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](scripts/research-watch/Cargo.toml). Require `--version` to report `0.9.0` for a fresh start.
 
 ```sh
 cargo build --locked --release --manifest-path "$watch_manifest" --target-dir "$watch_state/build"
@@ -249,6 +251,8 @@ Use one newline per command on stdin and blocking JSON line reads on stdout. Tre
 | `skip s2 DELIVERY_ID` | End a received or accepted delivery without reporting completion. |
 | `complete c1 DELIVERY_ID` | Report completion of the accepted work. Keep the underlying business receipts separately. |
 | `stop` | Close the session, drain responses and join the process. |
+
+During reconnect backoff each complete command with a valid request ID gets its own local `not_ready` error with that ID. That command was never sent. An earlier unresolved write still needs reconciliation. The client buffers partial lines across reconnects and processes them when the newline arrives.
 
 Example for a received discovery event with the contract's example ID, sending one line after each reply or work step advances.
 
