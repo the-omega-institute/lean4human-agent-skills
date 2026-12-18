@@ -238,11 +238,11 @@ Treat each hourly `type: "update"` line from the production session as a release
 
 For `round=auto`, read `GET /api/v1/papers`, fetch candidate details from `GET /api/v1/papers/{id}` and use the proof skill’s eligibility rules. Advance past papers with only external, derived, accepted or pending targets. Use `nextCursor` as the next page’s `before` parameter. Treat a failed read or a repeated cursor as incomplete discovery.
 
-Bind the inventory to origin, round ID, `sourceUrl` and `sourceSha256`. Save a row for every source point and any missing formalization candidate, including definitions and intermediate results. Keep this scope when resuming the paper.
+Bind the inventory to origin, round ID, `sourceUrl` and `sourceSha256`. Keep submitted points and coverage gaps separate. Keep this scope when resuming the paper.
 
-Read the fixed edition, including appendices, and compare all distinct claims, definitions and subparts, including those in proofs and Lean supplements with the round’s ordered `points`. Check the downloaded bytes against `sourceSha256`. Record omitted subquestions or an unavailable edition as coverage gaps. An omitted question without an admitted topic has its own row and next step. Treat correction or revision of someone’s inventory as a separate requested contribution.
+Read the fixed edition, including appendices, and compare all distinct claims, definitions and subparts, including those in proofs and Lean supplements, with the round’s ordered `points`. Check the downloaded bytes against `sourceSha256`. Record missing candidates or an unavailable edition in a separate list of gaps with locators and next steps. Treat correction or revision of someone’s inventory as a separate requested contribution.
 
-Start one row per point in source order. Match `planResults` by exact `locator` and matching disposition kind within this same round. Check the row count against `pointCount`. Preserve gaps, duplicate or conflicting locators, and receipts without a matching point. A partial join may still yield independent work. Use the public receipt for the actual problem ID. A proposal or draft ID alone cannot identify an admitted target.
+Start one row per point in source order. Match `planResults` by exact `locator` and matching disposition kind within this same round. Compare only submitted rows to `pointCount`. Report gaps separately. Preserve gaps, duplicate or conflicting locators, and receipts without a matching point. A partial join may still yield independent work. Use the public receipt for the actual problem ID. A proposal or draft ID alone cannot identify an admitted target.
 
 | Receipt | What the agent does |
 | --- | --- |
