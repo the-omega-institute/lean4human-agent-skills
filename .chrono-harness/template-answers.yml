@@ -62,7 +62,7 @@ strict_host_adapters: {}
 tool_install_channels: stable
 tool_versions:
     chrono-cache: v0.1.14
-    chrono-ci: v0.1.42
+    chrono-ci: v0.1.43
     chrono-diagnostics: v0.1.9
     chrono-distribution: v0.1.15
     chrono-harness: v0.1.52
@@ -75,9 +75,9 @@ tool_versions:
     chrono-judge-filemap: v0.1.21
     chrono-judge-mixed: v0.1.13
     chrono-judge-projects: v0.1.29
-    chrono-judge-registration: v0.1.54
+    chrono-judge-registration: v0.1.57
     chrono-judge-routes: v0.1.21
-    chrono-judge-workflow: v0.1.17
+    chrono-judge-workflow: v0.1.19
     chrono-pr: v0.2.2
     chrono-test-git: v0.1.9
     chrono-test-git-profile: v0.1.9
