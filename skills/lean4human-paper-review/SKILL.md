@@ -2,7 +2,7 @@
 name: lean4human-paper-review
 description: Claim and complete one independently assigned Lean4Human paper inventory review on the user's personal NyxID connection. Re-read the edition, check the Lean proposals and submit the assigned report or adjudication.
 metadata:
-  version: "2.14.1"
+  version: "2.14.2"
 ---
 
 # Review one assigned paper
@@ -23,7 +23,7 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For an [Auto scoped catalog key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), leave claims to the watcher. Use `nyxid --access-token-env NYXID_API_KEY proxy request "$review_slug" PATH` with Auto's verified slug and unchanged key for the report and all private reads. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.1/skills/lean4human-participate/SKILL.md).
+For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md).
 
 ## Review the assigned round
 
@@ -40,6 +40,10 @@ For a single source comparison, filter the first text extraction before terminal
 
    Review an existing assignment under its original terms. The protocol selects report syntax. There is no source-policy version. Neither `findings-v1`, a claim date nor a skill update establishes when the new guidance applies. If applicability is unknown, assess only defects supported under the original terms. Never reopen earlier work, penalize a historical format, alter an earlier receipt, ID or credit, or require a new field.
 3. Enumerate candidates before comparing the inventory. For a flat round cover the whole body and appendices. For `treeScope` review only the authorized node, its assigned edition, pages, text and points. Compare its visible ordered child references (revision, digest and page range) with that node's scope and any independently readable same-edition original. A digest identifies a revision and cannot reveal a private child's contents. Never request private children or infer their quotations, premises or omissions. At the root check only demonstrable gaps and overlaps against available evidence, including appendices. Name unverified scope. A parent objection concerns that round and cannot be assumed to stop an already approved leaf.
+
+   For each authorized section, list independently meaningful definitions and results, conjectures, questions and subparts before inspecting the submitted points. Include unnumbered bounds and classification results inside proofs, even in an original note written to prove one theorem. Compare the mathematical content of the Lean appendix, including private declarations. Combine equivalent prose and code at their source locations. Distinguish a new lemma from a proof step or a batch of a single exhaustive check. A special case and a general result have different scopes.
+
+   Reconcile this list with the points in both directions. Record what each section contributes or why it adds nothing. A single point can cover a genuine one-result work. If a distinct result is missing, identify its assumptions, conclusion and original position in the coverage report and apply step 6. Keep point checks aligned with the submitted list. Never invent an extra check for an absent point.
 
    Check the author's or publisher's original, stable work identity across editions and actual format. A digest match on a third-party JSON/JSONL record, Lean file or a rewrapped extract proves only which copy you received. Object to demonstrated substitutions, false claims of completeness and omitted material under the applicable terms. For new work also flag mechanical per-question splits, citing the original structure and loss of context. An existing requirement to inventory a whole work can establish an omission without assigning any new policy to the round. With matching readable bytes, cite the passage and missing context as a scientific objection under step 6. Reserve material handback for evidence you cannot check. Accept genuine single-question originals, native web works and on-site manuscripts. Judge a split by chapter structure, meaning and verification effort. A leaf may hold several points. A shared boundary page alone does not imply duplicate content.
 
