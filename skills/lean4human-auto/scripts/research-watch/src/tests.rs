@@ -440,7 +440,7 @@ fn catalog_failures_stop_before_locking_or_reading_pending_work() {
                 site.take().unwrap()
             } else {
                 assert_eq!(cmd.get_program(), "nyxid");
-                assert_eq!(cmd.get_args().nth(5).unwrap(), "api/v1/me");
+                assert_eq!(cmd.get_args().nth(3).unwrap(), "api/v1/me");
                 identity.take().unwrap()
             }
         })

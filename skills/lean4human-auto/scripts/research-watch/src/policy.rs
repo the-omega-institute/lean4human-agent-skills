@@ -59,6 +59,19 @@ pub fn catalog_options(
 }
 
 #[cfg_attr(verus_keep_ghost, verus_spec(result =>
+    ensures result == (session_route && same_owner && proxy_only && restricted && single_match)
+))]
+pub fn agent_access(
+    session_route: bool,
+    same_owner: bool,
+    proxy_only: bool,
+    restricted: bool,
+    single_match: bool,
+) -> bool {
+    session_route && same_owner && proxy_only && restricted && single_match
+}
+
+#[cfg_attr(verus_keep_ghost, verus_spec(result =>
     ensures result == (same_slug && valid_service && matches_connection)
 ))]
 pub fn advertised_service(same_slug: bool, valid_service: bool, matches_connection: bool) -> bool {

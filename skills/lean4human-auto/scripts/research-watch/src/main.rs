@@ -28,6 +28,7 @@ const IDLE_TIMEOUT: Duration = Duration::from_secs(60);
 const LOGIN_HELP: &str = "Could not verify NyxID. If signed out, run `nyxid login`. Otherwise check your CLI and network.";
 const SESSION_HELP: &str = "Subscriptions require --session and a verified personal connection. Run `nyxid login` if signed out.";
 const KEY_ENV: &str = "NYXID_API_KEY";
+const AGENT_HELP: &str = "Check the NyxID Agent Key. Require only proxy on one personal Lean4Human connection. Match --nyxid-service to that connection, --nyxid-subject to its owner and --nyxid-slug to the site's catalog slug.";
 const FAMILY_HELP: &str = "A session requires exactly one --family NAME. Supply the verified model family, including for unlisted models.";
 const CATALOG_HELP: &str = "--catalog-key requires --session, --nyxid-subject, --nyxid-slug and a nonempty NYXID_API_KEY. Omit --nyxid-service.";
 
@@ -50,6 +51,7 @@ struct Config {
     state: PathBuf,
     slug: Option<String>,
     catalog_key: Option<std::sync::Arc<str>>,
+    agent_connection: Option<String>,
     service: Option<String>,
     signed_service: Option<String>,
     subject: Option<String>,
@@ -243,16 +245,43 @@ fn valid_id(id: &str) -> bool {
     policy::valid_id(id.len(), id.bytes().take(160).all(policy::id_byte))
 }
 
-// verus-boundary 68c1e88a74714d379b212f7875354fcdd7d06517d2abafcb76e18e55e64e2d47 Read the CLI identity without printing profile fields or subprocess output.
+// verus-boundary 5a38b3b50647044271088eeead22b05fc9ada8c96fd1700e884160a276dc4270 Read the CLI identity without printing profile fields or subprocess output.
 fn require_login(
     config: &Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
-) -> Result<()> {
+) -> Result<Option<String>> {
     let mut command = Command::new("nyxid");
     command
         .env("NYXID_NO_UPDATE_CHECK", "1")
         .args(["whoami", "--output", "json"]);
     let identity = read_json(&mut command, "NyxID identity", execute).map_err(|_| LOGIN_HELP)?;
+    let auth = &identity["auth"];
+    let nested = auth["kind"] == "agent_key";
+    if nested || identity["credential_type"] == "agent_key" {
+        let service = config.service.as_deref().ok_or(AGENT_HELP)?;
+        let subject = config.subject.as_deref().ok_or(AGENT_HELP)?;
+        let grant = if nested { &auth["api_key"] } else { &identity };
+        let owner_matches = if nested {
+            grant["owner_type"] == "personal"
+                && grant["owner_id"] == subject
+                && identity.get("id").is_none_or(|id| id == subject)
+                && identity.get("credential_type").is_none()
+        } else {
+            identity["status"] == "active" && identity["id"] == subject
+        };
+        if !policy::agent_access(
+            config.session && config.slug.is_some(),
+            !subject.trim().is_empty() && owner_matches,
+            grant["scopes"] == "proxy" || grant["scopes"] == serde_json::json!(["proxy"]),
+            grant["allow_all_services"] == false,
+            valid_id(service)
+                && !service.starts_with('-')
+                && grant["allowed_service_ids"] == serde_json::json!([service]),
+        ) {
+            return Err(AGENT_HELP.into());
+        }
+        return Ok(Some(service.to_owned()));
+    }
     let user = identity["id"]
         .as_str()
         .filter(|s| !s.trim().is_empty())
@@ -271,7 +300,7 @@ fn require_login(
     if !policy::authorized_session(config.session, Some(user) == config.subject.as_deref()) {
         return Err("NyxID account mismatch. Use the personal connection and state directory for this account.".into());
     }
-    Ok(())
+    Ok(None)
 }
 
 // verus-boundary 7f24384be99b2ae0dcb1fc178630cc55e213f987d7e2e46b6e9e525b541338d0 Read the catalog slug and signing ID directly from the selected HTTPS site.
@@ -305,28 +334,31 @@ fn site_service(
     Ok(id.to_owned())
 }
 
-// verus-boundary 734c687df53ced018ffca8ac2de79e8b34ca45921284970458e0477e666f416b Read the selected account connection and its site's published identity before using the proxy.
+// verus-boundary 3b08e2cb66b1410befdc8aa1a8e86eac729ad623cf42d1288fc65d76a37fbadb Read the selected account connection and its site's published identity before using the proxy.
 fn authorize(
     config: &mut Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
 ) -> Result<()> {
     if config.catalog_key.is_none() {
-        require_login(config, execute)?;
+        config.agent_connection = require_login(config, execute)?;
     }
     verify_connection(config, execute)
 }
 
-// verus-boundary ac0915d7f2503ce883d0399ef93b7a85a20330d3063d65377a746a7250757547 Resolve the selected route and compare the signing ID and subject through its proxy.
+// verus-boundary 4b74427f927bb4731508d3ff906fba201dfa8bb47b693a7931b077edf8d1dab3 Resolve the selected route and compare the signing ID and subject through its proxy.
 fn verify_connection(
     config: &mut Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
 ) -> Result<()> {
     let origin = format!("https://{}", if config.staging { STAGING } else { HOST });
-    if config.catalog_key.is_some() {
+    if config.catalog_key.is_some() || config.agent_connection.is_some() {
         let slug = config.slug.as_deref().ok_or(CATALOG_HELP)?;
         let id = site_service(&origin, slug, None, execute)?;
         // Personal IDs, slugs and signing IDs cannot contain a colon.
-        config.service = Some(format!("catalog:{slug}:{id}"));
+        config.service = Some(match &config.agent_connection {
+            Some(connection) => format!("agent:{connection}:{slug}:{id}"),
+            None => format!("catalog:{slug}:{id}"),
+        });
         config.signed_service = Some(id);
         return verify_identity(config, execute);
     }
@@ -405,22 +437,22 @@ fn personal_json(
     )
 }
 
-// verus-boundary e995dd63d4570851f60fc22fb9eea671cb77d574450230ee1ab3c64ecc6b121f Map the configured service and HTTP route to NyxID process arguments.
+// verus-boundary 85b653edfdd2886a9cc0a43508f778b2cf97ad5bb1c65339fdcfd7a0b206c560 Map the configured service and HTTP route to NyxID process arguments.
 fn personal_request(config: &Config, path: &str, method: &str) -> Result<Command> {
     let service = config.service.as_deref().ok_or("missing NyxID service")?;
     let mut request = Command::new("nyxid");
     request.env("NYXID_NO_UPDATE_CHECK", "1");
-    let slug = if let Some(key) = &config.catalog_key {
+    let slug = config.slug.as_deref().unwrap_or("lean4human");
+    request.args(["proxy", "request", slug, path, "--method", method]);
+    if let Some(key) = &config.catalog_key {
         request
             .env(KEY_ENV, key.as_ref())
             .args(["--access-token-env", KEY_ENV]);
-        config.slug.as_deref().ok_or(CATALOG_HELP)?
     } else {
-        config.slug.as_deref().unwrap_or("lean4human")
-    };
-    request.args(["proxy", "request", slug, path, "--method", method]);
-    if config.catalog_key.is_none() {
-        request.args(["--via-service", service]);
+        request.args([
+            "--via-service",
+            config.agent_connection.as_deref().unwrap_or(service),
+        ]);
     }
     request.args(["--output", "json"]);
     Ok(request)
@@ -629,7 +661,7 @@ fn run_locked(config: &Config) -> Result<()> {
     dispatch::run(config, history)
 }
 
-// verus-boundary 3f35734a0841f913c66a135ed115c4c5ad549a238f16128f8fd91d682165a7d1 Read command arguments and print help, version or watcher results.
+// verus-boundary 456fce876ab81386fa0b9409bce64e28fd76bfad3527e5504200fd849301503f Read command arguments and print help, version or watcher results.
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
     if args == ["--version"] {
@@ -640,7 +672,7 @@ fn main() -> Result<()> {
         println!(
             "lean4human-research-watch --session --state-dir ABSOLUTE_PATH --nyxid-subject ID
   Choose one route:
-    --nyxid-service ID [--nyxid-slug SLUG]  Verify your personal connection. If signed out, run `nyxid login`.
+    --nyxid-service ID [--nyxid-slug SLUG]  Personal connection or CLI Agent Key (requires official slug and proxy on this connection only).
     --catalog-key --nyxid-slug SLUG         Use NYXID_API_KEY for the site's official catalog service.
   [--task review|revision|discovery|proof] repeat to select sources, omit to receive all four.
   --family NAME  Required. Give the verified family, even if unlisted. Only site-listed families can appear in public counts.
