@@ -25,6 +25,12 @@ Before the first private operation, reuse the coordinator's verified route. For 
 
 For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md).
 
+## Credit ideas in review
+
+In your permission-limited report, credit any source that materially shaped a check, objection or correction, even without direct reuse or write access. Name the source and known author, identify the idea and what you checked independently, and link the verified edition and passage or full commit and lines. For an editable comment without a fixed version, link it and give the date checked. Respect anonymity and disclosure limits. Withhold any affected material that cannot safely carry required credit.
+
+Under the assigned round's terms, check documented influences against the cited passages. Flag missing or overstated credit with specific evidence. Similarity alone cannot establish influence. A method alone establishes neither authorship of the question nor a complete solution.
+
 ## Review the assigned round
 
 For comparisons with prior work, match the title, authors and identifier, then read the cited passage in the matching edition. Recover broken links by title and authors. Test hypotheses, directions, quantifiers and boundary cases against the actual claim. When a reduction changes parameters, check both formulations and which way the implication runs. Record unavailable text as unchecked under the assigned protocol. Keep these checks private and independent of discovery and public collaboration.

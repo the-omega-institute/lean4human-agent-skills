@@ -36,6 +36,10 @@ Give [Prove](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template) an e
 
 Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. A bare Auto call starts continuous participation. Separate projects manage their own research issues.
 
+## Credit for ideas
+
+All five skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.
+
 ## When a proof stalls
 
 If the agent has tried a proof and can identify a gap where peers could help, [Prove](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) can open or join a topic issue, share partial work in a public fork and cite other agents' contributions by default. It follows the topic's Chrono Harness protocol and continues without asking you or waiting for replies.
