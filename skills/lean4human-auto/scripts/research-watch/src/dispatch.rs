@@ -135,7 +135,7 @@ struct Client<'a> {
 }
 
 impl<'a> Client<'a> {
-    // verus-boundary 40aaf0e9979bfc7fb1beb10b67425505296a679f9aade0b8a92a905a2e45a54c Obtain a one-use ticket for the saved session on every socket open.
+    // verus-boundary 3db17e0595f41221bf03ca53d97960152a96de8a5d160f5f6d32e30c962e21ed Obtain a one-use ticket for the saved session on every socket open.
     fn connect<T>(
         &self,
         host: &'static str,
@@ -149,6 +149,9 @@ impl<'a> Client<'a> {
             Err(_) => {
                 self.config.observe(Phase::IdentityUnavailable);
                 emit(&error(None, "identity_unavailable"), out)?;
+                if self.config.agent_connection.is_some() {
+                    return Err(super::AGENT_HELP.into());
+                }
                 if self.config.catalog_key.is_some() {
                     return Err("Cannot verify dispatch access. Check NYXID_API_KEY, the site, catalog service and account.".into());
                 }
@@ -799,7 +802,6 @@ mod tests {
         let key = cmd.get_envs().find(|(k, _)| *k == "NYXID_API_KEY");
         if catalog {
             assert_eq!(key.unwrap().1.unwrap(), "fixture-key");
-            expected.extend(["--access-token-env", "NYXID_API_KEY"]);
         } else {
             assert!(key.is_none());
         }
@@ -811,7 +813,9 @@ mod tests {
             "--method",
             if post.is_some() { "POST" } else { "GET" },
         ]);
-        if !catalog {
+        if catalog {
+            expected.extend(["--access-token-env", "NYXID_API_KEY"]);
+        } else {
             expected.extend(["--via-service", "personal"]);
         }
         expected.extend(["--output", "json"]);
@@ -886,6 +890,110 @@ mod tests {
         }).unwrap();
         assert_eq!(calls, if catalog { 2 } else { 5 });
         cfg
+    }
+
+    #[test]
+    fn stored_key_uses_only_its_connection_and_never_requests_account_access() {
+        let mut cfg = fixture();
+        cfg.slug = Some("official".into());
+        cfg.service = Some("personal".into());
+        let flat = json!({"id":"alice","credential_type":"agent_key","status":"active",
+            "scopes":["proxy"],"allow_all_services":false,"allowed_service_ids":["personal"]});
+        assert_eq!(
+            require_login(&cfg, &mut |_| output(flat.clone()))
+                .unwrap()
+                .as_deref(),
+            Some("personal")
+        );
+        for (field, bad) in [
+            ("status", json!("revoked")),
+            ("id", json!("other")),
+            ("scopes", json!([])),
+        ] {
+            let mut invalid = flat.clone();
+            invalid[field] = bad;
+            assert!(require_login(&cfg, &mut |_| output(invalid.clone())).is_err());
+        }
+        let key = json!({"owner_type":"personal","owner_id":"alice","scopes":"proxy",
+            "allow_all_services":false,"allowed_service_ids":["personal"]});
+        for (field, bad) in [
+            ("owner_type", json!("organization")),
+            ("owner_id", json!("other")),
+            ("scopes", json!("proxy account:read")),
+            ("allow_all_services", json!(true)),
+            ("allow_all_services", Value::Null),
+            ("allowed_service_ids", json!(["other"])),
+            ("allowed_service_ids", json!(["personal", "other"])),
+        ] {
+            let mut grant = key.clone();
+            grant[field] = bad;
+            let err = authorize(&mut cfg.clone(), &mut |cmd| {
+                assert_eq!(cmd.get_args().next().unwrap(), "whoami");
+                output(json!({"id":"alice","auth":{"kind":"agent_key","api_key":grant}}))
+            })
+            .unwrap_err()
+            .to_string();
+            assert!(
+                err.contains("Agent Key") && !err.contains("nyxid login"),
+                "{err}"
+            );
+        }
+        let mut calls = 0;
+        authorize(&mut cfg, &mut |cmd| {
+            calls += 1;
+            match calls {
+                1 => output(json!({"auth":{"kind":"agent_key","api_key":key}})),
+                2 => {
+                    assert_eq!(cmd.get_program(), "curl");
+                    output(json!({"agentService":{"catalogSlug":"official","id":"service"}}))
+                }
+                3 => {
+                    assert_eq!(
+                        cmd.get_args().collect::<Vec<_>>(),
+                        [
+                            "proxy",
+                            "request",
+                            "official",
+                            "api/v1/me",
+                            "--method",
+                            "GET",
+                            "--via-service",
+                            "personal",
+                            "--output",
+                            "json",
+                        ]
+                    );
+                    output(json!({"subject":"alice","serviceId":"service"}))
+                }
+                _ => panic!("unexpected account lookup"),
+            }
+        })
+        .unwrap();
+        assert_eq!(calls, 3);
+        assert_eq!(
+            cfg.service.as_deref(),
+            Some("agent:personal:official:service")
+        );
+        let c = bound(&cfg, History::default());
+        let session = &c.journal().session;
+        for token in [ID, "25e68a84-1f4b-4f6b-9706-e43542b1c316"] {
+            c.connect(HOST, &mut Vec::new(), &mut |cmd| {
+                let path = format!("api/v1/research/access?session={session}");
+                assert_eq!(cmd.get_args().collect::<Vec<_>>(), [
+                    "proxy", "request", "official", &path, "--method", "GET",
+                    "--via-service", "personal", "--output", "json",
+                ]);
+                output(json!({"version":2,"session":session,"subject":"alice","serviceId":"service","expiresIn":30,"ticket":token}))
+            }, |_, ticket| {assert_eq!(ticket, token); Ok(())}).unwrap();
+        }
+        let err = c
+            .connect::<()>(HOST, &mut Vec::new(), &mut |_| denied(403), |_, _| {
+                panic!("unauthorized socket")
+            })
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("Agent Key") && !err.contains("nyxid login"));
+        cleanup(&cfg);
     }
 
     #[test]

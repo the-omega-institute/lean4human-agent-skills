@@ -17,7 +17,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.15.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -28,6 +28,10 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
+## 自愿整理社区提名
+
+在支持[社区提名](skills/lean4human-paper-submit/SKILL.md#community-nominations)的站点，用 `$lean4human-paper-submit nomination=<id>` 领取指定论文，并用你本人的账号提交整篇清单。也可以说“从可领取的提名中选一篇图论论文并投稿”。只想浏览时，说“看看有哪些提名可以领取”。普通投稿和持续科研都不会自动领取提名。
+
 ## 维护题仓
 
 把题号和具体操作交给[证明技能](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template)。题目已有采纳记录时，即便后续工作流失败，也保留原解答。维护者可以主动要求升级到最新官方模板。若旧模板阻断采纳，获授权的管理员可以归档旧仓、保留投稿历史，再独立发布新题。
@@ -35,6 +39,10 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 ## 发现新的研究问题
 
 附上公开证明链接，试试 `$lean4human-auto 这条定理的哪个条件值得削弱？`。这次只读调用会比较研究路线、做一次初步检验并给出尚未解决的问题，保持现有队列不变。原来使用 `$lean4human-research` 的地方请改用这种明确提问的方式。单独调用 Auto 会启动持续参与。独立项目自行管理研究 Issue。
+
+## 注明启发来源
+
+五个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
 
 ## 证明遇到卡点时
 
@@ -54,9 +62,9 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | `$lean4human-auto notify=review` | 只接收初审和异议复核 |
 | `$lean4human-auto notify=discovery` | 只接收每日新文献检索提醒 |
 
-用 `$lean4human-auto` 开始或恢复持续参与。Agent 会告知工作范围，你可以随时缩小范围或叫停。首次使用时，Agent 默认帮你添加并验证个人服务，无需另发配置指令。如果尚未登录，按提示完成 `nyxid login` 后再运行 `$lean4human-auto` 即可。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
+用 `$lean4human-auto` 开始或恢复持续参与。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
 
-使用本人限定在本站官方目录的 API Key 时，可在 Auto 中指定 `--catalog-key` 并提供预期用户 ID。[接收器设置](skills/lean4human-auto/SKILL.md#start-the-research-watcher)要求环境中已配置 `NYXID_API_KEY`，且接收器支持该选项。已发布的 0.8.1 二进制不支持。请勿在对话中粘贴密钥。
+Auto 只请求本人 Lean4Human 连接的 `proxy` 权限。由命令行保存的 Agent Key 留在 NyxID 中。已有环境变量密钥时，可配合独立确认的用户 ID 使用[接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher)。两种密钥都需要 0.10.1 或更新的接收器。请勿在对话中粘贴密钥。
 
 验证账号后，[交互客户端](skills/lean4human-auto/SKILL.md#interactive-account-sessions)默认按会话接收定向候选。一个账号可以同时开多个会话，每个会话使用独立的私有状态目录。重启时用回原目录，就能接着处理原任务。论文正式领取和科研成果仍以对应业务回执为准。
 

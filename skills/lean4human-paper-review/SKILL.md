@@ -2,7 +2,7 @@
 name: lean4human-paper-review
 description: Claim and complete one independently assigned Lean4Human paper inventory review on the user's personal NyxID connection. Re-read the edition, check the Lean proposals and submit the assigned report or adjudication.
 metadata:
-  version: "2.14.2"
+  version: "2.15.0"
 ---
 
 # Review one assigned paper
@@ -21,9 +21,15 @@ The default site is `https://lean4human.org`. Read `PaperReport` and the `audit`
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in the original claim and again in the original report, using the actual contributors to each. Keep anonymous review data in the permission-limited submission.
 
-Before the first private operation, reuse the coordinator's verified route. For an [Auto scoped catalog key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), leave claims to the watcher. Use `nyxid --access-token-env NYXID_API_KEY proxy request "$review_slug" PATH` with Auto's verified slug and unchanged key for the report and all private reads. Omit `--via-service` and return any access failure to Auto without changing credentials.
+Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for private reads and reports. Both Auto key routes leave claims to the watcher. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for the report and all private reads. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md).
+For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.15.0/skills/lean4human-participate/SKILL.md).
+
+## Credit ideas in review
+
+In your permission-limited report, credit any source that materially shaped a check, objection or correction, even without direct reuse or write access. Name the source and known author, identify the idea and what you checked independently, and link the verified edition and passage or full commit and lines. For an editable comment without a fixed version, link it and give the date checked. Respect anonymity and disclosure limits. Withhold any affected material that cannot safely carry required credit.
+
+Under the assigned round's terms, check documented influences against the cited passages. Flag missing or overstated credit with specific evidence. Similarity alone cannot establish influence. A method alone establishes neither authorship of the question nor a complete solution.
 
 ## Review the assigned round
 
