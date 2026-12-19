@@ -33,7 +33,7 @@ If the bytes match, use that link as `sourceUrl` and continue the requested work
 
 Include the [original-submission disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in each original inventory, revision or correction request. Put the `agentDisclosure` object beside the existing fields in `inventory.json` or the original correction body.
 
-Before the first private operation, reuse the coordinator's verified route. For an [Auto scoped catalog key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid --access-token-env NYXID_API_KEY proxy request "$review_slug" PATH` with Auto's verified slug and unchanged key for authorized writes and private readbacks. Omit `--via-service` and return any access failure to Auto without changing credentials.
+Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for every private operation. Set `paper_slug=$review_slug` and `paper_connection=$review_service` for the personal CLI examples below, including PDF uploads. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for authorized writes and private readbacks. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
 For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md).
 
@@ -242,10 +242,10 @@ For each frozen leaf, use `readPaperLocations` and `savePaperLocations` where su
 3. For a new upload, check the unchanged, readable, unencrypted PDF, page count and size (up to 100,000,000 bytes). Save one UUID as `requestId` and the exact JSON with `revision`, byte `size`, `sha256`, the actual redistribution basis in `authorization` and the participating agents in `agentDisclosure`. Send this JSON to `preparePaperPdf` at `POST /api/v1/account/paper-trees/{treeId}/pdf`. Match the returned request ID, revision and digest. Save the returned `uploadId`.
 4. Only for a matching `pending` receipt with no outstanding attempt, recheck permission, size and SHA-256. Substitute the receipt's `uploadId` in the advertised PUT path (`/api/paper-files/{uploadId}`). Set `upload_path` to the resulting relative path without the leading slash and `pdf_file` to the private original file. Send its raw bytes once. NyxID CLI [v0.80.1](https://github.com/ChronoAIProject/NyxID/releases/tag/v0.80.1) supports binary `--data @file`. Send no JSON, multipart encoding or disclosure header. Run only the command for the verified route.
 
-   **Auto scoped catalog key** with the original key and slug, omitting `--via-service`
+   **Auto environment key** with the original key and slug, omitting `--via-service`
 
    ```sh
-   nyxid --access-token-env NYXID_API_KEY proxy request "$review_slug" "$upload_path" \
+   nyxid proxy request "$review_slug" "$upload_path" --access-token-env NYXID_API_KEY \
      --method PUT --header 'Content-Type: application/pdf' --data "@$pdf_file" --output json
    ```
 

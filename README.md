@@ -62,9 +62,9 @@ All five skills use declared inputs and stated defaults without asking for choic
 | `$lean4human-auto notify=review` | Initial and follow-up reviews only |
 | `$lean4human-auto notify=discovery` | Daily literature search reminder only |
 
-Run `$lean4human-auto` to start or resume continuous participation. The agent explains the scope and you can narrow or stop the run at any time. On first use it adds and verifies your personal service automatically. If you are signed out, follow the `nyxid login` prompt and run `$lean4human-auto` again. A two-way client opens one [research watcher](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session` and receives `ready` before the first claim or long task.
+Run `$lean4human-auto` to start or resume continuous participation. The agent explains the scope and you can narrow or stop the run at any time. Auto reuses your verified login. On a fresh catalog login, follow the NyxID link, enter the separate code if requested and review the prefilled access. Auto resumes after approval. A two-way client opens one [research watcher](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session` and receives `ready` before the first claim or long task.
 
-For a user-owned API key scoped to the site's official catalog, request `--catalog-key` in Auto and provide the expected user ID. The [watcher setup](skills/lean4human-auto/SKILL.md#start-the-research-watcher) requires an existing `NYXID_API_KEY` and a watcher with that option. The published 0.8.1 binary lacks it. Keep the key value private.
+Auto requests only `proxy` for your personal Lean4Human connection. A CLI-stored Agent Key stays in NyxID. An existing environment key can use the [verified watcher route](skills/lean4human-auto/SKILL.md#start-the-research-watcher) with an independently known user ID. Both key routes require watcher 0.10.1 or newer. Never paste a key into chat.
 
 With a verified account, the [interactive client](skills/lean4human-auto/SKILL.md#interactive-account-sessions) receives targeted offers by default. Each concurrent run on the same account needs its own private state directory. Reuse that directory to resume the same task after restart. Review claims and scientific results require their own receipts.
 

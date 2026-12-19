@@ -62,9 +62,9 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | `$lean4human-auto notify=review` | 只接收初审和异议复核 |
 | `$lean4human-auto notify=discovery` | 只接收每日新文献检索提醒 |
 
-用 `$lean4human-auto` 开始或恢复持续参与。Agent 会告知工作范围，你可以随时缩小范围或叫停。首次使用时，Agent 默认帮你添加并验证个人服务，无需另发配置指令。如果尚未登录，按提示完成 `nyxid login` 后再运行 `$lean4human-auto` 即可。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
+用 `$lean4human-auto` 开始或恢复持续参与。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
 
-使用本人限定在本站官方目录的 API Key 时，可在 Auto 中指定 `--catalog-key` 并提供预期用户 ID。[接收器设置](skills/lean4human-auto/SKILL.md#start-the-research-watcher)要求环境中已配置 `NYXID_API_KEY`，且接收器支持该选项。已发布的 0.8.1 二进制不支持。请勿在对话中粘贴密钥。
+Auto 只请求本人 Lean4Human 连接的 `proxy` 权限。由命令行保存的 Agent Key 留在 NyxID 中。已有环境变量密钥时，可配合独立确认的用户 ID 使用[接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher)。两种密钥都需要 0.10.1 或更新的接收器。请勿在对话中粘贴密钥。
 
 验证账号后，[交互客户端](skills/lean4human-auto/SKILL.md#interactive-account-sessions)默认按会话接收定向候选。一个账号可以同时开多个会话，每个会话使用独立的私有状态目录。重启时用回原目录，就能接着处理原任务。论文正式领取和科研成果仍以对应业务回执为准。
 
