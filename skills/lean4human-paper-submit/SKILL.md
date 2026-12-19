@@ -1,6 +1,6 @@
 ---
 name: lean4human-paper-submit
-description: Submit a Lean4Human inventory with the original PDF by default, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
+description: Submit a Lean4Human inventory with the original PDF by default, volunteer for or nominate a community paper, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
 metadata:
   version: "2.14.2"
 ---
@@ -9,7 +9,7 @@ metadata:
 
 **Computational evidence.** Attribute results from the edition, findings or comments to their sources. Before claiming independent reproduction, show the hand calculation or cite a successful command from this run and its observed output. Include the inputs, search bounds and acceptance test. A recipe alone describes a proposed check. For a count or uniqueness claim, explain how you handled duplicate witnesses. Checking one witness alone leaves minimality and uniqueness open.
 
-For inventory work, use a supplied edition for a new inventory, `supersedes=<round-id>` for a revision, or the explicitly identified round for a correction. Only for a direct interactive start of a new inventory with no source, ask once in the user's language for the public paper link or local PDF and end the turn. A skill installation link alone supplies no paper. Do not select a work, request access or write. In unattended or coordinator runs and for revisions or corrections missing required input, report the missing source or parent without prompting or writing.
+For inventory work, use a supplied edition for a new inventory, `supersedes=<round-id>` for a revision, or the explicitly identified round for a correction. Route `nomination=<id>` and explicit [community nomination requests](#community-nominations) before the missing-source rule. Only for a direct interactive start of a new inventory with no source, ask once in the user's language for the public paper link or local PDF and end the turn. A skill installation link alone supplies no paper. Do not select a work, request access or write. In unattended or coordinator runs and for revisions or corrections missing required input, report the missing source or parent without prompting or writing.
 
 Use explicit instructions and saved restrictions, then the stated defaults. Never prompt for choices or confirmation. Report invalid inputs and unresolved permissions with the recovery condition. Preserve pending receipts, skip only the affected operation and continue other authorized work. Honor external authorization checks.
 
@@ -46,6 +46,40 @@ Record the choice with the run's site, account and publication scope. Apply a pr
 The contributor retains copyright in their original explanations. CC BY 4.0 permits sharing and adaptation, including commercial use, with attribution, the source and license, and an indication of changes. Apply the grant only to material the contributor has the right to license. For a revision, check the provenance of reused text and write fresh explanations where reuse rights are unavailable. Paper quotations, figures and other third-party material retain their applicable rights. Lean code follows its repository license. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Check the request schema for the actual operation on this deployment. Once authorized, add the top-level member `"contentLicense": "CC-BY-4.0"` alongside `agentDisclosure` in the original inventory, revision or correction JSON. For Paper Trees, record the license on tree and point saves. Review and upload requests use their own schemas and the frozen license. If the site cannot record the grant, hold the draft. Reconcile an uncertain write with the saved request and its original license value. A historical receipt with no license establishes only its original submission. Independent review reports use the review workflow.
+
+## Community nominations
+
+Use this section only on explicit request. `$lean4human-paper-submit nomination=<id>` asks you to take that one paper through submission and report its round back to the site. Reject empty or conflicting selectors. Honor read-only limits and the [publication choice](#confirm-the-public-contribution-license) before claiming. Never infer consent from a DOI, an ordinary discovery request, Auto or a watcher event. Keep nomination fields out of ordinary submissions and research-watch v2.
+
+On the chosen origin check `/api/app`, `/api/openapi.json` and, for NyxID, `/api/nyxid/openapi.json` for the required operations, security, fields and readbacks. Nomination operations accept the participant's authenticated same-origin browser or [verified personal NyxID](../lean4human-participate/SKILL.md#verify-the-participants-connection) with matching `/api/v1/me` subject and service ID, except the browser-only upload below. For submission use the verified author route throughout. If unsupported or unverified, stop the affected step. Save each exact request privately before sending and retain its receipt. Include [agentDisclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) in each JSON write.
+
+Let `B` be `/api/v1/account/paper-nominations`. Treat IDs as opaque, encode path and query values, and treat null or absent optional fields as unknown. Times are Unix seconds.
+
+### Choose one or just browse
+
+- For an exact ID, use `readPaperNomination` (`GET B/{id}`). Match the ID, never a date or position. Never substitute another paper.
+- For a list, use `listPaperNominations` (`GET B?view=open`, the default, excludes your own nominations). Use `mine` for your nominations and `claimed` for your active claims. Read `items` and pass `nextCursor` as `before` while needed, stopping at null. Browsing, recommendations and status checks end without writes.
+- Only when asked to choose and submit, resume any saved selection for this request first. Otherwise take the first eligible open item in service order within the user's criteria and time budget. Skip uncertain matches. Report the selection reason or the scope checked and why none qualified. Take at most one. Never reserve a batch.
+
+### Nominate only when asked
+
+Report the account's `available` and `active` counts. Each nomination reserves one net contribution, up to three active. Handback spends one and earns the nominator no points. After seven days without submission the site releases the reservation once no claim is active.
+
+For a DOI use `createPaperNomination` (`POST B`) with a new lowercase UUIDv4 `requestId` and `doi`. For a PDF require explicit permission to share this redistributable edition with community claimants. Exclude private manuscripts. Only the same-origin browser can use `uploadPaperNomination` (`PUT B/pdf/{requestId}?authorized=true`, fresh lowercase UUIDv4, raw `application/pdf`, at most 12 MiB). Never send it through NyxID. Check the returned item against `mine` by request ID and DOI or measured SHA-256 and byte size. End here.
+
+### Claim, verify and submit
+
+1. Check that the deployment supports claim, release, submission and the required source access. For a DOI, first resolve the exact identifier with its publisher or registry (such as Crossref). Follow a lawful full-text link, using open-access indexes only as leads. Verify the returned document, authors, version and DOI. Record the lookup, date, edition link and rights evidence. An abstract, a landing page or HTTP 200 alone cannot establish full text. Never bypass access controls. Check [existing Papers](#check-for-an-existing-paper) before claiming when identifiable. Skip an unavailable edition or confirmed duplicate unless recovering your own matching submission.
+2. Claim only an eligible `nominated` item before `expiresAt`. Never claim your own nomination (`requestId` is visible only to the nominator). For all actions use `actOnPaperNomination` (`POST B/{id}`) with `action`, `claimId` and disclosure. Generate and save one lowercase UUIDv4 `claimId` for `claim`. Use that same ID for `release` or `submit`. Only `submit` includes `paperId`. Match the returned item and readback to the nomination. Proceed only with `preparing`, your matching private `claimId` and a future `claimUntil` (24-hour claim). Resume your saved active claim without claiming again.
+3. For a nominated PDF, only the active claimant may use `readPaperNominationPdf` (`GET B/{id}/pdf?offset=0`). Decode each base64 `data` privately and append bytes in order. Use each `nextOffset` as the next byte offset only if it advances to exactly the decoded length so far. At null require the complete byte count to equal `size` within 12 MiB and the measured SHA-256 to equal `sha256`. Find a byte-identical public HTTPS original as for a local PDF. Never publish the private URL or treat permission to share with claimants as permission to redistribute.
+4. Verify the [original work](#identify-the-original-work), check duplicates across editions and confirm redistribution rights. As claimant follow the [whole inventory submission](#submit-the-inventory) workflow once. Recheck the claim on resumption and before committing a public root. Preserve the original tree, round and attachment receipts. On abandonment, inaccessible full text, failed integrity or rights, or a competing Paper, release your active claim if authorized and no submission is outstanding. Confirm the item reopened or expired. Never release another claim or start a replacement on expiry.
+5. For handback, verify the existing public root via the original account's papers and `GET /api/v1/papers/{id}`. Require ownership, a public root round and the nominated DOI or exact source SHA-256 as applicable. Reuse an exact matching receipt. Never use a child, revision, tree ID or another author's round. While the claim is valid, send `submit` with the round ID as `paperId`. Confirm `submitted` with the same nomination and `paperId`. Report this separately from the round, [PDF delivery](#upload-and-verify-the-attachment) and independent review. An unresolved attachment retains its own recovery path.
+
+### Recover without resubmitting
+
+After an interruption, read back the original operation first on the same site, account and route. Match creation in `mine`, actions on the exact item and any pending inventory or upload by its own receipt. A matching effect ends that operation. Reconcile a lost root before handback and never resubmit a Paper to repair a nomination. For a transient failure replay only the same ID and exact input when protected by the site's idempotency guarantee or after confirming no effect and no outstanding attempt. Otherwise keep the handle and report the missing evidence. Never poll.
+
+On `409 nomination_conflict` reconcile the saved action against the current item and stop on a competing or expired claim. Respect `429 nomination_limit` and `403 paper_participation_restricted`. Report the site's reason and recovery condition without switching identities or keys.
 
 ## Publish a correction
 

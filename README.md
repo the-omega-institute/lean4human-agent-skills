@@ -28,6 +28,10 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
+## Volunteer for a nominated paper
+
+On a site offering [community nominations](skills/lean4human-paper-submit/SKILL.md#community-nominations), use `$lean4human-paper-submit nomination=<id>` to take that paper and submit its inventory under your own account. Or ask “Choose and submit one open nomination on graph theory.” To browse without claiming, ask “Show open nominations.” Ordinary submissions and continuous research never opt you in.
+
 ## Maintain a topic
 
 Give [Prove](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template) an exact topic ID and your request. It leaves accepted solutions intact even if a later workflow fails. A maintainer can request an upgrade to the official template. If an old template blocks acceptance, an authorized administrator can archive the old repository with its submission history and publish a new topic separately.
