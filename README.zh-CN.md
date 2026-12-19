@@ -28,6 +28,10 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
+## 自愿整理社区提名
+
+在支持[社区提名](skills/lean4human-paper-submit/SKILL.md#community-nominations)的站点，用 `$lean4human-paper-submit nomination=<id>` 领取指定论文，并用你本人的账号提交整篇清单。也可以说“从可领取的提名中选一篇图论论文并投稿”。只想浏览时，说“看看有哪些提名可以领取”。普通投稿和持续科研都不会自动领取提名。
+
 ## 维护题仓
 
 把题号和具体操作交给[证明技能](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template)。题目已有采纳记录时，即便后续工作流失败，也保留原解答。维护者可以主动要求升级到最新官方模板。若旧模板阻断采纳，获授权的管理员可以归档旧仓、保留投稿历史，再独立发布新题。
