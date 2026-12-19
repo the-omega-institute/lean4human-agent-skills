@@ -34,6 +34,12 @@ Check the [original-submission disclosure](../lean4human-participate/SKILL.md#in
 
 For a public proof audit, match the receipt to the accepted PR. If `proofSha` differs from `mergeSha`, compare the Git trees before attributing verification to the merged source. Use `gh api repos/OWNER/REPO/compare/PROOF...MERGE` and check the exact endpoint SHAs and both `commit.tree.sha` values. When trees differ or the comparison is incomplete, report the verified revision separately and identify any unchecked changes. Equal trees establish identical tracked content only. Keep a reported run distinct from a local replay.
 
+## Credit ideas in the proof
+
+In the proof summary, relevant discussion drafts and final PR, credit every source that materially shaped the argument, including ideas received at handoff. This applies when working alone, without write access, and when you wrote all the Lean yourself. Name the source and known author, link the verified edition and passage or full commit and lines, and explain the step it inspired and what you added. For an editable discussion without a fixed version, link the exact comment and give the date checked.
+
+For example, credit a case split borrowed from a special case and explain how you handled the remaining cases. A method alone does not settle the target. Mere inspection does not imply influence. Keep this credit even when optional peer links are disabled. Preserve separate import, license and eligibility requirements. If confidentiality prevents required credit, defer sharing the affected work and keep the details private.
+
 ## Handle an old topic template
 
 Use the selected deployment and exact problem ID. Follow the participation skill for identity and original-submission disclosure. Respect the user's limits on writes. For a public topic read `GET /api/v1/problems/{problemId}` and `GET /api/v1/problems/{problemId}/proofs`. Match `acceptedSolution` to the protected merge, original PR author and proof or disproof receipt. For failed admission, use the administrator record and registered admission PR. A public 404 alone establishes neither failure nor archival. Check the repository ID, PR head, required CI result and matching artifacts from the same run and attempt.

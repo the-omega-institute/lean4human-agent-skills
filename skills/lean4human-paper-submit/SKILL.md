@@ -37,6 +37,12 @@ Before the first private operation, reuse the coordinator's verified route. For 
 
 For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.14.2/skills/lean4human-participate/SKILL.md).
 
+## Credit ideas in each contribution
+
+In the affected point's explanation, draft or correction, credit any source that materially shaped the work, even without direct reuse or write access. Keep relevant credits from handoffs and revisions. Name the source and known author, explain the idea and what you added, and link the verified edition and passage or full commit and lines. For an editable comment without a fixed version, link it and give the date checked.
+
+Use the existing fields for the selected submission route. On a `create` point, cite a method alone as an ordinary reference. It does not establish who posed or solved the problem. Before sharing, check that the credit survives in the actual text and respects disclosure limits. If required credit would expose restricted material, keep the affected contribution private and continue independent work.
+
 ## Confirm the public contribution license
 
 When the participant starts or resumes a workflow that includes publishing an inventory, revision or correction, treat that invocation as authorization to license their own original explanations under CC BY 4.0 by default. At startup, tell them once in their language that public paper contributions in this run use CC BY 4.0 and that `license=off` or a request to keep drafts opts out. Link the chosen site's contribution terms at `/en/papers#contribution-terms` or `/zh/papers#contribution-terms`. Continue work after the notice. A sibling invocation reuses the same notice and decision.

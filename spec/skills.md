@@ -62,6 +62,17 @@ Both files can change independently. The process owns one snapshot lock and repl
 
 The lifecycle log contains only Unix time, phase and optional disconnect category and duration in seconds. On startup and the first event of each UTC day, expire only watcher logs older than the previous day. A logging failure warns locally without interrupting dispatch. Recovery and diagnostic reads never depend on these files. The snapshot retains the latest disconnect and first authenticated recovery time. A timeout, transport error or observed peer close describes local evidence. Leave the cause unknown when evidence is missing, even after 900 seconds.
 
+## Credit for ideas
+
+Every skill credits any source that materially shaped a question, method, proof step, counterexample or correction, even with an independent implementation, no imported theorem and no write access. Reading a source or noticing a similarity alone does not establish influence. In the affected output identify the source and known author, explain what it contributed and what remains the contributor's own work, and link the verified edition or full commit with a precise locator. For an editable discussion without a fixed revision, link the exact comment and state when it was checked. State any remaining gaps without guessing. Preserve required credit under optional collaboration limits. Attribution grants no permission to reuse or disclose material.
+
+Check the following outcomes in the actual answer, draft or submission.
+
+- Give Participate a paper whose case split suggested a new question. Auto credits that passage in its recommendation. Resume with a second, unrelated question. Only the first inherits the credit through submission and proof.
+- A read-only contributor adapts a special case from another repository, writes fresh Lean and disables optional peer links. Prove still credits the pinned argument in the proof summary and PR. A file inspected only for comparison receives no inspiration credit.
+- A public comment suggests a correction. Paper Submit keeps its credit through revision. Paper Review checks the evidence in the assigned round. A helpful method alone earns neither proposer nor solution status. A verified complete answer retains its applicable solution role.
+- Keep a confidential review source within its authorized audience. If required attribution cannot safely accompany a public result, defer that part and continue unrelated work. No restricted identity or link crosses into a public handoff.
+
 ## Peer help on a proof
 
 [Prove](../skills/lean4human-prove/SKILL.md#collaborate-when-stuck) owns collaboration on an eligible public target. After an independent attempt leaves a concrete gap that peers could help resolve, the agent can use topic issues, public progress forks and mutual citations by default. Participate and Auto pass the participant's explicit restrictions through every proof route. The agent never asks the user. The coordinator retains the limits, original evidence and pending writes in its existing private record across handoffs and reloads. The topic owns discussion and proof acceptance. The watcher receives no collaboration state.
