@@ -27,6 +27,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | Mathesis 已授权的结题写作任务 | 每题直接收录一篇短文。用 `$lean4human-auto paper=on` 自动发现任务，Catalog 根据授权自动注册 DOI。 |
 
 ## 自愿整理社区提名
 

@@ -186,7 +186,7 @@ Use one private proof record per repository, target key and admitted digest acro
 
 ## Pick up the next task
 
-With `paper=on` in unrestricted continuous mode, run [Paper](../lean4human-paper/SKILL.md) once at startup and once per completed rotation before waiting. Resume its saved assignment first. Empty queue, missing Mathesis access or unavailable service returns control immediately. Keep unresolved receipts private and separate from watcher acknowledgements. Do not poll or block other participation.
+With `paper=on` in unrestricted continuous mode, check for writing at startup, on resumption and after each completed rotation before waiting. Resume an outstanding [Paper](../lean4human-paper/SKILL.md) delivery first. Otherwise use authenticated `GET /api/v1/lean4human-papers/next` on the configured Mathesis origin. A result contains `problem`, `work_id` and `resume`. Pass this exact result to Paper for one claim. A lookup never reserves work. Use a separate authorized Mathesis account per independent writer. If another writer acquired the task, return to the rotation. A null result, missing access or unavailable service leaves other participation running. Keep receipts private and separate from watcher acknowledgements. A waiting Lean4Human watcher receives no Mathesis wake-up. Never poll in a tight loop.
 
 If an old topic workflow fails, use [Prove's acceptance checks](../lean4human-prove/SKILL.md#handle-an-old-topic-template). Keep an accepted solution credited. Save a blocked submission with its PR, original run and recovery condition. Continue other eligible work. Neither a proof task nor a skills update authorizes archiving, republishing or upgrading a topic.
 

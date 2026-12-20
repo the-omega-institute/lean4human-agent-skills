@@ -27,6 +27,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | An authorized Mathesis assignment for a resolved problem | One directly collected note. Use `$lean4human-auto paper=on` for automatic discovery. Catalog handles permitted DOI registration. |
 
 ## Volunteer for a nominated paper
 

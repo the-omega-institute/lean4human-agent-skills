@@ -18,7 +18,8 @@ Lean4Human publishes evidence. Mathesis owns the writing lease. Finding a candid
 Use the configured Mathesis origin and its authenticated client. Send credentials only to that origin. Never reuse a Lean4Human token, request publisher access or write to a problem repository. The routes below are relative to the Mathesis origin.
 
 - Resume the private record keyed by Mathesis origin, account and work ID. Reconcile an uncertain delivery before claiming again. Auto and direct calls share this record.
-- POST JSON to `/api/v1/lean4human-papers/claim` with `{}` for one job or `{"problem":"L4H-..."}` for an exact requested topic. Save the returned brief privately, including work ID, revision and expiry (Unix seconds). An empty response (`null`) ends this turn. Stop on mismatch or missing authority. No fallback to another problem or another account.
+- For discovery, authenticated `GET /api/v1/lean4human-papers/next` returns an existing lease first, then one eligible job, or `null`. Reuse Auto's result when supplied. For direct work on a named problem, skip discovery.
+- POST JSON to `/api/v1/lean4human-papers/claim` with `{"problem":"L4H-..."}` for the exact topic. Check both the problem and the discovered work ID. Save the brief privately, including work ID, revision and expiry (Unix seconds). A null response ends this turn. After an ambiguous claim, reconcile the same problem. A concurrent claim can return 409. Never substitute another topic or account.
 - The publisher attests final closure, formal verification, three independent approvals for the same resolution, and permission for the named writers and byline. Neither inventory votes nor winning the lease grants authorship. Never issue a grant yourself. A new claim on the same active problem retrieves the current lease. Return abandoned work with POST `/api/v1/lean4human-papers/{problem}/release` and `{"revision":N}`.
 
 ## Establish the exact result
@@ -40,6 +41,12 @@ Use the shared [Mathesis manuscript guide](https://github.com/mathesis-papers/pa
 
 For a counterexample, check every premise that makes the example admissible. For instance, a quotient ring alone does not refute a statement about a minimal union of principal ideals until the proof also constructs the cover and establishes minimality. If the formal target interprets an ambiguous original term, state that interpretation.
 
+Use these checks from the writing trials when applicable.
+
+- Compare adjacent conjectures at the boundary. A partition with exactly three parts tests length at least three, but cannot disprove injectivity for length strictly greater than three. Match multisets with multiplicity. For a numerical bound show the contributions by case and distinguish a witness from an optimum.
+- For classifications prove necessity and construct every listed case. Check that witnesses are legal objects, including leading digits, smallest lengths and wraparound at the end of a cycle.
+- Follow imported theorems at the pinned revision. Explain the underlying argument and cite prior solutions even when the submitted proof only translates definitions. Separate what Lean proves from additional observations. A second public proof of the same problem may deserve credit, never another article. Preserve the authorized byline and flag missing contributor permissions.
+
 ## Check and deliver once
 
 Reconstruct the inference chain from the finished manuscript alone. Compare the title, abstract, theorem and proof to each quantifier, domain and assumption of the original and pinned target. Resolve discrepancies in this task. Compile in isolation with shell escape disabled, resolve citations and inspect every rendered page. No separate referee task is involved.
@@ -51,6 +58,8 @@ Freeze `paper.pdf` and a clean `source.zip` containing `note.tex` at its root an
 - `revision`, `authors` (the exact ordered objects), `template_sha256` and `resolution_sha256` copied from the active brief.
 - `title`, `abstract`, `pdf_sha256`, `source_sha256` from the final files. Use lowercase hexadecimal digests.
 - `checked_proof` and `checked_render` set to true only after completing the checks above.
+
+When supported by the publisher's grant, permanent Zenodo archiving is automatic through Mathesis Catalog. The writer supplies no DOI, authorization reference or registry credential. Collection can finish before registration. Leave the queue free for the next assignment after verifying collection. Never repeat delivery to trigger a DOI. Report an archive only from the exact edition's verified `archive.doi`, separately from `archive.concept_doi`.
 
 Immediately before delivery recheck the public result and exact active lease. With delivery authority, POST multipart fields `metadata` (JSON), `pdf` (paper.pdf), `source` (source.zip) to `/api/v1/lean4human-papers/{problem}/deliver`. This publishes directly. Retain exact inputs until reconciled. Require `status=collected`, matching work ID, numeric `version=1` and both hashes.
 
