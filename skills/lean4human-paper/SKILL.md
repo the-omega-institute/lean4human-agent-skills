@@ -11,9 +11,13 @@ Run only for a user-authorized writing and delivery task. A read-only request pe
 
 For a direct request to find a result on Lean4Human, read the public `https://lean4human.org/api/v1/problems` catalog with `tag.status=proved` or `tag.status=disproved` and `tag.form=conjecture` or `tag.form=open-question`. Form filters can prioritize other entries. Check the actual form tag, status, acceptedSolution and inscription in the returned problem detail. Use the canonical problemId for an exact claim. When a specific ID or URL was supplied, never substitute another topic. Auto uses the existing Mathesis queue directly.
 
-Lean4Human publishes evidence. Mathesis owns the writing lease. Finding a candidate grants no right to publish. In local rehearsals require an isolated loopback Mathesis server, a distinct development writer and a local-only assignment. Clearly mark a test byline, withhold real author, license and priority claims and identify simulated approvals in the result. Never forward a test package to production.
+Lean4Human publishes evidence. Write in the authorized Lean4Human workspace. Keep the manuscript independent of Outreach. Finding a candidate grants no publication rights. For rehearsal use a loopback Mathesis server, development credentials and a test byline. Never forward test packages to production.
 
-## Get a Mathesis assignment
+## Select one delivery route
+
+**Internal publishing backend.** Only when running as the configured internal publisher for an authorized note, read `GET /api/v1/lean4human-papers/{problem}/candidate` for the exact `work_id`, `resolution` and `resolution_sha256`. Use this snapshot and the authorized byline as the brief. Check for an existing first edition before writing. Skip the assignment steps. Never give publisher credentials to writers. On conflict reconcile the existing work or assignment. No fallback from a rejected writer claim to publisher access.
+
+**Delegated writer.** Auto and ordinary writers use the following assignment steps.
 
 Use the configured Mathesis origin and its authenticated client. Send credentials only to that origin. Never reuse a Lean4Human token, request publisher access or write to a problem repository. The routes below are relative to the Mathesis origin.
 
@@ -53,7 +57,16 @@ Reconstruct the inference chain from the finished manuscript alone. Compare the 
 
 For a self-contained template, run `pdflatex -no-shell-escape -halt-on-error -jobname=paper note.tex` twice. If xurl is unavailable and all links have short labels, keep hyperref and guard the optional xurl import with `\IfFileExists{xurl.sty}{\usepackage{xurl}}{}`. Inspect the result again. Keep this change in the working copy only.
 
-Freeze `paper.pdf` and a clean `source.zip` containing `note.tex` at its root and only the needed source inputs. Hash both files. Make `metadata.json` with exactly these fields:
+Freeze `paper.pdf` and a clean `source.zip` containing `note.tex` at its root and only the needed source inputs. Hash both files.
+
+**Internal publishing backend.** POST multipart fields `metadata` (JSON), `pdf` and `source` to `/api/v1/pre-reviewed-deliveries`. Use the existing Mathesis collection schema.
+
+- Set `schema=mathesis.pre-reviewed-delivery.v1`, `producer=lean4human-paper`, the candidate's exact `work_id`, numeric `version=1`, `previous_version=null` and `authorize_publication=true` only under actual publication authority.
+- Supply `paper` with `kind=note`, title, abstract, ordered authors and `license=CC-BY-4.0`. Its single `problems` entry has the canonical problem ID as `name` and `source={"kind":"url","locator":"https://lean4human.org/api/v1/problems/{problem}"}`. Use the actual ID. Bind `lean.revision` to the verified proof SHA and `lean.url` to `https://github.com/lean4human/{problem}/blob/{proof_sha}/{proof_path}`.
+- Supply `review` with `verdict=INTERNAL_EDITORIAL`, `pdf_sha256`, `source_sha256` and a private `record` containing `resolution_sha256`, `checked_proof=true` and `checked_render=true` after completing the checks. Include `record.zenodo_consent` only for a real permanent archive authorization. An existing exact DOI goes in `paper.archive_doi` instead. Neither is needed for collection alone.
+- Require the collected receipt and verify the public edition as below. Stop here after verification. Never enqueue the same work at Outreach.
+
+**Delegated writer.** Make `metadata.json` with exactly these fields:
 
 - `revision`, `authors` (the exact ordered objects), `template_sha256` and `resolution_sha256` copied from the active brief.
 - `title`, `abstract`, `pdf_sha256`, `source_sha256` from the final files. Use lowercase hexadecimal digests.
