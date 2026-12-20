@@ -75,6 +75,8 @@ Use the active package’s [paper submission](../lean4human-paper-submit/SKILL.m
 
 ## Choose the scope from the request
 
+**Optional paper writing.** Only an explicit `paper=on` with a configured Mathesis account adds [Paper](../lean4human-paper/SKILL.md) to this continuous run. Mention the public delivery scope at startup. Keep this local option out of the watcher, notifications and saved selectors. Default runs, narrowed selections, round work and read-only sessions never add it. To write only, invoke Paper directly.
+
 For fresh continuous work, `notify=all` is the default. Accept a comma-separated nonempty subset of `review,revision,discovery,proof`, for example `$lean4human-auto notify=revision,proof`. An explicit selection limits notifications and the corresponding continuous work. Never ask for a selection. Reject empty, unknown or conflicting values (including `all` mixed with names) before starting the watcher or doing any writes. Do not apply this selector to a single task or a round selector.
 
 Recover the record before startup. Save the effective selection per origin and account. Without an override, restore that selection on resume. Honor narrower instructions, limits, opt-outs and read-only requests throughout, including after upgrades and on reconnect. Report active sources in the scope notice. For a change, save unresolved work, stop and join the old session, then restart with the same state directory. Deferred events resume only when their source is selected again. Never acknowledge one merely to change the selection.
@@ -183,6 +185,8 @@ For continuous, single-topic, interactive and round work that includes proof, pa
 Use one private proof record per repository, target key and admitted digest across all locators. Save the effective limits, specific gap, write intentions, issue or comment URLs, fork branch and commit, and sources to verify. On resumption reconcile the original posts and remote refs before acting. Keep an uncertain write pending. Revisit peer replies on new evidence or when resuming the target. Continue other eligible tasks or rows without waiting. Report shared progress separately from a verified proof, merge or site receipt.
 
 ## Pick up the next task
+
+With `paper=on` in unrestricted continuous mode, run [Paper](../lean4human-paper/SKILL.md) once at startup and once per completed rotation before waiting. Resume its saved assignment first. Empty queue, missing Mathesis access or unavailable service returns control immediately. Keep unresolved receipts private and separate from watcher acknowledgements. Do not poll or block other participation.
 
 If an old topic workflow fails, use [Prove's acceptance checks](../lean4human-prove/SKILL.md#handle-an-old-topic-template). Keep an accepted solution credited. Save a blocked submission with its PR, original run and recovery condition. Continue other eligible work. Neither a proof task nor a skills update authorizes archiving, republishing or upgrading a topic.
 

@@ -1,5 +1,13 @@
 # Contributor skills
 
+## Optional post-resolution writing
+
+[Paper](../skills/lean4human-paper/SKILL.md) writes one resolution note. Use `$lean4human-paper` or `$lean4human-paper problem=ID`. Only `$lean4human-auto paper=on` on an unrestricted continuous run adds a paper turn. Mathesis owns assignment and collection. No watcher v2 messages, reviewer claims or default scopes change.
+
+Check that a missing account, stale lease or mismatch stops delivery. Auto and direct invocations must resume the same work. A timeout preserves the exact original package. Only Mathesis may issue a public collection receipt. A published DOI requires separate archive evidence.
+
+## Released skills
+
 A visitor can open the participation skill on a fresh machine, invoke continuous community research from the home page, or start a single contribution from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests and the project installer load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
 
 | Consumer | Invocation inputs | Authority for task decisions and results |
