@@ -59,6 +59,13 @@ pub fn catalog_options(
 }
 
 #[cfg_attr(verus_keep_ghost, verus_spec(result =>
+    ensures result == (stored_key == is_key)
+))]
+pub fn selected_login(stored_key: bool, is_key: bool) -> bool {
+    stored_key == is_key
+}
+
+#[cfg_attr(verus_keep_ghost, verus_spec(result =>
     ensures result == (session_route && same_owner && proxy_only && restricted && single_match)
 ))]
 pub fn agent_access(
