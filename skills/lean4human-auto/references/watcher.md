@@ -2,9 +2,9 @@
 
 For continuous work on `https://lean4human.org`, open a foreground `--session` and keep stdin open. The pinned binaries run on macOS arm64 and Linux x86-64. Every source requires the `nyxid` CLI and the participant's verified identity. Single tasks and round selectors use their own documented scope.
 
-**Select automatically.** Preserve a saved or explicitly requested route and reject conflicts. For an explicit or resumed environment key (`--catalog-key`), skip account setup and `whoami`. Otherwise run `nyxid whoami --output json` in the selected profile. On confirmed sign-out during authorized interactive setup, follow [participation step 2](../../lean4human-participate/SKILL.md#verify-the-participants-connection) and resume automatically after approval. For a fresh catalog login prefill `--agent-key --login-type agent --key-source new --scopes proxy --service "$catalog_slug"`. Use `--login-type full` only for account setup. Never ask the participant to pick a route or export a secret. On a new unbound run, a 403 `credential_type_unsupported` explicitly identifying the same existing API key can select environment mode. A variable alone, a 401 or another 403 cannot. Stop on unexplained errors, missing evidence or conflicts.
+**Default to a personal account.** Preserve an explicit choice for this run and reject conflicts, including a prior key binding with no recorded opt-in. Only an explicitly authorized environment key skips account setup and `whoami`. Otherwise use `env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid whoami --output json` in the selected profile and apply this isolation to each profile command, including handoffs. On confirmed sign-out during authorized interactive setup follow [participation step 2](../../lean4human-participate/SKILL.md#verify-the-participants-connection). Request `--device --login-type full` by default. Stop on any login type mismatch. A saved credential, environment variable, 401 or 403 never grants permission to select a key. Preserve the original request on error.
 
-**CLI Agent Key.** Check this case before interpreting a top-level account ID. For `auth.kind=agent_key` use `auth.api_key` and require `owner_type=personal` with `owner_id` as the subject. For `credential_type=agent_key` require `status=active` and use the top-level `id` and grant. Require exactly `proxy`, no account scopes, `allow_all_services=false` and just the personal Lean4Human connection in `allowed_service_ids`. Match any saved or supplied subject and connection. Set `review_subject` to that verified owner, `review_service` to the sole connection and `review_slug` to the exact site's public `/api/app` field `agentService.catalogSlug`. Keep the credential in the CLI profile. Skip service and catalog management. Use the personal command below with `--nyxid-service`. On every private operation use `--via-service "$review_service"`. The watcher checks the direct site slug and catalog ID and compares the proxied `/api/v1/me` subject and signing ID before opening state. The connection ID routes the call and the catalog ID verifies the signature.
+**Explicit CLI Agent Key only.** Check this case before interpreting a top-level account ID. For `auth.kind=agent_key` use `auth.api_key` and require `owner_type=personal` with `owner_id` as the subject. For `credential_type=agent_key` require `status=active` and use the top-level `id` and grant. Require exactly `proxy`, no account scopes, `allow_all_services=false` and just the personal Lean4Human connection in `allowed_service_ids`. Match any saved or supplied subject and connection. Set `review_subject` to that verified owner, `review_service` to the sole connection and `review_slug` to the exact site's public `/api/app` field `agentService.catalogSlug`. Keep the credential in the CLI profile. Skip service and catalog management. Use the command below with both `--stored-key` and `--nyxid-service`. On every private operation use `--via-service "$review_service"`. The watcher checks the direct site slug and catalog ID and compares the proxied `/api/v1/me` subject and signing ID before opening state. The connection ID routes the call and the catalog ID verifies the signature.
 
 **Account session.** After login run [personal connection setup](../../lean4human-participate/SKILL.md#verify-the-participants-connection) for the selected site and account. Prefer the site's official catalog for a new ordinary session. Include the setup notice in the scope message. Require both `/api/v1/me` checks to pass. Set `review_slug`, `review_service` and `review_subject` to the actual personal slug, connection ID and subject. The personal ID routes `--via-service`. For a catalog connection the watcher separately verifies the site's catalog ID against the NyxID row, `/api/v1/me` and each dispatch ticket.
 
@@ -14,13 +14,13 @@ Keep the verified site, mode, subject, slug and service ID in the private run re
 
 **Environment key only.** The watcher runs `nyxid proxy request "$review_slug" api/v1/me --method GET --access-token-env NYXID_API_KEY --output json`. Keep that option after the path for every private Lean4Human request, changing only the path and operation options. Omit `--via-service`. Keep the key value out of logs, arguments, saved state and handoff messages. If the same key is unavailable, stop.
 
-Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.1 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
+Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.2 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
 
-For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.1` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](../SKILL.md#handle-candidates-and-upgrades) and tag `research-watch-v0.10.1`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
+For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.2` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](../SKILL.md#handle-candidates-and-upgrades) and tag `research-watch-v0.10.2`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
 
-For either key route require watcher 0.10.1 or newer at startup and replacement. The older 0.10.0 advertises `--catalog-key` but misplaces the token option. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
+Require watcher 0.10.2 or newer at startup and replacement. Earlier binaries can silently accept a CLI key. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
 
-To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.1` for a fresh start.
+To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.2` for a fresh start.
 
 ```sh
 cargo build --locked --release --manifest-path "$watch_manifest" --target-dir "$watch_state/build"
@@ -40,11 +40,11 @@ At a v1 or public-to-private upgrade, stop and join the old process, retain its 
 
 For all routes, set `model_family` from the verified runtime model on each start, resume or replacement. Use the family name without the version or provider prefix (for example, `gpt` for GPT-6 or `qwen` for Qwen3). Use the actual name even when the site does not list it. Never infer the family from the agent tool or substitute `other`, `unknown` or `undisclosed`. Only listed families can appear in public aggregates. Keep the exact model in the original business submission.
 
-For the account session or CLI-stored key use the connection ID.
+Use the connection ID for personal login. Only for an explicitly chosen CLI-stored key, append `--stored-key` to the command. Keep the same option on resume.
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.15.0 \
+  --state-dir "$watch_state" --skills-version 2.15.1 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +52,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.15.0 \
+  --state-dir "$watch_state" --skills-version 2.15.1 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 

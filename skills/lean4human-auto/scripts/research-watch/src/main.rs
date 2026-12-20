@@ -51,6 +51,7 @@ struct Config {
     state: PathBuf,
     slug: Option<String>,
     catalog_key: Option<std::sync::Arc<str>>,
+    stored_key: bool,
     agent_connection: Option<String>,
     service: Option<String>,
     signed_service: Option<String>,
@@ -111,6 +112,7 @@ impl Config {
                 }
                 "--state-dir" => config.state = value()?.into(),
                 "--catalog-key" => {}
+                "--stored-key" => config.stored_key = true,
                 "--nyxid-slug" => {
                     let slug = value()?;
                     if !valid_id(&slug) || slug.starts_with('-') {
@@ -147,6 +149,15 @@ impl Config {
         }
         if !config.state.is_absolute() {
             return Err("--state-dir requires an absolute path".into());
+        }
+        if config.stored_key
+            && (catalog
+                || !config.session
+                || config.service.is_none()
+                || config.subject.is_none()
+                || config.slug.is_none())
+        {
+            return Err(AGENT_HELP.into());
         }
         let account = catalog
             || config.service.is_some()
@@ -245,19 +256,30 @@ fn valid_id(id: &str) -> bool {
     policy::valid_id(id.len(), id.bytes().take(160).all(policy::id_byte))
 }
 
+// verus-boundary 0000000000000000000000000000000000000000000000000000000000000000 Isolate NyxID subprocess credentials from ambient overrides.
+fn nyxid() -> Command {
+    let mut cmd = Command::new("nyxid");
+    cmd.env_remove(KEY_ENV)
+        .env_remove("NYXID_ACCESS_TOKEN")
+        .env("NYXID_NO_UPDATE_CHECK", "1");
+    cmd
+}
+
 // verus-boundary 5a38b3b50647044271088eeead22b05fc9ada8c96fd1700e884160a276dc4270 Read the CLI identity without printing profile fields or subprocess output.
 fn require_login(
     config: &Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
 ) -> Result<Option<String>> {
-    let mut command = Command::new("nyxid");
-    command
-        .env("NYXID_NO_UPDATE_CHECK", "1")
-        .args(["whoami", "--output", "json"]);
+    let mut command = nyxid();
+    command.args(["whoami", "--output", "json"]);
     let identity = read_json(&mut command, "NyxID identity", execute).map_err(|_| LOGIN_HELP)?;
     let auth = &identity["auth"];
     let nested = auth["kind"] == "agent_key";
-    if nested || identity["credential_type"] == "agent_key" {
+    let is_key = nested || identity["credential_type"] == "agent_key";
+    if !policy::selected_login(config.stored_key, is_key) {
+        return Err("NyxID login type mismatch. Select a personal account profile or explicitly choose --stored-key for a CLI Agent Key.".into());
+    }
+    if is_key {
         let service = config.service.as_deref().ok_or(AGENT_HELP)?;
         let subject = config.subject.as_deref().ok_or(AGENT_HELP)?;
         let grant = if nested { &auth["api_key"] } else { &identity };
@@ -311,14 +333,17 @@ fn site_service(
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
 ) -> Result<String> {
     let app = read_json(
-        Command::new("curl").env_remove(KEY_ENV).args([
-            "--disable",
-            "--fail",
-            "--silent",
-            "--max-time",
-            "20",
-            &format!("{origin}/api/app"),
-        ]),
+        Command::new("curl")
+            .env_remove(KEY_ENV)
+            .env_remove("NYXID_ACCESS_TOKEN")
+            .args([
+                "--disable",
+                "--fail",
+                "--silent",
+                "--max-time",
+                "20",
+                &format!("{origin}/api/app"),
+            ]),
         "Lean4Human site configuration",
         execute,
     )?;
@@ -366,9 +391,7 @@ fn verify_connection(
     let slug = config.slug.as_deref().unwrap_or("lean4human");
     let mut show = |kind: &str, id: &str| {
         read_json(
-            Command::new("nyxid")
-                .env("NYXID_NO_UPDATE_CHECK", "1")
-                .args([kind, "show", id, "--output", "json"]),
+            nyxid().args([kind, "show", id, "--output", "json"]),
             "NyxID connection metadata",
             execute,
         )
@@ -440,8 +463,7 @@ fn personal_json(
 // verus-boundary 85b653edfdd2886a9cc0a43508f778b2cf97ad5bb1c65339fdcfd7a0b206c560 Map the configured service and HTTP route to NyxID process arguments.
 fn personal_request(config: &Config, path: &str, method: &str) -> Result<Command> {
     let service = config.service.as_deref().ok_or("missing NyxID service")?;
-    let mut request = Command::new("nyxid");
-    request.env("NYXID_NO_UPDATE_CHECK", "1");
+    let mut request = nyxid();
     let slug = config.slug.as_deref().unwrap_or("lean4human");
     request.args(["proxy", "request", slug, path, "--method", method]);
     if let Some(key) = &config.catalog_key {
@@ -672,7 +694,8 @@ fn main() -> Result<()> {
         println!(
             "lean4human-research-watch --session --state-dir ABSOLUTE_PATH --nyxid-subject ID
   Choose one route:
-    --nyxid-service ID [--nyxid-slug SLUG]  Personal connection or CLI Agent Key (requires official slug and proxy on this connection only).
+    --nyxid-service ID [--nyxid-slug SLUG]  Personal account session by default.
+    --stored-key                           Explicit CLI Agent Key with --nyxid-service and official --nyxid-slug.
     --catalog-key --nyxid-slug SLUG         Use NYXID_API_KEY for the site's official catalog service.
   [--task review|revision|discovery|proof] repeat to select sources, omit to receive all four.
   --family NAME  Required. Give the verified family, even if unlisted. Only site-listed families can appear in public counts.

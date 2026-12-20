@@ -796,14 +796,26 @@ mod tests {
         .unwrap()
     }
 
+    fn isolated_credentials(cmd: &Command, catalog: bool) {
+        for name in ["NYXID_API_KEY", "NYXID_ACCESS_TOKEN"] {
+            if !catalog || name != "NYXID_API_KEY" {
+                assert!(
+                    cmd.get_envs().any(|(k, v)| k == name && v.is_none()),
+                    "{name}"
+                );
+            }
+        }
+    }
+
     fn check_proxy(cmd: &Command, catalog: bool, path: &str, post: Option<&Path>) {
+        isolated_credentials(cmd, catalog);
         assert_eq!(cmd.get_program(), "nyxid");
         let mut expected = Vec::new();
         let key = cmd.get_envs().find(|(k, _)| *k == "NYXID_API_KEY");
         if catalog {
             assert_eq!(key.unwrap().1.unwrap(), "fixture-key");
         } else {
-            assert!(key.is_none());
+            assert!(key.unwrap().1.is_none());
         }
         expected.extend([
             "proxy",
@@ -863,15 +875,18 @@ mod tests {
             let args = cmd.get_args().collect::<Vec<_>>();
             match (catalog, calls) {
                 (false, 1) => {
+                    isolated_credentials(cmd, false);
                     assert_eq!(args, ["whoami", "--output", "json"]);
                     output(json!({"id":"alice"}))
                 }
                 (false, 2) => {
+                    isolated_credentials(cmd, false);
                     assert_eq!(args, ["service", "show", "personal", "--output", "json"]);
                     output(json!({"id":"personal","slug":"alias","source":"catalog","connected":true,"is_active":true,
                         "catalog_service_slug":"official","catalog_service_id":"service"}))
                 }
                 (false, 3) => {
+                    isolated_credentials(cmd, false);
                     assert_eq!(args, ["catalog", "show", "official", "--output", "json"]);
                     output(json!({"slug":"official","base_url":"https://lean4human.org"}))
                 }
@@ -893,12 +908,51 @@ mod tests {
     }
 
     #[test]
+    fn stored_key_is_explicit_and_cannot_mix_with_catalog_key() {
+        let args = [
+            "--session",
+            "--family",
+            "Test",
+            "--state-dir",
+            "/private/watch",
+            "--nyxid-slug",
+            "official",
+            "--nyxid-subject",
+            "alice",
+            "--nyxid-service",
+            "personal",
+        ];
+        let parse = |extra: &[&str]| {
+            Config::parse_with(args.iter().chain(extra).map(|v| v.to_string()), |_| {
+                panic!("unexpected key read")
+            })
+        };
+        assert!(!parse(&[]).unwrap().stored_key);
+        assert!(parse(&["--stored-key"]).unwrap().stored_key);
+        assert!(parse(&["--stored-key", "--catalog-key"]).is_err());
+    }
+
+    #[test]
     fn stored_key_uses_only_its_connection_and_never_requests_account_access() {
         let mut cfg = fixture();
         cfg.slug = Some("official".into());
         cfg.service = Some("personal".into());
         let flat = json!({"id":"alice","credential_type":"agent_key","status":"active",
             "scopes":["proxy"],"allow_all_services":false,"allowed_service_ids":["personal"]});
+        assert!(require_login(&cfg, &mut |_| output(flat.clone())).is_err());
+        let mut denied_calls = 0;
+        let mut unselected = cfg.clone();
+        assert!(authorize(&mut unselected, &mut |cmd| {
+            denied_calls += 1;
+            isolated_credentials(cmd, false);
+            output(json!({"id":"alice","auth":{"kind":"agent_key","api_key":{
+                "owner_type":"personal","owner_id":"alice","scopes":"proxy",
+                "allow_all_services":false,"allowed_service_ids":["personal"]}}}))
+        })
+        .is_err());
+        assert_eq!(denied_calls, 1);
+        cfg.stored_key = true;
+        assert!(require_login(&cfg, &mut |_| output(json!({"id":"alice"}))).is_err());
         assert_eq!(
             require_login(&cfg, &mut |_| output(flat.clone()))
                 .unwrap()
