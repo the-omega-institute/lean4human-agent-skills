@@ -135,7 +135,7 @@ struct Client<'a> {
 }
 
 impl<'a> Client<'a> {
-    // verus-boundary 3db17e0595f41221bf03ca53d97960152a96de8a5d160f5f6d32e30c962e21ed Obtain a one-use ticket for the saved session on every socket open.
+    // verus-boundary 0feed92a8232d6a86b6d987b875992e2ab2eec24a77d0ac5044d9fcd50ed80f4 Obtain a one-use ticket for the saved session on every socket open.
     fn connect<T>(
         &self,
         host: &'static str,
@@ -144,7 +144,13 @@ impl<'a> Client<'a> {
         open: impl FnOnce(&'static str, &str) -> Result<T>,
     ) -> Result<T> {
         self.config.observe(Phase::Authorizing);
-        let token = match ticket(self.config, &self.journal().session, execute) {
+        let access = if self.config.catalog_key.is_some() {
+            Ok(None)
+        } else {
+            super::require_login(self.config, execute)
+        };
+        let token = match access.and_then(|_| ticket(self.config, &self.journal().session, execute))
+        {
             Ok(token) => token,
             Err(_) => {
                 self.config.observe(Phase::IdentityUnavailable);
@@ -1032,6 +1038,9 @@ mod tests {
         let session = &c.journal().session;
         for token in [ID, "25e68a84-1f4b-4f6b-9706-e43542b1c316"] {
             c.connect(HOST, &mut Vec::new(), &mut |cmd| {
+                if cmd.get_args().next().unwrap() == "whoami" {
+                    return output(flat.clone());
+                }
                 let path = format!("api/v1/research/access?session={session}");
                 assert_eq!(cmd.get_args().collect::<Vec<_>>(), [
                     "proxy", "request", "official", &path, "--method", "GET",
@@ -1048,6 +1057,37 @@ mod tests {
             .to_string();
         assert!(err.contains("Agent Key") && !err.contains("nyxid login"));
         cleanup(&cfg);
+    }
+
+    #[test]
+    fn reconnect_rejects_profile_changes_before_ticket_and_keeps_pending() {
+        for stored in [false, true] {
+            let mut cfg = routed_watch(false);
+            cfg.stored_key = stored;
+            if stored {
+                cfg.agent_connection = Some("personal".into());
+                cfg.service = Some("agent:personal:official:service".into());
+            }
+            let mut client = bound(&cfg, History::default());
+            client
+                .remember(Some(json!({"type":"claim","requestId":ID})))
+                .unwrap();
+            let snapshot = load(&cfg);
+            let mut calls = 0;
+            let result = client.connect::<()>(HOST, &mut Vec::new(), &mut |cmd| {
+                calls += 1;
+                assert_eq!(cmd.get_args().next().unwrap(), "whoami");
+                isolated_credentials(cmd, false);
+                if stored { output(json!({"id":"alice"})) } else {
+                    output(json!({"id":"alice","credential_type":"agent_key","status":"active",
+                        "scopes":["proxy"],"allow_all_services":false,"allowed_service_ids":["personal"]}))
+                }
+            }, |_, _| panic!("unexpected socket"));
+            assert!(result.is_err());
+            assert_eq!(calls, 1);
+            assert_eq!(snapshot, load(&cfg));
+            cleanup(&cfg);
+        }
     }
 
     #[test]
@@ -1069,6 +1109,9 @@ mod tests {
             for token in [ID, "25e68a84-1f4b-4f6b-9706-e43542b1c316"] {
                 c.connect(HOST, &mut out, &mut |cmd| {
                     reads += 1;
+                    if !catalog && cmd.get_args().next().unwrap() == "whoami" {
+                        return output(json!({"id":"alice"}));
+                    }
                     check_proxy(cmd, catalog, &format!("api/v1/research/access?session={session}"), None);
                     output(json!({"version":2,"session":session,"subject":"alice","serviceId":"service","expiresIn":30,"ticket":token}))
                 }, |host, actual| {
@@ -1091,7 +1134,7 @@ mod tests {
                     .unwrap()
                     .contains(token));
             }
-            assert_eq!(reads, 2);
+            assert_eq!(reads, if catalog { 2 } else { 4 });
             write_disclosure(&cfg.state);
             let mut accepted = offer("accepted");
             accepted["delivery"]["candidate"] =

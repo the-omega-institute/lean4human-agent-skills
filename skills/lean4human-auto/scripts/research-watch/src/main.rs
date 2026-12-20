@@ -70,7 +70,7 @@ impl Config {
         Self::parse_with(args, |name| env::var(name).ok())
     }
 
-    // verus-boundary fda3eeead9d220a8ff7982a839a625581ab3df088613cf91ae91c5d1b42051ee Decode CLI options and capture the named credential once for all proxy calls.
+    // verus-boundary 909f26a5c91b1b454466acd2b39674e10315589171a9a20f3bbe357686f8a21c Decode CLI options and capture the named credential once for all proxy calls.
     fn parse_with(
         args: impl IntoIterator<Item = String>,
         read_env: impl FnOnce(&str) -> Option<String>,
@@ -256,7 +256,7 @@ fn valid_id(id: &str) -> bool {
     policy::valid_id(id.len(), id.bytes().take(160).all(policy::id_byte))
 }
 
-// verus-boundary 0000000000000000000000000000000000000000000000000000000000000000 Isolate NyxID subprocess credentials from ambient overrides.
+// verus-boundary 4f976ace00689ef5a08b92a8a825788798ea7a0d9441444360dea1152d469e14 Isolate NyxID subprocess credentials from ambient overrides.
 fn nyxid() -> Command {
     let mut cmd = Command::new("nyxid");
     cmd.env_remove(KEY_ENV)
@@ -265,7 +265,7 @@ fn nyxid() -> Command {
     cmd
 }
 
-// verus-boundary 5a38b3b50647044271088eeead22b05fc9ada8c96fd1700e884160a276dc4270 Read the CLI identity without printing profile fields or subprocess output.
+// verus-boundary 912c13f881159492e77c890c180da7079c870704ffffd29cf24cf6763701264a Read the CLI identity without printing profile fields or subprocess output.
 fn require_login(
     config: &Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
@@ -280,7 +280,11 @@ fn require_login(
         return Err("NyxID login type mismatch. Select a personal account profile or explicitly choose --stored-key for a CLI Agent Key.".into());
     }
     if is_key {
-        let service = config.service.as_deref().ok_or(AGENT_HELP)?;
+        let service = config
+            .agent_connection
+            .as_deref()
+            .or(config.service.as_deref())
+            .ok_or(AGENT_HELP)?;
         let subject = config.subject.as_deref().ok_or(AGENT_HELP)?;
         let grant = if nested { &auth["api_key"] } else { &identity };
         let owner_matches = if nested {
@@ -325,7 +329,7 @@ fn require_login(
     Ok(None)
 }
 
-// verus-boundary 7f24384be99b2ae0dcb1fc178630cc55e213f987d7e2e46b6e9e525b541338d0 Read the catalog slug and signing ID directly from the selected HTTPS site.
+// verus-boundary 9903c60dd5220d65c8c81f0220a4afffefe48298d0da8654ece302aa6a3b5f43 Read the catalog slug and signing ID directly from the selected HTTPS site.
 fn site_service(
     origin: &str,
     slug: &str,
@@ -370,7 +374,7 @@ fn authorize(
     verify_connection(config, execute)
 }
 
-// verus-boundary 4b74427f927bb4731508d3ff906fba201dfa8bb47b693a7931b077edf8d1dab3 Resolve the selected route and compare the signing ID and subject through its proxy.
+// verus-boundary 32148f3b488a0d764183ce21e35936a536b21c5017264b442c1ed0f32027498b Resolve the selected route and compare the signing ID and subject through its proxy.
 fn verify_connection(
     config: &mut Config,
     execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
@@ -460,7 +464,7 @@ fn personal_json(
     )
 }
 
-// verus-boundary 85b653edfdd2886a9cc0a43508f778b2cf97ad5bb1c65339fdcfd7a0b206c560 Map the configured service and HTTP route to NyxID process arguments.
+// verus-boundary d09c26cd09475bc462b92ecbe776394728b0efce44e696ee3b481b2b917ad50b Map the configured service and HTTP route to NyxID process arguments.
 fn personal_request(config: &Config, path: &str, method: &str) -> Result<Command> {
     let service = config.service.as_deref().ok_or("missing NyxID service")?;
     let mut request = nyxid();
@@ -683,7 +687,7 @@ fn run_locked(config: &Config) -> Result<()> {
     dispatch::run(config, history)
 }
 
-// verus-boundary 456fce876ab81386fa0b9409bce64e28fd76bfad3527e5504200fd849301503f Read command arguments and print help, version or watcher results.
+// verus-boundary 6586863dbef0d4c48c1118f2a46ed940f3fc3031b532e88745eaaf38d82e7e75 Read command arguments and print help, version or watcher results.
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
     if args == ["--version"] {
