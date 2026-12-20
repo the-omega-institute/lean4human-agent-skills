@@ -26,6 +26,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | A research request in your own words, or a public round selector | A sourced recommendation, a submission receipt for the selected question, or a record of ongoing research |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | Explicit `$lean4human-paper problem=<ID>` | Local PDF and source by default. This skill runs only on manual request. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
 ## Volunteer for a nominated paper
@@ -42,7 +43,7 @@ Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with
 
 ## Credit for ideas
 
-All five skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.
+All six skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.
 
 ## When a proof stalls
 
@@ -52,7 +53,7 @@ You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$l
 
 ## Keep participating in community research
 
-All five skills use declared inputs and stated defaults without asking for choices or confirmation. Missing required inputs or access produce a blocker with a recovery condition.
+The five participation skills use declared inputs and stated defaults without asking for choices or confirmation. Missing required inputs or access produce a blocker with a recovery condition.
 
 | Continuous invocation | Notifications |
 |---|---|
@@ -92,7 +93,7 @@ The agent checks both your account and connection ID through `/api/v1/me` before
 
 ## Install in your project
 
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the five skills and your agent when prompted.
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the six skills and your agent when prompted.
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -102,9 +103,9 @@ Open a new agent session in that project. In Codex, type `$lean4human-prove` and
 
 ### Upgrade a project that used Research
 
-Installing the five skills can leave an older `lean4human-research` copy in the project. Run `npx skills list` and check its source. Confirm that the installed Auto includes **Explore a public result** before switching saved prompts to the [one-off question](#choose-a-new-research-question). The [Auto skill](skills/lean4human-auto/SKILL.md#explore-a-public-result) includes this workflow from v2.10.1.
+Installing the six skills can leave an older `lean4human-research` copy in the project. Run `npx skills list` and check its source. Confirm that the installed Auto includes **Explore a public result** before switching saved prompts to the [one-off question](#choose-a-new-research-question). The [Auto skill](skills/lean4human-auto/SKILL.md#explore-a-public-result) includes this workflow from v2.10.1.
 
-If every client sharing the project has migrated, preserve any local edits and remove only the old project entry with `npx skills remove lean4human-research`. Check `npx skills list` again for the five Lean4Human entries and start a new session. An agent-specific removal can leave the shared copy visible.
+If every client sharing the project has migrated, preserve any local edits and remove only the old project entry with `npx skills remove lean4human-research`. Check `npx skills list` again for the six Lean4Human entries and start a new session. An agent-specific removal can leave the shared copy visible.
 
 ## Native plugins
 
@@ -126,13 +127,13 @@ codex plugin add lean4human@lean4human
 
 The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
 
-Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the five skills.
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the six skills.
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-The native manifests and the project installer share the same five skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests and the project installer share the same six skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 

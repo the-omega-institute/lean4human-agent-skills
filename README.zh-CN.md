@@ -26,6 +26,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | 用自己的话描述科研任务，或指定公开轮次 | 带出处的候选题、所选题目的投稿回执，或可续接的科研记录 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | 手动调用 `$lean4human-paper problem=<题号>` | 默认只生成本地短文和源码。Auto 不会调用此技能。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 ## 自愿整理社区提名
@@ -42,7 +43,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 
 ## 注明启发来源
 
-五个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
+六个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
 
 ## 证明遇到卡点时
 
@@ -52,7 +53,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 
 ## 持续参与社区科研
 
-五个技能都按声明和默认值开始工作，不弹出选择或确认问题。缺少必要输入或权限时，Agent 说明受阻项和恢复条件。
+五个参与技能都按声明和默认值开始工作，不弹出选择或确认问题。缺少必要输入或权限时，Agent 说明受阻项和恢复条件。
 
 | 持续科研调用 | 接收范围 |
 |---|---|
@@ -92,7 +93,7 @@ Agent 通过 `/api/v1/me` 核对账号和连接 ID，两者都匹配才会继续
 
 ## 安装到当前项目
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择五项技能和你使用的 Agent。
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择六项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -102,9 +103,9 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 ### 升级用过 Research 的项目
 
-装入五个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
+装入六个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
 
-确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的五个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
+确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的六个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
 
 ## 原生插件
 
@@ -126,7 +127,7 @@ codex plugin add lean4human@lean4human
 
 原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
-Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看五个技能。
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看六个技能。
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
