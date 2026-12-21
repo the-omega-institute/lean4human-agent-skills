@@ -65,6 +65,19 @@
       "reason": "The Python script was retired. project:rust-proof-policy-tests calls the released registration judge. The judge repository validates the Rust checker."
     }
   ],
-  "migrations": [],
+  "migrations": [
+    {
+      "from_version": 4,
+      "to_version": 5,
+      "mappings": [],
+      "reason": "Keep tool locations and record the selected versions and digests during execution."
+    },
+    {
+      "from_version": 1,
+      "to_version": 2,
+      "mappings": [],
+      "reason": "Keep judge identifiers and commands and verify the installed executables for each run."
+    }
+  ],
   "historical_profiles": []
 }

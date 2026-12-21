@@ -40,19 +40,8 @@ fi
 hosted=false
 if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     hosted=true
-    while IFS= read -r program; do
-        name=${program#"$bin"/}
-        case "$name" in
-            */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;;
-            cargo|rustc) ;;
-            *) set -- "$@" "http:$name" ;;
-        esac
-    done <<EOF
-$programs
-EOF
     mise trust
-    # The registered Verus executable and Cargo tests share the pinned Rust toolchain.
-    mise install rust "$@"
+    sh .chrono-harness/install-tools.sh
 fi
 
 ci_selected=false
