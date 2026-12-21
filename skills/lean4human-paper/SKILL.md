@@ -1,6 +1,8 @@
 ---
 name: lean4human-paper
 description: Process the backlog of proved and disproved Lean4Human conjectures and open questions, one short paper per accepted solution's canonical problem. A specified problem narrows the run to one note.
+metadata:
+  version: "2.16.1"
 ---
 
 # Write resolution notes
