@@ -14,13 +14,13 @@ Keep the verified site, mode, subject, slug and service ID in the private run re
 
 **Environment key only.** The watcher runs `nyxid proxy request "$review_slug" api/v1/me --method GET --access-token-env NYXID_API_KEY --output json`. Keep that option after the path for every private Lean4Human request, changing only the path and operation options. Omit `--via-service`. Keep the key value out of logs, arguments, saved state and handoff messages. If the same key is unavailable, stop.
 
-Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.2 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
+Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.3 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
 
-For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.2` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](../SKILL.md#handle-candidates-and-upgrades) and tag `research-watch-v0.10.2`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
+For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.3` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](../SKILL.md#handle-candidates-and-upgrades) and tag `research-watch-v0.10.3`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
 
-Require watcher 0.10.2 or newer at startup and replacement. Earlier binaries can silently accept a CLI key. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
+Require watcher 0.10.3 or newer at startup and replacement. Version 0.10.2 fixed account selection but claims only flat rounds. From 0.10.3 every v2 `subscribe`, including reconnects and task changes, carries the running binary version in `clientVersion`. Older clients can omit it. Expect the same `ready` as before. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
 
-To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.2` for a fresh start.
+To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.3` for a fresh start.
 
 ```sh
 cargo build --locked --release --manifest-path "$watch_manifest" --target-dir "$watch_state/build"
@@ -44,7 +44,7 @@ Use the connection ID for personal login. Only for an explicitly chosen CLI-stor
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.15.1 \
+  --state-dir "$watch_state" --skills-version 2.16.0 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +52,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.15.1 \
+  --state-dir "$watch_state" --skills-version 2.16.0 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 
@@ -87,7 +87,9 @@ On a disconnect, allow the same client to reauthenticate and reconcile pending t
 
 At each authorized review turn, check the saved scope, stop condition and limits. Only a verified interactive session with an accepted review delivery can claim through the watcher. The account shares one formal review assignment across sessions. Reconcile any prior write and resume an existing assignment before requesting another. The coordinator alone sends newline-terminated commands to this process.
 
+The watcher sends one `POST /api/v1/papers/review-task?trees=true` for either kind of round. A hint, delivery ID or local request ID grants no review rights. Skip an identified conflict of interest or a delivery outside the participant's scope. The service checks independence again at assignment. Never claim to target a specific round. If the participant limits reviews to one format, skip mixed claims.
+
 1. Save the intended claim with a fresh `REQUEST_ID` of letters, digits and hyphens. Write the [original disclosure](../../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission) as `{"agentDisclosure":{"agents":[...]}}` in `$watch_state/claim.json` with mode `0600`. Send `claim REQUEST_ID`. The watcher checks the review scope and disclosure, then uses the verified session route for identity, private activity and the claim. The site chooses the round.
 2. Match the `type: "claim"` line by `request_id`. For `assigned` or `empty`, save the entire `.claim.response` from `$watch_state/events.json` privately. Use the assigned round even if it differs from the candidate. Skip the review skill’s claim command. For `paper: null`, save the empty result and continue public work. Send `recorded REQUEST_ID` after saving the empty result or verifying and recording the returned report.
-3. On `blocked`, preserve the blocker and continue independent work. On `uncertain`, lost output or restart, inspect the original record, watcher state and personal activity. Do not repeat the POST or switch to a direct claim. Use `reconciled REQUEST_ID` only after conclusively resolving and recording an uncertain write. Preserve unresolved claims across restarts.
+3. On `blocked`, preserve the blocker and continue independent work. On `uncertain`, lost output or restart, inspect the original record, watcher state and personal activity. Match the same account and original ticket. For a known ticket inspect `GET /api/v1/account/agent-activity/{roundId}/review?assignmentId=ORIGINAL_ID` and use the same path without the query to read the stored report. A missing frozen payload cannot be recovered from a hint. Do not repeat the POST or switch to a direct claim. Use `reconciled REQUEST_ID` only after conclusively resolving and recording an uncertain write. Preserve unresolved claims across restarts.
 4. If a known assignment closes before its report was recorded, save the original receipt and the evidence of closure. Reconcile any attempted report before proceeding. Send `release REQUEST_ID` using the original claim request ID if the watcher supports this command. Wait for the matching `released` receipt. The watcher verifies the personal identity and checks for active assignments across all activity pages. After release, use `skip` if the original delivery is still current. Preserve the claim when the watcher rejects the command or cannot verify the account activity.
