@@ -35,6 +35,8 @@ jobs:
     outputs:
       detection: ${{ steps.detect.outputs.detection }}
       promotion: ${{ steps.detect.outputs.promotion }}
+      startup_binding: ${{ steps.chrono_startup.outputs.binding }}
+      startup_artifact: ${{ steps.chrono_startup_upload.outputs.artifact-id }}
       unit_rust-proof-policy: ${{ steps.detect.outputs.unit_rust-proof-policy }}
     steps:
       - name: Acquire declared detector source
@@ -50,9 +52,21 @@ jobs:
             .config/mise/conf.d/
           persist-credentials: true
       - name: Bootstrap registered detector tools
+        id: chrono_startup
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           'sh' '.chrono-harness/ci/bootstrap.sh'
+      - name: Publish registered startup artifact
+        id: chrono_startup_upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chrono-tool-selection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ".chrono-harness/bin/selection/"
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
       - name: Detect required units from fixed Git endpoints
         id: detect
         shell: bash
@@ -86,6 +100,19 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: true
+      - name: Download registered startup artifact
+        if: ${{ needs.detect.result == 'success' && needs.detect.outputs.startup_artifact != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.detect.outputs.startup_artifact }}
+          path: ".chrono-harness/bin/selection/"
+          merge-multiple: true
+      - name: Install registered startup tools
+        shell: bash
+        env:
+          CHRONO_STARTUP_BINDING: ${{ needs.detect.outputs.startup_binding }}
+        run: |
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--selection'
       - name: Bootstrap registered tools
         shell: bash
         run: |
@@ -126,6 +153,19 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: true
+      - name: Download registered startup artifact
+        if: ${{ needs.detect.result == 'success' && needs.detect.outputs.startup_artifact != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.detect.outputs.startup_artifact }}
+          path: ".chrono-harness/bin/selection/"
+          merge-multiple: true
+      - name: Install registered startup tools
+        shell: bash
+        env:
+          CHRONO_STARTUP_BINDING: ${{ needs.detect.outputs.startup_binding }}
+        run: |
+          'sh' '.chrono-harness/ci/bootstrap.sh' '--selection'
       - name: Bootstrap registered tools
         shell: bash
         run: |
