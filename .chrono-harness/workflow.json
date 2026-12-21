@@ -2,7 +2,6 @@
   "schema_version": 2,
   "status": "active",
   "target_branch": "dev",
-  "release_branch": "main",
   "feature_prefix": "feature/",
   "integration_prefix": "integration/",
   "staleness": {
