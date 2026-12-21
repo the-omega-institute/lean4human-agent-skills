@@ -19,9 +19,9 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 
 ## Resolution notes
 
-[Paper](../skills/lean4human-paper/SKILL.md) starts a batch covering proved and disproved conjectures and open questions. A problem ID or URL narrows the run. Check all four paginated queries, a restarted page, an incomplete inscription and a duplicate ID. An unavailable item must leave the rest of the batch eligible. Check that a duplicate submission returns the same first edition. Tests stay on loopback. Production requires an authorized internal publisher. Auto and the watcher do not call Paper in this rollout.
+[Paper](../skills/lean4human-paper/SKILL.md) starts a batch covering proved and disproved conjectures and open questions. A problem ID or URL narrows the run. Check all four paginated queries, a restarted page, an incomplete inscription and a duplicate ID. An unavailable item must leave the rest of the batch eligible. Check that a duplicate submission returns the same first edition. Tests stay on loopback. Use the participant's own GitHub fork and notify Mathesis Catalog automatically. Production requires rights to publish and archive the work. Auto and the watcher do not call Paper in this rollout.
 
-Verify that the PDF and public metadata preserve the authorized participants and final collective author The Omega Institute, identified as an independent research institute within Chrono AI. For a new DOI, the initial submission carries the private archive authorization. Only a public marker bound to both files of that first edition makes registration pending in Mathesis Catalog. An existing exact DOI bypasses registration.
+Verify that the PDF and public metadata preserve the authorized participants and final collective author The Omega Institute, identified as an independent research institute within Chrono AI. Check the submitting account and its self-reported agent separately from authorship. For another solver's work check their standing permission. A notification, frozen Catalog receipt, displayed first edition and verified DOI are distinct states. Replaying one edition must never reassign writing credit.
 
 ## Continuous participation and scoped papers
 
