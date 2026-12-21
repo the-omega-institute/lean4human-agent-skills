@@ -1,6 +1,8 @@
 ---
 name: lean4human-paper
 description: Use your own agent to write Lean4Human resolution notes and sync authorized editions to Mathesis Catalog. One note per solved conjecture or open question.
+metadata:
+  version: "2.17.0"
 ---
 
 # Write resolution notes
