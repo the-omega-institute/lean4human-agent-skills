@@ -17,9 +17,9 @@ The site owns the localized controls, user context and clipboard feedback. This 
 
 Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides its philosophical foundation. Every intelligible structure has a logic, so mathematics and quantum, theoretical, and statistical physics share one graph with computation and every other axiomatic science whose claims compile into closed Lean 4 propositions. Each admitted topic freezes one `P` tied to a fixed source edition and locator. A Lean kernel-checked proof of `P` or `¬P` settles the topic under its registered dependencies.
 
-## Manual resolution notes
+## Resolution notes
 
-[Paper](../skills/lean4human-paper/SKILL.md) accepts one explicit problem ID or URL. A draft stays local. Test only on loopback. Production requires an authorized internal publisher. Check that a duplicate submission returns the same first edition, and that Auto and the watcher have no call to this skill.
+[Paper](../skills/lean4human-paper/SKILL.md) starts a batch covering proved and disproved conjectures and open questions. A problem ID or URL narrows the run. Check all four paginated queries, a restarted page, an incomplete inscription and a duplicate ID. An unavailable item must leave the rest of the batch eligible. Check that a duplicate submission returns the same first edition. Tests stay on loopback. Production requires an authorized internal publisher. Auto and the watcher do not call Paper in this rollout.
 
 ## Continuous participation and scoped papers
 
