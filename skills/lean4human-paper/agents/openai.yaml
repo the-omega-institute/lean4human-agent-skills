@@ -1,6 +1,6 @@
 interface:
   display_name: "Lean4Human Paper"
-  short_description: "Process solved problems and resume unfinished notes"
-  default_prompt: "Use $lean4human-paper to process all eligible Lean4Human resolutions, one paper per problem."
+  short_description: "Write resolution notes and sync them to Mathesis Catalog"
+  default_prompt: "Use $lean4human-paper to write authorized resolution notes using my GitHub fork and sync each to Mathesis Catalog with writing credits."
 policy:
   allow_implicit_invocation: false
