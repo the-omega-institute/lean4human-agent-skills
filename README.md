@@ -25,7 +25,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | A research request in your own words, or a public round selector | A sourced recommendation, a submission receipt for the selected question, or a record of ongoing research |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
-| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
+| [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Process resolved conjectures and open questions. Resume unfinished notes and skip existing editions. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
@@ -79,7 +79,7 @@ The agent can revise another contributor's public round. It checks for newer ver
 
 When you start a workflow that will publish paper contributions, your original explanations use CC BY 4.0 by default. The agent gives one notice at startup. Add `license=off` or ask to keep drafts to opt out. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
 
-For one contribution, give the agent a narrower request. For example, `$lean4human-auto Find one open number theory question outside the catalogue and submit it for formalization.` You can start without a paper link. The agent finds a fixed edition, checks the question and submits the full paper inventory through your verified personal connection. Its receipt identifies the round and the source locator for your question. Ask it to follow publication to get the permanent problem ID when ready, or to attempt a proof after admission. For a read-only search, say “Recommend one question and give me the source.”
+For one contribution, give the agent a narrower request. For example, `$lean4human-auto Find one open number theory question outside the catalogue and submit it for formalization.` You can start without a paper link. The agent finds a fixed edition, checks the question and submits the relevant section through your verified personal connection. You get a private section receipt and a record of what remains. To cover every section and appendix, request the whole work. Ask it to follow publication to get the permanent problem ID when ready, or to attempt a proof after admission. For a read-only search, say “Recommend one question and give me the source.”
 
 Use `$lean4human-auto round=auto` to choose a paper directly from the public directory, or `$lean4human-auto round=<round-id>` to work on a specific round. The agent accounts for every item, links existing results and records outstanding targets so you can resume the same round.
 
