@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lean4Human Paper"
+  short_description: "Process solved problems and resume unfinished notes"
+  default_prompt: "Use $lean4human-paper to process all eligible Lean4Human resolutions, one paper per problem."
+policy:
+  allow_implicit_invocation: false

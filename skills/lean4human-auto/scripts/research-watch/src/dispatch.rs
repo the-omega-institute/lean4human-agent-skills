@@ -111,12 +111,13 @@ fn bind(config: &Config, history: &mut History, host: &str) -> Result<()> {
     Ok(())
 }
 
-// verus-boundary 6cb8313198f85a548e0b973e46bae2bce3f2235685052b6b555e063775dd4772 Serialize the negotiated task subscription as a dispatch frame.
+// verus-boundary c6bd117fe1d38e48a6ba5d5a56772108ed6083e0e1ef0a34f8ed35e7306489cc Serialize the negotiated task subscription and running binary version as a dispatch frame.
 fn subscribe(config: &Config, id: &str, request: &str, tasks: &BTreeSet<Task>) -> Result<Value> {
     let family = config.family.as_deref().ok_or(FAMILY_HELP)?;
-    Ok(
-        json!({"type":"subscribe","requestId":request,"version":2,"session":id,"family":family,"tasks":tasks}),
-    )
+    Ok(json!({
+        "type":"subscribe","requestId":request,"version":2,"session":id,
+        "family":family,"tasks":tasks,"clientVersion":env!("CARGO_PKG_VERSION")
+    }))
 }
 
 // verus-boundary 250b75fe305a57d5f2227a4e9b4954fea81ae23994b28ce261846589ed3ddd79 Encode a dispatch protocol error with its optional correlation ID.
@@ -1120,6 +1121,7 @@ mod tests {
                 }).unwrap();
                 let hello = c.hello().unwrap();
                 assert!(!c.ready);
+                assert_eq!(hello["clientVersion"], env!("CARGO_PKG_VERSION"));
                 assert_eq!(hello["session"], session);
                 assert_ne!(previous.as_ref(), Some(&hello["requestId"]));
                 previous = Some(hello["requestId"].clone());
@@ -1153,7 +1155,12 @@ mod tests {
                         output(json!({"papers":[]}))
                     }
                     3 => {
-                        check_proxy(cmd, catalog, "api/v1/papers/review-task", Some(&cfg.state));
+                        check_proxy(
+                            cmd,
+                            catalog,
+                            "api/v1/papers/review-task?trees=true",
+                            Some(&cfg.state),
+                        );
                         let saved = serde_json::to_value(load(&cfg)).unwrap();
                         assert_eq!(saved["claim"]["service"], binding);
                         assert!(saved["claim"]["response"].is_null());
@@ -1257,7 +1264,7 @@ mod tests {
                 let path = [
                     "api/v1/me",
                     "api/v1/account/agent-activity",
-                    "api/v1/papers/review-task",
+                    "api/v1/papers/review-task?trees=true",
                 ][calls - 1];
                 check_proxy(cmd, true, path, (calls == 3).then_some(cfg.state.as_path()));
                 if calls == stop {
@@ -1639,7 +1646,7 @@ mod tests {
             let response = match cmd.get_args().nth(3).unwrap().to_str().unwrap() {
                 "api/v1/me" => json!({"subject":"alice","serviceId":"service"}),
                 "api/v1/account/agent-activity" => json!({"papers":[]}),
-                "api/v1/papers/review-task" => {
+                "api/v1/papers/review-task?trees=true" => {
                     json!({"paper":{"id":"B"},"assignmentId":"sensitive"})
                 }
                 _ => panic!("unexpected external command"),
@@ -1802,6 +1809,7 @@ mod tests {
             assert_eq!(command(&mut c, bad)["type"], "error");
         }
         let req = command(&mut c, "subscribe s2 discovery,proof");
+        assert_eq!(req["clientVersion"], env!("CARGO_PKG_VERSION"));
         assert_eq!(req["tasks"], json!(["discovery", "proof"]));
         c.frame(
             json!({"type":"ready","version":2,"session":req["session"],"requestId":"s2","tasks":["discovery","proof"]}),

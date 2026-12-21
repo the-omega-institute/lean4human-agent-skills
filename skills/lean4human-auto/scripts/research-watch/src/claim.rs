@@ -115,7 +115,7 @@ fn outcome(response: &Value) -> &'static str {
     }
 }
 
-// verus-boundary a0bb75ec6b631d5851a8e9b2737f65173088f35d85aacf29790b9b5f3e60a343 Persist the pending claim before invoking the personal review service and recording its response.
+// verus-boundary dbeb2699027d6cc9fd61777924320c091f9a3aac0071a7ef1240e3890c3cc6e1 Persist the pending claim before requesting a flat or tree review and recording the service response.
 pub(super) fn request(
     config: &Config,
     history: &mut History,
@@ -152,7 +152,7 @@ pub(super) fn request(
             return Ok("blocked");
         }
     }
-    let mut cmd = personal_request(config, "api/v1/papers/review-task", "POST")?;
+    let mut cmd = personal_request(config, "api/v1/papers/review-task?trees=true", "POST")?;
     let mut data = std::ffi::OsString::from("@");
     data.push(path);
     cmd.args(["--header", "Content-Type: application/json", "--data"])

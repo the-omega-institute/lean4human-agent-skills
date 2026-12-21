@@ -803,6 +803,19 @@ fn assignment_and_lost_response_survive_restart_without_replaying_the_post() {
            "reviewProtocol":"findings-v1","pendingFindings":[{"id":"private"}]})),
             "assigned",
         ),
+        (
+            "tree",
+            Some(json!({
+                "assignmentId":"a-2","expiresAt":1234567890,
+                "paper":{"id":"another-paper","treeScope":{
+                    "node":"root","revision":3,"reviewDigest":"a".repeat(64),
+                    "text":"private material","overlap":true,
+                    "children":[{"node":"leaf","reviewDigest":"b".repeat(64)}]
+                }},
+                "reviewProtocol":"findings-v1","pendingFindings":[{"id":"private"}]
+            })),
+            "assigned",
+        ),
         ("invalid", Some(json!({"unexpected":true})), "uncertain"),
         ("lost", None, "uncertain"),
     ] {
@@ -829,7 +842,7 @@ fn assignment_and_lost_response_survive_restart_without_replaying_the_post() {
                             "proxy",
                             "request",
                             "personal",
-                            "api/v1/papers/review-task",
+                            "api/v1/papers/review-task?trees=true",
                             "--method",
                             "POST",
                             "--via-service",
@@ -868,7 +881,15 @@ fn assignment_and_lost_response_survive_restart_without_replaying_the_post() {
         } else {
             assert!(work["claim"]["round"].is_null());
         }
-        for secret in ["subject-1", "service-1", "a-2", "private", "token"] {
+        for secret in [
+            "subject-1",
+            "service-1",
+            "a-2",
+            "private",
+            "token",
+            "reviewDigest",
+            "aaaaaaaa",
+        ] {
             assert!(!report.to_string().contains(secret));
         }
         let mut restored: History = serde_json::from_value(saved).unwrap();
