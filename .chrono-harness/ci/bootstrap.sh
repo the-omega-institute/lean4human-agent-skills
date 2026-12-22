@@ -1,6 +1,20 @@
 #!/bin/sh
 set -eu
 
+# Keep one verified release selection across jobs, even if a release lands mid-run.
+selection=.chrono-harness/state/tool-selection
+transfer=.chrono-harness/bin/selection
+if [ "${1:-}" = --selection ]; then
+    digest=$(sha256sum < "$transfer/versions.toml")
+    [ "${digest%% *}" = "${CHRONO_STARTUP_BINDING:?missing detector digest}" ] || {
+        echo 'Tool selection differs from the detector.' >&2
+        exit 1
+    }
+    mkdir -p "$selection"
+    mv "$transfer/versions.toml" "$selection/versions.toml"
+    exit 0
+fi
+
 # The generated workflow runs on ubuntu-24.04. Local setup already provides mise.
 if ! command -v mise >/dev/null 2>&1; then
     : "${RUNNER_TEMP:?install mise to use the checks locally}"
@@ -40,19 +54,24 @@ fi
 hosted=false
 if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     hosted=true
-    while IFS= read -r program; do
-        name=${program#"$bin"/}
-        case "$name" in
-            */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;;
-            cargo|rustc) ;;
-            *) set -- "$@" "http:$name" ;;
-        esac
-    done <<EOF
-$programs
-EOF
     mise trust
-    # The registered Verus executable and Cargo tests share the pinned Rust toolchain.
-    mise install rust "$@"
+    case "$GITHUB_JOB" in
+        detect)
+            sh .chrono-harness/install-tools.sh
+            mkdir -p "$transfer"
+            cp "$selection/versions.toml" "$transfer/"
+            digest=$(sha256sum < "$transfer/versions.toml")
+            printf 'binding=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
+            ;;
+        standalone) sh .chrono-harness/install-tools.sh ;;
+        *)
+            [ -n "$(mise vars chrono_selection)" ] || {
+                echo 'Missing tool selection for this installer request and recipe.' >&2
+                exit 1
+            }
+            mise install
+            ;;
+    esac
 fi
 
 ci_selected=false

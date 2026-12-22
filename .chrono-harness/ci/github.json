@@ -65,6 +65,7 @@
     "detector": {
       "runs_on": "ubuntu-24.04",
       "timeout_minutes": 45,
+      "bootstrap_github_token": true,
       "bootstrap": [
         "sh",
         ".chrono-harness/ci/bootstrap.sh"
@@ -76,6 +77,25 @@
       ],
       "evidence_directory": ".chrono-harness/state/detection/"
     },
+    "startup": {
+      "schema": "chrono-shared-startup/v1",
+      "directory": ".chrono-harness/bin/selection/",
+      "artifact": "chrono-tool-selection",
+      "download_action": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "retention_days": 1,
+      "consumers": {
+        "unit_rust-proof-policy": {
+          "need": "Run proofs with the releases selected by the detector.",
+          "output_use": "Install the verified tools for the unit report.",
+          "install": ["sh", ".chrono-harness/ci/bootstrap.sh", "--selection"]
+        },
+        "aggregate": {
+          "need": "Keep the same judge executables across the workflow run.",
+          "output_use": "Verify and collect unit reports with the detector's selection.",
+          "install": ["sh", ".chrono-harness/ci/bootstrap.sh", "--selection"]
+        }
+      }
+    },
     "evidence_retention_days": 1
   },
   "full_contexts": {
@@ -84,8 +104,10 @@
       "rust-proof-policy": ".chrono-harness/state/rust-proof-policy/full-context.json"
     },
     "worktree_origin": {
-      "retained_inputs": ".chrono-harness/state/inputs/retained.json",
-      "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml"
+      "promotions": {
+        "main": "dev"
+      },
+      "retained_inputs": ".chrono-harness/state/inputs/retained.json"
     }
   }
 }

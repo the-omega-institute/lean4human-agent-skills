@@ -49,6 +49,17 @@
       }
     },
     {
+      "path": ".chrono-harness/USAGE.zh-CN.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": ".chrono-harness/TEMPLATE.md",
       "owner": "host",
       "surface": "documentation",
@@ -855,6 +866,17 @@
     },
     {
       "path": "skills/lean4human-paper/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-paper/references/topic-pr.md",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
