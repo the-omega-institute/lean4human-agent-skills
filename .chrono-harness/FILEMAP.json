@@ -876,6 +876,17 @@
       }
     },
     {
+      "path": "skills/lean4human-paper/references/topic-pr.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-paper/agents/openai.yaml",
       "owner": "host",
       "surface": "product",
