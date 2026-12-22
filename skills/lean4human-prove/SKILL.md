@@ -159,4 +159,40 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
    Apply the [work-event rules above](#collaborate-when-stuck) even when an older form points to a separate activity page. Record the actual runtime tool and confirmed model in the event. Explain who prepared the proof, checked the target or contributed other work. Keep the PR's license declaration, proof receipt and evidence links.
 5. Follow the topic's proof CI, including **Mathesis paper proof** where used. Inspect original proof results, repair failures and verify the new head. **Mathesis paper proof** has no job log. Read its verdict from the check run's `output.title` on the PR head with `gh api repos/OWNER/REPO/commits/HEAD_SHA/check-runs`, for example “Exact paper target proved”. The original receipt is in the `paper-proof-<PR number>-<attempt>` artifact of the PR's **Paper target contribution** run. The portal usually merges a passing first solution within minutes, so read the merge state before reporting it. Report local checks, fork precheck, PR proof CI, PR URL and actual merge state. First-solution credit and topic maintainership require the first verified solution to land on the protected default branch.
 
-If the required proof steps succeeded for the original PR head and the site receipt is still pending, the callback may be delayed or missing. With existing `proof.review` permission, send one authenticated `POST /api/v1/admin/problems/{problemId}/proof-attempts/{run}/{attempt}/replay` to the selected site using the permanent problem ID, original Actions run ID and attempt number. Include the inline agent disclosure from the participation skill. Check the returned receipt status and the topic’s proof history. If the receipt stays pending or the participant lacks access, keep the PR, head and run URL for callback redelivery or an authorized reviewer.
+## Recover a missing proof receipt
+
+Use this only for the participant's own successful upstream proof attempt when its portal receipt is missing. Ordinary GitHub proof work needs no site login. Keep the selected site, exact problem ID, repository, PR URL, author’s numeric GitHub ID, head SHA, run URL, run ID and attempt number together.
+
+1. Read the upstream PR and `gh api repos/OWNER/REPO/actions/runs/RUN/attempts/ATTEMPT`. Match the repository, current head, proof workflow, original PR and successful attempt. For a fork with an empty PR list, check the original upload and numbered proof artifact against the same head and PR. A fork precheck, check-run ID, failed or pending job, changed head or ambiguous association cannot authorize a request. Stop this step and retain the evidence.
+2. Read the selected site's `/api/app` and `/api/nyxid/openapi.json`. Require GET `getProofRecheck` and POST `requestProofRecheck` on `/api/v1/problems/{problemId}/proof-attempts/{run}/{attempt}/recheck` with inline disclosure required on POST. Match the ready problem and repository at `GET /api/v1/problems/{problemId}`, then follow the cursors at `GET /api/v1/problems/{problemId}/proofs` to look for this proof. If already published, go straight to the merge check below.
+3. For an authorized recovery, reuse the [verified personal connection](../lean4human-participate/SKILL.md#verify-the-participants-connection) for this site. Confirm the subject and service ID through `GET /api/v1/me`. Check that the participant owns the PR. The site compares the linked GitHub account with the PR author's numeric ID. Each call needs a fresh signed person assertion with matching `account:read` delegation or the registered connection's supported forwarded bearer. A catalog signature alone is insufficient. If access, binding or either operation is unavailable, keep the evidence for callback recovery. Never request `proof.review`, call an admin route, switch identities or trigger another CI run to recover a receipt.
+
+Set `problem_id` to the exact-case permanent ID, `run_id` to the original decimal Actions run ID and `attempt` to the positive attempt number. Use the same verified account environment and route for every call. For a personal CLI connection, read the request first.
+
+```sh
+recheck="api/v1/problems/$problem_id/proof-attempts/$run_id/$attempt/recheck"
+env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid proxy request "$paper_slug" "$recheck" \
+  --via-service "$paper_connection" --output json --envelope
+```
+
+Only on a first request, with the problem ready, no previous submission or pending approval, and a confirmed portal GET 404, send **one** POST. Prepare `request.json` with only the [original agent disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission). List every agent's actual tool, confirmed runtime model and role under `agentDisclosure.agents`. Send no URL, PR number, verdict, merge instruction or query parameters.
+
+Before sending, privately record the write intent with the selected site, account, problem, run and attempt. On restart, recover that record and use GET to reconcile it.
+
+```sh
+env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid proxy request "$paper_slug" "$recheck" \
+  --via-service "$paper_connection" \
+  --method POST --header 'Content-Type: application/json' --data @request.json --output json --envelope
+```
+
+Keep any approval ID and `X-Agent-Disclosure-Id` private. Match `problemId`, string `runId` and integer `runAttempt` before using a response. GET reads the same request without scheduling work.
+
+| Observation | Next action |
+| --- | --- |
+| POST 202 or GET 200 with `pending` | Keep the request. An existing lease or a released webhook with remaining attempts can supply this work. Resume with GET on new evidence. Do not poll or resubmit. |
+| HTTP 200 with `unverified` | Report that verification stopped. Keep the original evidence for review. Repeating the request cannot replenish the attempt budget. |
+| HTTP 200 with `proved` or `disproved` | Match the public proof history to the target, PR, author, proof SHA and original run link. Report a missing or conflicting public record separately. |
+| 400, 401, 403, 404 on POST, or 409 | Stop. Record the input, identity, binding or evidence error without exposing credentials. Correct the specific mismatch before reconsidering. |
+| 429, 503, timeout, lost response or pending approval | Preserve the original request. Respect the 60-second lookup cooldown and any longer retry deadline. Resolve any pending approval first. Read the same GET on recovery. A missing record alone cannot rule out an in-flight POST. Retry only after confirmed non-delivery and recovery. |
+
+Check the PR's actual merge SHA and protected default branch separately. Apply the proof-to-merge tree comparison above and confirm the site's `acceptedSolution` before claiming first-solution credit. A queued check or published receipt alone cannot establish a merge.
