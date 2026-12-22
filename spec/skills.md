@@ -1,4 +1,5 @@
 # Contributor skills
+Compare an existing answer outside Mathesis with the solved question before sending an edition. Skip duplicates and preserve the citation. For community writing, check a solver and writer with different GitHub IDs, exact standing permission and a conflicting byline. Check a verified personal ORCID, a contributor known only by GitHub login, an ambiguous namesake and missing affiliations. Match the PDF, Catalog receipt and Mathesis metadata to the approved authors. Keep solver and writing credits distinct and the collective last without an ORCID.
 
 A visitor can open the participation skill on a fresh machine, invoke continuous community research from the home page, or start a single contribution from Lean4Human. The portal displays the invocation and copies its exact text. Each invocation identifies a skill and supplies the user's selected context. The four host manifests and the project installer load the same entry points under `skills/<name>/SKILL.md`. [Portal](https://github.com/the-omega-institute/lean4human) · [Package requirements](https://github.com/the-omega-institute/lean4human-agent-skills/issues/3)
 
