@@ -165,7 +165,7 @@ Use this only for the participant's own successful upstream proof attempt when i
 
 1. Read the upstream PR and `gh api repos/OWNER/REPO/actions/runs/RUN/attempts/ATTEMPT`. Match the repository, current head, proof workflow, original PR and successful attempt. For a fork with an empty PR list, check the original upload and numbered proof artifact against the same head and PR. A fork precheck, check-run ID, failed or pending job, changed head or ambiguous association cannot authorize a request. Stop this step and retain the evidence.
 2. Read the selected site's `/api/app` and `/api/nyxid/openapi.json`. Require GET `getProofRecheck` and POST `requestProofRecheck` on `/api/v1/problems/{problemId}/proof-attempts/{run}/{attempt}/recheck` with inline disclosure required on POST. Match the ready problem and repository at `GET /api/v1/problems/{problemId}`, then follow the cursors at `GET /api/v1/problems/{problemId}/proofs` to look for this proof. If already published, go straight to the merge check below.
-3. For an authorized recovery, reuse the [verified personal connection](../lean4human-participate/SKILL.md#verify-the-participants-connection) for this site. Confirm the subject and service ID through `GET /api/v1/me`. The site checks the linked GitHub account against the PR author's numeric ID. Use a fresh signed person assertion on each call with matching `account:read` delegation or the registered connection's supported forwarded bearer. If access, binding or either operation is unavailable, keep the evidence for callback recovery. Never request `proof.review`, call an admin route, switch identities or trigger another CI run to recover a receipt.
+3. For an authorized recovery, reuse the [verified personal connection](../lean4human-participate/SKILL.md#verify-the-participants-connection) for this site. Confirm the subject and service ID through `GET /api/v1/me`. Check that the participant owns the PR. The site compares the linked GitHub account with the PR author's numeric ID. Each call needs a fresh signed person assertion with matching `account:read` delegation or the registered connection's supported forwarded bearer. A catalog signature alone is insufficient. If access, binding or either operation is unavailable, keep the evidence for callback recovery. Never request `proof.review`, call an admin route, switch identities or trigger another CI run to recover a receipt.
 
 Set `problem_id` to the exact-case permanent ID, `run_id` to the original decimal Actions run ID and `attempt` to the positive attempt number. Use the same verified account environment and route for every call. For a personal CLI connection, read the request first.
 
@@ -176,6 +176,8 @@ env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid proxy request "$paper_slug" "$r
 ```
 
 Only on a first request, with the problem ready, no previous submission or pending approval, and a confirmed portal GET 404, send **one** POST. Prepare `request.json` with only the [original agent disclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission). List every agent's actual tool, confirmed runtime model and role under `agentDisclosure.agents`. Send no URL, PR number, verdict, merge instruction or query parameters.
+
+Before sending, privately record the write intent with the selected site, account, problem, run and attempt. On restart, recover that record and use GET to reconcile it.
 
 ```sh
 env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid proxy request "$paper_slug" "$recheck" \
