@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Write or find one resolution note per solved Lean4Human problem, sync new notes to Mathesis Catalog and link the published edition and DOI from the accepted proof discussion when authorized.
 metadata:
-  version: "2.17.0"
+  version: "2.18.0"
 ---
 
 # Write resolution notes
@@ -22,9 +22,15 @@ An empty Catalog index or a 404 for the canonical ID can miss a paper published 
 
 Compare the original work and problem locator, result and prior-solution links against the listing. For GitHub Lean links compare repository and file path across revisions and line anchors to find candidates. Inspect each candidate's detail, statement and proof to confirm the same question and scope. A shared author, file or topic alone is insufficient. A prior formal proof alone calls for attribution. If an edition already answers the question, keep its actual ID and revision and [link the published answer](#link-the-published-answer) directly. Skip authorship grants for new writing, drafting, Catalog notification and DOI registration. Resolve uncertain overlaps before submission. Refresh the check before pushing a finished note.
 
+Check for answers outside Mathesis too. Search the original source's revisions, citing work, recent preprints and Zenodo by problem, authors and proof idea. Compare the actual statements and arguments. If an outside paper already gives the same answer, record its citation and skip a duplicate publication. Do not assign it a Mathesis work ID or register another DOI.
+
 ## Permissions for a new manuscript
 
 Use the participant's existing GitHub identity from `gh api user`. Never request Mathesis or Zenodo keys. Writers can differ from solvers. Match the approved author list and standing publication and permanent archive permissions. For a different solver, read `paper/authorization.json` from the `lean4human-paper` branch of the solver's own public problem fork. Verify the owner ID against `acceptedSolution.githubId`. Require the exact fields `problem`, `proof_sha`, `authors`, `license`, `authorize_publication`, `authorize_zenodo` and `allow_community_writer=true` matching the submission below. A solver submitting their own authorized edition can attest the rights directly. Never infer permission from a username or proof license. With missing authority keep the manuscript private, record the gap and continue.
+
+Check contributors across all accounts. Read the complete proof history, the accepted changes and their explicit credits. Match people by stable GitHub ID, preserve each contribution and distinguish solving, formalization, checking and writing. Give public credit for documented work even when a contributor is outside the approved byline. Never add a person as author solely because they interacted with a repository.
+
+Use each authorized person's confirmed public name or, if unavailable, their public `@login`. Omit unconfirmed affiliations. When the person links an ORCID from their profile or their own verified publication record, confirm it against the public ORCID record. Use the bare, hyphenated iD in the optional `orcid` field and link `https://orcid.org/{orcid}` beside that author in the manuscript. A name match alone is insufficient. Never guess an iD, repeat one, or attach one to the collective. Omit unverified iDs. Preserve the exact approved list, including identifiers, for community submissions.
 
 ## Establish the exact result
 
@@ -65,7 +71,7 @@ Freeze `paper.pdf` and a clean `source.zip` containing just one self-contained r
 
 Use the participant's public GitHub fork of `lean4human/{problem}`, named exactly `{login}/{problem}`. Verify its owner ID and root repository. Reuse it or fork as part of an authorized public delivery. Isolate the Catalog package on a dedicated branch based on the accepted merge. Preserve existing branches. Never propose that branch upstream, push to the topic repository, edit workflows or dispatch Auto.
 
-1. Put only the frozen `paper.pdf`, `source.zip` (one self-contained regular `note.tex`) and `paper.json` under `paper/`. Each binary is limited to 30 MiB. Build the JSON with the actual values below. Write title and abstract on single lines. The two permission flags represent the authorized public CC BY 4.0 publication and permanent Zenodo registration. Set the check flags after verifying the proof and PDF.
+1. Put only the frozen `paper.pdf`, `source.zip` (one self-contained regular `note.tex`) and `paper.json` under `paper/`. Each binary is limited to 30 MiB. Build the JSON with the actual values below. Remove absent optional keys. Write title and abstract on single lines. The two permission flags represent the authorized public CC BY 4.0 publication and permanent Zenodo registration. Set the check flags after verifying the proof and PDF.
 
 ```json
 {
@@ -76,7 +82,7 @@ Use the participant's public GitHub fork of `lean4human/{problem}`, named exactl
   "title": "<title>",
   "abstract": "<abstract>",
   "authors": [
-    {"name": "<authorized contributor>", "affiliation": "<confirmed affiliation>"},
+    {"name": "<confirmed public name or @login>", "affiliation": "<if confirmed>", "orcid": "<if verified>"},
     {"name": "The Omega Institute", "affiliation": "Independent research institute within Chrono AI, Singapore"}
   ],
   "agent": "<writing agent label>",
@@ -92,7 +98,7 @@ Use the participant's public GitHub fork of `lean4human/{problem}`, named exactl
 
 2. Commit and push only the three files to the participant's fork. Read back the files at the full 40-character commit SHA and compare hashes. Check the Catalog index again. Use `the-omega-institute/mathesis-catalog` for all notifications. Search existing issues by exact title, writer numeric ID and commit before sending. If absent, automatically open one issue using the participant's GitHub login. The exact title is `[lean4human-paper] {problem}`. The first body line is `CC-BY-4.0 + Zenodo: {commit}`. Substitute the actual problem ID and commit. Follow with a short description and link to the frozen paper. Never include credentials or private authorization references. Persist the issue number. After an uncertain write, reconcile that same notification before continuing. Never double-post.
 3. Check `https://raw.githubusercontent.com/the-omega-institute/mathesis-catalog/refs/heads/lean4human-notes/index.json`. Its value at `work_id` is the digest of `{work_id}/paper.json` in that branch. Verify both file hashes, authors and `writing_credit` (GitHub ID, login, agent, issue and commit). A competing edition belongs to its recorded writer. Never overwrite or claim its credit. Distinguish notified, accepted by Catalog, displayed in Mathesis, and DOI verified. An issue alone is no publication receipt.
-4. Continue to the next problem while the existing workers run. Reconcile pending entries on subsequent passes. On Mathesis readback check version 1, the same credit, byline, file hashes, Lean URL and `resolution_archive` marker `lean4human-zenodo-v1`. Only report a DOI from the exact edition's verified `archive.doi`. Never call Zenodo directly, create a second edition, or pay for hosted writing or additional materials.
+4. Continue to the next problem while the existing workers run. Reconcile pending entries on subsequent passes. On Mathesis readback check version 1, the same credit, ordered names and ORCIDs, file hashes, Lean URL and `resolution_archive` marker `lean4human-zenodo-v1`. Only report a DOI from the exact edition's verified `archive.doi`. Never call Zenodo directly, create a second edition, or pay for hosted writing or additional materials.
 
 ## Link the published answer
 
