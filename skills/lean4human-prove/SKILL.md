@@ -1,13 +1,13 @@
 ---
 name: lean4human-prove
-description: Prove or disprove a Lean4Human question, formalize a written result or update a solution. Follow the proof PR through verification and optionally write a short note on the accepted first solution.
+description: Find a Lean4Human topic, formalize a written result, prove or disprove an open question, or update a solution. Collaborate on proof gaps, follow the PR through verification and optionally write a short note on the accepted first solution.
 metadata:
   version: "2.17.0"
 ---
 
 # Contribute a Lean solution
 
-For a direct request to solve a problem and write it up, save the request and its limits privately with the problem ID, target digest, account, PR and proof SHA as they become available. On resume check that PR before screening for a fresh target. If merged, [continue the write-up](#write-up-the-first-solution) for that problem only. Never replace a pending paper with another proof.
+For a direct request to solve a problem and write it up, save the request and its limits privately with the problem ID, target digest, account, PR and proof SHA as they become available. On resume check that PR under the same account before screening for a fresh target. If merged, [continue the write-up](#write-up-the-first-solution) for that problem only. Never replace a pending paper with another proof.
 
 For a request about a broken topic template, archiving and republishing a topic or upgrading its template, go to [Handle an old topic template](#handle-an-old-topic-template) after the startup notice. Preserve the requested operation and exact topic. Do not select a new proof task. `mode=update` updates a solution only.
 
@@ -167,9 +167,9 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
 
 Only continue for a requested write-up of this solution. Respect later restrictions. Ordinary proofs, updates, written-result formalizations, audits, Auto and watcher tasks end without starting Paper. Prove's default `mode=auto` only selects a topic.
 
-For a conjecture or open question, confirm that this exact PR is the first accepted proof **or disproof**. Match the protected merge and the site's `acceptedSolution` to the repository, PR and numeric author ID. Match the `inscription` to the verified proof SHA and verdict, and the target digest to the pinned proposition. If acceptance is pending, retain the request with the proof record and recheck on resume. If another solution wins, report that outcome and stop here.
+For a conjecture or open question, confirm that this exact PR is the first accepted proof **or disproof**. Match the protected merge and the site's `acceptedSolution` to the repository, PR and numeric author ID. Match the `inscription` to the verified proof SHA and verdict, and the target digest to the pinned proposition. If acceptance is pending, retain the request with the proof record and recheck on resume. Stop the write-up on conflicting evidence or a different winner.
 
-Continue in the same agent with [Paper](../lean4human-paper/SKILL.md) as `$lean4human-paper problem=<ID>`, using the exact accepted problem ID. Pass the original request, restrictions, checked source and proof links, key argument and contributor credits. Load Paper from this checkout or the same pinned release commit, respecting the startup update rules. If unavailable, give that exact invocation with the original limits for later. Never run a batch or add manuscript files to the proof PR. A paper delay or failure leaves the proof result intact.
+Continue in the same agent with [Paper](../lean4human-paper/SKILL.md) as `$lean4human-paper problem=<ID>`, using the exact accepted problem ID. Pass the original request, restrictions, checked source and proof links, key argument and contributor credits. Load Paper from this checkout or the same pinned release commit, respecting the startup update rules. If unavailable, give that exact invocation with the original limits for later. Never run a batch or add manuscript files to the proof PR. A paper delay or failure leaves the proof result intact. Report the private draft or the current publication stage separately, without waiting on a later DOI batch.
 
 ## Recover a missing proof receipt
 

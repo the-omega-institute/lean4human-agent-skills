@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Write or find one resolution note per solved Lean4Human problem, sync new notes to Mathesis Catalog and link the published edition and DOI from the accepted proof discussion when authorized.
 metadata:
-  version: "2.18.0"
+  version: "2.17.0"
 ---
 
 # Write resolution notes
@@ -28,7 +28,7 @@ Check for answers outside Mathesis too. Search the original source's revisions, 
 
 ## Permissions for a new manuscript
 
-For the solver's private write-up, check contributions and credit below. Leave unconfirmed author details open. Defer the public fork, submission permissions and license declarations until publication is requested.
+For the solver's private write-up, check contributions and credit below. Label the draft unpublished and leave unconfirmed author details open. Apply the public submission, collective byline and license requirements only for an authorized publication.
 
 Use the participant's existing GitHub identity from `gh api user`. Never request Mathesis or Zenodo keys. Writers can differ from solvers. Match the approved author list and standing publication and permanent archive permissions. For a different solver, read `paper/authorization.json` from the `lean4human-paper` branch of the solver's own public problem fork. Verify the owner ID against `acceptedSolution.githubId`. Require the exact fields `problem`, `proof_sha`, `authors`, `license`, `authorize_publication`, `authorize_zenodo` and `allow_community_writer=true` matching the submission below. A solver submitting their own authorized edition can attest the rights directly. Never infer permission from a username or proof license. With missing authority keep the manuscript private, record the gap and continue.
 
