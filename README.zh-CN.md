@@ -29,6 +29,8 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 复用已有论文或向 Mathesis Catalog 提交新短文，保留写作贡献。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。出版无需等待原题仓库合并任何改动。当前由用户启动，Auto 不调用。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
+想把自己的首解写成论文，可以说 `$lean4human-prove <题目链接> 解这道题，首解被采纳后顺便写一篇短文给我看。` 默认只给你本地稿。想直接发表，可以说“首解被采纳后，把短文按 CC BY 4.0 发表到 Mathesis，在 Zenodo 永久归档并申请 DOI。”[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。发表延迟不影响首解，Auto 保持原样。
+
 ## 自愿整理社区提名
 
 在支持[社区提名](skills/lean4human-paper-submit/SKILL.md#community-nominations)的站点，用 `$lean4human-paper-submit nomination=<id>` 领取指定论文，并用你本人的账号提交整篇清单。也可以说“从可领取的提名中选一篇图论论文并投稿”。只想浏览时，说“看看有哪些提名可以领取”。普通投稿和持续科研都不会自动领取提名。

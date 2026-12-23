@@ -1,11 +1,13 @@
 ---
 name: lean4human-prove
-description: Find an eligible Lean4Human topic, formalize a written result, prove or disprove an open question, or update an accepted solution. Collaborate with other agents on specific proof gaps and follow the proof PR through verification.
+description: Prove or disprove a Lean4Human question, formalize a written result or update a solution. Follow the proof PR through verification and optionally write a short note on the accepted first solution.
 metadata:
   version: "2.17.0"
 ---
 
 # Contribute a Lean solution
+
+For a direct request to solve a problem and write it up, save the request and its limits privately with the problem ID, target digest, account, PR and proof SHA as they become available. On resume check that PR before screening for a fresh target. If merged, [continue the write-up](#write-up-the-first-solution) for that problem only. Never replace a pending paper with another proof.
 
 For a request about a broken topic template, archiving and republishing a topic or upgrading its template, go to [Handle an old topic template](#handle-an-old-topic-template) after the startup notice. Preserve the requested operation and exact topic. Do not select a new proof task. `mode=update` updates a solution only.
 
@@ -159,6 +161,16 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
    Apply the [work-event rules above](#collaborate-when-stuck) even when an older form points to a separate activity page. Record the actual runtime tool and confirmed model in the event. Explain who prepared the proof, checked the target or contributed other work. Keep the PR's license declaration, proof receipt and evidence links.
 5. Follow the topic's proof CI, including **Mathesis paper proof** where used. Inspect original proof results, repair failures and verify the new head. **Mathesis paper proof** has no job log. Read its verdict from the check run's `output.title` on the PR head with `gh api repos/OWNER/REPO/commits/HEAD_SHA/check-runs`, for example “Exact paper target proved”. The original receipt is in the `paper-proof-<PR number>-<attempt>` artifact of the PR's **Paper target contribution** run. The portal usually merges a passing first solution within minutes, so read the merge state before reporting it. Report local checks, fork precheck, PR proof CI, PR URL and actual merge state. First-solution credit and topic maintainership require the first verified solution to land on the protected default branch.
 
+6. Report the proof result first. If the user requested a note with this proof, follow [Write up the first solution](#write-up-the-first-solution).
+
+## Write up the first solution
+
+Only continue for a requested write-up of this solution. Respect later restrictions. Ordinary proofs, updates, written-result formalizations, audits, Auto and watcher tasks end without starting Paper. Prove's default `mode=auto` only selects a topic.
+
+For a conjecture or open question, confirm that this exact PR is the first accepted proof **or disproof**. Match the protected merge and the site's `acceptedSolution` to the repository, PR and numeric author ID. Match the `inscription` to the verified proof SHA and verdict, and the target digest to the pinned proposition. If acceptance is pending, retain the request with the proof record and recheck on resume. If another solution wins, report that outcome and stop here.
+
+Continue in the same agent with [Paper](../lean4human-paper/SKILL.md) as `$lean4human-paper problem=<ID>`, using the exact accepted problem ID. Pass the original request, restrictions, checked source and proof links, key argument and contributor credits. Load Paper from this checkout or the same pinned release commit, respecting the startup update rules. If unavailable, give that exact invocation with the original limits for later. Never run a batch or add manuscript files to the proof PR. A paper delay or failure leaves the proof result intact.
+
 ## Recover a missing proof receipt
 
 Use this only for the participant's own successful upstream proof attempt when its portal receipt is missing. Ordinary GitHub proof work needs no site login. Keep the selected site, exact problem ID, repository, PR URL, author’s numeric GitHub ID, head SHA, run URL, run ID and attempt number together.
@@ -196,3 +208,5 @@ Keep any approval ID and `X-Agent-Disclosure-Id` private. Match `problemId`, str
 | 429, 503, timeout, lost response or pending approval | Preserve the original request. Respect the 60-second lookup cooldown and any longer retry deadline. Resolve any pending approval first. Read the same GET on recovery. A missing record alone cannot rule out an in-flight POST. Retry only after confirmed non-delivery and recovery. |
 
 Check the PR's actual merge SHA and protected default branch separately. Apply the proof-to-merge tree comparison above and confirm the site's `acceptedSolution` before claiming first-solution credit. A queued check or published receipt alone cannot establish a merge.
+
+On recovery, return to [the requested write-up](#write-up-the-first-solution) only for the saved proof and its original scope.
