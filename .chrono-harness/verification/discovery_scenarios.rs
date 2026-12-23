@@ -17,7 +17,7 @@ pub fn discovered_paper(listed: bool, complete_lookup: bool) {
         resolved: true,
         write_in_scope: true,
         public_target_matches: false,
-        proof_eligible: false,
+        proof_target: ProofTarget::Ineligible,
     };
     let action = next(Intent::Submit, Record::Candidate, evidence);
     assert(listed ==> action == Next::Search);
@@ -69,7 +69,7 @@ pub fn revision_handoff(
             resolved,
             write_in_scope: grant && scope,
             public_target_matches: false,
-            proof_eligible: false,
+            proof_target: ProofTarget::Ineligible,
         };
         let action = next(Intent::Submit, Record::Candidate, evidence);
         assert((action == Next::SubmitInventory)
@@ -80,7 +80,9 @@ pub fn revision_handoff(
         ==> selection == Selection::Prepare);
 }
 
-pub fn publication_to_proof(public_match: bool, eligible: bool, in_scope: bool) {
+pub fn publication_to_proof(
+    public_match: bool, eligible: bool, in_scope: bool, solved: bool, formalization_requested: bool,
+) {
     let locators = [1u64];
     let evidence = Evidence {
         paper: Paper::Listed,
@@ -91,11 +93,19 @@ pub fn publication_to_proof(public_match: bool, eligible: bool, in_scope: bool) 
         resolved: true,
         write_in_scope: in_scope,
         public_target_matches: public_match,
-        proof_eligible: eligible,
+        proof_target: if !eligible {
+            ProofTarget::Ineligible
+        } else if solved {
+            ProofTarget::Solved { formalization_requested }
+        } else {
+            ProofTarget::Open
+        },
     };
     let record = reconcile(Recovery::OwnedMatchingInventory);
     let action = next(Intent::AttemptProof, record, evidence);
-    assert((action == Next::StartProof) == (public_match && eligible && in_scope));
+    assert((action == Next::StartProof)
+        == (public_match && eligible && in_scope && (!solved || formalization_requested)));
+    assert(public_match && solved && !formalization_requested ==> action == Next::ReturnPublicTarget);
     assert(!public_match ==> action == Next::FollowSelectedLocator);
 }
 
