@@ -31,6 +31,8 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
 
+例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
+
 ## 自愿整理社区提名
 
 在支持[社区提名](skills/lean4human-paper-submit/SKILL.md#community-nominations)的站点，用 `$lean4human-paper-submit nomination=<id>` 领取指定论文，并用你本人的账号提交整篇清单。也可以说“从可领取的提名中选一篇图论论文并投稿”。只想浏览时，说“看看有哪些提名可以领取”。普通投稿和持续科研都不会自动领取提名。

@@ -31,6 +31,8 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 
 Auto and Prove default to open questions. They skip problems with a known proof or disproof even when Lean4Human still lists them as `unproved`. To formalize a written proof, use `$lean4human-prove mode=formalize` with an optional topic ID.
 
+For example, a round report might say “Skipped Theorem 2. The paper proves it in Section 4. Continuing with Question 3.”
+
 ## Volunteer for a nominated paper
 
 On a site offering [community nominations](skills/lean4human-paper-submit/SKILL.md#community-nominations), use `$lean4human-paper-submit nomination=<id>` to take that paper and submit its inventory under your own account. Or ask “Choose and submit one open nomination on graph theory.” To browse without claiming, ask “Show open nominations.” Ordinary submissions and continuous research never opt you in.
