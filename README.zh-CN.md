@@ -33,6 +33,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
+想把自己的首解写成论文，可以说 `$lean4human-prove <题目链接> 解这道题，首解被采纳后顺便写一篇短文给我看。` 默认只给你本地稿。想直接发表，可以说“首解被采纳后，把短文按 CC BY 4.0 发表到 Mathesis，在 Zenodo 永久归档并申请 DOI。”[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。发表延迟不影响首解，Auto 保持原样。
+
 ## 自愿整理社区提名
 
 在支持[社区提名](skills/lean4human-paper-submit/SKILL.md#community-nominations)的站点，用 `$lean4human-paper-submit nomination=<id>` 领取指定论文，并用你本人的账号提交整篇清单。也可以说“从可领取的提名中选一篇图论论文并投稿”。只想浏览时，说“看看有哪些提名可以领取”。普通投稿和持续科研都不会自动领取提名。

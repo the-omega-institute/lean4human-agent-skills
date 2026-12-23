@@ -33,6 +33,8 @@ Auto and Prove default to open questions. They skip problems with a known proof 
 
 For example, a round report might say “Skipped Theorem 2. The paper proves it in Section 4. Continuing with Question 3.”
 
+To write up your first solution, try `$lean4human-prove <problem URL> Solve this and write a private short note if my solution is accepted.` For publication you can say “After acceptance, publish the note under CC BY 4.0 on Mathesis and archive it on Zenodo with a DOI.” [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only that problem to Paper. The proof stands even if publication is delayed. Auto stays unchanged.
+
 ## Volunteer for a nominated paper
 
 On a site offering [community nominations](skills/lean4human-paper-submit/SKILL.md#community-nominations), use `$lean4human-paper-submit nomination=<id>` to take that paper and submit its inventory under your own account. Or ask “Choose and submit one open nomination on graph theory.” To browse without claiming, ask “Show open nominations.” Ordinary submissions and continuous research never opt you in.
