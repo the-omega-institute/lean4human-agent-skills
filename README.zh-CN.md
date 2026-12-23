@@ -33,6 +33,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
+要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 解这道题，在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
+
 想把自己的首解写成论文，可以说 `$lean4human-prove <题目链接> 解这道题，首解被采纳后顺便写一篇短文给我看。` 默认只给你本地稿。想直接发表，可以说“首解被采纳后，把短文按 CC BY 4.0 发表到 Mathesis，在 Zenodo 永久归档并申请 DOI。”[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。发表延迟不影响首解，Auto 保持原样。
 
 ## 自愿整理社区提名

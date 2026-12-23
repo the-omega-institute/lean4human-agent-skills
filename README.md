@@ -33,6 +33,8 @@ Auto and Prove default to open questions. They skip problems with a known proof 
 
 For example, a round report might say “Skipped Theorem 2. The paper proves it in Section 4. Continuing with Question 3.”
 
+To share the source in the topic repository, try `$lean4human-prove <problem URL> Solve this and include paper/note.tex in the same PR.` On a supported topic, [Prove](skills/lean4human-prove/SKILL.md#submit-a-topic-paper) includes one self-contained TeX file with the Lean solution. After the first solution merges, its author or someone with write access can request a separate PR changing only `paper/note.tex`. An older template leaves the draft local. Staging tasks stay on staging. Neither request authorizes Zenodo archiving or a DOI.
+
 To write up your first solution, try `$lean4human-prove <problem URL> Solve this and write a private short note if my solution is accepted.` For publication you can say “After acceptance, publish the note under CC BY 4.0 on Mathesis and archive it on Zenodo with a DOI.” [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only that problem to Paper. The proof stands even if publication is delayed. Auto stays unchanged.
 
 ## Volunteer for a nominated paper

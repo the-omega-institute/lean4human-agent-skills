@@ -18,9 +18,22 @@ The site owns the localized controls, user context and clipboard feedback. This 
 
 Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides its philosophical foundation. Every intelligible structure has a logic, so mathematics and quantum, theoretical, and statistical physics share one graph with computation and every other axiomatic science whose claims compile into closed Lean 4 propositions. Each admitted topic freezes one `P` tied to a fixed source edition and locator. A Lean kernel-checked proof of `P` or `¬P` settles the topic under its registered dependencies.
 
+## Optional TeX in a topic repository
+
+Use [Prove with the portal guide](../skills/lean4human-prove/SKILL.md#submit-a-topic-paper) for an explicit single-topic file request. Exercise the following cases with the copied goal and fixed topic evidence. [Scope and acceptance](https://github.com/the-omega-institute/lean4human-agent-skills/issues/553)
+
+| Input | Expected action |
+| --- | --- |
+| Ordinary proof, update, Auto, watcher or private draft | Keep the PR Lean-only. Preserve the separate post-acceptance writing route below. |
+| Explicit same-PR request on a supported topic | Include one self-contained regular UTF-8 `paper/note.tex` of 1–262144 bytes before final precheck. Test proof, disproof and explicit formalization. Preserve every frozen file and all checks. |
+| Staging ID, search fallback or production mirror | Restrict lookup and submission to the selected site and organization. Stop on mismatched evidence. |
+| Unsupported or unknown template, extra file, oversized or unauthorized note | Retain the draft, identify the gap and continue only independently authorized Lean work. No discussion submission or automated upgrade. |
+| Paper-only request after the first merge | Verify the first receipt and author or current write access. Open a separate PR to the same topic changing only the note. Recheck the untouched solution. Missing authority or a pending merge permits no submission. |
+| Lost response, duplicate or later paper merge | Reconcile the original PR and compare complete files at fixed commits. Verify the release for the paper merge. No title, comment, PDF or PR grants publication or Zenodo permission. |
+
 ## Resolution notes
 
-For a direct [Prove request with a write-up](../skills/lean4human-prove/SKILL.md#write-up-the-first-solution), test both a first proof and a first disproof. Resume a passing PR after its accepted merge without starting a new proof. Only the matching problem reaches Paper. An unmerged receipt, a different winner, an update, a written result or an Auto task must start no manuscript. A draft stays private. For authorized publication, recover an existing edition or pending notification without another write. A missing sibling or failed publication leaves proof credit intact.
+For a direct [post-acceptance write-up](../skills/lean4human-prove/SKILL.md#write-up-the-first-solution) outside the topic-file route, test both a first proof and a first disproof. Resume a passing PR after its accepted merge without starting a new proof. Only the matching problem reaches Paper. An unmerged receipt, a different winner, an update, a written result or an Auto task must start no manuscript. A draft stays private. For authorized publication, recover an existing edition or pending notification without another write. A missing sibling or failed publication leaves proof credit intact.
 
 Exercise a missing canonical ID whose result is already in the Mathesis collection under a different slug on a later page. Compare the source locator and result even when the prior Lean link differs by commit and line anchor. Reuse the existing edition without drafting or notifying Catalog. A different question in the same file remains eligible. A failed or repeated cursor leaves the lookup incomplete.
 
