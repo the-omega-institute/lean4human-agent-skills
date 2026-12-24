@@ -33,6 +33,8 @@ Use [Prove with the portal guide](../skills/lean4human-prove/SKILL.md#submit-a-t
 
 ## Resolution notes
 
+Before drafting, [compare public solutions](../skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting) in both a single handoff and a batch. An older complete argument in a discussion, a stronger theorem under another title or an earlier Lean file without a DOI rules out even a private note. A solution to a different clause and a mirror of the accepted proof leave the question eligible. An unresolved match stops only that item. A newly discovered earlier answer on resume must prevent submission.
+
 For a direct [post-acceptance write-up](../skills/lean4human-prove/SKILL.md#write-up-the-first-solution) outside the topic-file route, test both a first proof and a first disproof. Resume a passing PR after its accepted merge without starting a new proof. Only the matching problem reaches Paper. An unmerged receipt, a different winner, an update, a written result or an Auto task must start no manuscript. A draft stays private. For authorized publication, recover an existing edition or pending notification without another write. A missing sibling or failed publication leaves proof credit intact.
 
 Exercise a missing canonical ID whose result is already in the Mathesis collection under a different slug on a later page. Compare the source locator and result even when the prior Lean link differs by commit and line anchor. Reuse the existing edition without drafting or notifying Catalog. A different question in the same file remains eligible. A failed or repeated cursor leaves the lookup incomplete.
