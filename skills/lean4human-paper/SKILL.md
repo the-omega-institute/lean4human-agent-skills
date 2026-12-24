@@ -22,9 +22,17 @@ When [Prove](../lean4human-prove/SKILL.md#write-up-the-first-solution) hands ove
 
 An empty Catalog index or a 404 for the canonical ID can miss a paper published under another slug. Before drafting, read `GET https://mathesis-omega-research.apps.chrono-ai.fun/api/v1/collected-papers?limit=100` once per batch. Follow each URL-encoded `next_before` as `before` until null. On failure or a repeated cursor resume the incomplete lookup before delivery.
 
-Compare the original work and problem locator, result and prior-solution links against the listing. For GitHub Lean links compare repository and file path across revisions and line anchors to find candidates. Inspect each candidate's detail, statement and proof to confirm the same question and scope. A shared author, file or topic alone is insufficient. A prior formal proof alone calls for attribution. If an edition already answers the question, keep its actual ID and revision and [link the published answer](#link-the-published-answer) directly. Skip authorship grants for new writing, drafting, Catalog notification and DOI registration. Resolve uncertain overlaps before submission. Refresh the check before pushing a finished note.
+Compare the original work and problem locator, result and prior-solution links against the listing. For GitHub Lean links compare repository and file path across revisions and line anchors to find candidates. Inspect each candidate's detail, statement and proof to confirm the same question and scope. A shared author, file or topic alone is insufficient. If an edition already answers the question, keep its actual ID and revision and [link the published answer](#link-the-published-answer) directly. Skip authorship grants for new writing, drafting, Catalog notification and DOI registration.
 
-Check for answers outside Mathesis too. Search the original source's revisions, citing work, recent preprints and Zenodo by problem, authors and proof idea. Compare the actual statements and arguments. If an outside paper already gives the same answer, record its citation and skip a duplicate publication. Do not assign it a Mathesis work ID or register another DOI.
+## Check public priority before drafting
+
+Write a new note, even a private one, only for the first publicly documented solution you can establish. Date the earliest public complete proof or counterexample in the accepted solution's history. Trace its sources. A portal merge, verification date or absence of a DOI cannot establish priority.
+
+Search the original source and revisions, citing works, preprints, Zenodo, public discussions, code and formal proof libraries. Use the authors, identifiers, problem number, alternative terminology and equivalent formulations. Reuse dated searches from Prove and complete any missing coverage. Record queries, dates, source links and the comparison in the private run record. Read plausible matches and compare hypotheses, quantifiers and conclusions, including results that imply the answer.
+
+- An earlier complete public answer in any format, including a proof in code or a discussion without a paper, rules out a new note. Cite it and stop this item. A new proof or formalization of a known answer does not qualify.
+- Treat the accepted proof and its own copies as one solution. Credit partial results. A different clause of the same conjecture can remain open.
+- If a relevant source is inaccessible, the comparison is inconclusive or priority is unclear, keep the item pending before writing. Preserve the gap and continue other eligible work. Recheck after a restart and before public delivery. Report the search scope and avoid any guarantee of worldwide priority.
 
 ## Permissions for a new manuscript
 
