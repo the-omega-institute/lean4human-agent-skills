@@ -87,6 +87,8 @@ Use the selected deployment and exact problem ID. Follow the participation skill
 
 ## Select an open question by default
 
+Honor withdrawals first. The [original staging question](../lean4human-paper-archive/SKILL.md#预发布单件) is a rejection case only. Do not submit it or transfer its permit.
+
 For a first solution, skip a `written-result` and any question already fully proved or disproved unless the user explicitly requests formalization of that result or batch. A topic ID, URL, notification or repository permission alone leaves the default in place. When skipping a specified topic, cite the answer and report the reason. During discovery continue to the next candidate. If none qualify, report the search scope and gaps.
 
 Apply this rule to catalogue results, GitHub fallback, direct handoffs and resumed attempts. Recheck when new evidence appears, including during proof search. A partial result or useful lemma can support a new proof of the unresolved claim. Continue through Lean verification for a solution you develop on an open question.
@@ -209,9 +211,9 @@ Use this route by default for every new solution, including bare Prove, the orig
 
 For a new proof, disproof or requested formalization, Prove owns the solution branch, precheck and PR. Prepare the approved `paper/note.tex` on that branch before the final push and precheck. After first acceptance, a supplement uses its own PR in the same repository changing only that file. Apply the topic's attribution, checks and work-event rules to both. The topic paper skill owns file, permission and release verification. If a required guide, approval or template capability is missing, keep a private draft, report the gap and continue independently authorized Lean work.
 
-For `paper=paper` stop after verifying the PDF and source. Otherwise continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. Honor a narrower preview or draft request. Never start a batch.
+An earlier complete answer [rules out new resolution intake](../lean4human-paper-archive/SKILL.md#先解与重复稿件), including on resume or explicit request. An authorized topic note for a formalization or alternative proof must cite that answer and explain the new work. Stop before requesting a DOI.
 
-An earlier complete answer rules out automatic resolution intake, including on resume. A requested formalization can still have a topic note. Only an explicit request for a version DOI for the [designated staging paper](../lean4human-paper-archive/SKILL.md#已有先解的指定单篇) can carry its distinct proof and Lean contribution forward for separate assessment. Preserve the earlier citation and comparison. Never infer that request from `mode=formalize` or a first portal merge.
+For `paper=paper` stop after verifying the PDF and source. For eligible new resolutions continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. Honor a narrower preview or draft request. Never start a batch.
 
 ## Write up the first solution
 
