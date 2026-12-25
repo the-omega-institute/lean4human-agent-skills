@@ -26,9 +26,9 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, including one paper per new solution |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An approved `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | The verified paper edition | Pursue one authorized version DOI, or explicitly preview or read back without writes. |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | One submission or a specific edition | Follow the original task through publication, or explicitly preview or read back without writes. |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
-| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and rights for this edition before Catalog submission. With permission, link the verified DOI and paper in the accepted proof PR discussion. |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and edition rights before publication. With permission, link the verified DOI and paper in the accepted proof PR discussion. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
 Auto and Prove default to open questions. They skip problems with a known proof or disproof even when Lean4Human still lists them as `unproved`. To formalize a written proof, use `$lean4human-prove mode=formalize` with an optional topic ID.
@@ -50,7 +50,9 @@ Each new solution includes a draft of `paper/note.tex` for the same PR, proposed
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
-[Archive](skills/lean4human-paper-archive/SKILL.md) follows one authorized edition. Preview and readback are read-only. Cite earlier answers and stop new resolution intake even for an explicit DOI request, a different proof or a Lean formalization. For a [staging edition](skills/lean4human-paper-archive/SKILL.md#预发布单件), verify the original site, GitHub root repository, solution and files. Only a matching permission for this edition can allow delivery. Missing evidence keeps the affected work pending. Never switch sites or run a batch.
+[Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) follows your original Lean4Human task. If it supports direct publication, submit the materials once. Authorize Zenodo once on the original site, whether your submission contains one joint paper or several. Only the editions already in that submission are covered. The site handles publication to production Zenodo and writes the verified version DOI back to each topic. Never send credentials to the agent. You do not need to upload the files again or supply a DOI for a joint paper.
+
+Preview and readback stay read-only. Earlier complete answers rule out new resolution intake even for an explicit DOI request, a different proof or a Lean formalization. If direct publication is unavailable, the agent reports what remains pending. On resume it follows the same task and checks each edition separately. Published items are never sent again. Historical records stay on their original route.
 
 ## Credit the work in a resolution note
 

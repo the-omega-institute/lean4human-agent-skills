@@ -26,9 +26,9 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | 无需参数，也可描述任务或指定公开轮次 | 默认持续科研，按每道新解答写稿 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 无需参数，也可指定方向、题号或题目链接 | 单题证明或否证、实际验证、PR 与论文进度 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
-| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，向 Catalog 投稿前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 已核实的含稿版本 | 按已有授权申请该版正式 DOI，或显式只读预演、回查 |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 同一次提交或指定版本 | 跟随原任务逐篇核对正式 DOI，或显式只读预演、回查 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
@@ -50,7 +50,9 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 交接时沿用原站和已经验证的安装或来源版本。没有选择站点或仓库时默认用 `https://lean4human.org`。恢复时保持原有范围，技能升级不扩大旧授权。明确仅 Lean 就跳过写稿，仅交稿则核对同版 PDF 和源码后停止。更新解答、评审、清单、消息和核验本身不启动写稿。
 
-[归档](skills/lean4human-paper-archive/SKILL.md)按实际授权办理这一版。仅预演和回查均为只读。发现完整先解就注明来源并停止新解归档，明确申请 DOI、替代证明和 Lean 形式化也不例外。[预发布单件](skills/lean4human-paper-archive/SKILL.md#预发布单件)须核对原站、GitHub 根仓、解答和同版原件，只有本版许可精确匹配才可交接。缺证保留待办，不换站，不批量处理。
+[归档](skills/lean4human-paper-archive/SKILL.md#同一次提交)沿用你在 Lean4Human 的原任务。原站支持直发时，材料只交一次。一次提交一篇联署稿或同时交几篇，都只需在原站完成一次 Zenodo 授权。授权仅覆盖本次已确定的版本。原站直发正式 Zenodo，逐篇核实版本 DOI 并写回原题。无需把凭据交给 Agent、重新上传或手工提供联署稿 DOI。
+
+预演和回查均为只读。发现完整先解就注明来源并停止新解归档，明确申请 DOI、替代证明和 Lean 形式化也不例外。直发能力缺失时报告待办。恢复时沿用原任务逐项核对，已发布的不重发，旧记录按原渠道保留。
 
 ## 单题论文怎样署名
 
