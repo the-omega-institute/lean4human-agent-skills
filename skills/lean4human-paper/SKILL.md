@@ -179,8 +179,8 @@ without separate legal personality. Platform use implies no endorsement.
 \paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
 confirms the right to submit. The authors share responsibility for
 corrections. Contact Mira Lee and team representative Jo Tan at
-\texttt{joint@example.org}. Mira Lee is the authorized uploader
-and uses Lean4Human to publish this edition through her Zenodo account.
+\texttt{joint@example.org}. The authors authorized Lean4Human to publish
+this edition to Zenodo through the platform's publishing account.
 
 \begin{thebibliography}{9}
 % Give checked bibliographic details. Use an actual DOI/arXiv identifier when
@@ -327,7 +327,7 @@ For a writing-only request, keep the checked `note.tex` and `paper.pdf` in the p
 ## Publication through Lean4Human
 
 - **Joint.** Use the original [topic paper](../lean4human-pr-paper/SKILL.md) and its verified release. If only a private draft exists, retain it unless the user also authorized the topic submission. A post-acceptance supplement changes only `paper/note.tex` in the same topic. Never publish a local rebuild in place of the release. Verify the original target, solver, proof, paper merge, TeX, PDF and ZIP, ordered authors, independent company approval, uploader and public and permanent rights for each edition. Keep the team as an organization. An unsupported capability blocks delivery without changing the byline.
-- Follow [one submission](../lean4human-paper-archive/SKILL.md#同一次提交) through the original Lean4Human task. One or more joint papers submitted together use one site handoff and one user authorization. Never combine independent items from discovery, start OAuth, upload files again, open an intake issue, ask the user to supply a joint DOI or fall back to a different publisher. Where supported, the original site handles publication to production Zenodo and returns the verified version to each topic. Report pending work where that capability is unavailable.
+- Follow [one submission](../lean4human-paper-archive/SKILL.md#同一次提交) through the original Lean4Human task. One or more joint papers submitted together use one site handoff. Lean4Human publishes to Zenodo through the platform's publishing account. Contributors need no Zenodo account or OAuth. Never combine independent items from discovery, start OAuth, upload files again, open an intake issue, ask the user to supply a joint DOI or fall back to a different publisher. The original site returns the verified version to each topic. Where platform publishing is unavailable, keep the task pending. Never ask the user to publish in its place.
 - **Individual.** Keep the explicit personal route. Hand the verified files and metadata to the author for upload through their own Zenodo account. Credit Lean4Human under `contributors` with type `Other`. Do not include this work in joint authorization. Verify the published version DOI, title, ordered personal creators, affiliations, iDs, CC BY 4.0 and both file hashes. With no matching version DOI stop at the personal handoff. Never trigger another deposit.
 
 ## Edition metadata examples
