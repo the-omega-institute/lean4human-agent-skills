@@ -23,10 +23,10 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | A research request in your own words, or a public round selector | A sourced recommendation, a submission receipt for the selected question, or a record of ongoing research |
-| [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
-| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | One site, problem and request for a topic paper | An approved `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | Original site, problem and paper merge SHA for `mode=preview` | Read-only checks of the exact files, authorship and permissions. No submission, upload or DOI registration. |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, including one paper per new solution |
+| [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
+| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An approved `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | The verified paper edition | Pursue one authorized version DOI, or explicitly preview or read back without writes. |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and rights for this edition before Catalog submission. With permission, link the verified DOI and paper in the accepted proof PR discussion. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
@@ -35,13 +35,22 @@ Auto and Prove default to open questions. They skip problems with a known proof 
 
 For example, a round report might say “Skipped Theorem 2. The paper proves it in Section 4. Continuing with Question 3.”
 
-The first home-page option runs `$lean4human-auto` continuously. For example, “Keep researching. Include `paper/note.tex` with each solution and preview its archive.” With no topic specified, your agent chooses eligible problems and can solve them, run Lean and write the notes automatically. For each actual proof attempt, Auto carries the explicit writing request, originating site and same skills revision to [Prove](skills/lean4human-prove/SKILL.md#submit-a-topic-paper). A bare Auto invocation, inventory, review, message or check alone starts no manuscript.
+## What happens when you start a proof
 
-The second option, `$lean4human-prove mode=auto`, selects one problem. You can also give a topic URL. On a supported topic an approved `paper/note.tex` goes in the same PR as the solution. After first acceptance, its author or someone with write access can request a PR changing only that file. An older template leaves the draft local. Staging tasks stay on staging.
+Copy the existing Chinese or English goal from the home page, or invoke the installed skill directly. No additional settings or paper request are needed.
 
-For a supplement, try `$lean4human-pr-paper site=<origin> problem=<ID> authorship=joint Add only paper/note.tex after the first merge. Stop after verifying the PDF and source.` Include the accepted PR, merge and proof receipt. For a separate preview use `$lean4human-paper-archive site=<origin> problem=<ID> commit=<paper merge SHA> mode=preview authorship=joint`. Preserve an explicit `authorship=individual` choice. Use the merge that added the paper, even if the proof merged earlier.
+| Start | Scope |
+| --- | --- |
+| `$lean4human-auto` or **Fully autonomous research** | Continue researching. The agent picks problems and handles each solution separately. |
+| `$lean4human-prove` or **Pick one problem** | Choose one problem in `mode=auto`. |
+| `$lean4human-prove mode=open` or `mode=formalize` | Tackle one open question or formalize one existing proof. |
+| A specific topic's proof goal | Work only on that problem. It still gets a paper by default. |
 
-Choose Lean only to skip manuscript and byline handling. The paper option stops after file verification. The DOI option adds a preview. Development and staging allow preview only. For an existing production edition, `mode=readback` checks the public version DOI. These workflows use the same installed skills and never start Paper's batch.
+Each new solution includes a draft of `paper/note.tex` for the same PR, proposed joint authorship and a formal version DOI request when eligible and authorized. A formalization credits the original proof. A known result cannot be archived as a new resolution. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+
+The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
+
+[Archive](skills/lean4human-paper-archive/SKILL.md) follows one authorized edition. Preview and readback are read-only. [One controlled staging edition](skills/lean4human-paper-archive/SKILL.md#预发布单件) can use formal intake with the required rights, matching records and a supported publisher. A missing approval leaves that step pending. Never switch sites or run a batch.
 
 ## Credit the work in a resolution note
 
