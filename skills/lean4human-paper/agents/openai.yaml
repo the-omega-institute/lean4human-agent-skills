@@ -1,6 +1,6 @@
 interface:
   display_name: "Lean4Human Paper"
-  short_description: "Publish resolution notes and link DOIs to Lean4Human problems"
-  default_prompt: "Use $lean4human-paper to find or write resolution notes, sync authorized new notes to Mathesis Catalog and link published answers on their accepted proof PRs when authorized."
+  short_description: "Draft Lean4Human notes and verify authorship and DOI records"
+  default_prompt: "Use $lean4human-paper to find or draft resolution notes. For the problem I selected and solved, list me first and disclose actual tool assistance separately. Propose joint authorship by default. Preserve other solvers' credit. Keep drafts private until contributions, approvals and rights for this edition are confirmed. Only sync or link a paper when authorized."
 policy:
   allow_implicit_invocation: false

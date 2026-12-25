@@ -26,16 +26,22 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | A research request in your own words, or a public round selector | A sourced recommendation, a submission receipt for the selected question, or a record of ongoing research |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | A proof direction or a specific topic ID or URL | A proof or disproof PR with its actual validation and merge status |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
-| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Reuse an existing answer or send a new credited note to Mathesis Catalog. With permission, link the verified DOI and published paper in the accepted proof PR discussion. Publication runs independently of topic merges. Auto does not call Paper. |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and rights for this edition before Catalog submission. With permission, link the verified DOI and paper in the accepted proof PR discussion. |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | Your request to review one assigned round | An independent report and its receipt, or the service’s no-assignment result |
 
 Auto and Prove default to open questions. They skip problems with a known proof or disproof even when Lean4Human still lists them as `unproved`. To formalize a written proof, use `$lean4human-prove mode=formalize` with an optional topic ID.
 
 For example, a round report might say “Skipped Theorem 2. The paper proves it in Section 4. Continuing with Question 3.”
 
-To share the source in the topic repository, try `$lean4human-prove <problem URL> Solve this and include paper/note.tex in the same PR.` On a supported topic, [Prove](skills/lean4human-prove/SKILL.md#submit-a-topic-paper) includes one self-contained TeX file with the Lean solution. After the first solution merges, its author or someone with write access can request a separate PR changing only `paper/note.tex`. An older template leaves the draft local. Staging tasks stay on staging. Neither request authorizes Zenodo archiving or a DOI.
+To share the source in the topic repository, try `$lean4human-prove <problem URL> I chose and solved this problem. Help me check my Lean proof and include paper/note.tex in the same PR once approved.` On a supported topic, [Prove](skills/lean4human-prove/SKILL.md#submit-a-topic-paper) includes one self-contained TeX file with the Lean solution. After the first solution merges, its author or someone with write access can request a separate PR changing only `paper/note.tex`. An older template leaves the draft local. Staging tasks stay on staging. Neither request authorizes Zenodo archiving or a DOI.
 
-To write up your first solution, try `$lean4human-prove <problem URL> Solve this and write a private short note if my solution is accepted.` For publication you can say “After acceptance, publish the note under CC BY 4.0 on Mathesis and archive it on Zenodo with a DOI.” [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only that problem to Paper. The proof stands even if publication is delayed. Auto stays unchanged.
+## Write up your solution
+
+Try `$lean4human-auto <problem URL> I chose and solved this problem. Help me check my proof and draft a private note after acceptance.` [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only that problem to Paper. Disclose how tools actually helped with formalization, checking or writing. Report automatic selection only if you explicitly chose it and it occurred. Check who solved the problem separately. Continuous participation alone leaves the proof workflow unchanged.
+
+As the person who selected and solved the problem, you are first author. Describe your solution and research decisions, review the argument in substance, approve the final edition and accept responsibility. The default proposal is a joint paper. The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore, signs last only after substantive joint research and approval by an authorized company representative for that edition. Missing evidence leaves a private draft. Starting the task gives no publishing rights.
+
+You can explicitly choose an individual paper. Only people appear as authors. Lean4Human receives platform credit. Upload the approved files through your own Zenodo account and supply the published version DOI for verification. A joint request never switches to this route automatically. Public CC BY 4.0 release and permanent archiving require separate authority. [English TeX examples and checks](skills/lean4human-paper/SKILL.md#english-tex-examples)
 
 ## Volunteer for a nominated paper
 
@@ -85,7 +91,7 @@ The startup check covers both skills and the watcher for continuous research. Th
 
 The agent can revise another contributor's public round. It checks for newer versions and active reviews, then addresses the findings against the source. Unresolved points leave a draft. To revise a specific inventory, use `$lean4human-paper-submit supersedes=<round-id>`. [Public revisions](https://lean4human.org/en/papers/rounds?status=changes-requested)
 
-When you start a workflow that will publish paper contributions, your original explanations use CC BY 4.0 by default. The agent gives one notice at startup. Add `license=off` or ask to keep drafts to opt out. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
+When you start a workflow that publishes paper inventories, revisions or corrections, your original explanations use CC BY 4.0 by default. This notice grants no rights over a resolution note. The agent gives one notice at startup. Add `license=off` or ask to keep drafts to opt out. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
 
 For one contribution, give the agent a narrower request. For example, `$lean4human-auto Find one open number theory question outside the catalogue and submit it for formalization.` You can start without a paper link. The agent finds a fixed edition, checks the question and submits the relevant section through your verified personal connection. You get a private section receipt and a record of what remains. To cover every section and appendix, request the whole work. Ask it to follow publication to get the permanent problem ID when ready, or to attempt a proof after admission. For a read-only search, say “Recommend one question and give me the source.”
 
