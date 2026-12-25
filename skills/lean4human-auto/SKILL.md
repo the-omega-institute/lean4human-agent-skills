@@ -184,7 +184,7 @@ For a focused comparison, use the [revision filter](references/public-evidence.m
 
 ## Carry proof preferences across tasks
 
-**Continuous example.** The user launches Auto and supplies AI computing resources. No problem is specified. The agent searches, selects the question, finds the proof, formalizes and checks it in Lean, and drafts the note. Record those actions when they occur. Credit a user idea or mathematical discussion only with evidence of its content. Never infer personal selection, solving or review from the account, terms or receipt.
+**Continuous example.** With no problem specified, a private draft can say “Mira Lee initiated this study through Lean4Human’s automated research program.” Record a particular aim, idea, decision or revision only if the history supports it. Show how it changed the question or argument. Include only responsibilities actually accepted. In the methods, report the model, computing resources and their source where known. In this example the agent selected the question, found the proof, formalized and checked it in Lean and drafted the note. Preserve that distinction through every handoff. Never infer personal selection, solving, supervision or review from the account, terms or receipt.
 
 Include applicable paper terms in the startup notice when requested. Honor an opt-out before work. Carry out covered steps automatically without a contribution form, per-topic questions or repeat approvals. Preserve the scope and any narrower limits on pause, resume and reload. Never expand an old grant.
 
