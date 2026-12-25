@@ -17,7 +17,9 @@ For other tasks, the first caller with updates enabled makes one short, bounded 
 
 For a newer release, automatically reload at the next saved step between operations. Resolve the tag once with `gh api --hostname github.com 'repos/OWNER/REPO/commits/TAG' --jq .sha`. Use the full commit to read the active skill and required siblings via `gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' 'repos/OWNER/REPO/contents/skills/NAME/SKILL.md?ref=SHA'`. Verify each name and version. Recheck the choice, then switch together for this run, verify later siblings at that SHA before use and resume with the same limits and receipts. If a later sibling mismatches, defer that step and never mix packages. Leave installed files untouched. Report the loaded version and `https://github.com/OWNER/REPO/releases/tag/TAG`. If unavailable, unverified or outside existing permissions, keep working on the previous version.
 
-Use the participant's language and requested task. The steps below implement the site's [Chrono App participation procedure](https://github.com/the-omega-institute/lean4human/blob/dev/.agents/skills/chrono-app-participate/SKILL.md) directly. No separate skill installation or setup request is needed.
+## Public site discovery
+
+Use the participant's language and requested task. For a public paper preview or DOI lookup, use only public reads. Skip login, connection setup and account changes.
 
 The production origin is `https://lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
 
@@ -36,7 +38,10 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Submit a work, revise a round, or explicitly browse, nominate or take a community paper | `skills/lean4human-paper-submit/SKILL.md` with the supplied `nomination=<id>` or the user's exact request and limits |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
-| Prove or disprove a problem | `skills/lean4human-prove/SKILL.md` |
+| Prove or disprove a problem | [Prove](../lean4human-prove/SKILL.md). For a request including TeX use [Submit a topic paper](../lean4human-prove/SKILL.md#submit-a-topic-paper) on that same problem. |
+| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) with the originating site, problem and first-solution evidence |
+| Preview archiving or check an existing edition's DOI | [Paper archive](../lean4human-paper-archive/SKILL.md) for one site and problem, read-only |
+| Find or write resolution notes separately from topic PRs | [Paper](../lean4human-paper/SKILL.md) with the exact problem if specified. A single-topic request must never start a batch. |
 | Investigate a blocked submission, archive and republish a topic, or upgrade its template | [Prove, with the exact topic and the requested operation](../lean4human-prove/SKILL.md#handle-an-old-topic-template) |
 
 **Credit ideas on every route.** If any source materially shaped a question, approach or correction, credit it in the answer and pass that credit with the affected item to the next skill, even without direct reuse or write access. Name the source and known author, identify the idea and what the participant added, and link the verified edition or commit and exact passage. For an editable comment without a fixed version, link it and give the check date. Keep restricted details within their authorized audience. Defer only work that cannot safely carry required credit. Agent disclosure and optional peer links serve separate purposes.
