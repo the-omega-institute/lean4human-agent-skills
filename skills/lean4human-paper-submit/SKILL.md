@@ -2,7 +2,7 @@
 name: lean4human-paper-submit
 description: Submit a section or full Lean4Human inventory with the original PDF by default, volunteer for or nominate a community paper, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
 metadata:
-  version: "2.16.4"
+  version: "2.16.5"
 ---
 
 # Submit a formalizable work inventory
@@ -35,7 +35,7 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for every private operation. Set `paper_slug=$review_slug` and `paper_connection=$review_service` for the personal CLI examples below, including PDF uploads. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for authorized writes and private readbacks. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.16.4/skills/lean4human-participate/SKILL.md).
+For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.16.5/skills/lean4human-participate/SKILL.md).
 
 ## Credit ideas in each contribution
 
@@ -141,7 +141,7 @@ For an IETF RFC, `rfc:<number>` is the normalized work identity. Equivalent work
 
 | Disposition | Evidence to supply |
 | --- | --- |
-| `local` | Set `target` to the equivalent public problem ID and explain the correspondence. |
+| `local` | Check the public problem's frozen Lean at its admission revision against the source in both directions, including definitions and boundary cases. Set `target` to the equivalent problem ID and explain the correspondence. If equivalence is unresolved, use `uncertain`. |
 | `external` | Cite a Lean declaration that covers this point. Follow the source and name requirements below. |
 | `derived` | Set `target` to the exact parent locator in this inventory and show the derivation, including how its hypotheses hold. Every chain must terminate. |
 | `uncertain` | Identify the missing evidence or unresolved scope. The round cannot enter execution while any point has this disposition. |
@@ -192,6 +192,8 @@ Make the point's `statement` identify the claim on its own. Keep it identical to
 Give the full rule in the statement or its assumptions. In both examples start at one and choose the least unused positive integer making the sum of distinct prime factors of the sum of adjacent terms a square or cube, respectively. A reader of either language must be able to reconstruct the claim from that statement and its assumptions without the title, nearby points or Lean.
 
 Reject a proposed `create` unless the frozen Lean proposition captures the entire source question. Proving or disproving it must settle that question without asking the solver to choose a criterion or supply an extra answer in prose. Keep a rejected item in the inventory with its locator and the specific gap. Use `uncertain` for unresolved scope.
+
+Compare the source definitions with the proposition Lean actually elaborates, including helper definitions, inferred argument types and binder scope. When the source restricts the domain, try an input it excludes. If a premise governs an equivalence, make the grouping explicit. With `h` and `Q` false, `(h → P) ↔ Q` fails while `h → (P ↔ Q)` holds. Check which reading the source requires. For unordered edges, reverse the endpoints and check that the inferred equality identifies the same edge. Fix and recheck the proposal before sending it. Preserve the point and continue independent work if the comparison is unresolved.
 
 “Does a maximum exist?” admits an existence statement. “Is the maximum eight?” requires attainment at eight and an upper bound of eight over the full domain. For “What is the maximum?”, reject a bare existence claim or a guessed value. For “Which sizes occur?”, reject `∃ C, ∀ n, P n ↔ C n` since choosing `C = P` settles nothing about the sizes.
 

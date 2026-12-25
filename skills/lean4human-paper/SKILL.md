@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Process the backlog of proved and disproved Lean4Human conjectures and open questions, one short paper per accepted solution's canonical problem. A specified problem narrows the run to one note.
 metadata:
-  version: "2.16.4"
+  version: "2.16.5"
 ---
 
 # Write resolution notes
@@ -21,7 +21,7 @@ Start the batch on `$lean4human-paper`. The current rollout leaves the community
 
 Read the public Lean4Human `GET /api/v1/problems/{problem}` and its complete `/proofs` history. Match the canonical problem, original source form, target digest, accepted PR and merge, solver GitHub ID, verdict, checked SHA and CI attempt with the brief when available. Check the linked Lean file at that SHA. Where the tested commit differs from the merge, verify the relevant content in both. Read the target, definitions, dependencies, primary publication and relevant subsequent corrections. A missing or conflicting fact stops delivery. Report the discrepancy to the caller without changing the brief.
 
-Identify the exact question, closest earlier answer, main obstacle, decisive idea and proof dependencies before drafting. Check the original locator and prior work. Distinguish an original solution from formalization, a new proof, a special case or a result already in the literature. If the original source already proves this result, record the scope conflict and continue to the next item. A site first solution provides no independent priority claim.
+Identify the exact question, closest earlier answer, main obstacle, decisive idea and proof dependencies before drafting. Check prior work and [what the accepted argument establishes at the original locator](../lean4human-prove/SKILL.md#check-what-the-solution-establishes). Before submitting or resuming a resolution note, revisit any new evidence and withhold the note if its claimed answer lacks support. Distinguish an original solution from formalization, a new proof, a special case or a result already in the literature. If the original source already proves this result, record the scope conflict and continue to the next item. A site first solution provides no independent priority claim.
 
 For proof history follow `nextCursor` with `?after=` until null. Match `inscription.proofSha` and its run attempt in that history, including for disproofs. Match `acceptedSolution.mergeSha` independently. Compare `target.sourcePath` at `target.baselineSha` against `target.digest` using the raw file bytes. Follow `target.proofPath` even when the theorem proves the negation. Keep the named solver's public credit separate from the byline.
 
