@@ -1,4 +1,4 @@
 interface:
   display_name: "Lean4Human Topic Paper"
   short_description: "Prepare one approved TeX file for a Lean4Human topic PR"
-  default_prompt: "Use $lean4human-pr-paper for this topic. Follow the displayed terms automatically unless I opt out. Credit selection, AI resources, proof, checks and writing as they occurred. Fill the original note.tex and keep it private unless authorized. Include it with the solution or submit only that file after first acceptance. Verify the exact release. Only preview archiving if requested."
+  default_prompt: "Use $lean4human-pr-paper for this topic. Apply the displayed terms unless I opt out. Explain how I used agents through Lean4Human and which steps they automated. Credit documented personal research and revisions separately. Fill the official note.tex and keep it private unless authorized. Include it with the solution or submit only that file after first acceptance. Verify the exact release. Only preview archiving if requested."

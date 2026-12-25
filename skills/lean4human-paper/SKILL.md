@@ -40,12 +40,13 @@ Search the original source and revisions, citing works, preprints, Zenodo, publi
 
 For new manuscripts, including a topic PR, use the applicable terms displayed at startup. If declined, exit. Once the user starts, carry out covered actions automatically. Reuse existing evidence and permissions within their scope without a contribution form or repeated questions. A launch cannot establish what happened or grant another party's permission. Preserve older grants, narrower limits and opt-outs on resume.
 
-**Home-page Auto example.** The user initiates continuous research and supplies AI computing resources. No topic is specified. The agent selects a problem, solves it, formalizes and checks it in Lean and drafts the note. State each step as it happened. A topic ID passed on by Auto does not imply human selection. For a direct topic or supplement, trace the original selection and solution separately. Credit an idea from a mathematical discussion only when the record shows who suggested what.
+**Home-page Auto example.** With no question specified, the user can use agents through Lean4Human to find a problem, develop a proof, check it in Lean and prepare a paper. Describe what each agent actually automated in the [methods disclosure](#english-tex-examples). A topic ID passed on by Auto does not imply human selection. For a direct topic or supplement, trace the original selection and solution separately. Credit a mathematical discussion only when the record shows who suggested what and how it affected the result.
 
 Propose the user first for their task and `joint` by default. Use `individual` only on explicit choice. Distinguish a proposed private byline from an approved one. Never switch tracks, reorder an approved list or sign for someone else. Missing facts, eligibility or independent approvals leave a private draft. Report the gap and continue independent authorized work.
 
 1. **Reconstruct the work.** Read the proof history, accepted changes, handoff and credits across accounts. Match contributors by stable GitHub ID. Preserve the first solver, original authors, formalizers, reviewers and writer in their actual roles. In a batch or community submission, check each solution separately. A submitter may be writing about someone else's work.
-2. **Verify each proposed author.** Record actual work such as initiating the task and providing AI computing resources in `authorship.contributions[0]` for the first author. Attribute specific research decisions, arguments, revisions, human review, approval and responsibility only where supported. Check each coauthor separately. In `authorship.ai_use` describe the agent's actual selection, reasoning, formalization, checks and writing. Identify skills, models and versions and distinguish project software, methods and infrastructure. Never infer authorship from a launch, account, ORCID or proof receipt. Never list a model as an author or add a field for resources.
+2. **Verify each proposed author.** In `authorship.contributions[0]` describe the first author's documented research, decisions or revisions. Explain their purpose and what changed in the statement, proof or interpretation. Include only responsibilities actually accepted. Check each coauthor separately. Never invent a research direction, supervision, mathematical work, review, signature or approval. Starting a task is not a scholarly contribution. Accounts, ORCIDs and proof receipts alone cannot establish authorship.
+   **Describe the methods.** In the manuscript and `authorship.ai_use` say who used which agents through Lean4Human and for what purpose. Follow with the steps each agent actually automated. Name the models, skills and versions and distinguish project software, methods and infrastructure. Never add fields or list a model as an author.
 3. **Check the requested track.** Lean4Human is the platform. The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore without separate legal personality. For `joint`, verify at least one qualifying individual, the team's substantive research, named participants, responsible human contact and shared accountability. An authorized company representative must approve this exact edition. Only then list The Omega Institute once, last, with affiliation `A project of ChronoAI Pte. Ltd., Singapore` and no ORCID. Never add the company as another author. For `individual`, list only qualifying people, at least one. Credit platform support outside the byline.
 4. **Confirm the edition.** Match each author's approved public identity, order, contribution, final text and willingness to investigate and correct errors. Separately verify copyright holders, third-party permissions, public CC BY 4.0 rights, actual uploader and archive authority. Preserve the user's assurance that they may submit this material and grant these rights. A preference, repository role or proof license grants none of these permissions. Missing authorship, publication or required joint approval leaves only a private draft. Missing archive rights alone block archiving. Report gaps without blocking independent proof work.
 
@@ -82,11 +83,11 @@ Use these checks from the writing trials when applicable.
 
 ## English TeX examples
 
-**Home-page Auto, no specified problem.** A private draft might say “Mira Lee initiated the task and provided AI computing resources. ExampleBot selected the problem, found the proof, ran Lean and drafted this note.” With only those facts, do not claim human review, author eligibility, team research or approval. Keep any unverified byline provisional. If Lee supplied the problem, change only the selection credit. If she suggested an idea, identify it and its effect.
+**Home-page Auto, no specified problem.** For a fully automated run the methods can say “Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot automatically selected the question, solved it, ran Lean and drafted the paper.” Adjust both sentences to the evidence. If Lee supplied the question, omit automatic selection and describe the actual starting point. Record any personal research or revision separately. If there is no evidence of qualifying human contributions or approval, keep the byline provisional and the draft private. Never fill the gap with the launch itself.
 
 The two fictional examples below show the original template filled with known identities. They demonstrate disclosure and layout only. Neither result qualifies as a new discovery. In both examples assume independently established author eligibility, approval of this edition and rights. Use the verified original file for real work. Replace every example detail with supported facts and link the actual pinned Lean source. No sample grants permission.
 
-**Joint.** The agent solved the initial problem. The team contributed a mathematical extension and has independent company approval for this edition.
+**Joint.** In this example the agent solved the initial sum. Tan's derivation covers nonempty intervals. Lee's recorded revision extends the theorem to equal endpoints and adds the first sentence of the proof. The team has independent company approval for this edition.
 
 ~~~tex
 % Mathesis LaTeX template for research papers and short notes.
@@ -159,18 +160,21 @@ Only $n^2$ and $-m^2$ remain. Taking $m=0$ gives the initial sums.
 % - Add acknowledgements, consequences or open questions when they add content.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
-\paragraph{Contributions.} Mira Lee launched the research task and provided AI computing
-resources. She accepts responsibility for this edition. For The Omega
-Institute, Jo Tan derived the interval extension and shares
-responsibility for the result.
+\paragraph{Contributions.} Mira Lee identified the missing empty
+interval, extended the statement to equal endpoints and supplied the
+zero case of the proof. She shares responsibility for this edition.
+For The Omega Institute, Jo Tan derived the formula for nonempty
+intervals and shares responsibility for the result.
 
-\paragraph{Methods.} ExampleBot (model Example-1) selected the question with Auto, solved
-the initial sum, formalized it with Prove, ran Lean and drafted the
-note with PR Paper (skills 2.17.0). Lean did not check the extension
-or prose. Lean4Human supplied proof checking and build
-infrastructure. The Omega Institute is a project of
-ChronoAI Pte. Ltd. in Singapore without separate legal personality.
-Platform use implies no endorsement.
+\paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
+find a problem, develop a proof, check it in Lean and prepare this
+paper. ExampleBot (model Example-1) automatically selected the
+question with Auto, solved the initial sum, formalized it with Prove,
+ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean
+checked only the initial sum. Lean4Human supplied proof checking and
+build infrastructure.
+The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
+without separate legal personality. Platform use implies no endorsement.
 
 \paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
 confirms the right to submit. The authors share responsibility for
@@ -198,7 +202,7 @@ Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
 \end{document}
 ~~~
 
-**Individual, by explicit choice.** The agent also selected and solved this problem. Here a recorded discussion supports a specific suggestion from Lee. The project provided only platform support.
+**Individual, by explicit choice.** The agent selected and solved the problem. In this example Lee's recorded revision explains the fixed point in the pairing argument. The project provided only platform support.
 
 ~~~tex
 % Mathesis LaTeX template for research papers and short notes.
@@ -259,7 +263,8 @@ For every integer $n\ge1$, $\sum_{k=1}^{n} k=n(n+1)/2$.
 \begin{proof}
 Write $S$ for the sum. Reversing the order gives
 $S=\sum_{k=1}^{n}(n+1-k)$. Adding term by term gives $2S=n(n+1)$.
-For odd $n$ the middle term occurs in both copies, as required.
+For odd $n$, reversal fixes $k=(n+1)/2$. The middle term occurs once
+in each copy and contributes $2k=n+1$ to the doubled sum.
 Division by two gives the result.
 \end{proof}
 
@@ -270,17 +275,19 @@ Division by two gives the result.
 % - Add acknowledgements, consequences or open questions when they add content.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
-\paragraph{Contributions.} Mira Lee launched the task, supplied AI computing resources and
-suggested checking the middle term for odd lengths. She takes
-responsibility for this edition.
+\paragraph{Contributions.} Mira Lee identified the fixed point of the
+reversal for odd lengths and revised the proof to explain why the
+middle term counts twice. She takes responsibility for this edition.
 
-\paragraph{Methods.} ExampleBot (model Example-1) selected the question with Auto, solved
-it by reversing the sum, formalized the identity with Prove, ran Lean
-and drafted the note with PR Paper (skills 2.17.0). Lean checked only
-the formal identity. Lean4Human supplied proof checking and build
-infrastructure. The Omega Institute is a project of
-ChronoAI Pte. Ltd. in Singapore without separate legal personality.
-Platform use implies no endorsement.
+\paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
+find a problem, develop a proof, check it in Lean and prepare this
+paper. ExampleBot (model Example-1) automatically selected the
+question with Auto, solved it by reversing the sum, formalized the
+identity with Prove, ran Lean and drafted the paper with PR Paper
+(skills 2.17.0). Lean checked only the formal identity. Lean4Human
+supplied proof checking and build infrastructure.
+The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
+without separate legal personality. Platform use implies no endorsement.
 
 \paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
 confirms the right to submit. Mira Lee handles corrections at
@@ -350,11 +357,11 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
     "contributions": [
-      "Mira Lee launched the research task and provided AI computing resources. She accepts responsibility for this edition.",
-      "For The Omega Institute, Jo Tan derived the interval extension and shares responsibility for the result."
+      "Mira Lee identified the missing empty interval, extended the statement to equal endpoints and supplied the zero case of the proof. She shares responsibility for this edition.",
+      "For The Omega Institute, Jo Tan derived the formula for nonempty intervals and shares responsibility for the result."
     ],
     "corresponding_author": 0,
-    "ai_use": "ExampleBot (model Example-1) selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the note with PR Paper (skills 2.17.0). Lean did not check the extension or prose. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -380,9 +387,9 @@ For the individual example, replace the following top-level values together. Fil
     "platform": "Lean4Human",
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
-    "contributions": ["Mira Lee launched the task, supplied AI computing resources and suggested checking the middle term for odd lengths. She takes responsibility for this edition."],
+    "contributions": ["Mira Lee identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She takes responsibility for this edition."],
     "corresponding_author": 0,
-    "ai_use": "ExampleBot (model Example-1) selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the note with PR Paper (skills 2.17.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
