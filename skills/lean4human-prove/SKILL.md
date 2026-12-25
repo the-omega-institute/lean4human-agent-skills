@@ -182,7 +182,7 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
 
 Use the applicable terms shown at startup, including those carried by Auto. Exit if declined. Otherwise complete covered steps automatically, respecting later restrictions. Never ask for a contribution form or repeat a covered permission. Verify facts separately. A missing fact or independent approval blocks only the affected step.
 
-In the home-page Auto example the user initiated the study. The agent selected the problem, solved it, ran Lean and drafted the paper. Pass the model, computing resources, actual steps, skills, versions, project methods, infrastructure and verification limits to the writer for the methods disclosure. Describe the author's purpose, choices, mathematical discussion or revisions only where recorded. Explain their effect on the argument. Attribute supervision, review and responsibility only with evidence.
+In the home-page Auto example, the user used an agent through Lean4Human to find a question, develop a proof, check it in Lean and prepare the paper. State next which steps the agent actually automated. Pass the model, skills, versions, project methods, infrastructure and verification limits to the writer. Record personal research, decisions and revisions separately and describe their effects. Never count starting the run as research or infer human selection, solving, oversight, review, responsibility or consent.
 
 Preserve the selection history when Auto supplies a topic ID. For direct `mode=auto` record the actual selector as well. A user-supplied topic can still have an entirely automated solution. On supplements preserve the original solver and sources.
 
