@@ -42,7 +42,7 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
 | Prove, disprove or formalize a problem | [Prove](../lean4human-prove/SKILL.md). New solutions default to [topic TeX](../lean4human-prove/SKILL.md#submit-a-topic-paper), proposed joint authorship and an authorized single-edition DOI request. Updates and Lean-only requests skip these steps. |
 | Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) for the original topic. Verify the frozen target and first merge from the topic records. |
-| Archive one paper or check an edition's DOI | [Archive](../lean4human-paper-archive/SKILL.md) for the original site, topic and paper merge. Keep preview and readback read-only. |
+| Archive one paper or check an edition's DOI | [Archive](../lean4human-paper-archive/SKILL.md) for the original site, topic and paper merge. Keep preview and readback read-only. Cite earlier answers and stop new resolution intake even on explicit request. The [original staging case](../lean4human-paper-archive/SKILL.md#预发布单件) is read-only. |
 | Find or write resolution notes separately from topic PRs | [Paper](../lean4human-paper/SKILL.md) with the exact problem if specified. A single-topic request must never start a batch. |
 | Investigate a blocked submission, archive and republish a topic, or upgrade its template | [Prove, with the exact topic and the requested operation](../lean4human-prove/SKILL.md#handle-an-old-topic-template) |
 

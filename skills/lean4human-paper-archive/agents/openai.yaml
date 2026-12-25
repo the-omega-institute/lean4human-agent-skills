@@ -1,4 +1,4 @@
 interface:
   display_name: "Lean4Human Paper Archive"
   short_description: "Request or verify one authorized paper's version DOI"
-  default_prompt: "Use $lean4human-paper-archive for the selected topic and verified paper merge. Keep the same origin and verified package. Follow the authorized single-edition route by default, check for duplicates and verify the published DOI. Respect explicit read-only preview or readback. Keep unresolved grants pending. Never switch origins or run a batch."
+  default_prompt: "Use $lean4human-paper-archive for the selected topic and verified paper merge. Keep the same origin and verified package. Check prior answers separately from duplicate editions. Cite prior answers and stop new resolution intake even on explicit request. The original staging case is read-only. Follow the authorized single-edition route, respect preview and readback, and verify the version DOI. Keep missing approvals pending. Never run a batch."

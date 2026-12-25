@@ -50,7 +50,7 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 交接时沿用原站和已经验证的安装或来源版本。没有选择站点或仓库时默认用 `https://lean4human.org`。恢复时保持原有范围，技能升级不扩大旧授权。明确仅 Lean 就跳过写稿，仅交稿则核对同版 PDF 和源码后停止。更新解答、评审、清单、消息和核验本身不启动写稿。
 
-[归档](skills/lean4human-paper-archive/SKILL.md)按实际授权办理这一版。仅预演和回查均为只读。[预发布指定单篇](skills/lean4human-paper-archive/SKILL.md#预发布单件)只有在来源、许可、授权和正式渠道都核实后才能交接。缺证时保留进度，不换站，不批量处理。
+[归档](skills/lean4human-paper-archive/SKILL.md)按实际授权办理这一版。仅预演和回查均为只读。发现完整先解就注明来源并停止新解归档，明确申请 DOI、替代证明和 Lean 形式化也不例外。[原预发布题](skills/lean4human-paper-archive/SKILL.md#预发布单件)已有先解，只作拒绝用例，不投稿、不转用许可。缺证保留待办，不换站，不批量处理。
 
 ## 单题论文怎样署名
 
