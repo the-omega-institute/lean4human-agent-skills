@@ -209,7 +209,9 @@ Use this route by default for every new solution, including bare Prove, the orig
 
 For a new proof, disproof or requested formalization, Prove owns the solution branch, precheck and PR. Prepare the approved `paper/note.tex` on that branch before the final push and precheck. After first acceptance, a supplement uses its own PR in the same repository changing only that file. Apply the topic's attribution, checks and work-event rules to both. The topic paper skill owns file, permission and release verification. If a required guide, approval or template capability is missing, keep a private draft, report the gap and continue independently authorized Lean work.
 
-For `paper=paper` stop after verifying the PDF and source. Otherwise continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. Honor a narrower preview or draft request. A formalization of a known result still gets a note but cannot claim a new resolution DOI. Never start a batch.
+For `paper=paper` stop after verifying the PDF and source. Otherwise continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. Honor a narrower preview or draft request. Never start a batch.
+
+An earlier complete answer rules out automatic resolution intake, including on resume. A requested formalization can still have a topic note. Only an explicit request for a version DOI for the [designated staging paper](../lean4human-paper-archive/SKILL.md#已有先解的指定单篇) can carry its distinct proof and Lean contribution forward for separate assessment. Preserve the earlier citation and comparison. Never infer that request from `mode=formalize` or a first portal merge.
 
 ## Write up the first solution
 
