@@ -33,13 +33,13 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
-要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 解这道题，在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
+要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 我自己选了这道题并解了出来。请帮我核验 Lean 证明，稿件获准后在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
 
-## 委托自己的 Agent 写论文
+## 把自己的解法写成论文
 
-可以说 `$lean4human-auto 在 Lean4Human 自主选一道题，求解并在首解获采纳后写一份私稿。` Agent 记录自己实际完成的选题、求解、核验和写作步骤。[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。有证据时才写你指定了方向。仅启动持续参与仍按原证明流程处理。
+可以说 `$lean4human-auto <题目链接> 我自己选了这道题并解了出来。请帮我核验证明，在首解获采纳后起草一份私稿。` [证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。稿件单独说明工具在形式化、核验或写作中实际提供的帮助。只有你明确使用自动选题且工具确实选了题，才另行披露这一步。谁解出了题要单独核实。仅启动持续参与仍按原证明流程处理。
 
-草稿默认拟选联合研究，你拟列第一作者。请说明实际研究决定，实质审阅论证，确认定稿并承担责任。The Omega Institute 是 ChronoAI Pte. Ltd. 在新加坡的项目。团队实质参与研究且公司有权代表批准本版后，才能末位联署。缺证只留私稿。启动任务不产生发表授权。
+这道题由你选定并解出，论文由你署名第一作者。请说明自己的解法和研究决定，实质审阅论证，确认定稿并承担责任。默认拟写联合研究稿。The Omega Institute 是 ChronoAI Pte. Ltd. 在新加坡的项目。团队实质参与研究且公司有权代表批准本版后，才能末位联署。缺证只留私稿。启动任务不产生发表授权。
 
 你也可以明确选择个人稿，作者只列个人，另行致谢 Lean4Human。请由作者本人用自己的 Zenodo 账号上传获准文件，再提供已发表的版本 DOI 供核对。联合研究申请不会自动转为个人稿。按 CC BY 4.0 公开发表和永久归档分别核实授权。[英文 TeX 范本和核对步骤](skills/lean4human-paper/SKILL.md#english-tex-examples)
 

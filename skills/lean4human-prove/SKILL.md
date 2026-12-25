@@ -7,7 +7,7 @@ metadata:
 
 # Contribute a Lean solution
 
-For an explicit request to write a single-problem paper, including one relayed by Auto, [record the manuscript request](#record-the-manuscript-request) before selecting a problem. Save its limits privately with the site, repository, problem ID, target digest, account, branch, PR and proof SHA as they become available. On resume reconcile that same work before screening another target.
+For an explicit request to write a single-problem paper, including one relayed by Auto, [record the manuscript request](#record-the-manuscript-request) first. Keep the user's chosen problem fixed. Save the limits privately with the site, repository, problem ID, target digest, account, branch, PR and proof SHA as they become available. On resume reconcile that same work before screening another target.
 
 - An explicit request to commit the paper in the topic repository uses [Submit a topic paper](#submit-a-topic-paper). Read the linked portal guide before starting. A paper-only request for an accepted solution goes straight to the supplement path after startup. Skip proof selection and editing.
 - A request to write up the first solution after acceptance uses [Write up the first solution](#write-up-the-first-solution). Writing alone authorizes a private draft. Never switch routes on failure or replace a pending paper with another proof.
@@ -178,11 +178,13 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
 
 ## Record the manuscript request
 
-Record who selected the problem and who did each step. When the user delegates selection, solving and drafting to their agent, attribute those steps to the agent. Credit a user-specified direction only if documented. Keep the user's actual mathematical decisions, critical review, final edits and responsibility separate from the agent's selection, proof search, Lean checks and writing. Carry the actual skills, models, software methods, infrastructure and verification limits into either route. Never infer personal selection or proof from a supplied ID, an account or first-solution credit.
+For the user's own solution, record that the user selected and solved this problem and is first author. Preserve their argument, mathematical decisions, substantive review, final approval and responsibility. Disclose the actual assistance with formalization, checking or writing separately, including skills, models, versions, project methods, infrastructure and verification limits. Report automatic selection only when the user explicitly opted in and it occurred. Determine who solved the problem independently. A mode name, account or proof receipt alone cannot establish these facts.
 
-Apply [Paper's byline rules and English TeX examples](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) from this exact package before writing or revising a public file. Reading the guidance does not start Paper's batch or delivery. Propose the user as first author and `joint` by default. List the team last only after substantive joint work, shared responsibility and approval by an authorized company representative for this edition. Use `individual` only on explicit choice. With missing evidence, author confirmation, rights or current guidance, keep the note private and report the gap. Never switch tracks or sign for someone else. Continue independently authorized Lean work.
+Apply [Paper's byline rules and English TeX examples](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) from this exact package before writing or revising a public file. Reading the guidance does not start Paper's batch or delivery. Propose `joint` by default. List the team last only after substantive joint work, shared responsibility and approval by an authorized company representative for this edition. Use `individual` only on explicit choice. With missing evidence, author confirmation, rights or current guidance, keep the note private and report the gap. Never switch tracks or sign for someone else. Continue independently authorized Lean work.
 
 ## Submit a topic paper
+
+First [record the user's solution and any tool assistance](#record-the-manuscript-request). Apply the same authorship checks to both file routes below.
 
 Use this route only for an explicit single-topic file submission. Ordinary solving, `mode=update`, Auto and the watcher never opt in. Read the portal's [lean4human-pr-paper](https://github.com/the-omega-institute/lean4human/blob/dev/.agents/skills/lean4human-pr-paper/SKILL.md) at a resolved commit. Verify the selected site, repository and frozen target against the topic's protected `main`, submission guide, pinned verifier and workflow. Require support for the requested file combination and isolated release. If the guide is unavailable or still calls for a discussion post, the template lacks confirmed support, or publication rights are missing, keep the draft private and report the gap or required upgrade. Continue only independently authorized Lean work. Do not change topic policy.
 
@@ -193,7 +195,7 @@ Follow the portal guide for writing, isolated compilation and file verification.
 
 ## Write up the first solution
 
-Only continue for a separate post-acceptance write-up of this solution. Keep the proof PR Lean-only on this route. Respect later restrictions. Ordinary proofs, updates, written-result formalizations, audits, continuous Auto and watcher tasks end without starting Paper. Prove's default `mode=auto` only selects a topic.
+Only continue for a separate post-acceptance write-up of [the recorded solution](#record-the-manuscript-request). Keep the proof PR Lean-only on this route. Respect later restrictions. Ordinary proofs, updates, written-result formalizations, audits, continuous Auto and watcher tasks end without starting Paper. Prove's default `mode=auto` preserves an explicit topic.
 
 For a conjecture or open question, confirm that this exact PR is the first accepted proof **or disproof**. Match the protected merge and the site's `acceptedSolution` to the repository, PR and numeric author ID. Match the `inscription` to the verified proof SHA and verdict, and the target digest to the pinned proposition. If acceptance is pending, retain the request with the proof record and recheck on resume. Stop the write-up on conflicting evidence or a different winner.
 

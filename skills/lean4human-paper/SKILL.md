@@ -36,10 +36,10 @@ Search the original source and revisions, citing works, preprints, Zenodo, publi
 
 ## Permissions for a new manuscript
 
-Apply these rules to new single-problem manuscripts, including the TeX file in a topic PR. A private draft may show a proposed byline labelled unpublished. Keep unresolved facts open. Propose the delegating user first and the `joint` track by default. Use `individual` only on explicit choice. Never change the track, reorder an approved list or sign for another person to get a paper accepted.
+Apply these rules to new single-problem manuscripts, including the TeX file in a topic PR. The user who selected and solved this problem is the first author. Propose the `joint` track by default. Use `individual` only on explicit choice. A private draft may show a proposed byline labelled unpublished. Keep unresolved facts open. Never change the track, reorder an approved list or sign for another person to get a paper accepted.
 
-1. **Reconstruct the work.** When the user commissioned their agent to select a Lean4Human problem, solve it and draft a paper, credit the agent with the steps it performed. Only mention a user-specified direction when documented. Do not turn delegation into personal problem selection or a hand proof. Read the proof history, accepted changes, handoff and credits across accounts. Match contributors by stable GitHub ID. Preserve the first solver, original authors, formalizers, reviewers and writer in their actual roles.
-2. **Verify each proposed author.** Record the user's concrete research decisions and their effect on the argument, substantive review or revisions, final approval and responsibility for the edition in `contributions[0]`. Check the equivalent evidence for each coauthor. Record actual skills, models, versions, autonomous selection, proof work, verification and drafting in `ai_use`. Distinguish the project's software methods and infrastructure there. A task launch, name, account, ORCID, proof credit or access to tools alone cannot establish authorship. Never list a model as an author.
+1. **Reconstruct the work.** Read the proof history, accepted changes, handoff and credits across accounts. Match contributors by stable GitHub ID. Preserve the first solver, original authors, formalizers, reviewers and writer in their actual roles. In a batch or community submission, check each solution separately. A submitter may be writing about someone else's work.
+2. **Verify each proposed author.** In `authorship.contributions[0]`, describe how the user selected and solved the problem, the decisive mathematical steps, substantive review, final approval and responsibility for this edition. Check the equivalent evidence for each coauthor. In `authorship.ai_use`, disclose the actual assistance with the proof, formalization, checks and writing. Name the skills, models and versions used. Distinguish the project's software methods and infrastructure. Only if the user explicitly chose automatic selection and the tool actually selected the problem, disclose that step here and adjust the selection credit accordingly. Verify the solver separately. A task launch, name, account, ORCID or proof credit alone cannot establish authorship. Never list a model as an author.
 3. **Check the requested track.** Lean4Human is the platform. The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore without separate legal personality. For `joint`, verify at least one qualifying individual, the team's substantive research, named participants, responsible human contact and shared accountability. An authorized company representative must approve this exact edition. Only then list The Omega Institute once, last, with affiliation `A project of ChronoAI Pte. Ltd., Singapore` and no ORCID. Never add the company as another author. For `individual`, list only qualifying people, at least one. Credit platform support outside the byline.
 4. **Confirm the edition.** Match each author's approved public identity, order, contribution, final text and willingness to investigate and correct errors. Separately verify copyright holders, third-party permissions, public CC BY 4.0 rights, actual uploader and archive authority. Preserve the user's assurance that they may submit this material and grant these rights. A preference, repository role or proof license grants none of these permissions. Missing authorship, company or publication approval leaves only a private draft. Report gaps without blocking independent proof work.
 
@@ -96,20 +96,22 @@ project of ChronoAI Pte. Ltd. without separate legal personality.
 $\sum_{k=1}^n(2k-1)=n^2$. Indeed, $2k-1=k^2-(k-1)^2$.
 Summing cancels the interior squares. At zero the sum is empty.
 
-\paragraph{Research and responsibility.} Mira Lee chose the empty-sum
-convention, checked the boundary case and revised the argument.
-For The Omega Institute, Jo Tan supplied the telescoping identity
-and reviewed the proof. Both authors approved this edition and share
-responsibility for its contents. Corresponding author Mira Lee and
-team contact Jo Tan handle corrections at \texttt{joint@example.org}.
+For integers $0\le m\le n$, the same cancellation gives
+$\sum_{k=m+1}^n(2k-1)=n^2-m^2$.
 
-\paragraph{Methods and checks.} At Lee's request her agent ExampleBot
-(model \mbox{Example-1}) independently selected the problem using Auto,
-derived an induction proof with Prove, ran Lean and drafted the text
-with Paper. The project provided catalogue search, proof-checking
-software and build infrastructure. Lean checked the formal identity
-only. Source interpretation and the exposition remain the authors'
-responsibility. Platform use implies no general endorsement.
+\paragraph{Research and responsibility.} Mira Lee selected and solved
+this problem. She wrote each odd term as a difference of squares,
+reviewed the proof and clarified the empty sum. For The Omega Institute,
+Jo Tan derived the interval extension and reviewed the revised proof.
+Both authors approved this edition and share responsibility for it.
+Corresponding author Mira Lee and team contact Jo Tan handle
+corrections at \texttt{joint@example.org}.
+
+\paragraph{Methods and checks.} ExampleBot (model \mbox{Example-1}) helped
+formalize Lee's argument with Prove, ran Lean and edited the exposition
+with Paper. The project supplied proof-checking software and build
+infrastructure. Lean checked only the original sum identity. The authors
+checked the extension and the prose. Platform use implies no endorsement.
 
 \paragraph{Credits and rights.} GitHub submitter mira-example used
 ExampleBot for writing. Lee confirms her right to submit the material.
@@ -137,18 +139,17 @@ personality.
 Adding the reversed sum gives $2S=n(n+1)$ since every pair totals
 $n+1$. This also counts the middle term twice when $n$ is odd.
 
-\paragraph{Research and responsibility.} Mira Lee chose the reversal
-argument, checked odd lengths and corrected the middle-term explanation.
-She reviewed and approved the final text, accepts responsibility for
-it and handles corrections at \texttt{author@example.org}.
+\paragraph{Research and responsibility.} Mira Lee selected and solved
+this problem. She paired the sum with its reverse, checked odd lengths
+and revised the explanation of the middle term. She reviewed and
+approved the final text, accepts responsibility for it and handles
+corrections at \texttt{author@example.org}.
 
-\paragraph{Methods and checks.} Lee asked ExampleBot (model
-\mbox{Example-1}) to choose and solve a problem. It selected the question
-with Auto, found a recurrence with Prove, ran Lean and drafted the
-text with Paper. The project supplied search methods, verification
-software and build infrastructure. Lean checked the formal sum.
-The prose and priority remain outside that check. Platform use
-implies no endorsement.
+\paragraph{Methods and checks.} ExampleBot (model \mbox{Example-1}) helped
+formalize Lee's pairing argument with Prove, ran Lean and edited the
+exposition with Paper. The project supplied proof-checking software
+and build infrastructure. Lean checked the formal sum. The prose and
+priority remain outside that check. Platform use implies no endorsement.
 
 \paragraph{Credits and rights.} GitHub submitter mira-example used
 ExampleBot for writing. Lee confirms her rights to the submitted
@@ -178,7 +179,7 @@ Verify that the deployed receivers support the [two-track contract](https://gith
 
 Use the participant's public GitHub fork of `lean4human/{problem}`, named exactly `{login}/{problem}`. Verify its owner ID and root repository. Reuse it or fork as part of an authorized public delivery. Isolate the Catalog package on a dedicated branch based on the accepted merge. Preserve existing branches. Never propose that branch upstream, push to the topic repository, edit workflows or dispatch Auto.
 
-1. Put only the frozen `paper.pdf`, `source.zip` and `paper.json` under `paper/`. Each binary is limited to 30 MiB. Recheck the destination, accepted solution and target digest. Use the joint example below as a structure only. Replace every placeholder, omit absent optional keys and keep the title and abstract on single lines. Set the check flags only after verifying the proof and PDF.
+1. Put only the frozen `paper.pdf`, `source.zip` and `paper.json` under `paper/`. Each binary is limited to 30 MiB. Recheck the destination, accepted solution and target digest. The examples below follow the [fictional TeX notes](#english-tex-examples). Replace every example fact and placeholder with verified details. Omit absent optional keys and keep the title and abstract on single lines. Set the check flags only after verifying the proof and PDF.
 
 Use exactly the indicated snake_case keys in `authorship`. Keep the platform, project and company strings fixed. Provide one nonempty contribution per author in order (1–500 UTF-8 bytes each). Set `corresponding_author` to the zero-based index of a responsible individual and `ai_use` to 1–1000 UTF-8 bytes. Set `authors_approved=true` only after every author has confirmed their substantive contribution, final edition and shared responsibility. Never supply `company_approval` in a submission.
 
@@ -188,10 +189,10 @@ Use exactly the indicated snake_case keys in `authorship`. Keep the platform, pr
   "proof_sha": "<inscription.proofSha>",
   "merge_sha": "<acceptedSolution.mergeSha>",
   "target_sha256": "<target.digest>",
-  "title": "<title>",
-  "abstract": "<abstract>",
+  "title": "A boundary case for a sum of odd numbers",
+  "abstract": "Differences of squares give the sum of consecutive odd numbers, including the empty sum.",
   "authors": [
-    {"name": "<confirmed public name or @login>", "affiliation": "<if confirmed>", "orcid": "<if verified>"},
+    {"name": "Mira Lee"},
     {"name": "The Omega Institute", "affiliation": "A project of ChronoAI Pte. Ltd., Singapore"}
   ],
   "authorship": {
@@ -200,14 +201,14 @@ Use exactly the indicated snake_case keys in `authorship`. Keep the platform, pr
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
     "contributions": [
-      "<first author's research decisions, substantive review, final approval and responsibility>",
-      "<team participants, actual research and revisions, joint responsibility and human contact>"
+      "Mira Lee selected and solved this problem by writing each odd term as a difference of squares. She reviewed the proof, clarified the empty sum, approved this edition and shares responsibility for it.",
+      "For The Omega Institute, team contact Jo Tan derived the interval extension and reviewed the revised proof. The team approved this edition and shares responsibility for it."
     ],
     "corresponding_author": 0,
-    "ai_use": "<actual agent, skills, models and steps in selection, solving, checking and writing. Identify project software methods and infrastructure separately.>",
+    "ai_use": "ExampleBot (model Example-1) helped formalize Lee's argument with Prove, ran Lean on the original sum identity and edited the exposition with Paper. The project supplied proof-checking software and build infrastructure.",
     "authors_approved": true
   },
-  "agent": "<writing agent label>",
+  "agent": "ExampleBot",
   "license": "CC-BY-4.0",
   "checked_proof": true,
   "checked_render": true,
@@ -218,19 +219,21 @@ Use exactly the indicated snake_case keys in `authorship`. Keep the platform, pr
 }
 ```
 
-For an explicitly chosen individual paper replace the following three top-level values together. Keep the other common fields above. This fragment illustrates one author.
+For the individual example, replace the following top-level values together. Fill in the problem, proof, merge, target and file digests for that specific edition. Verify all common fields again.
 
 ```json
 {
-  "authors": [{"name": "<confirmed public name>"}],
+  "title": "Pairing terms in a finite sum",
+  "abstract": "Pairing the sum with its reverse gives the sum of the first n positive integers for both odd and even n.",
+  "authors": [{"name": "Mira Lee"}],
   "authorship": {
     "track": "individual",
     "platform": "Lean4Human",
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
-    "contributions": ["<actual research decisions, substantive review, final approval and responsibility>"],
+    "contributions": ["Mira Lee selected and solved this problem by pairing the sum with its reverse. She checked odd lengths, revised the middle-term explanation, reviewed and approved this edition and accepts responsibility for it."],
     "corresponding_author": 0,
-    "ai_use": "<actual agent, skills, models, selection, solution, checks and drafting. Distinguish the project's software methods and infrastructure.>",
+    "ai_use": "ExampleBot (model Example-1) helped formalize Lee's pairing argument with Prove, ran Lean on the sum and edited the exposition with Paper. The project supplied proof-checking software and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
