@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lean4Human Topic Paper"
+  short_description: "Prepare one approved TeX file for a Lean4Human topic PR"
+  default_prompt: "Use $lean4human-pr-paper for my selected problem. Check the site, solver, byline and edition permissions. Keep a private draft unless authorized. Include paper/note.tex with my solution or submit only that file after the first merge. Verify the exact release. Only preview archiving if requested."

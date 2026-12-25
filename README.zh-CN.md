@@ -27,6 +27,8 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，向 Catalog 投稿前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
+| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 发起站点、题号和交稿要求 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 原站点、题号、含稿合入 SHA 和 `mode=preview` | 只读核对本版文件、署名和许可，不投稿、不上传、不注册 DOI |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
@@ -34,6 +36,10 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
 要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 我自己选了这道题并解了出来。请帮我核验 Lean 证明，稿件获准后在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
+
+补稿可以说 `$lean4human-pr-paper site=<发起站点> problem=<题号> authorship=joint 首解合入后仅补交 paper/note.tex，核对 PDF 和源码后停止。` 附上首解 PR、合入提交和证明回执。单独预演用 `$lean4human-paper-archive site=<发起站点> problem=<题号> commit=<含稿合入SHA> mode=preview authorship=joint`。明确选择个人稿时沿用 `authorship=individual`。补稿用补稿的合入提交。
+
+选择仅 Lean 时跳过署名和稿件。选择论文时核对文件后停止。选择 DOI 时增加归档预演。开发与预发布只允许预演，生产站已收录的版本可用 `mode=readback` 只读核对公开版本 DOI。这些流程只读取同包技能，不启动 Paper 批量写作。
 
 ## 把自己的解法写成论文
 
@@ -57,7 +63,7 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 ## 注明启发来源
 
-六个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
+八个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
 
 ## 证明遇到卡点时
 
@@ -107,7 +113,9 @@ Agent 通过 `/api/v1/me` 核对账号和连接 ID，两者都匹配才会继续
 
 ## 安装到当前项目
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择六项技能和你使用的 Agent。
+开发验收时，先按任务给出的技能仓完整提交检出源码。在使用技能的项目运行 `npx skills add /技能仓检出的绝对路径`，选择全部八项，再用 `npx skills list` 核对来源。上方发行链接和旧插件可能缺少两个单题入口。缺少同版技能时保留私稿或待验记录并说明缺口，不混用其他版本。
+
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择八项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -117,9 +125,9 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 ### 升级用过 Research 的项目
 
-装入六个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
+装入八个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
 
-确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的六个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
+确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的八个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
 
 ## 原生插件
 
@@ -141,13 +149,13 @@ codex plugin add lean4human@lean4human
 
 原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
-Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看六个技能。
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看八个技能。
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-各宿主原生清单和项目安装工具均从同一组技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+各宿主原生清单和项目安装工具均从同一组八个技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## 维护
 
