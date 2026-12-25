@@ -87,7 +87,7 @@ Use the selected deployment and exact problem ID. Follow the participation skill
 
 ## Select an open question by default
 
-Honor withdrawals first. The [original staging question](../lean4human-paper-archive/SKILL.md#预发布单件) is a rejection case only. Do not submit it or transfer its permit.
+Honor withdrawals first. The [withdrawn weighted-degree question](../lean4human-paper-archive/SKILL.md#已撤回的加权度题) is a rejection case only. Do not submit it or transfer its permit.
 
 For a first solution, skip a `written-result` and any question already fully proved or disproved unless the user explicitly requests formalization of that result or batch. A topic ID, URL, notification or repository permission alone leaves the default in place. When skipping a specified topic, cite the answer and report the reason. During discovery continue to the next candidate. If none qualify, report the search scope and gaps.
 
@@ -213,7 +213,7 @@ For a new proof, disproof or requested formalization, Prove owns the solution br
 
 An earlier complete answer [rules out new resolution intake](../lean4human-paper-archive/SKILL.md#先解与重复稿件), including on resume or explicit request. An authorized topic note for a formalization or alternative proof must cite that answer and explain the new work. Stop before requesting a DOI.
 
-For `paper=paper` stop after verifying the PDF and source. For eligible new resolutions continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. Honor a narrower preview or draft request. Never start a batch.
+For `paper=paper` stop after verifying the PDF and source. For eligible new resolutions continue automatically to [Archive](../lean4human-paper-archive/SKILL.md) with the same site, problem, actual paper merge SHA and verified package. Omit `mode` for formal single-edition intake. On staging only the [covered-graph question](../lean4human-paper-archive/SKILL.md#预发布单件) can qualify, with its own proof and edition permissions. Honor a narrower preview or draft request. Never start a batch.
 
 ## Write up the first solution
 
