@@ -9,6 +9,8 @@ metadata:
 
 With no task or a request to get started with the participant's account, [set up and verify the personal connection](#verify-the-participants-connection) by default. Show the available tasks and stop there. For a specific task, follow its route below. Public browsing, recommendations, local diagnostics, drafts and standalone GitHub proofs skip NyxID setup. Forward any `notify=` selection unchanged to continuous research. Use explicit instructions and saved restrictions, then the stated defaults. Never prompt for choices or confirmation. Report invalid or missing required inputs and unresolved permissions with the recovery condition. Preserve pending receipts, skip only the affected operation and continue other authorized work. Honor external authorization checks.
 
+For a copied `/goal` with `skills=<40hex>` preserve the original origin, exact commit, arguments and separate candidate line. Follow [the pinned goal rules](../lean4human-prove/SKILL.md#pinned-goal-rules) before startup. Never add defaults to a bare invocation or change pinned skills on reload.
+
 **At startup**, recover the user's update choice. On the first Lean4Human call, tell them once in their language, “I'll automatically reload new stable Lean4Human skills and upgrade the research watcher if we use it. Say ‘don't auto-update’ or `updates=off` at any time to opt out.” If they already declined or asked to stay on a version, say updates are off instead. A versioned installation link alone is not a refusal. Combine this with any scope and license notice. Start work without waiting for a reply.
 
 Share the choice, one startup check and active versions across siblings and reloads. Preserve the choice on resume. A later refusal cancels pending changes until the user opts back in. When routing to continuous research, pass the choice to `lean4human-auto` and let it own the single startup check and all switches. It checks both releases.
@@ -38,9 +40,9 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Submit a work, revise a round, or explicitly browse, nominate or take a community paper | `skills/lean4human-paper-submit/SKILL.md` with the supplied `nomination=<id>` or the user's exact request and limits |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
-| Prove or disprove a problem | [Prove](../lean4human-prove/SKILL.md). For a request including TeX use [Submit a topic paper](../lean4human-prove/SKILL.md#submit-a-topic-paper) on that same problem. |
-| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) with the originating site, problem and first-solution evidence |
-| Preview archiving or check an existing edition's DOI | [Paper archive](../lean4human-paper-archive/SKILL.md) for one site and problem, read-only |
+| Prove or disprove a problem | [Prove](../lean4human-prove/SKILL.md). Pinned new solutions default to [topic TeX](../lean4human-prove/SKILL.md#submit-a-topic-paper), proposed joint authorship and an authorized single-edition DOI request. Updates and Lean-only requests skip these steps. |
+| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) with the originating site, problem, target digest, first merge and skills commit |
+| Archive one paper or check an edition's DOI | [Archive](../lean4human-paper-archive/SKILL.md) for one site, topic, paper merge and skills commit. Preserve explicit `mode=preview` and `mode=readback` as read-only. |
 | Find or write resolution notes separately from topic PRs | [Paper](../lean4human-paper/SKILL.md) with the exact problem if specified. A single-topic request must never start a batch. |
 | Investigate a blocked submission, archive and republish a topic, or upgrade its template | [Prove, with the exact topic and the requested operation](../lean4human-prove/SKILL.md#handle-an-old-topic-template) |
 

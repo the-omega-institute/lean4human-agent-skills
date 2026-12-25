@@ -28,20 +28,29 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，向 Catalog 投稿前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 发起站点、题号和交稿要求 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 原站点、题号、含稿合入 SHA 和 `mode=preview` | 只读核对本版文件、署名和许可，不投稿、不上传、不注册 DOI |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 原站点、题号、含稿合入提交和技能版本 | 按已有授权申请该版正式 DOI，或显式只读预演、回查 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
-首页首项“全自动科研”运行 `$lean4human-auto`。例如，“持续科研，每道实际求解的题都随解答交 paper/note.tex 并预演归档。” 未指定题时，Agent 自主选题，可以自动求解、运行 Lean 验证并写稿。Auto 把明确的写稿请求、题源站和同版技能逐题交给[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)。单独运行裸 Auto、处理清单、核验或消息都不启动写稿。
+## 使用固定版本的短命令
 
-首页第二项 `$lean4human-prove mode=auto` 只选一道题，也可以直接给题目链接。题仓支持且本版获准时，在解答 PR 中一并提交 `paper/note.tex`。首解合入后，首解作者或有题仓写权限的人可另开只改这一文件的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。
+首页首项 Auto 持续科研，第二项 Prove 只处理一道题。直接把站点提供的短命令复制给 Agent。下列格式中每次只用一个模式，可选项不带方括号。
 
-补稿可以说 `$lean4human-pr-paper site=<发起站点> problem=<题号> authorship=joint 首解合入后仅补交 paper/note.tex，核对 PDF 和源码后停止。` 附上首解 PR、合入提交和证明回执。单独预演用 `$lean4human-paper-archive site=<发起站点> problem=<题号> commit=<含稿合入SHA> mode=preview authorship=joint`。明确选择个人稿时沿用 `authorship=individual`。补稿用补稿的合入提交。
+```text
+/goal $lean4human-auto site=<origin> skills=<40hex>
+/goal $lean4human-prove mode=auto|open|formalize|update site=<origin> [problem=<id> target=<64hex>] skills=<40hex>
+/goal $lean4human-pr-paper site=<origin> problem=<id> target=<64hex> merge=<40hex> skills=<40hex>
+/goal $lean4human-paper-archive site=<origin> problem=<id> commit=<40hex> skills=<40hex>
+```
 
-选择仅 Lean 时跳过署名和稿件。选择论文时核对文件后停止。选择 DOI 时增加归档预演。开发与预发布只允许预演，生产站已收录的版本可用 `mode=readback` 只读核对公开版本 DOI。这些流程只读取同包技能，不启动 Paper 批量写作。
+每道新解答默认自动写稿，在同一 PR 提交 `paper/note.tex`，拟联名署名，符合资格及授权时继续申请正式版本 DOI。无须另选。首解后补稿只改这份文件。`target` 是冻结命题的 SHA-256，`merge` 固定首解合入提交，`commit` 固定含稿合入提交。暂停和恢复沿用原站、原题、技能提交及限制。
+
+只有账号明确覆盖时才追加 `paper=lean` 跳过论文，或 `paper=paper` 在核对发布文件后停止。非空姓名或 iD 候选另起一行作为 JSON 数据。裸 Auto、更新解答、评审、清单、消息和核验本身不启动写稿。
+
+归档默认按实际授权办理这一版。仅预演加 `mode=preview`，只回查已有版加 `mode=readback`，两者均不写入。[预发布指定单篇](skills/lean4human-paper-archive/SKILL.md#预发布单件)只有在来源、许可、授权和正式渠道都核实后才能交接。缺证时保留进度，不换站，不批量处理。
 
 ## 单题论文怎样署名
 
