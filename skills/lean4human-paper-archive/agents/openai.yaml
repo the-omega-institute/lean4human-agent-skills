@@ -1,4 +1,4 @@
 interface:
   display_name: "Lean4Human Paper Archive Preview"
   short_description: "Check one paper edition and its DOI without publishing"
-  default_prompt: "Use $lean4human-paper-archive in mode=preview for the original site, problem and paper merge commit. Verify the files, authorship and permissions for this edition. Report gaps without submitting, uploading or registering a DOI."
+  default_prompt: "Use $lean4human-paper-archive in mode=preview for the original site, problem and paper merge commit. Reuse applicable terms and verify the exact files, actual human and agent roles and independent approvals. Leave gaps unresolved. Never invent a grant, submit, upload or register a DOI."

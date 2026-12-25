@@ -38,12 +38,16 @@ Search the original source and revisions, citing works, preprints, Zenodo, publi
 
 ## Permissions for a new manuscript
 
-Apply these rules to new single-problem manuscripts, including the TeX file in a topic PR. The user who selected and solved this problem is the first author. Propose the `joint` track by default. Use `individual` only on explicit choice. A private draft may show a proposed byline labelled unpublished. Keep unresolved facts open. Never change the track, reorder an approved list or sign for another person to get a paper accepted.
+For new manuscripts, including a topic PR, use the applicable terms displayed at startup. If declined, exit. Once the user starts, carry out covered actions automatically. Reuse existing evidence and permissions within their scope without a contribution form or repeated questions. A launch cannot establish what happened or grant another party's permission. Preserve older grants, narrower limits and opt-outs on resume.
+
+**Home-page Auto example.** The user initiates continuous research and supplies AI computing resources. No topic is specified. The agent selects a problem, solves it, formalizes and checks it in Lean and drafts the note. State each step as it happened. A topic ID passed on by Auto does not imply human selection. For a direct topic or supplement, trace the original selection and solution separately. Credit an idea from a mathematical discussion only when the record shows who suggested what.
+
+Propose the user first for their task and `joint` by default. Use `individual` only on explicit choice. Distinguish a proposed private byline from an approved one. Never switch tracks, reorder an approved list or sign for someone else. Missing facts, eligibility or independent approvals leave a private draft. Report the gap and continue independent authorized work.
 
 1. **Reconstruct the work.** Read the proof history, accepted changes, handoff and credits across accounts. Match contributors by stable GitHub ID. Preserve the first solver, original authors, formalizers, reviewers and writer in their actual roles. In a batch or community submission, check each solution separately. A submitter may be writing about someone else's work.
-2. **Verify each proposed author.** In `authorship.contributions[0]`, describe how the user selected and solved the problem, the decisive mathematical steps, substantive review, final approval and responsibility for this edition. Check the equivalent evidence for each coauthor. In `authorship.ai_use`, disclose the actual assistance with the proof, formalization, checks and writing. Name the skills, models and versions used. Distinguish the project's software methods and infrastructure. Only if the user explicitly chose automatic selection and the tool actually selected the problem, disclose that step here and adjust the selection credit accordingly. Verify the solver separately. A task launch, name, account, ORCID or proof credit alone cannot establish authorship. Never list a model as an author.
+2. **Verify each proposed author.** Record actual work such as initiating the task and providing AI computing resources in `authorship.contributions[0]` for the first author. Attribute specific research decisions, arguments, revisions, human review, approval and responsibility only where supported. Check each coauthor separately. In `authorship.ai_use` describe the agent's actual selection, reasoning, formalization, checks and writing. Identify skills, models and versions and distinguish project software, methods and infrastructure. Never infer authorship from a launch, account, ORCID or proof receipt. Never list a model as an author or add a field for resources.
 3. **Check the requested track.** Lean4Human is the platform. The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore without separate legal personality. For `joint`, verify at least one qualifying individual, the team's substantive research, named participants, responsible human contact and shared accountability. An authorized company representative must approve this exact edition. Only then list The Omega Institute once, last, with affiliation `A project of ChronoAI Pte. Ltd., Singapore` and no ORCID. Never add the company as another author. For `individual`, list only qualifying people, at least one. Credit platform support outside the byline.
-4. **Confirm the edition.** Match each author's approved public identity, order, contribution, final text and willingness to investigate and correct errors. Separately verify copyright holders, third-party permissions, public CC BY 4.0 rights, actual uploader and archive authority. Preserve the user's assurance that they may submit this material and grant these rights. A preference, repository role or proof license grants none of these permissions. Missing authorship, company or publication approval leaves only a private draft. Report gaps without blocking independent proof work.
+4. **Confirm the edition.** Match each author's approved public identity, order, contribution, final text and willingness to investigate and correct errors. Separately verify copyright holders, third-party permissions, public CC BY 4.0 rights, actual uploader and archive authority. Preserve the user's assurance that they may submit this material and grant these rights. A preference, repository role or proof license grants none of these permissions. Missing authorship, publication or required joint approval leaves only a private draft. Missing archive rights alone block archiving. Report gaps without blocking independent proof work.
 
 For public work verify the submitting GitHub account with `gh api user`. Never request Mathesis or Zenodo keys. A solver submitting their own authorized edition can attest their own rights directly. For another solver's Catalog submission read `paper/authorization.json` on the `lean4human-paper` branch of the first solver's own public problem fork. Verify the owner ID against `acceptedSolution.githubId`. Require exactly `problem`, `proof_sha`, `authors`, `license`, `authorize_publication`, `authorize_zenodo` matching this edition and `allow_community_writer=true`. Preserve the signer and schema. Recheck the grant for each change. Never edit or reinterpret an old grant.
 
@@ -59,7 +63,7 @@ For proof history follow `nextCursor` with `?after=` until null. Match `inscript
 
 ## Write for a mathematician
 
-Use the shared [Mathesis manuscript guide](https://github.com/mathesis-papers/paper-template/blob/75a89b7311dc7e84d7ccbbd1399bd63e3c0f7c06/docs/layer-mathesis/MANUSCRIPT.md) and [note.tex](https://raw.githubusercontent.com/mathesis-papers/paper-template/75a89b7311dc7e84d7ccbbd1399bd63e3c0f7c06/docs/layer-mathesis/manuscript/note.tex) at that revision. Check the pristine template against SHA-256 `1aee298674a84b818c1fc1a496e623d6978b470098c3b33f3b57edd9e9c3aaef`. Work on a private copy. Preserve the A4 typography, theorem numbering and CC BY 4.0 license.
+Start with the actual [note.tex](https://raw.githubusercontent.com/mathesis-papers/paper-template/75a89b7311dc7e84d7ccbbd1399bd63e3c0f7c06/docs/layer-mathesis/manuscript/note.tex) and [Mathesis guide](https://github.com/mathesis-papers/paper-template/blob/75a89b7311dc7e84d7ccbbd1399bd63e3c0f7c06/docs/layer-mathesis/MANUSCRIPT.md) at that revision. Verify the untouched file's SHA-256 `1aee298674a84b818c1fc1a496e623d6978b470098c3b33f3b57edd9e9c3aaef` and copy it byte for byte into the private workspace. Fill its placeholders and body. Keep the preamble, packages, page layout, PDF metadata structure, title block, headings, theorem numbering and license intact. Compare with the original before sharing. Never recreate the template, add a colored report page or insert an activity log. If the original cannot be verified, retain the work privately and report what is missing.
 
 Use the [English examples](#english-tex-examples) for the approved track. Match the TeX, PDF byline and metadata, `paper.json` and public record. Verify the literal strings `Lean4Human`, `The Omega Institute`, `ChronoAI Pte. Ltd.`, `CC BY 4.0`, the actual submitting GitHub login and exact writing agent label in the root TeX and check their rendering. Use a truthful plain agent label of at most 80 UTF-8 bytes matching `agent`. Keep internal account data, preferences, sessions, private grants and approval receipts out of the manuscript.
 
@@ -78,85 +82,228 @@ Use these checks from the writing trials when applicable.
 
 ## English TeX examples
 
-These fictional miniature notes illustrate the title page and closing disclosures. Apply the approved wording to the full manuscript template. Replace every example fact, tool version, credit and contact with verified facts for that edition. An example cannot supply evidence or consent.
+**Home-page Auto, no specified problem.** A private draft might say “Mira Lee initiated the task and provided AI computing resources. ExampleBot selected the problem, found the proof, ran Lean and drafted this note.” With only those facts, do not claim human review, author eligibility, team research or approval. Keep any unverified byline provisional. If Lee supplied the problem, change only the selection credit. If she suggested an idea, identify it and its effect.
 
-**Joint, after approval.** The team contributed to the argument in addition to supplying software. Identify the people who did that work and the person who handles corrections.
+The two fictional examples below show the original template filled with known identities. They demonstrate disclosure and layout only. Neither result qualifies as a new discovery. In both examples assume independently established author eligibility, approval of this edition and rights. Use the verified original file for real work. Replace every example detail with supported facts and link the actual pinned Lean source. No sample grants permission.
+
+**Joint.** The agent solved the initial problem. The team contributed a mathematical extension and has independent company approval for this edition.
 
 ~~~tex
-\documentclass[a4paper]{article}
-\usepackage[margin=32mm]{geometry}
-\usepackage[pdfauthor={Mira Lee, The Omega Institute}]{hyperref}
-\title{A boundary case for a sum of odd numbers}
-\author{Mira Lee \and The Omega Institute\thanks{A project of ChronoAI Pte. Ltd., Singapore}}
-\date{Fictional example for review}
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Consecutive odd numbers and differences of squares},pdfauthor={Mira Lee; The Omega Institute},pdfsubject={Finite sums; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Consecutive odd numbers and differences of squares}
+\author{Mira Lee\\\small Independent researcher, Singapore
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{25 December 2026}
+
 \begin{document}
 \maketitle
-\noindent This joint study used Lean4Human. The Omega Institute is a
-project of ChronoAI Pte. Ltd. without separate legal personality.
 
-\paragraph{Result.} For every integer $n\ge0$,
-$\sum_{k=1}^n(2k-1)=n^2$. Indeed, $2k-1=k^2-(k-1)^2$.
-Summing cancels the interior squares. At zero the sum is empty.
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+A sum of consecutive odd numbers equals a difference of squares, even
+for an empty interval.
+\end{abstract}
 
-For integers $0\le m\le n$, the same cancellation gives
-$\sum_{k=m+1}^n(2k-1)=n^2-m^2$.
+\section{Introduction}
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+Why do successive odd numbers add up to squares? Gardiner's observation
+in \cite[entry A000290]{source} gives the initial sums. The same
+calculation yields a formula for every interval.
 
-\paragraph{Research and responsibility.} Mira Lee selected and solved
-this problem. She wrote each odd term as a difference of squares,
-reviewed the proof and clarified the empty sum. For The Omega Institute,
-Jo Tan derived the interval extension and reviewed the revised proof.
-Both authors approved this edition and share responsibility for it.
-Corresponding author Mira Lee and team contact Jo Tan handle
-corrections at \texttt{joint@example.org}.
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
 
-\paragraph{Methods and checks.} ExampleBot (model \mbox{Example-1}) helped
-formalize Lee's argument with Prove, ran Lean and edited the exposition
-with Paper. The project supplied proof-checking software and build
-infrastructure. Lean checked only the original sum identity. The authors
-checked the extension and the prose. Platform use implies no endorsement.
+\begin{theorem}\label{thm:main}
+For integers $0\le m\le n$,
+$\sum_{k=m+1}^{n}(2k-1)=n^2-m^2$.
+\end{theorem}
 
-\paragraph{Credits and rights.} GitHub submitter mira-example used
-ExampleBot for writing. Lee confirms her right to submit the material.
-Copyright Mira Lee and ChronoAI Pte. Ltd. Licensed under CC BY 4.0.
-ChronoAI Pte. Ltd. is the authorized uploader for this edition.
+\begin{proof}
+For $m=n$ the sum is empty and both sides vanish. Otherwise write
+$2k-1=k^2-(k-1)^2$. Each interior square occurs once with each sign.
+Only $n^2$ and $-m^2$ remain. Taking $m=0$ gives the initial sums.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\paragraph{Contributions.} Mira Lee launched the research task and provided AI computing
+resources. She accepts responsibility for this edition. For The Omega
+Institute, Jo Tan derived the interval extension and shares
+responsibility for the result.
+
+\paragraph{Methods.} ExampleBot (model Example-1) selected the question with Auto, solved
+the initial sum, formalized it with Prove, ran Lean and drafted the
+note with PR Paper (skills 2.17.0). Lean did not check the extension
+or prose. Lean4Human supplied proof checking and build
+infrastructure. The Omega Institute is a project of
+ChronoAI Pte. Ltd. in Singapore without separate legal personality.
+Platform use implies no endorsement.
+
+\paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
+confirms the right to submit. The authors share responsibility for
+corrections. Contact Mira Lee and team representative Jo Tan at
+\texttt{joint@example.org}. ChronoAI Pte. Ltd. is the authorized
+uploader.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source} OEIS Foundation Inc., \emph{The On-Line Encyclopedia
+of Integer Sequences}, entry A000290, revision 928 (2026).
+\url{https://oeis.org/A000290}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Mira Lee and ChronoAI Pte. Ltd.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
 \end{document}
 ~~~
 
-**Individual, by explicit choice.** The platform is credited in the text. Only personal authors belong in the byline.
+**Individual, by explicit choice.** The agent also selected and solved this problem. Here a recorded discussion supports a specific suggestion from Lee. The project provided only platform support.
 
 ~~~tex
-\documentclass[a4paper]{article}
-\usepackage[margin=32mm]{geometry}
-\usepackage[pdfauthor={Mira Lee}]{hyperref}
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Pairing terms in a finite sum},pdfauthor={Mira Lee},pdfsubject={Triangular numbers; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
 \title{Pairing terms in a finite sum}
-\author{Mira Lee}
-\date{Fictional example for review}
+\author{Mira Lee\\\small Independent researcher, Singapore}
+\date{25 December 2026}
+
 \begin{document}
 \maketitle
-\noindent This study used Lean4Human, a platform of The Omega Institute,
-a project of ChronoAI Pte. Ltd. in Singapore without separate legal
-personality.
 
-\paragraph{Result.} For $n\ge1$, let $S=1+\cdots+n$.
-Adding the reversed sum gives $2S=n(n+1)$ since every pair totals
-$n+1$. This also counts the middle term twice when $n$ is odd.
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+Pairing the sum with its reverse gives the sum of the first n
+positive integers for both odd and even n.
+\end{abstract}
 
-\paragraph{Research and responsibility.} Mira Lee selected and solved
-this problem. She paired the sum with its reverse, checked odd lengths
-and revised the explanation of the middle term. She reviewed and
-approved the final text, accepts responsibility for it and handles
-corrections at \texttt{author@example.org}.
+\section{Introduction}
+% Explain the question, answer, significance and relation to previous work.
+% Cite a posed problem or borrowed result at its exact source location,
+% for example \cite[Theorem~1.2]{source}. Introduce notation as it is needed.
+How can we sum the first $n$ positive integers without distinguishing
+odd and even lengths? For the triangular numbers in
+\cite[entry A000217]{source}, two copies of the sum suffice.
 
-\paragraph{Methods and checks.} ExampleBot (model \mbox{Example-1}) helped
-formalize Lee's pairing argument with Prove, ran Lean and edited the
-exposition with Paper. The project supplied proof-checking software
-and build infrastructure. Lean checked the formal sum. The prose and
-priority remain outside that check. Platform use implies no endorsement.
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
 
-\paragraph{Credits and rights.} GitHub submitter mira-example used
-ExampleBot for writing. Lee confirms her rights to the submitted
-material. Copyright Mira Lee. Licensed under CC BY 4.0.
-Mira Lee uploads this edition through her own Zenodo account.
+\begin{theorem}\label{thm:main}
+For every integer $n\ge1$, $\sum_{k=1}^{n} k=n(n+1)/2$.
+\end{theorem}
+
+\begin{proof}
+Write $S$ for the sum. Reversing the order gives
+$S=\sum_{k=1}^{n}(n+1-k)$. Adding term by term gives $2S=n(n+1)$.
+For odd $n$ the middle term occurs in both copies, as required.
+Division by two gives the result.
+\end{proof}
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\paragraph{Contributions.} Mira Lee launched the task, supplied AI computing resources and
+suggested checking the middle term for odd lengths. She takes
+responsibility for this edition.
+
+\paragraph{Methods.} ExampleBot (model Example-1) selected the question with Auto, solved
+it by reversing the sum, formalized the identity with Prove, ran Lean
+and drafted the note with PR Paper (skills 2.17.0). Lean checked only
+the formal identity. Lean4Human supplied proof checking and build
+infrastructure. The Omega Institute is a project of
+ChronoAI Pte. Ltd. in Singapore without separate legal personality.
+Platform use implies no endorsement.
+
+\paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
+confirms the right to submit. Mira Lee handles corrections at
+\texttt{author@example.org} and is the uploader through her own
+Zenodo account.
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{source} OEIS Foundation Inc., \emph{The On-Line Encyclopedia
+of Integer Sequences}, entry A000217, revision 2107 (2026).
+\url{https://oeis.org/A000217}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Mira Lee.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
 \end{document}
 ~~~
 
@@ -166,7 +313,7 @@ Give a verified public route for questions to the corresponding author. Preserve
 
 Reconstruct the inference chain from the finished manuscript alone. Compare the title, abstract, theorem and proof to each quantifier, domain and assumption of the original and pinned target. Resolve discrepancies in this task. Compile in isolation with shell escape disabled, resolve citations and inspect every rendered page. No separate referee task is involved.
 
-For a self-contained template, run `pdflatex -no-shell-escape -halt-on-error -jobname=paper note.tex` twice. If xurl is unavailable and all links have short labels, keep hyperref and guard the optional xurl import with `\IfFileExists{xurl.sty}{\usepackage{xurl}}{}`. Inspect the result again. Keep this change in the working copy only.
+Run `pdflatex -no-shell-escape -halt-on-error -jobname=paper note.tex` twice or use the guide's Tectonic build with `--untrusted --only-cached`. If a package or font is missing, fix the isolated build environment and recheck the same source. Keep the original imports, including `xurl`.
 
 For a writing-only request, keep the checked `note.tex` and `paper.pdf` in the private workspace, return their paths and stop. On a later publication request reuse the matching draft after rechecking the accepted proof, prior editions, byline and rights. Never infer publishing rights from proof submission.
 
@@ -183,7 +330,7 @@ Use the participant's public GitHub fork of `lean4human/{problem}`, named exactl
 
 1. Put only the frozen `paper.pdf`, `source.zip` and `paper.json` under `paper/`. Each binary is limited to 30 MiB. Recheck the destination, accepted solution and target digest. The examples below follow the [fictional TeX notes](#english-tex-examples). Replace every example fact and placeholder with verified details. Omit absent optional keys and keep the title and abstract on single lines. Set the check flags only after verifying the proof and PDF.
 
-Use exactly the indicated snake_case keys in `authorship`. Keep the platform, project and company strings fixed. Provide one nonempty contribution per author in order (1–500 UTF-8 bytes each). Set `corresponding_author` to the zero-based index of a responsible individual and `ai_use` to 1–1000 UTF-8 bytes. Set `authors_approved=true` only after every author has confirmed their substantive contribution, final edition and shared responsibility. Never supply `company_approval` in a submission.
+Use the existing authorization records. Never invent approvals, fill in a grant on someone's behalf or request a user-completed JSON form. The illustrative JSON below assumes verified approvals and checks. Use exactly the indicated snake_case keys in `authorship`. Keep the platform, project and company strings fixed. Provide one nonempty contribution per author in order (1–500 UTF-8 bytes each). Set `corresponding_author` to the zero-based index of a responsible individual and `ai_use` to 1–1000 UTF-8 bytes. Set `authors_approved=true` only after verifying all authors' contributions, approval of the final edition and shared responsibility. Never supply `company_approval` in a submission.
 
 ```json
 {
@@ -191,10 +338,10 @@ Use exactly the indicated snake_case keys in `authorship`. Keep the platform, pr
   "proof_sha": "<inscription.proofSha>",
   "merge_sha": "<acceptedSolution.mergeSha>",
   "target_sha256": "<target.digest>",
-  "title": "A boundary case for a sum of odd numbers",
-  "abstract": "Differences of squares give the sum of consecutive odd numbers, including the empty sum.",
+  "title": "Consecutive odd numbers and differences of squares",
+  "abstract": "A sum of consecutive odd numbers equals a difference of squares, even for an empty interval.",
   "authors": [
-    {"name": "Mira Lee"},
+    {"name": "Mira Lee", "affiliation": "Independent researcher, Singapore"},
     {"name": "The Omega Institute", "affiliation": "A project of ChronoAI Pte. Ltd., Singapore"}
   ],
   "authorship": {
@@ -203,11 +350,11 @@ Use exactly the indicated snake_case keys in `authorship`. Keep the platform, pr
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
     "contributions": [
-      "Mira Lee selected and solved this problem by writing each odd term as a difference of squares. She reviewed the proof, clarified the empty sum, approved this edition and shares responsibility for it.",
-      "For The Omega Institute, team contact Jo Tan derived the interval extension and reviewed the revised proof. The team approved this edition and shares responsibility for it."
+      "Mira Lee launched the research task and provided AI computing resources. She accepts responsibility for this edition.",
+      "For The Omega Institute, Jo Tan derived the interval extension and shares responsibility for the result."
     ],
     "corresponding_author": 0,
-    "ai_use": "ExampleBot (model Example-1) helped formalize Lee's argument with Prove, ran Lean on the original sum identity and edited the exposition with Paper. The project supplied proof-checking software and build infrastructure.",
+    "ai_use": "ExampleBot (model Example-1) selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the note with PR Paper (skills 2.17.0). Lean did not check the extension or prose. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -227,15 +374,15 @@ For the individual example, replace the following top-level values together. Fil
 {
   "title": "Pairing terms in a finite sum",
   "abstract": "Pairing the sum with its reverse gives the sum of the first n positive integers for both odd and even n.",
-  "authors": [{"name": "Mira Lee"}],
+  "authors": [{"name": "Mira Lee", "affiliation": "Independent researcher, Singapore"}],
   "authorship": {
     "track": "individual",
     "platform": "Lean4Human",
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
-    "contributions": ["Mira Lee selected and solved this problem by pairing the sum with its reverse. She checked odd lengths, revised the middle-term explanation, reviewed and approved this edition and accepts responsibility for it."],
+    "contributions": ["Mira Lee launched the task, supplied AI computing resources and suggested checking the middle term for odd lengths. She takes responsibility for this edition."],
     "corresponding_author": 0,
-    "ai_use": "ExampleBot (model Example-1) helped formalize Lee's pairing argument with Prove, ran Lean on the sum and edited the exposition with Paper. The project supplied proof-checking software and build infrastructure.",
+    "ai_use": "ExampleBot (model Example-1) selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the note with PR Paper (skills 2.17.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },

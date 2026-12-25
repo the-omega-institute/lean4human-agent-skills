@@ -35,17 +35,19 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
-要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 我自己选了这道题并解了出来。请帮我核验 Lean 证明，稿件获准后在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
+首页首项“全自动科研”运行 `$lean4human-auto`。例如，“持续科研，每道实际求解的题都随解答交 paper/note.tex 并预演归档。” 未指定题时，Agent 自主选题，可以自动求解、运行 Lean 验证并写稿。Auto 把明确的写稿请求、题源站和同版技能逐题交给[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)。单独运行裸 Auto、处理清单、核验或消息都不启动写稿。
+
+首页第二项 `$lean4human-prove mode=auto` 只选一道题，也可以直接给题目链接。题仓支持且本版获准时，在解答 PR 中一并提交 `paper/note.tex`。首解合入后，首解作者或有题仓写权限的人可另开只改这一文件的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。
 
 补稿可以说 `$lean4human-pr-paper site=<发起站点> problem=<题号> authorship=joint 首解合入后仅补交 paper/note.tex，核对 PDF 和源码后停止。` 附上首解 PR、合入提交和证明回执。单独预演用 `$lean4human-paper-archive site=<发起站点> problem=<题号> commit=<含稿合入SHA> mode=preview authorship=joint`。明确选择个人稿时沿用 `authorship=individual`。补稿用补稿的合入提交。
 
 选择仅 Lean 时跳过署名和稿件。选择论文时核对文件后停止。选择 DOI 时增加归档预演。开发与预发布只允许预演，生产站已收录的版本可用 `mode=readback` 只读核对公开版本 DOI。这些流程只读取同包技能，不启动 Paper 批量写作。
 
-## 把自己的解法写成论文
+## 单题论文怎样署名
 
-可以说 `$lean4human-auto <题目链接> 我自己选了这道题并解了出来。请帮我核验证明，在首解获采纳后起草一份私稿。` [证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。稿件单独说明工具在形式化、核验或写作中实际提供的帮助。只有你明确使用自动选题且工具确实选了题，才另行披露这一步。谁解出了题要单独核实。仅启动持续参与仍按原证明流程处理。
+你发起任务并提供 AI 算力。Agent 按每题记录分开说明谁选题、谁解题、谁验证、谁写稿。有数学讨论才列出实际想法和作用。指定题目不能推断你亲自求解或审阅。若单独要求首解获采纳后起草私稿，[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。
 
-这道题由你选定并解出，论文由你署名第一作者。请说明自己的解法和研究决定，实质审阅论证，确认定稿并承担责任。默认拟写联合研究稿。The Omega Institute 是 ChronoAI Pte. Ltd. 在新加坡的项目。团队实质参与研究且公司有权代表批准本版后，才能末位联署。缺证只留私稿。启动任务不产生发表授权。
+启动时展示适用条款，不接受即可退出。继续后，Agent 在已覆盖范围内自动执行，不要求填写贡献表或逐项确认。从官方 `note.tex` 原件填入内容，保留版式和标题结构。你的任务拟由你列第一作者，默认拟联署。The Omega Institute 是新加坡 ChronoAI Pte. Ltd. 的项目。团队实质参与研究、共同承担责任且公司有权代表独立批准本版后，才能末位联署。只有平台支持时据实致谢。缺少事实、作者资格或授权时保留私稿，自动继续其他获准工作。
 
 你也可以明确选择个人稿，作者只列个人，另行致谢 Lean4Human。请由作者本人用自己的 Zenodo 账号上传获准文件，再提供已发表的版本 DOI 供核对。联合研究申请不会自动转为个人稿。按 CC BY 4.0 公开发表和永久归档分别核实授权。[英文 TeX 范本和核对步骤](skills/lean4human-paper/SKILL.md#english-tex-examples)
 
