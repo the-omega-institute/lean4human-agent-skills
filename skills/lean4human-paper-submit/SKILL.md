@@ -141,7 +141,7 @@ For an IETF RFC, `rfc:<number>` is the normalized work identity. Equivalent work
 
 | Disposition | Evidence to supply |
 | --- | --- |
-| `local` | Set `target` to the equivalent public problem ID and explain the correspondence. |
+| `local` | Check the public problem's frozen Lean at its admission revision against the source in both directions, including definitions and boundary cases. Set `target` to the equivalent problem ID and explain the correspondence. If equivalence is unresolved, use `uncertain`. |
 | `external` | Cite a Lean declaration that covers this point. Follow the source and name requirements below. |
 | `derived` | Set `target` to the exact parent locator in this inventory and show the derivation, including how its hypotheses hold. Every chain must terminate. |
 | `uncertain` | Identify the missing evidence or unresolved scope. The round cannot enter execution while any point has this disposition. |
@@ -193,7 +193,7 @@ Give the full rule in the statement or its assumptions. In both examples start a
 
 Reject a proposed `create` unless the frozen Lean proposition captures the entire source question. Proving or disproving it must settle that question without asking the solver to choose a criterion or supply an extra answer in prose. Keep a rejected item in the inventory with its locator and the specific gap. Use `uncertain` for unresolved scope.
 
-Compare the source definitions with the proposition Lean actually elaborates, including helper definitions, inferred argument types and binder scope. Try an input the source excludes. If a premise governs an equivalence, make the grouping explicit. With `h` and `Q` false, `(h → P) ↔ Q` fails while `h → (P ↔ Q)` holds. Check which reading the source requires. For unordered edges, reverse the endpoints and check that the inferred equality identifies the same edge. Fix and recheck the proposal before sending it. Preserve the point and continue independent work if the comparison is unresolved.
+Compare the source definitions with the proposition Lean actually elaborates, including helper definitions, inferred argument types and binder scope. When the source restricts the domain, try an input it excludes. If a premise governs an equivalence, make the grouping explicit. With `h` and `Q` false, `(h → P) ↔ Q` fails while `h → (P ↔ Q)` holds. Check which reading the source requires. For unordered edges, reverse the endpoints and check that the inferred equality identifies the same edge. Fix and recheck the proposal before sending it. Preserve the point and continue independent work if the comparison is unresolved.
 
 “Does a maximum exist?” admits an existence statement. “Is the maximum eight?” requires attainment at eight and an upper bound of eight over the full domain. For “What is the maximum?”, reject a bare existence claim or a guessed value. For “Which sizes occur?”, reject `∃ C, ∀ n, P n ↔ C n` since choosing `C = P` settles nothing about the sizes.
 
