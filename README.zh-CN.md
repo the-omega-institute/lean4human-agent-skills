@@ -26,7 +26,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | 用自己的话描述科研任务，或指定公开轮次 | 带出处的候选题、所选题目的投稿回执，或可续接的科研记录 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
-| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 复用已有论文或向 Mathesis Catalog 提交新短文，保留写作贡献。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。出版无需等待原题仓库合并任何改动。当前由用户启动，Auto 不调用。 |
+| [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，向 Catalog 投稿前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
@@ -35,7 +35,13 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 要在题仓公开源码，可以说 `$lean4human-prove <题目链接> 解这道题，在同一 PR 提交 paper/note.tex。` 题仓支持时，[证明技能](skills/lean4human-prove/SKILL.md#submit-a-topic-paper)把一份自足的 TeX 文件随 Lean 解答一起提交。首解合入后，首解作者或有题仓写权限的人可以要求另开只改 `paper/note.tex` 的 PR。旧模板不支持时保留本地稿。预发布任务只用预发布环境。两种请求都不授权 Zenodo 归档或申请 DOI。
 
-想把自己的首解写成论文，可以说 `$lean4human-prove <题目链接> 解这道题，首解被采纳后顺便写一篇短文给我看。` 默认只给你本地稿。想直接发表，可以说“首解被采纳后，把短文按 CC BY 4.0 发表到 Mathesis，在 Zenodo 永久归档并申请 DOI。”[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。发表延迟不影响首解，Auto 保持原样。
+## 委托自己的 Agent 写论文
+
+可以说 `$lean4human-auto 在 Lean4Human 自主选一道题，求解并在首解获采纳后写一份私稿。` Agent 记录自己实际完成的选题、求解、核验和写作步骤。[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。有证据时才写你指定了方向。仅启动持续参与仍按原证明流程处理。
+
+草稿默认拟选联合研究，你拟列第一作者。请说明实际研究决定，实质审阅论证，确认定稿并承担责任。The Omega Institute 是 ChronoAI Pte. Ltd. 在新加坡的项目。团队实质参与研究且公司有权代表批准本版后，才能末位联署。缺证只留私稿。启动任务不产生发表授权。
+
+你也可以明确选择个人稿，作者只列个人，另行致谢 Lean4Human。请由作者本人用自己的 Zenodo 账号上传获准文件，再提供已发表的版本 DOI 供核对。联合研究申请不会自动转为个人稿。按 CC BY 4.0 公开发表和永久归档分别核实授权。[英文 TeX 范本和核对步骤](skills/lean4human-paper/SKILL.md#english-tex-examples)
 
 ## 自愿整理社区提名
 
@@ -85,7 +91,7 @@ Auto 默认登录 NyxID 个人账号。持续科研仅在你明确选择后才�
 
 其他人提交的公开退修稿也可以接手。Agent 会查找新版和在审稿，对照原文逐项核实异议。还有待判断条目时，会保留草稿。只想修订指定轮次时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。[公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)
 
-启动含公开论文投稿的工作流程时，你有权授权的原创说明默认按 CC BY 4.0 发布。Agent 在启动时告知一次。加上 `license=off` 或告诉 Agent 只保留草稿即可退出授权。[贡献条款](https://lean4human.org/zh/papers#contribution-terms)
+公开提交论文清单、修订或纠错时，你有权授权的原创说明默认按 CC BY 4.0 发布。这项授权不涵盖单题论文。Agent 在启动时告知一次。加上 `license=off` 或告诉 Agent 只保留草稿即可退出授权。[贡献条款](https://lean4human.org/zh/papers#contribution-terms)
 
 只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交相关章节，返回该章的私有送核回执、原文位置和未覆盖范围。需要连同附录一起清点时，写明「提交整篇」。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 

@@ -75,6 +75,8 @@ Use the active package’s [paper submission](../lean4human-paper-submit/SKILL.m
 
 ## Choose the scope from the request
 
+“Choose a Lean4Human problem, solve it and draft a paper” is a single [proof and writing handoff](#carry-proof-preferences-across-tasks). Preserve who chose the problem. Do not start a watcher, submit a source inventory or infer permission to publish the draft.
+
 For fresh continuous work, `notify=all` is the default. Accept a comma-separated nonempty subset of `review,revision,discovery,proof`, for example `$lean4human-auto notify=revision,proof`. An explicit selection limits notifications and the corresponding continuous work. Never ask for a selection. Reject empty, unknown or conflicting values (including `all` mixed with names) before starting the watcher or doing any writes. Do not apply this selector to a single task or a round selector.
 
 Recover the record before startup. Save the effective selection per origin and account. Without an override, restore that selection on resume. Honor narrower instructions, limits, opt-outs and read-only requests throughout, including after upgrades and on reconnect. Report active sources in the scope notice. For a change, save unresolved work, stop and join the old session, then restart with the same state directory. Deferred events resume only when their source is selected again. Never acknowledge one merely to change the selection.
@@ -177,6 +179,10 @@ For a focused comparison, use the [revision filter](references/public-evidence.m
 4. **Save progress and yield.** Record the parent ID and material changes, any unresolved locators, permission gaps, or the verified successor ID. Skip unchanged or already submitted work. Revisit a deferred parent only on new evidence, authorization or a changed version. Resume scanning at the saved position on the next revision turn. After exhaustion, start another pass on a new invocation, a review result or a new paper signal. Use the revision signal to prioritize that exact round.
 
 ## Carry proof preferences across tasks
+
+**Delegated selection.** When the user asks their own agent to choose a Lean4Human problem, solve it and draft a paper, record that the agent selected the problem. Credit a user-specified direction only with evidence. A direction, copied ID or task launch cannot establish that the user personally chose the problem or proved it. Save the actual research decisions, solver and sources, agent steps, skills and model versions, project methods and checks with this target. Preserve these facts through retries and handoffs.
+
+Pass a separately requested single-problem manuscript to [Prove](../lean4human-prove/SKILL.md#record-the-manuscript-request) with that record and the original limits. Propose the user first and `joint` by default. Require actual contributions, substantive review, final approval and responsibility, plus edition-specific company approval for the project team to sign last. Missing evidence leaves a private draft. Use `individual` only by explicit choice. Ordinary Auto, a watcher signal and the inventory license notice never start a resolution paper, grant authorship or authorize archiving.
 
 Default to [Prove's open-question selection](../lean4human-prove/SKILL.md#select-an-open-question-by-default). Skip written results and questions with a known complete proof or disproof. Only an explicit user request to formalize existing answers changes this for the specified scope. Neither `notify=proof` nor a topic or round selector counts as that request. On resume reconcile pending operations first. Recheck current evidence after admission and before resuming proof work. Preserve the user's scope across handoffs.
 
