@@ -223,7 +223,7 @@ For a new proof, disproof or requested formalization, Prove owns the solution br
 
 An earlier complete answer [rules out new resolution intake](../lean4human-paper-archive/SKILL.md#先解与重复稿件), including on resume or explicit request. An authorized topic note for a formalization or alternative proof must cite that answer and explain the new work. Stop before requesting a DOI.
 
-For `paper=paper` stop after verifying the PDF and source. Honor preview and draft limits. For eligible new resolutions PR Paper returns the site, problem, actual paper merge SHA and evidence to [the same submission](../lean4human-paper-archive/SKILL.md#同一次提交). Keep the verified package. Continue automatically through the original Lean4Human task where available. One or several joint papers submitted together share that task and one user authorization through the site. Never create a second request from Prove or start OAuth. Preserve individual and historical routes. Missing support leaves the item pending.
+For `paper=paper` stop after verifying the PDF and source. Honor preview and draft limits. For eligible new resolutions PR Paper returns the site, problem, actual paper merge SHA and evidence to [the same submission](../lean4human-paper-archive/SKILL.md#同一次提交). Keep the verified package. Continue automatically through the original Lean4Human task where available. One or several joint papers submitted together share that task. Lean4Human publishes through its Zenodo App. Never require a contributor's Zenodo account, start OAuth or create a second request from Prove. Preserve individual and historical routes. Missing support leaves the item pending.
 
 ## Write up the first solution
 
