@@ -61,7 +61,7 @@ metadata:
 
 1. 沿用发起站点、永久题号和仓库。没有选择过站点或仓库时，按原默认使用 `https://lean4human.org`。生产站对应 `lean4human/<题号>`，预发布站对应 `lean4human-staging/<题号>`。对照 `GET /api/v1/problems/{problemId}`、GitHub 仓库数字 ID 和受保护的 `main`，核对题号、仓库、目标 ID、基线提交和源文件路径。原站无法核实、跨环境镜像或证据冲突时保留本地稿，禁止换站或套用默认组织。
 2. 固定题仓当前 `main` 的完整 SHA。阅读该提交的贡献说明、`lean/PROOF_SUBMISSION.md`、`lean/targets.json`、固定检查器和工作流。确认允许本次文件组合并支持合入后发布。仅有写作模板不证明可交稿。旧版不支持或能力未确认时保留完整本地稿，报告仓库、固定版本、缺失能力和需要升级的模板或检查器。不要自行更改题仓规则、工作流或保护设置。独立获准的纯 Lean 提交可按题仓规则继续。
-3. 核实站点 `target.digest` 是基线冻结目标原始字节的 SHA-256。若给出 `target`，也须与该 64 位小写十六进制摘要一致。补稿核实 `acceptedSolution.mergeSha` 与受保护分支的首解 PR 合入提交一致。查原文版本、定位和证明方向。按 GitHub 数字 ID 核对操作账号和贡献者，确认公开许可、第三方引用及署名。缺证时不要代签、推送或开稿件 PR。
+3. 核实站点 `target.digest` 是基线冻结目标原始字节的 SHA-256。若给出 `target`，也须与该 64 位小写十六进制摘要一致。补稿核实 `acceptedSolution.mergeSha` 与受保护分支的首解 PR 合入提交一致。查原文版本、定位和证明方向。随稿与补稿均按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)逐项核实解答支持的结论。复用同版已核依据，恢复或交稿前核对新增异议和勘误。稿件把仅对冻结目标成立的结果写成原问解答时，暂停这份稿件，说明缺口。按 GitHub 数字 ID 核对操作账号和贡献者，确认公开许可、第三方引用及署名。缺证时不要代签、推送或开稿件 PR。
 
 **随新解答交稿。** 与 [lean4human-prove](../lean4human-prove/SKILL.md#write-and-verify-the-proof) 共用选题、解答、分支和 PR。沿用本次实际选定的题目。Prove 负责求解、Lean 验证与题仓预检，本技能负责这一份论文。按已核实的题仓规则，在本地解答通过后、最终推送和预检前加入稿件。只改允许的 Lean 解答、辅助文件和 `paper/note.tex`。不要先交证明再等待首解后转交其他发表流程。修复证明时同步核对论文与最终解答。
 
