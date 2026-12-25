@@ -50,7 +50,7 @@ Each new solution includes a draft of `paper/note.tex` for the same PR, proposed
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
-[Archive](skills/lean4human-paper-archive/SKILL.md) follows one authorized edition. Preview and readback are read-only. Cite earlier answers and stop new resolution intake even for an explicit DOI request, a different proof or a Lean formalization. Only the [covered-graph question](skills/lean4human-paper-archive/SKILL.md#预发布单件) can qualify on staging. It needs a verified solution, matching edition and its own permissions. The [withdrawn weighted-degree question](skills/lean4human-paper-archive/SKILL.md#已撤回的加权度题) stays excluded. Missing evidence keeps the affected work pending. Never switch sites or run a batch.
+[Archive](skills/lean4human-paper-archive/SKILL.md) follows one authorized edition. Preview and readback are read-only. Cite earlier answers and stop new resolution intake even for an explicit DOI request, a different proof or a Lean formalization. For a [staging edition](skills/lean4human-paper-archive/SKILL.md#预发布单件), verify the original site, GitHub root repository, solution and files. Only a matching permission for this edition can allow delivery. Missing evidence keeps the affected work pending. Never switch sites or run a batch.
 
 ## Credit the work in a resolution note
 
