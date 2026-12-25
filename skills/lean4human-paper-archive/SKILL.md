@@ -7,9 +7,9 @@ metadata:
 
 # 单题论文正式归档、预演与版本回查
 
-`/goal $lean4human-paper-archive site=<origin> problem=<id> commit=<40hex> skills=<40hex>`
+新解答或补稿默认由[写作技能](../lean4human-pr-paper/SKILL.md)自动交接。无需额外命令、写作请求、`site=` 或 `skills=`。按[解题默认规则](../lean4human-prove/SKILL.md#solution-defaults)沿用原站、原题、首解、含稿合入提交、已验证安装或来源版本、署名、授权范围和限制。只读核验、清单、消息、原来不写稿的旧会话、更新、纯 Lean 和仅交稿任务均不自动申请归档。
 
-按[固定版本规则](../lean4human-prove/SKILL.md#pinned-goal-rules)解析，`commit` 是含稿 PR 的合入提交，`skills` 是技能仓完整提交。沿用[写作技能](../lean4human-pr-paper/SKILL.md)交接的原站、原题、首解、署名、授权范围和限制。独立调用从同版原件及回执核实这些事实。缺项、冲突、错误站点或版本不符时停止相关操作，不换站、不换稿。所有相对链接取同一提交，不启动批量任务。只读核验、清单、消息、旧裸 Auto、更新、`paper=lean` 或 `paper=paper` 均不自动调用本技能。
+独立调用 `$lean4human-paper-archive` 时，从当前已选题目、同版原件及回执核实这些事实。若给出 `problem`、`commit`、`site` 或 `skills`，逐项核实。`commit` 指含稿 PR 的合入提交。只处理唯一确定的作品和版次。证据缺失、冲突、错误站点或版本不符时停止相关操作，不换站、不换稿。相对链接取同一套已验证技能，不启动批量任务。
 
 - **省略 mode** 时，按启动时展示的条款和已有权限自动执行[正式单件交接](#正式单件交接)，直到核实版本 DOI 或有具体阻塞。新稿默认拟联署，无需传 `authorship`。个人稿只沿用明确选择或已核实的原版记录。旧稿、旧授权和已限定的预演不扩权。默认值、登录、署名候选和合入都不能替代批准。
 - **`mode=preview`** 只核对文件、资格、贡献和本版许可，报告缺口后停止。**`mode=readback`** 只查已有回执和公开版本，不提交、不上传。历史生产版只读查询若缺少含稿提交，不声称核实了本版文件。其他模式包括 `submit` 均拒绝。明确只读、测试和离线限制始终优先。

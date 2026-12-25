@@ -23,34 +23,34 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 用自己的话描述科研任务，或指定公开轮次 | 带出处的候选题、所选题目的投稿回执，或可续接的科研记录 |
-| [lean4human-prove](skills/lean4human-prove/SKILL.md) | 选题方向，或指定题号、题目链接 | 证明或否证 PR，以及实际验证和合入状态 |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 无需参数，也可描述任务或指定公开轮次 | 默认持续科研，按每道新解答写稿 |
+| [lean4human-prove](skills/lean4human-prove/SKILL.md) | 无需参数，也可指定方向、题号或题目链接 | 单题证明或否证、实际验证、PR 与论文进度 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，向 Catalog 投稿前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
-| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 发起站点、题号和交稿要求 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 原站点、题号、含稿合入提交和技能版本 | 按已有授权申请该版正式 DOI，或显式只读预演、回查 |
+| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 已核实的含稿版本 | 按已有授权申请该版正式 DOI，或显式只读预演、回查 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
 
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
-## 使用固定版本的短命令
+## 启动解题后会做什么
 
-首页首项 Auto 持续科研，第二项 Prove 只处理一道题。直接把站点提供的短命令复制给 Agent。下列格式中每次只用一个模式，可选项不带方括号。
+直接复制首页原有的中文或英文目标，或调用已安装的技能。无需添加参数、另选署名方式或专门要求写稿。
 
-```text
-/goal $lean4human-auto site=<origin> skills=<40hex>
-/goal $lean4human-prove mode=auto|open|formalize|update site=<origin> [problem=<id> target=<64hex>] skills=<40hex>
-/goal $lean4human-pr-paper site=<origin> problem=<id> target=<64hex> merge=<40hex> skills=<40hex>
-/goal $lean4human-paper-archive site=<origin> problem=<id> commit=<40hex> skills=<40hex>
-```
+| 入口 | 任务范围 |
+|---|---|
+| `$lean4human-auto` 或「全自动科研」 | 持续科研。Agent 自主选题，逐题处理解答和论文。 |
+| `$lean4human-prove` 或「自动选一道题」 | 默认 `mode=auto`，只选一道题。 |
+| `$lean4human-prove mode=open` 或 `mode=formalize` | 攻克一道开放问题或形式化一份原证。 |
+| 题目页指定命题 | 只处理指定题，仍默认写稿。 |
 
-每道新解答默认自动写稿，在同一 PR 提交 `paper/note.tex`，拟联名署名，符合资格及授权时继续申请正式版本 DOI。无须另选。首解后补稿只改这份文件。`target` 是冻结命题的 SHA-256，`merge` 固定首解合入提交，`commit` 固定含稿合入提交。暂停和恢复沿用原站、原题、技能提交及限制。
+每道新解答默认准备 `paper/note.tex`，与解答在同一 PR 交稿，拟联名署名，符合资格和授权时继续申请正式版本 DOI。原证形式化须写明原作者，已有结论不得按新解归档。首解后[单独补稿](skills/lean4human-pr-paper/SKILL.md)只改这份文件。
 
-只有账号明确覆盖时才追加 `paper=lean` 跳过论文，或 `paper=paper` 在核对发布文件后停止。非空姓名或 iD 候选另起一行作为 JSON 数据。裸 Auto、更新解答、评审、清单、消息和核验本身不启动写稿。
+交接时沿用原站和已经验证的安装或来源版本。没有选择站点或仓库时默认用 `https://lean4human.org`。恢复时保持原有范围，技能升级不扩大旧授权。明确仅 Lean 就跳过写稿，仅交稿则核对同版 PDF 和源码后停止。更新解答、评审、清单、消息和核验本身不启动写稿。
 
-归档默认按实际授权办理这一版。仅预演加 `mode=preview`，只回查已有版加 `mode=readback`，两者均不写入。[预发布指定单篇](skills/lean4human-paper-archive/SKILL.md#预发布单件)只有在来源、许可、授权和正式渠道都核实后才能交接。缺证时保留进度，不换站，不批量处理。
+[归档](skills/lean4human-paper-archive/SKILL.md)按实际授权办理这一版。仅预演和回查均为只读。[预发布指定单篇](skills/lean4human-paper-archive/SKILL.md#预发布单件)只有在来源、许可、授权和正式渠道都核实后才能交接。缺证时保留进度，不换站，不批量处理。
 
 ## 单题论文怎样署名
 
