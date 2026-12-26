@@ -17,13 +17,13 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.2/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, including one paper per new solution |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, including a paper for each eligible new solution |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An approved `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
 | [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | One submission or a specific edition | Follow the original task through publication, or explicitly preview or read back without writes. |
@@ -44,11 +44,13 @@ Copy the existing Chinese or English goal from the home page, or invoke the inst
 | `$lean4human-auto` or **Fully autonomous research** | Continue researching. The agent picks problems and handles each solution separately. |
 | `$lean4human-prove` or **Pick one problem** | Choose one problem in `mode=auto`. |
 | `$lean4human-prove mode=open` or `mode=formalize` | Tackle one open question or formalize one existing proof. |
-| A specific topic's proof goal | Work only on that problem. It still gets a paper by default. |
+| A specific topic's proof goal | Work only on that problem under the same submission rules. |
 
 If you are already signed in through a personal NyxID connection, the agent [reads your paper preferences](skills/lean4human-participate/SKILL.md#read-existing-paper-preferences) once. Your choice for this task takes priority over the saved choice of Lean only, a paper without deposit, or a paper with a DOI request. The agent can reuse your public name and optional ORCID. Signed out, it skips the lookup and continues without asking you to log in.
 
-By default, each new solution includes a draft of `paper/note.tex` for the same PR, proposed joint authorship and a formal version DOI request when eligible and authorized. A formalization credits the original proof. A known result cannot be archived as a new resolution. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+**Before sending a paper**, the agent verifies your independent proof or disproof against the full question and runs Lean locally. It then [searches for other answers](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving) in the literature, public discussions, code and topic history. Someone still working on it can continue in parallel. A complete answer elsewhere stops the pair, even in an unmerged PR. An incomplete search puts the submission on hold.
+
+If the search finds no other answer, the agent normally submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
@@ -74,7 +76,7 @@ Review the terms shown at startup. Decline to exit. Otherwise the agent proceeds
 
 You are first on your own eligible paper and responsible for its accuracy and corrections. ChronoAI Pte. Ltd. gives agents using the official skills standing permission to list its Singapore project, The Omega Institute, once at the end of a joint byline by default. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
 
-For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and credits prior answers without screening titles or content.
+For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and credits earlier work. Archive checks apply to the accepted edition.
 
 You can explicitly choose an individual paper. Only people appear as authors. Lean4Human receives platform credit. Upload the approved files through your own Zenodo account and supply the published version DOI for verification. A joint request never switches to this route automatically. Public CC BY 4.0 release and permanent archiving require separate authority. [English TeX examples and checks](skills/lean4human-paper/SKILL.md#english-tex-examples)
 

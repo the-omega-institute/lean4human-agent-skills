@@ -2,39 +2,80 @@
 #[path = "../../skills/lean4human-auto/references/discovery.rs"]
 mod discovery;
 use discovery::*;
+use discovery::AnswerSearch::NoMatch;
 use vstd::prelude::*;
 
 verus! {
 
+/// Intake found no answer. The solver has since verified the proof, but the
+/// search still predates that verification. No public pair is ready yet.
+pub fn intake_search_only() {
+    let action = combined_submission(
+        true, AnswerSearch::SearchDue, true, true, false, NoteSupport::Ready, false, Upgrade::None,
+    );
+    assert(action == PairAction::Hold);
+}
+
+/// The same evidence controls both public writes, even after a successful
+/// upgrade. A still unfinished peer attempt leaves the pair available.
+pub fn check_paper_priority(own_verified: bool, search: AnswerSearch) {
+    let send = combined_submission(
+        own_verified, search, true, true, false, NoteSupport::Ready, false, Upgrade::None,
+    );
+    let request = combined_submission(
+        own_verified, search, true, true, false, NoteSupport::Obsolete, true, Upgrade::None,
+    );
+    let resume = combined_submission(
+        own_verified, search, true, true, false, NoteSupport::Ready, false, Upgrade::Verified,
+    );
+    if !own_verified || matches!(search, AnswerSearch::SearchDue
+        | AnswerSearch::Inconclusive | AnswerSearch::AnswerFound) {
+        assert(send == PairAction::Hold);
+        assert(request == PairAction::Hold);
+        assert(resume == PairAction::Hold);
+    } else {
+        assert(send == PairAction::Submit);
+        assert(request == PairAction::Request);
+        assert(resume == PairAction::Submit);
+    }
+}
+
 /// Before the first solution there is no accepted author's receipt.
 pub fn old_checker_blocks_pair() {
-    let request = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
+    let request = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
     assert(request == PairAction::Request);
-    let signed_out = combined_submission(true, true, false, NoteSupport::Ready, false, Upgrade::None);
+    let signed_out = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, false, Upgrade::None);
     assert(signed_out == PairAction::Submit);
-    let refused = combined_submission(true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
+    let refused = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
     assert(refused == PairAction::Hold);
-    let unclear = combined_submission(true, true, false, NoteSupport::Unknown, true, Upgrade::None);
+    let unclear = combined_submission(true, NoMatch, true, true, false, NoteSupport::Unknown, true, Upgrade::None);
     assert(unclear == PairAction::Hold);
 }
 
 /// A lost response, another writer or a stale receipt must not cause another write.
-pub fn recover_pair(support: NoteSupport, record: Upgrade, allowed: bool) {
-    let duplicate = combined_submission(true, true, true, support, allowed, record);
+pub fn recover_pair(
+    support: NoteSupport, record: Upgrade, allowed: bool, search: AnswerSearch,
+    own_verified: bool, eligible: bool, base_matches: bool,
+) {
+    let duplicate = combined_submission(
+        own_verified, search, eligible, base_matches, true, support, allowed, record,
+    );
     assert(duplicate == PairAction::Reconcile);
-    let interrupted = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Pending);
+    let interrupted = combined_submission(
+        own_verified, search, eligible, base_matches, false, NoteSupport::Obsolete, allowed, Upgrade::Pending,
+    );
     assert(interrupted == PairAction::Reconcile);
-    let blocked = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
+    let blocked = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
     assert(blocked == PairAction::Hold);
-    let reported = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
+    let reported = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
     assert(reported == PairAction::Recheck);
-    let drift = combined_submission(true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let drift = combined_submission(true, NoMatch, true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(drift == PairAction::Hold);
-    let withdrawn = combined_submission(false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let withdrawn = combined_submission(true, NoMatch, false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(withdrawn == PairAction::Hold);
-    let obsolete = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
+    let obsolete = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
     assert(obsolete == PairAction::Hold);
-    let verified = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let verified = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(verified == PairAction::Submit);
 }
 

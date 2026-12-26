@@ -28,10 +28,23 @@ pub enum PairAction {
     Submit,
 }
 
-/// One first solution with its note. Eligibility covers scope, rights and peer
-/// checks. Match the original target and the latest verified main at each write.
+/// Public evidence for this exact question after checking our solution.
+/// An intake-only search, changed proof or outdated evidence is SearchDue.
+#[derive(Clone, Copy)]
+pub enum AnswerSearch {
+    SearchDue,
+    Inconclusive,
+    AnswerFound,
+    ProgressOnly,
+    NoMatch,
+}
+
+/// Eligibility covers scope, rights and topic rules. Own verification covers
+/// independent provenance, the exact Lean files and the full source question.
+/// Match the original target and the latest verified main at each write.
 /// Request permission includes the signed route and a known compatible fix.
 pub fn combined_submission(
+    own_verified: bool, search: AnswerSearch,
     eligible: bool, base_matches: bool, existing_submission: bool,
     support: NoteSupport, request_allowed: bool, upgrade: Upgrade,
 ) -> (action: PairAction)
@@ -40,8 +53,10 @@ pub fn combined_submission(
         (action == PairAction::Recheck) == (!existing_submission && eligible
             && upgrade == Upgrade::Reported),
         (action == PairAction::Request) == (!existing_submission && eligible && base_matches
+            && own_verified && (search == AnswerSearch::NoMatch || search == AnswerSearch::ProgressOnly)
             && support == NoteSupport::Obsolete && request_allowed && upgrade == Upgrade::None),
         (action == PairAction::Submit) == (!existing_submission && eligible && base_matches
+            && own_verified && (search == AnswerSearch::NoMatch || search == AnswerSearch::ProgressOnly)
             && support == NoteSupport::Ready && (upgrade == Upgrade::None || upgrade == Upgrade::Verified)),
 {
     if existing_submission || matches!(upgrade, Upgrade::Pending) {
@@ -50,7 +65,8 @@ pub fn combined_submission(
         PairAction::Hold
     } else if matches!(upgrade, Upgrade::Reported) {
         PairAction::Recheck
-    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) {
+    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) || !own_verified
+        || !matches!(search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
         PairAction::Hold
     } else {
         match support {

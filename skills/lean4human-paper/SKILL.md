@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Find or draft one resolution note per solved Lean4Human problem. Verify individual or joint authorship and edition rights before publication and DOI linking through the original site.
 metadata:
-  version: "2.18.1"
+  version: "2.18.2"
 ---
 
 # Write resolution notes
@@ -32,7 +32,7 @@ Apply the same priority rule to one resolution note and a batch. Write a new res
 
 Search the original source and revisions, citing works, preprints, Zenodo, public discussions, code and formal proof libraries. Use the authors, identifiers, problem number, alternative terminology and equivalent formulations. Reuse dated searches from Prove and complete any missing coverage. Record queries, dates, source links and the comparison in the private run record. Read plausible matches and compare hypotheses, quantifiers and conclusions, including results that imply the answer.
 
-- An earlier complete public answer in any format, including a proof in code or a discussion without a paper, rules out a new resolution note. Cite it and stop this item. A new proof or formalization of a known answer does not qualify. An authorized topic note can credit that work without starting resolution intake. An explicit DOI request cannot waive priority.
+- An earlier complete public answer in any format, including a proof in code or a discussion without a paper, rules out a new resolution note. Cite it and stop this item. A new proof or formalization of a known answer does not qualify. Preserve credit on existing topic notes. A new [combined submission](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving) also requires a verified independent solution and a subsequent search finding no other complete answer. An explicit DOI request cannot waive priority.
 - Treat the accepted proof and its own copies as one solution. Credit partial results. A different clause of the same conjecture can remain open.
 - If a relevant source is inaccessible, the comparison is inconclusive or priority is unclear, keep the item pending before writing. Preserve the gap and continue other eligible work. Recheck after a restart and before public delivery. Report the search scope and avoid any guarantee of worldwide priority.
 
@@ -174,7 +174,7 @@ Lean statement covers only the case $m=0$.
 find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved the initial sum, formalized it with Prove,
-ran Lean and drafted the paper with PR Paper (skills 2.18.1). Lean
+ran Lean and drafted the paper with PR Paper (skills 2.18.2). Lean
 checked only the initial sum. Lean4Human supplied proof checking and
 build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
@@ -288,7 +288,7 @@ find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved it by reversing the sum, formalized the
 identity with Prove, ran Lean and drafted the paper with PR Paper
-(skills 2.18.1). Lean checked only the formal identity. Lean4Human
+(skills 2.18.2). Lean checked only the formal identity. Lean4Human
 supplied proof checking and build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
@@ -362,7 +362,7 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
       "Through The Omega Institute's research workflow, ExampleBot formalized the initial sum and checked that the Lean statement covers only the case m=0."
     ],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.1). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.2). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -390,7 +390,7 @@ For the individual example, replace the following top-level values together. Fil
     "company": "ChronoAI Pte. Ltd.",
     "contributions": ["Mira Lee identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She takes responsibility for this edition."],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.1). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.2). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
