@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lean4Human Paper Archive"
+  short_description: "Follow one submission and verify each paper’s version DOI"
+  default_prompt: "Use $lean4human-paper-archive for optional public readback only. Check the original release, version and concept DOIs, PDF and source. Distinguish Sandbox test records from production. Do not submit or request credentials."

@@ -1,7 +1,7 @@
 //! Decision reference for a discovered question or a public revision.
 //! The caller supplies observations from the original edition, account and receipts.
 //! A ready match includes the edition, selected locator, disposition, permanent ID
-//! and public readback. Proof eligibility includes the topic's own admission checks.
+//! and public readback. Reassess the answer for that exact target on resume.
 use vstd::prelude::*;
 
 verus! {
@@ -81,6 +81,14 @@ pub fn covers(expected: &[u64], actual: &[u64]) -> (complete: bool)
     true
 }
 
+/// Failed or incomplete eligibility checks (including admission) give Ineligible.
+/// For an existing answer, only the user's request can opt into formalization.
+pub enum ProofTarget {
+    Ineligible,
+    Open,
+    Solved { formalization_requested: bool },
+}
+
 pub struct Evidence<'a> {
     pub paper: Paper,
     pub eligible_candidate: bool,
@@ -90,7 +98,7 @@ pub struct Evidence<'a> {
     pub resolved: bool,
     pub write_in_scope: bool,
     pub public_target_matches: bool,
-    pub proof_eligible: bool,
+    pub proof_target: ProofTarget,
 }
 
 pub enum Next {
@@ -122,8 +130,13 @@ pub fn next(intent: Intent, record: Record, evidence: Evidence) -> (action: Next
         intent == Intent::Recommend ==> action != Next::SubmitInventory && action != Next::StartProof,
         (action == Next::StartProof) == (
             record == Record::OwnedRound && intent == Intent::AttemptProof
-            && evidence.public_target_matches && evidence.proof_eligible && evidence.write_in_scope
+            && evidence.public_target_matches && evidence.write_in_scope
+            && (evidence.proof_target == ProofTarget::Open
+                || evidence.proof_target == (ProofTarget::Solved { formalization_requested: true }))
         ),
+        record == Record::OwnedRound && intent == Intent::AttemptProof
+            && evidence.public_target_matches && action != Next::StartProof
+            ==> action == Next::ReturnPublicTarget,
         action == Next::ReturnPublicTarget ==> record == Record::OwnedRound && evidence.public_target_matches,
         record == Record::OwnedRound && intent == Intent::Submit ==> action == Next::ReturnRound,
         record == Record::Candidate && !evidence.eligible_candidate ==> action == Next::Search,
@@ -162,7 +175,9 @@ pub fn next(intent: Intent, record: Record, evidence: Evidence) -> (action: Next
                 Intent::TrackPublication | Intent::AttemptProof => {
                     if !evidence.public_target_matches {
                         Next::FollowSelectedLocator
-                    } else if matches!(intent, Intent::AttemptProof) && evidence.proof_eligible && evidence.write_in_scope {
+                    } else if matches!(intent, Intent::AttemptProof) && evidence.write_in_scope
+                        && matches!(evidence.proof_target,
+                            ProofTarget::Open | ProofTarget::Solved { formalization_requested: true }) {
                         Next::StartProof
                     } else {
                         Next::ReturnPublicTarget

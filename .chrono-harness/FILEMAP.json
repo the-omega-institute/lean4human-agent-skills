@@ -49,6 +49,17 @@
       }
     },
     {
+      "path": ".chrono-harness/USAGE.zh-CN.md",
+      "owner": "host",
+      "surface": "documentation",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": ".chrono-harness/TEMPLATE.md",
       "owner": "host",
       "surface": "documentation",
@@ -865,7 +876,62 @@
       }
     },
     {
+      "path": "skills/lean4human-paper/references/topic-pr.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-paper/agents/openai.yaml",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-pr-paper/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-pr-paper/agents/openai.yaml",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-paper-archive/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-paper-archive/agents/openai.yaml",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",

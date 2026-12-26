@@ -2,7 +2,7 @@
 name: lean4human-paper-submit
 description: Submit a section or full Lean4Human inventory with the original PDF by default, volunteer for or nominate a community paper, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
 metadata:
-  version: "2.16.6"
+  version: "2.17.0"
 ---
 
 # Submit a formalizable work inventory
@@ -35,7 +35,7 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for every private operation. Set `paper_slug=$review_slug` and `paper_connection=$review_service` for the personal CLI examples below, including PDF uploads. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for authorized writes and private readbacks. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.16.6/skills/lean4human-participate/SKILL.md).
+For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.0/skills/lean4human-participate/SKILL.md).
 
 ## Credit ideas in each contribution
 
@@ -235,7 +235,7 @@ For a standalone external submission with no verified public fixed edition or ro
 
 Compare the draft in both directions with the independent section list across the selected leaves. Every distinct candidate needs one ordered point with a disposition, and every point needs a source. A single point suffices only when this comparison accounts for the chosen scope. Report the section totals and any remaining gaps to the requester. Keep working notes out of the wire payload. Resolve missing, extra, duplicated or reordered entries before writing. Match each discovery quotation to its locator. For example, within scope a definition, proved theorem, open question already in Problems and appendix lemma require four points. Link the question as `local` and assess the other three independently. A complete later answer changes the evidence for its point. Recheck whether the discovery still has an open question before starting a new submission. If the user explicitly requires a new problem ID, recheck the selected point before sending. Return an existing ID or unresolved match to Auto for further selection. Preserve the whole inventory for an explicit whole-paper request.
 
-For an unattended run that intends to create a public target, resolve every in-scope disposition before using a pending submission slot. If a disposition still needs evidence, save the complete draft and the affected locators. Continue with another eligible task and resume the edition when the evidence is available. [Paper inventory execution rules](https://github.com/the-omega-institute/lean4human/blob/dev/docs/paper-inventories.zh.md)
+For an unattended run that intends to create a public target, resolve every in-scope disposition before using a pending submission slot. If a disposition still needs evidence, save the complete draft and the affected locators. Continue with another eligible task and resume the edition when the evidence is available. [Paper inventory execution rules](https://github.com/the-omega-institute/lean4human/blob/7e21e1c62c32d3c6437e48db038f3fc929a119b9/docs/paper-inventories.zh.md)
 
 **Include the complete source by default** when publishing a new root or flat inventory. For a section, verify the same original and rights, retain its bytes and defer public delivery until an authorized root. Verify the format from the selected edition's bytes. Check redistribution rights for this PDF or full text and preserve required attribution. Public access, possession and the contributor's license on original explanations alone grant no rights to redistribute the work. Never publish source material for analysis, recommendation, correction comments or metadata edits.
 

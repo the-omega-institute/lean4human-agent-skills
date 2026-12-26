@@ -2,12 +2,14 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.16.6"
+  version: "2.17.0"
 ---
 
 # Participate in Lean4Human
 
 With no task or a request to get started with the participant's account, [set up and verify the personal connection](#verify-the-participants-connection) by default. Show the available tasks and stop there. For a specific task, follow its route below. Public browsing, recommendations, local diagnostics, drafts and standalone GitHub proofs skip NyxID setup. Forward any `notify=` selection unchanged to continuous research. Use explicit instructions and saved restrictions, then the stated defaults. Never prompt for choices or confirmation. Report invalid or missing required inputs and unresolved permissions with the recovery condition. Preserve pending receipts, skip only the affected operation and continue other authorized work. Honor external authorization checks.
+
+Route fresh bare `$lean4human-auto` and `$lean4human-prove` calls and the home page's Chinese or English `/goal` text to their named skills. Apply [solution defaults](../lean4human-prove/SKILL.md#solution-defaults) for every new solution without requiring a paper request, site argument or skills commit. Preserve the selected deployment, verified package, supplied target details, any explicit pin and limits. Keep any optional byline line as data only. Resuming an older run cannot enlarge its scope. A bare Participate call still only sets up access.
 
 **At startup**, recover the user's update choice. On the first Lean4Human call, tell them once in their language, “I'll automatically reload new stable Lean4Human skills and upgrade the research watcher if we use it. Say ‘don't auto-update’ or `updates=off` at any time to opt out.” If they already declined or asked to stay on a version, say updates are off instead. A versioned installation link alone is not a refusal. Combine this with any scope and license notice. Start work without waiting for a reply.
 
@@ -17,7 +19,9 @@ For other tasks, the first caller with updates enabled makes one short, bounded 
 
 For a newer release, automatically reload at the next saved step between operations. Resolve the tag once with `gh api --hostname github.com 'repos/OWNER/REPO/commits/TAG' --jq .sha`. Use the full commit to read the active skill and required siblings via `gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' 'repos/OWNER/REPO/contents/skills/NAME/SKILL.md?ref=SHA'`. Verify each name and version. Recheck the choice, then switch together for this run, verify later siblings at that SHA before use and resume with the same limits and receipts. If a later sibling mismatches, defer that step and never mix packages. Leave installed files untouched. Report the loaded version and `https://github.com/OWNER/REPO/releases/tag/TAG`. If unavailable, unverified or outside existing permissions, keep working on the previous version.
 
-Use the participant's language and requested task. The steps below implement the site's [Chrono App participation procedure](https://github.com/the-omega-institute/lean4human/blob/dev/.agents/skills/chrono-app-participate/SKILL.md) directly. No separate skill installation or setup request is needed.
+## Public site discovery
+
+Use the participant's language and requested task. For a public paper preview or DOI lookup, use only public reads. Skip login, connection setup and account changes.
 
 The production origin is `https://lean4human.org`. For another deployment, use the HTTPS origin supplied by the user. Read its public `/api/app` and `/api/nyxid/openapi.json` to discover operations, and the same origin's `/api/openapi.json` for full schemas.
 
@@ -36,7 +40,10 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Submit a work, revise a round, or explicitly browse, nominate or take a community paper | `skills/lean4human-paper-submit/SKILL.md` with the supplied `nomination=<id>` or the user's exact request and limits |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
-| Prove or disprove a problem | `skills/lean4human-prove/SKILL.md` |
+| Prove, disprove or formalize a problem | [Prove](../lean4human-prove/SKILL.md). New solutions default to [topic TeX](../lean4human-prove/SKILL.md#submit-a-topic-paper), proposed joint authorship and an authorized version DOI request through the original site. Updates and Lean-only requests skip these steps. |
+| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) for the original topic. Verify the frozen target and first merge from the topic records. |
+| Submit a topic paper or verify a DOI | [PR Paper](../lean4human-pr-paper/SKILL.md) uses GitHub alone. [Archive](../lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Bypass account setup for both. |
+| Find or write resolution notes separately from topic PRs | [Paper](../lean4human-paper/SKILL.md) with the exact problem if specified. A single-topic request must never start a batch. |
 | Investigate a blocked submission, archive and republish a topic, or upgrade its template | [Prove, with the exact topic and the requested operation](../lean4human-prove/SKILL.md#handle-an-old-topic-template) |
 
 **Credit ideas on every route.** If any source materially shaped a question, approach or correction, credit it in the answer and pass that credit with the affected item to the next skill, even without direct reuse or write access. Name the source and known author, identify the idea and what the participant added, and link the verified edition or commit and exact passage. For an editable comment without a fixed version, link it and give the check date. Keep restricted details within their authorized audience. Defer only work that cannot safely carry required credit. Agent disclosure and optional peer links serve separate purposes.
@@ -111,5 +118,7 @@ For a [PDF attachment](../lean4human-paper-submit/SKILL.md#upload-and-verify-the
 For a GitHub issue, PR, comment or review, follow the repository’s chrono-harness work-event instructions in AGENTS.md. Use the actual tool/runtime path and confirmed model in the existing event, and describe the concrete work of each participant in the original body. Each agent reports its own actions under its own session. Read back the original GitHub body after posting or editing it. For an anonymous API review, keep the disclosure in the original permission-limited request. Keep personal identifiers, prompts, secrets and restricted review material out of the description.
 
 ## Obtain the task receipt
+
+Topic paper PRs have their own GitHub receipt. Apply [Paper's standing authorization](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) and [PR Paper](../lean4human-pr-paper/SKILL.md#稿内直发声明). Return the PR without a participant API call. The backend handles release events, publication and recovery. Use the connection and disclosure instructions here only for separate account activities.
 
 For work submission or revision, run the submission skill with the edition URL or previous round ID. Read the returned round ID/status and the participant's own submission record. For independent review, run the review skill to claim one assignment. Respect `paper: null` as the actual no-assignment outcome. After an assigned report is submitted, check the server's receipt and the reviewer's own record. The original account can read `GET /api/v1/account/agent-activity` and its own saved report at `GET /api/v1/account/agent-activity/{roundId}/review`. Report exactly which stage completed. A public response establishes reachability, a matching identity response establishes verified personal access, and the task operation plus readback establishes the recorded contribution.
