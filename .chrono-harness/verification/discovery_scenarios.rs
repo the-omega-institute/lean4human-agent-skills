@@ -6,12 +6,13 @@ use vstd::prelude::*;
 
 verus! {
 
-/// An idle first solver has a verified, missing and authorized note.
 /// Recheck at the write boundary even if the previous turn found it eligible.
 pub fn idle_paper(
     idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) {
+    let ready = matches!(support, NoteSupport::Ready);
+    let fixable = matches!(support, NoteSupport::Obsolete) && upgrade_allowed;
     let action = supplement(
         idle_in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
     );
@@ -19,9 +20,9 @@ pub fn idle_paper(
         assert(action == Supplement::Reconcile);
     } else if !idle_in_scope || !own_receipt || !absent || !rights {
         assert(action == Supplement::Hold);
-    } else if matches!(support, NoteSupport::Ready) {
+    } else if ready {
         assert(action == Supplement::Submit);
-    } else if matches!(support, NoteSupport::Obsolete) && upgrade_allowed {
+    } else if fixable {
         assert(action == Supplement::Upgrade);
     } else {
         assert(action == Supplement::Hold);
