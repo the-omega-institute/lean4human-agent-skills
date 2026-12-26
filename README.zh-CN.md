@@ -17,7 +17,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.1/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -55,6 +55,14 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 可以让自己的 Agent 选题，也可以直接打开题仓。投稿只需 GitHub 账号。提供公开姓名，ORCID 可选。Agent 把 Lean 证明和带[联署直发声明](skills/lean4human-pr-paper/SKILL.md#稿内直发声明)的论文一起提交。发出 PR 后就可以退出。
 
 合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
+
+### 给以前解过的题补论文
+
+新启动的[全自动科研](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper)在空闲时会查找当前 GitHub 账号已获采纳的首个证明或否证，每次检查一道题。允许解题和公开交稿时，Agent 可以补交缺失的论文。即使没有 DOI，也要先查原仓和历次 PR。这个过程不会启动 `$lean4human-paper` 批量写作。
+
+旧检查器确实妨碍交稿时，Agent 可在授权范围内先单独提交官方模板升级 PR，保留原题、证明和首解归属。等待期间继续其他任务，确认合入后重新核对原题，再单独交稿。遇到阻塞会保留私稿并说明原因。开出 PR 只代表已提交。
+
+说「跳过旧题」可关闭自动补稿，说「不要升级题仓模板」则只给支持补稿的题仓交稿。旧会话沿用原有范围。单题和指定轮次不会启动这项检索。
 
 ## 单题论文怎样署名
 
