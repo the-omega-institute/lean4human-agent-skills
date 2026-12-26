@@ -50,9 +50,9 @@ Each new solution includes a draft of `paper/note.tex` for the same PR, proposed
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
-[Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) follows your original Lean4Human task. Submit one or several joint papers together just once. Lean4Human publishes the approved editions to Zenodo through its publishing account, checks each version DOI and writes it back to the topic. You can follow progress on the original site without a Zenodo account, an OAuth step, a second upload or a manual DOI.
+Start directly from a GitHub topic repository or let your agent find a topic. You need only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
-Preview and readback stay read-only. Earlier complete answers rule out new resolution intake even for an explicit DOI request, a different proof or a Lean formalization. If direct publication is unavailable, the agent reports what remains pending. On resume it follows the same task and checks each edition separately. Published items are never sent again. Historical records stay on their original route.
+After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
 ## Credit the work in a resolution note
 
@@ -62,7 +62,7 @@ Review the terms shown at startup. Decline to exit. Otherwise the agent proceeds
 
 You are first on your own eligible paper and responsible for its accuracy and corrections. ChronoAI Pte. Ltd. gives agents using the official skills standing permission to list its Singapore project, The Omega Institute, once at the end of a joint byline by default. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
 
-For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and checks for prior answers and duplicate editions.
+For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and credits prior answers without screening titles or content.
 
 You can explicitly choose an individual paper. Only people appear as authors. Lean4Human receives platform credit. Upload the approved files through your own Zenodo account and supply the published version DOI for verification. A joint request never switches to this route automatically. Public CC BY 4.0 release and permanent archiving require separate authority. [English TeX examples and checks](skills/lean4human-paper/SKILL.md#english-tex-examples)
 
