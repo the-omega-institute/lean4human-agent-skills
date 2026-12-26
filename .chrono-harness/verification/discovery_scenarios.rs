@@ -2,55 +2,81 @@
 #[path = "../../skills/lean4human-auto/references/discovery.rs"]
 mod discovery;
 use discovery::*;
+use discovery::AnswerSearch::NoMatch;
 use vstd::prelude::*;
 
 verus! {
 
-/// Before the first solution there is no accepted author's receipt.
-pub fn old_checker_blocks_pair() {
-    let request = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
-    assert(request == PairAction::Request);
-    let signed_out = combined_submission(true, true, false, NoteSupport::Ready, false, Upgrade::None);
-    assert(signed_out == PairAction::Submit);
-    let refused = combined_submission(true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
-    assert(refused == PairAction::Hold);
-    let unclear = combined_submission(true, true, false, NoteSupport::Unknown, true, Upgrade::None);
-    assert(unclear == PairAction::Hold);
+/// Intake or local success alone never allows a PR. A new, verified pair
+/// can go to the fork only after a full search. Old checkers hold the pair.
+pub fn before_submission(search: AnswerSearch, own_verified: bool, eligible: bool) {
+    let p = Priority { own_verified, submitted_at: None, search };
+    let first = combined_submission(p, eligible, false, NoteSupport::Ready, true);
+    let early_pr = combined_submission(p, eligible, false, NoteSupport::Ready, false);
+    let obsolete = combined_submission(p, eligible, false, NoteSupport::Obsolete, true);
+    assert(early_pr == PairAction::Hold);
+    assert(obsolete == PairAction::Hold);
+    if own_verified && eligible && matches!(search, NoMatch | AnswerSearch::ProgressOnly) {
+        assert(first == PairAction::PushForPrecheck);
+    } else {
+        assert(first == PairAction::Hold);
+    }
 }
 
-/// A lost response, another writer or a stale receipt must not cause another write.
-pub fn recover_pair(support: NoteSupport, record: Upgrade, allowed: bool) {
-    let duplicate = combined_submission(true, true, true, support, allowed, record);
-    assert(duplicate == PairAction::Reconcile);
-    let interrupted = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Pending);
-    assert(interrupted == PairAction::Reconcile);
-    let blocked = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
-    assert(blocked == PairAction::Hold);
-    let reported = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
-    assert(reported == PairAction::Recheck);
-    let drift = combined_submission(true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
-    assert(drift == PairAction::Hold);
-    let withdrawn = combined_submission(false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
-    assert(withdrawn == PairAction::Hold);
-    let obsolete = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
-    assert(obsolete == PairAction::Hold);
-    let verified = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
-    assert(verified == PairAction::Submit);
+/// Identical decision for the first PR and a later missing note. Even a
+/// one-second head start matters. Equal times do not establish priority.
+pub fn compare_submission_times(ours: i64, other: i64) {
+    let p = Priority {
+        own_verified: true, submitted_at: Some(ours),
+        search: AnswerSearch::Published { earliest: other },
+    };
+    let pair = combined_submission(p, true, false, NoteSupport::Ready, false);
+    let note = supplement(p, true, true, true, true, false, NoteSupport::Ready, false);
+    let fix = supplement(p, true, true, true, true, false, NoteSupport::Obsolete, true);
+    if other <= ours {
+        assert(pair == PairAction::Hold);
+        assert(note == Supplement::Hold);
+        assert(fix == Supplement::Hold);
+    } else {
+        assert(pair == PairAction::Submit);
+        assert(note == Supplement::Submit);
+        assert(fix == Supplement::Upgrade);
+    }
+}
+
+/// Reconciliation survives lost rights, stale search results and a changed base.
+pub fn recover_pair(p: Priority, eligible: bool, support: NoteSupport, initial_push: bool) {
+    let existing = combined_submission(p, eligible, true, support, initial_push);
+    assert(existing == PairAction::Reconcile);
+    let pair = combined_submission(p, eligible, false, support, false);
+    let clear = match p.search {
+        AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
+        AnswerSearch::Published { earliest } => match p.submitted_at {
+            Some(t) => t < earliest,
+            None => false,
+        },
+        NoMatch | AnswerSearch::ProgressOnly => p.submitted_at.is_some(),
+    };
+    if eligible && p.own_verified && clear && matches!(support, NoteSupport::Ready) {
+        assert(pair == PairAction::Submit);
+    } else {
+        assert(pair == PairAction::Hold);
+    }
 }
 
 /// Recheck at the write boundary even if the previous turn found it eligible.
-pub fn idle_paper(
-    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+pub fn supplemental_paper(
+    priority: Priority, in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) {
     let ready = matches!(support, NoteSupport::Ready);
     let fixable = matches!(support, NoteSupport::Obsolete) && upgrade_allowed;
     let action = supplement(
-        idle_in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
+        priority, in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
     );
     if pending {
         assert(action == Supplement::Reconcile);
-    } else if !idle_in_scope || !own_receipt || !absent || !rights {
+    } else if !solved_first(priority) || !in_scope || !own_receipt || !absent || !rights {
         assert(action == Supplement::Hold);
     } else if ready {
         assert(action == Supplement::Submit);

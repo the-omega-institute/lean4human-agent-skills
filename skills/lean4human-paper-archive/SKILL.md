@@ -2,12 +2,12 @@
 name: lean4human-paper-archive
 description: Read-only verification of a GitHub topic paper, its files, version DOI and concept DOI. 题仓论文与版本号只读回查。
 metadata:
-  version: "2.18.1"
+  version: "2.18.2"
 ---
 
 # 论文归档、预演与版本回查
 
-这是可选的只读核验技能。任何用户都可以直接用 GitHub 向题仓交稿，PR 发出后即可退出。无需注册 Lean4Human、登录 Zenodo、NyxID、绑定、回调或额外投稿。缺省、预演和回查均不写入，不读取密钥，不代签，不创建或恢复站端批次。遵守用户指定的原站、版本、权限和撤回。
+这是可选的只读核验技能。通过[首解核对](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)后可直接用 GitHub 向题仓交稿，PR 发出后即可退出。无需注册 Lean4Human、登录 Zenodo、NyxID、绑定、回调或额外投稿。缺省、预演和回查均不写入，不读取密钥，不代签，不创建或恢复站端批次。遵守用户指定的原站、版本、权限和撤回。
 
 ## 同一次提交
 
@@ -118,9 +118,9 @@ fi
 
 ### 原解归功与版本
 
-本规则适用于题仓论文。逐篇说明已有证明、替代论证和 Lean 形式化的来源与范围。保留 `prior-solution`、`written-proof` 和已有引文，不声称优先发现。获准的讲解、复现、形式化和补稿与其他题仓稿按同一程序自动取得本版 DOI。无需首创、首篇、题型、原解作者相同或同稿检索等判断。站内证明回执用于核对版本、作者和账号。独立的 Paper 新解写作任务不由本流程启动。
+本节只说明已接收题仓稿件的归档和回查。新稿同投和补稿前都须通过[本人首解的时间线核对](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)。逐篇说明已有证明、替代论证和 Lean 形式化的来源与范围。保留 `prior-solution`、`written-proof` 和已有引文，不声称优先发现。获准的讲解、复现、形式化和补稿与其他题仓稿按同一程序自动取得本版 DOI。历史回查保留原始记录，不能据此授权新稿。站内证明回执用于核对版本、作者和账号。独立的 Paper 新解写作任务不由本流程启动。
 
-预演、正式新件和恢复写入前，按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)确认本版解答支持稿件所称的原问结论。复用同版已有依据，核实后来的异议和勘误。缺证或失配影响该结论时，说明范围，停止该件的新投稿、上传和 DOI 申请。沿原请求核对在途结果，保留既有版本和回执。
+预演和回查时，按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)确认本版解答支持稿件所称的原问结论。复用同版已有依据，核实后来的异议和勘误。缺证或失配影响该结论时，说明范围，停止该件的新投稿、上传和 DOI 申请。沿原请求核对在途结果，保留既有版本和回执。
 
 ### 核对提交与版本
 

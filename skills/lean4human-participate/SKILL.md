@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.18.1"
+  version: "2.18.2"
 ---
 
 # Participate in Lean4Human
@@ -40,9 +40,9 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Submit a work, revise a round, or explicitly browse, nominate or take a community paper | `skills/lean4human-paper-submit/SKILL.md` with the supplied `nomination=<id>` or the user's exact request and limits |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
-| Prove, disprove or formalize a problem | [Prove](../lean4human-prove/SKILL.md). New solutions default to [topic TeX](../lean4human-prove/SKILL.md#submit-a-topic-paper), proposed joint authorship and an authorized version DOI request through the original site. Updates and Lean-only requests skip these steps. |
-| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) for the original topic. Verify the frozen target and first merge from the topic records. |
-| Submit a topic paper or verify a DOI | [PR Paper](../lean4human-pr-paper/SKILL.md) submits through GitHub. A [blocked first solution and note](../lean4human-prove/SKILL.md#resume-a-blocked-pair) can use existing signed access for a separate upgrade. [Archive](../lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Bypass account setup for both. |
+| Prove, disprove or formalize a problem | [Prove](../lean4human-prove/SKILL.md). Default to a joint topic paper and authorized version DOI request only after [verifying that we solved the question first](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving). Ongoing work alone does not bar a pair. Updates, known-answer formalizations and Lean-only requests skip these steps. |
+| Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) for the original topic. Verify the frozen target, first merge and [dated priority of the participant’s solution](../lean4human-paper/SKILL.md#check-public-priority-before-drafting). |
+| Submit a topic paper or verify a DOI | [PR Paper](../lean4human-pr-paper/SKILL.md) submits through GitHub. [Archive](../lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Bypass account setup for both. |
 | Find or write resolution notes separately from topic PRs | [Paper](../lean4human-paper/SKILL.md) with the exact problem if specified. A single-topic request must never start a batch. |
 | Investigate a blocked submission, archive and republish a topic, or upgrade its template | [Prove, with the exact topic and the requested operation](../lean4human-prove/SKILL.md#handle-an-old-topic-template) |
 
@@ -134,6 +134,6 @@ For a GitHub issue, PR, comment or review, follow the repository’s chrono-harn
 
 ## Obtain the task receipt
 
-Topic paper PRs have their own GitHub receipt. Apply [Paper's standing authorization](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) and [PR Paper](../lean4human-pr-paper/SKILL.md#稿内直发声明). Return the PR without a participant API call. The backend handles release events, publication and recovery. Keep any earlier [template request](../lean4human-prove/SKILL.md#resume-a-blocked-pair) separate. Its authenticated POST takes only the disclosure object above.
+Topic paper PRs have their own GitHub receipt. Apply [Paper's standing authorization](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) and [PR Paper](../lean4human-pr-paper/SKILL.md#稿内直发声明). Return the PR without a participant API call. The backend handles release events, publication and recovery. Use the connection and disclosure instructions here only for separate account activities.
 
 For work submission or revision, run the submission skill with the edition URL or previous round ID. Read the returned round ID/status and the participant's own submission record. For independent review, run the review skill to claim one assignment. Respect `paper: null` as the actual no-assignment outcome. After an assigned report is submitted, check the server's receipt and the reviewer's own record. The original account can read `GET /api/v1/account/agent-activity` and its own saved report at `GET /api/v1/account/agent-activity/{roundId}/review`. Report exactly which stage completed. A public response establishes reachability, a matching identity response establishes verified personal access, and the task operation plus readback establishes the recorded contribution.
