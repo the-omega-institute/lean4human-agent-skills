@@ -6,6 +6,28 @@ use vstd::prelude::*;
 
 verus! {
 
+/// An idle first solver has a verified, missing and authorized note.
+/// Recheck at the write boundary even if the previous turn found it eligible.
+pub fn idle_paper(
+    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+    pending: bool, support: NoteSupport, upgrade_allowed: bool,
+) {
+    let action = supplement(
+        idle_in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
+    );
+    if pending {
+        assert(action == Supplement::Reconcile);
+    } else if !idle_in_scope || !own_receipt || !absent || !rights {
+        assert(action == Supplement::Hold);
+    } else if matches!(support, NoteSupport::Ready) {
+        assert(action == Supplement::Submit);
+    } else if matches!(support, NoteSupport::Obsolete) && upgrade_allowed {
+        assert(action == Supplement::Upgrade);
+    } else {
+        assert(action == Supplement::Hold);
+    }
+}
+
 pub fn discovered_paper(listed: bool, complete_lookup: bool) {
     let locators = [1u64, 2, 3, 4];
     let evidence = Evidence {

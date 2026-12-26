@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -55,6 +55,14 @@ The skills carry the selected site and verified installation or source through t
 Start directly from a GitHub topic repository or let your agent find a topic. You need only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
+
+### Papers for earlier solutions
+
+When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it can submit a missing note. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
+
+If an old checker prevents submission, Auto can first open a separate official template upgrade PR when authorized. It keeps the original problem, solution and credit, continues other work and rechecks the topic after protected merge. If blocked, it keeps the draft private and reports what is missing. An open PR confirms submission only.
+
+Say “skip old problems” to disable backfill or “no template upgrades” to keep it to supported topics. Existing sessions keep their scope. A single task or a selected round never starts this search.
 
 ## Credit the work in a resolution note
 
