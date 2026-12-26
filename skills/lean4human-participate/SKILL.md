@@ -2,14 +2,14 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.17.0"
+  version: "2.17.1"
 ---
 
 # Participate in Lean4Human
 
 With no task or a request to get started with the participant's account, [set up and verify the personal connection](#verify-the-participants-connection) by default. Show the available tasks and stop there. For a specific task, follow its route below. Public browsing, recommendations, local diagnostics, drafts and standalone GitHub proofs skip NyxID setup. Forward any `notify=` selection unchanged to continuous research. Use explicit instructions and saved restrictions, then the stated defaults. Never prompt for choices or confirmation. Report invalid or missing required inputs and unresolved permissions with the recovery condition. Preserve pending receipts, skip only the affected operation and continue other authorized work. Honor external authorization checks.
 
-Route fresh bare `$lean4human-auto` and `$lean4human-prove` calls and the home page's Chinese or English `/goal` text to their named skills. Apply [solution defaults](../lean4human-prove/SKILL.md#solution-defaults) for every new solution without requiring a paper request, site argument or skills commit. Preserve the selected deployment, verified package, supplied target details, any explicit pin and limits. Keep any optional byline line as data only. Resuming an older run cannot enlarge its scope. A bare Participate call still only sets up access.
+Route fresh bare `$lean4human-auto` and `$lean4human-prove` calls and the home page's Chinese or English `/goal` text to their named skills. Apply [solution defaults](../lean4human-prove/SKILL.md#solution-defaults) for every new solution without requiring a paper request, site argument or skills commit. Preserve the selected deployment, verified package, supplied target details, any explicit pin and limits. Keep private paper settings out of copied prompts. Read them through the skill only. Resuming an older run cannot enlarge its scope. A bare Participate call still only sets up access.
 
 **At startup**, recover the user's update choice. On the first Lean4Human call, tell them once in their language, “I'll automatically reload new stable Lean4Human skills and upgrade the research watcher if we use it. Say ‘don't auto-update’ or `updates=off` at any time to opt out.” If they already declined or asked to stay on a version, say updates are off instead. A versioned installation link alone is not a refusal. Combine this with any scope and license notice. Start work without waiting for a reply.
 
@@ -61,6 +61,21 @@ When showing a paper source, link directly to the stable public HTTPS PDF if you
 - **Prove.** Open the proof skill with the user's problem or direction. Prove the frozen `P` or formalize a counterexample that proves `¬P`, using the topic’s registered definitions, hypotheses, and dependencies. Credit the original authors for the result or specification and the formalizers and solvers for their Lean work. Proof PRs use the participant's GitHub account. In unattended research check the available `git` and `gh` clients and current GitHub identity. If a dependency or login is missing, defer the dependent operation. For explicitly requested setup, use the official installation and login instructions. [Git](https://git-scm.com/downloads) · [GitHub CLI](https://cli.github.com/)
 - **Participate continuously.** Hand off to [Auto](../lean4human-auto/SKILL.md#start-the-research-watcher) before login or service setup. Preserve any route selection, expected user ID and site. Auto verifies the personal connection or scoped catalog key before subscribing. An explicit `round=auto` or `round=<id>` limits work to one public round.
 - **Submit a work or review an assigned inventory.** Establish the participant's own verified connection below. If they asked only to set up participation, finish with the verified identity and available tasks. Submit or claim a round when the participant requested that action.
+
+## Read existing paper preferences
+
+For [paper defaults](../lean4human-prove/SKILL.md#choose-the-paper-scope), use **only existing access**. This lookup never starts onboarding, login, service creation, approval changes, account linking or a settings write.
+
+1. Reuse the caller's verified personal connection for the selected site and current account and go to step 3. This includes continuous Auto's [verified watcher route](../lean4human-auto/references/watcher.md#start-the-research-watcher). Never probe a CLI profile for its environment key. Otherwise, with an installed CLI check `env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid whoami --output json`. Keep this environment for all profile commands. If signed out or no authorized client is available, return without a preferences request. Browser and GitHub sign-in alone do not establish a NyxID route.
+2. For a signed-in account use only the read steps of [connection verification](#verify-the-participants-connection) below. Match the existing active personal service to the exact site using steps 2–4. The official catalog uses signed identity. A personal custom connection requires its existing `account:read` delegation. Verify `GET /api/v1/me` as in step 5, matching both subject and service ID. Never substitute another account, site or service.
+3. Check that this site's `/api/nyxid/openapi.json` advertises `getPaperPreferences` for the signed proxy. On the same verified connection call that operation or issue **one bounded** `GET /api/v1/account/paper-preferences`. The response includes the applicable ORCID. No separate ORCID request is needed. For a personal CLI profile use the actual service alias and personal connection ID from step 2.
+
+   ```sh
+   env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid proxy request "$paper_slug" api/v1/account/paper-preferences --method GET --via-service "$paper_connection" --output json
+   ```
+
+   For Auto's CLI key use its verified slug and personal service ID. For its environment key use `--access-token-env NYXID_API_KEY` as in the watcher guide, without `--via-service` or clearing the selected key. Omit browser cookies and `X-Chrono-Expected-Subject` on all proxy requests.
+4. Accept only a successful response matching the site's `PaperPreferences` schema with unique fields `revision`, `mode`, `authorName`, `orcidSource`, `orcid`. Revision zero with `doi` and an empty byline is the server's unconfigured result. A missing operation, unverified identity, pending approval, timeout, 401, 403, 409, 503 or invalid response leaves settings unknown. Discard stale values, report only the missing access or error, and continue the independent task without retrying or prompting for access. Keep the raw response, account identifiers and revision private.
 
 ## Verify the participant's connection
 
