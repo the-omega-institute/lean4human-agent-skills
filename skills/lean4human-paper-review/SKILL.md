@@ -2,7 +2,7 @@
 name: lean4human-paper-review
 description: Claim and complete one independently assigned Lean4Human paper inventory review on the user's personal NyxID connection. Re-read the edition, check the Lean proposals and submit the assigned report or adjudication.
 metadata:
-  version: "2.16.5"
+  version: "2.16.6"
 ---
 
 # Review one assigned paper
@@ -23,7 +23,7 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for private reads and reports. Both Auto key routes leave claims to the watcher. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for the report and all private reads. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.16.5/skills/lean4human-participate/SKILL.md).
+For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.16.6/skills/lean4human-participate/SKILL.md).
 
 ## Credit ideas in review
 
@@ -66,7 +66,11 @@ For a single source comparison, filter the first text extraction before terminal
    For `derived`, resolve the exact parent locator in `target` and read the full derivation in `reason`. Check the parent and every additional premise it cites against the edition. Flag missing steps, cycles or inapplicable hypotheses. An `uncertain` formalization on a separate premise leaves verification pending but does not by itself invalidate a sound deduction. Report that dependency separately.
    For `external`, independently open the public `disposition.target` at `https://github.com/OWNER/REPO/blob/SHA/path/File.lean#L12-L24`. Require the full 40 lowercase hexadecimal commit digits and positive, ordered lines (`#L12` for one line). Read the declaration and proof at those lines in context. Match the fully qualified name in `disposition.leanDeclaration`, definitions, hypotheses and conclusion. Verify any specialization. A DOI, paper, search result, branch, missing proof or partial match cannot establish reuse.
 
-   For an unsupported citation, including an older submission missing the name on an upgraded site, set `faithful: false`, identify the gap in `evidence` and report the objection in step 6. Reassess the need for a new target. Return your own supported disposition or `uncertain` if unresolved. Never echo a faulty external target. On adjudication check the same frozen evidence independently.
+   Check every public Lean citation, including ordinary references without a role, both languages of the source and credits, `reason` and submitted `searchEvidence`. Require a complete proof or refutation of that exact claim. Trace dependencies for placeholders such as `sorry` and extra premises. A proof of H implies P covers that conditional claim. It cannot settle P alone without establishing H. Samples, special cases and helpers cannot answer a broader question. One counterexample satisfying all hypotheses can refute a universal claim.
+
+   Keep independently supported results and definitions with their own original source items. An unrelated unfinished declaration in the same file does not invalidate them. Flag extra items introduced just to cite attempts. Preserve the original question, verbatim material and required attribution. Distinguish actual use from a search hit.
+
+   For an unsupported citation, including a background link to an unsuccessful attempt, set `faithful: false`, identify the field, locator and gap in `evidence` and report the objection in step 6. Require removal of the attempted solution citation even when it has no solution role. For missing declaration names on upgraded sites, require the exact evidence or reclassification. Return your own supported disposition or `uncertain` if unresolved. Never echo a faulty external target. On revision or adjudication check the evidence independently.
 
    For a question posed as open, check the cited trureturing result at its fixed revision. Verify which subquestion it settles. A solved item can remain in the inventory with its existing answer, while a broader unresolved claim can justify its own target.
 
@@ -94,7 +98,7 @@ For a single source comparison, filter the first text extraction before terminal
    Tie each audit answer to its own clause. For instance, a conjecture about existence cannot explain the scope or credit of a counting algorithm. Check the actual claim, attribution and dependencies even when repeated text meets the length requirement. Report a demonstrable mismatch under step 6 with the clause, field and source evidence. Shared reasoning that genuinely applies to both is valid.
 5. For the verified material, return one `checks` entry per submitted point in its original order. Include `locator`, your own `faithful` judgment, evidence and disposition with its reason, search evidence and target where applicable. Include both item digests and your own `audit` when affirming a proposed create. Omit submitter-only `publication` and `proposal` from the review disposition. Set `complete` according to actual coverage of the assigned scope. Identify omissions and unsupported boundaries in `coverage` and raise each concrete objection under step 6. Keep the submitted check order even when an omitted item belongs between two points. Write coverage, point checks, finding claims, locators and any `objectionResponse` in plain text. Use `findings[].evidence` or `responses[].evidence` on findings-v1 rounds when an exact equation or counterexample is needed.
 
-   In `checks[].disposition.searchEvidence`, cite each Lean declaration you searched for with the HTTPS code-search URL you used. Keep the exact name in the query and describe the observed result in words outside the URL. For example, if a search returns no match, the field can read as follows.
+   In the restricted review report's `checks[].disposition.searchEvidence`, record each Lean declaration you searched for with the HTTPS code-search URL you used. Keep these review queries separate from public citations. Keep the exact name in the query and describe the observed result in words outside the URL. For example, if a search returns no match, the field can read as follows.
 
    > No matching declaration was found in mathlib at https://github.com/search?q=repo%3Aleanprover-community%2Fmathlib4%20grid_4d_partition&type=code
 
