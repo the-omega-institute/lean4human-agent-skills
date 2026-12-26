@@ -31,8 +31,8 @@ pub fn compare_submission_times(ours: i64, other: i64) {
         search: AnswerSearch::Published { earliest: other },
     };
     let pair = combined_submission(p, true, false, NoteSupport::Ready, false);
-    let note = supplement(p, true, true, true, true, false, NoteSupport::Ready, false);
-    let fix = supplement(p, true, true, true, true, false, NoteSupport::Obsolete, true);
+    let note = supplement(p, true, false, true, true, true, false, NoteSupport::Ready, false);
+    let fix = supplement(p, true, false, true, true, true, false, NoteSupport::Obsolete, true);
     if other <= ours {
         assert(pair == PairAction::Hold);
         assert(note == Supplement::Hold);
@@ -72,7 +72,7 @@ pub fn supplemental_paper(
     let ready = matches!(support, NoteSupport::Ready);
     let fixable = matches!(support, NoteSupport::Obsolete) && upgrade_allowed;
     let action = supplement(
-        priority, in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
+        priority, in_scope, false, own_receipt, absent, rights, pending, support, upgrade_allowed,
     );
     if pending {
         assert(action == Supplement::Reconcile);
@@ -85,6 +85,29 @@ pub fn supplemental_paper(
     } else {
         assert(action == Supplement::Hold);
     }
+}
+
+/// A saved split can resume without idle scanning after matching first acceptance.
+pub fn resume_split_paper() {
+    let first = Priority {
+        own_verified: true, submitted_at: Some(10),
+        search: AnswerSearch::Published { earliest: 11 },
+    };
+    let missing = supplement(first, false, true, false, true, true, false, NoteSupport::Obsolete, true);
+    assert(missing == Supplement::Hold);
+    let needs_upgrade = supplement(first, false, true, true, true, true, false, NoteSupport::Obsolete, true);
+    assert(needs_upgrade == Supplement::Upgrade);
+    let in_flight = supplement(first, false, true, true, true, true, true, NoteSupport::Ready, true);
+    assert(in_flight == Supplement::Reconcile);
+    let upgraded = supplement(first, false, true, true, true, true, false, NoteSupport::Ready, true);
+    assert(upgraded == Supplement::Submit);
+    let withdrawn = supplement(first, false, false, true, true, true, false, NoteSupport::Ready, true);
+    assert(withdrawn == Supplement::Hold);
+    let existing = supplement(first, false, true, true, false, true, false, NoteSupport::Ready, true);
+    assert(existing == Supplement::Hold);
+    let later = Priority { search: AnswerSearch::Published { earliest: 9 }, ..first };
+    let ineligible = supplement(later, false, true, true, true, true, false, NoteSupport::Obsolete, true);
+    assert(ineligible == Supplement::Hold);
 }
 
 pub fn discovered_paper(listed: bool, complete_lookup: bool) {
