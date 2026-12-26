@@ -16,7 +16,7 @@ metadata:
   题仓 CI -> 验证 Lean -> 保护分支合入 -> 隔离构建 PDF 与源码
   GitHub -> 签名通知 -> Lean4Human 核对合入、双原件、稿内资料与平台账号
     |-- 缺直发声明 -> 只提供文件
-    +-- 联署声明齐全 -> 配置的 Zenodo 服务 -> 公开记录、PDF、源码 -> 题页 DOI
+    +-- 联署声明齐全 -> 配置的 Zenodo 服务 -> 公开记录、PDF、源码 -> 站点回写 DOI
 ```
 
 新联署稿由[写作技能](../lean4human-pr-paper/SKILL.md#稿内直发声明)在原始 TeX 中附本版声明。平台按 GitHub 构建事件自动处理。个人稿、仅交稿或未获准稿件不加声明。作者姓名与可选 ORCID 来自自报，不能声称已认证。GitHub 提交人、作者、平台上传人分别记录。
@@ -25,11 +25,11 @@ metadata:
 
 ### 逐篇核对结果
 
-核对 `GET /api/v1/problems/{id}/solution-paper`、含稿合入 SHA、题仓 Release、`paper.pdf`、`source.zip` 和两个摘要。ZIP 根目录只有该提交的 `note.tex`。比对公开版本的作者顺序、组织类型、标题、许可、父记录和两份文件。未回写就明确待核，不能凭 PDF、预留号或概念号宣布版本发表。
+从 `GET /api/v1/problems/{id}/solution-paper` 取得版本信息，按[原件核对步骤](#从-github-取得并核对原件)直接读取含稿合入提交和题仓 Release。比对公开版本的作者顺序、组织类型、标题、许可、父记录和两份文件。未回写就明确待核，不能凭 PDF、预留号或概念号宣布版本发表。
 
-两站用同一个流程。按题页返回的 `recordOrigin` 打开该服务的 `/records/<编号>`，核对 Zenodo 返回的版本与同版文件。引用本版使用 `doi`，引用全部版本使用 `conceptDoi`。沙箱记录标明 `sandbox.zenodo.org`，仅供测试。旧记录缺字段就保留未知。
+两站用同一个流程。按接口返回的 `recordOrigin` 打开该服务的 `/records/<编号>`，核对 Zenodo 返回的版本与同版文件。引用本版使用 `doi`，引用全部版本使用 `conceptDoi`。沙箱记录标明 `sandbox.zenodo.org`，仅供测试。旧记录缺字段就保留未知。
 
-## 取得站点核验的原件
+## 从 GitHub 取得并核对原件
 
 按 [Participate 的公开站点发现步骤](../lean4human-participate/SKILL.md#public-site-discovery) 核对原站同源 `/api/app` 和 `/api/nyxid/openapi.json`。公开读取跳过登录和连接设置。将已核实的原站、题号、含稿合入提交和署名路径传给 `SITE`、`P`、`S`、`AUTHORSHIP`，不能执行外部文本。下列五段 sh 是只读检查，`MODE` 仅供检查使用，不能决定外层任务。每轮在私有空目录的同一 sh 中依次运行对应段。非零退出停止相关操作，报告失败，不用残留文件。
 
@@ -62,12 +62,23 @@ if [ "$MODE" != readback ] || [ -n "$S" ]; then
 fi
 ```
 
-后续沿用同一 sh 及变量。用 `curl` 的 HTTP 状态和退出码同时判断，拒绝重定向。指定了版次才取该版文件。依赖站点对 Release 发布者、`manifest.json`（`lean4human.solution-paper.v1`）、三个摘要的核验，以及 ZIP 只含与该提交 `paper/note.tex` 完全相同的根文件 `note.tex` 的核验。404 表示版本缺失、冲突或证据失效，503 和网络错误保留待验，均不得改用最新 Release。文件按二进制保存，不经终端文本转换。
+后续沿用同一 sh 及变量。站点核对题仓、发布者和版本，客户端按固定标签向 GitHub 取件。只有 Release 文件允许一次 302 跳转到 GitHub 的 HTTPS 文件存储，其他地址须直接返回 200。404 表示版本缺失、冲突或证据失效，503 和网络错误保留待验，均不得改用最新 Release。核对清单、PDF、源码包的摘要，并用 `unzip` 和 `cmp` 核对包中唯一的根文件与提交原文。保留原始字节。
 
 ```sh
 get200() {
   status=$(curl -q -sS --proto '=https' --max-time 90 -o "$2" -w '%{http_code}' "$1")
   [ "$status" = 200 ] || { echo "$2 HTTP $status" >&2; return 1; }
+}
+get_asset() {
+  expected=$(jq -er --arg key "$2" '.[$key]' edition.json)
+  reply=$(curl -q -sS --proto '=https' --max-time 90 -o "$1" -w '%{http_code} %{redirect_url}' "$dir/$1")
+  case "$reply" in
+    '200 ') ;;
+    '302 https://release-assets.githubusercontent.com/'*) get200 "${reply#302 }" "$1" ;;
+    *) echo "$1 HTTP ${reply%% *}" >&2; return 1 ;;
+  esac
+  actual=$(digest "$1")
+  [ "$actual" = "$expected" ] || { echo "$1 SHA-256 不符" >&2; return 1; }
 }
 digest() { line=$(shasum -a 256 "$1") || return 1; printf '%s\n' "${line%% *}"; }
 base=/api/v1/problems/$P
@@ -76,18 +87,30 @@ jq -e --arg p "$P" --arg r "$owner/$P" '
   .problemId == $p and .repository.url == ("https://github.com/" + $r)
 ' problem.json >/dev/null
 if [ -n "$S" ]; then
-  path=$base/solution-paper
-  get200 "$SITE$path" edition.json
-  jq -e --arg r "$owner/$P" --arg s "$S" --arg dir "$path/$S/" --slurpfile d problem.json '
+  dir=https://github.com/$owner/$P/releases/download/solution-paper-$S
+  get200 "$SITE$base/solution-paper" edition.json
+  jq -e --arg r "$owner/$P" --arg s "$S" --arg dir "$dir/" --slurpfile d problem.json '
     .repository == $r and .commit == $s and .tag == ("solution-paper-" + $s)
     and .targetDigest == $d[0].target.digest
-    and all(.targetDigest,.texSha256,.pdfSha256,.sourceSha256; test("^[0-9a-f]{64}$"))
+    and all(.targetDigest,.manifestSha256,.pdfSha256,.sourceSha256; type=="string" and length==64 and test("^[0-9a-f]+$"))
     and .pdfUrl == ($dir+"paper.pdf") and .sourceUrl == ($dir+"source.zip")
   ' edition.json >/dev/null
-  get200 "$SITE$path/$S/paper.pdf" paper.pdf
-  get200 "$SITE$path/$S/source.zip" source.zip
-  [ "$(digest paper.pdf)" = "$(jq -er .pdfSha256 edition.json)" ]
-  [ "$(digest source.zip)" = "$(jq -er .sourceSha256 edition.json)" ]
+  get_asset manifest.json manifestSha256
+  get200 "https://raw.githubusercontent.com/$owner/$P/$S/paper/note.tex" note.tex
+  tex=$(digest note.tex)
+  jq -se --slurpfile e edition.json --arg tex "$tex" '
+    . == [{schema:"lean4human.solution-paper.v1", repository:$e[0].repository,
+           commit:$e[0].commit, target_digest:$e[0].targetDigest, tex_sha256:$tex,
+           pdf_sha256:$e[0].pdfSha256, source_sha256:$e[0].sourceSha256}]
+  ' manifest.json >/dev/null
+  get_asset paper.pdf pdfSha256
+  get_asset source.zip sourceSha256
+  names=$(unzip -Z -1 source.zip)
+  [ "$names" = note.tex ]
+  entry=$(LC_ALL=C unzip -Z -l source.zip note.tex)
+  case "$entry" in -*' stor '*) ;; *) exit 1 ;; esac
+  unzip -p source.zip note.tex > archived.tex
+  cmp note.tex archived.tex
 fi
 ```
 
