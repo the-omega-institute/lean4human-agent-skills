@@ -231,7 +231,7 @@ Prepare the solution and `paper/note.tex` on one branch before the final push an
 
 If either file cannot be submitted, keep both pending. Continue local work. Submit Lean ahead of the paper only if explicitly authorized to split the delivery. For a proof already accepted without a paper, use a separate note-only PR with its original proof receipt. Follow the same topic attribution and work-event rules.
 
-An earlier complete answer [rules out new resolution intake](../lean4human-paper-archive/SKILL.md#先解与重复稿件), including on resume or explicit request. An authorized topic note for a formalization or alternative proof must cite that answer and explain the new work. Stop before requesting a DOI.
+Credit existing answers, identify the actual contribution and avoid discovery claims. When the authorized paper PDF and source are available, [hand off the release](../lean4human-paper-archive/SKILL.md#原解归功与版本) automatically for its version DOI. This also applies to a formalization, an alternative proof or a reproduction.
 
 For `paper=paper` stop after verifying the PDF and source. Honor preview and draft limits. For eligible new resolutions PR Paper returns the site, problem, actual paper merge SHA and evidence to [the same submission](../lean4human-paper-archive/SKILL.md#同一次提交). Keep the verified package. Continue automatically through the original Lean4Human task where available. One or several joint papers submitted together share that task. Lean4Human publishes to Zenodo through its publishing account. Never require a contributor's Zenodo account, start OAuth or create a second request from Prove. Preserve individual and historical routes. Missing support leaves the item pending.
 
