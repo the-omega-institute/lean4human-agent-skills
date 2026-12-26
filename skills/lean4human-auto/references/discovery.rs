@@ -1,4 +1,4 @@
-//! Decision reference for discovery, public revisions and idle topic supplements.
+//! Decision reference for discovery, public revisions and topic papers.
 //! The caller supplies observations from the original edition, account and receipts.
 //! A ready match includes the edition, selected locator, disposition, permanent ID
 //! and public readback. Reassess the answer for that exact target on resume.
@@ -10,6 +10,56 @@ pub enum NoteSupport {
     Unknown,
     Obsolete,
     Ready,
+}
+
+pub enum Upgrade {
+    None,
+    Pending,  // Includes a request or approval with an unknown outcome.
+    Blocked,  // Refused, closed, stale or conflicting evidence.
+    Reported, // The site reports current or merged. Verify the actual topic.
+    Verified, // Fork synced and original target and both files rechecked.
+}
+
+pub enum PairAction {
+    Hold,
+    Reconcile,
+    Request,
+    Recheck,
+    Submit,
+}
+
+/// One first solution with its note. Eligibility covers scope, rights and peer
+/// checks. Match the original target and the latest verified main at each write.
+/// Request permission includes the signed route and a known compatible fix.
+pub fn combined_submission(
+    eligible: bool, base_matches: bool, existing_submission: bool,
+    support: NoteSupport, request_allowed: bool, upgrade: Upgrade,
+) -> (action: PairAction)
+    ensures
+        (action == PairAction::Reconcile) == (existing_submission || upgrade == Upgrade::Pending),
+        (action == PairAction::Recheck) == (!existing_submission && eligible
+            && upgrade == Upgrade::Reported),
+        (action == PairAction::Request) == (!existing_submission && eligible && base_matches
+            && support == NoteSupport::Obsolete && request_allowed && upgrade == Upgrade::None),
+        (action == PairAction::Submit) == (!existing_submission && eligible && base_matches
+            && support == NoteSupport::Ready && (upgrade == Upgrade::None || upgrade == Upgrade::Verified)),
+{
+    if existing_submission || matches!(upgrade, Upgrade::Pending) {
+        PairAction::Reconcile
+    } else if !eligible {
+        PairAction::Hold
+    } else if matches!(upgrade, Upgrade::Reported) {
+        PairAction::Recheck
+    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) {
+        PairAction::Hold
+    } else {
+        match support {
+            NoteSupport::Ready => PairAction::Submit,
+            NoteSupport::Obsolete if request_allowed && matches!(upgrade, Upgrade::None) =>
+                PairAction::Request,
+            _ => PairAction::Hold,
+        }
+    }
 }
 
 pub enum Supplement {
