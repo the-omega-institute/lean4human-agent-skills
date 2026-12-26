@@ -41,7 +41,8 @@ config=$(jq -er --arg platform "$platform" '.platforms[$platform]' .chrono-harne
 programs=$(jq -r '.tools[].program | select(startswith(".chrono-harness/bin/"))' "$config")
 [ -n "$programs" ] || { echo 'Missing registered host tools.' >&2; exit 2; }
 
-if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${GITHUB_JOB:-}" = standalone ]; then
+# The aggregate runs the standalone profile for a verified dev promotion.
+if [ "${GITHUB_ACTIONS:-}" = true ] && { [ "${GITHUB_JOB:-}" = standalone ] || [ "${GITHUB_JOB:-}" = aggregate ]; }; then
     profile=$(jq -er '.standalone_profile' .chrono-harness/ci/github.json)
     profile_programs=$(jq -r '.policy | if .execution_diagnostics == "chrono-log-stderr/v1" then ".chrono-harness/bin/chrono-diagnostics" else empty end' "$profile")
     if [ -n "$profile_programs" ]; then
