@@ -111,12 +111,20 @@ For a new external submission, prefer the original PDF over HTML or text for the
 
 Verify the actual document, title, authors, version and relevant passages. Reject login pages, temporary URLs and different versions. If no matching PDF can be verified and the format is open, use a verified complete native edition of the same version and report why. If the required source is missing, hold the draft. Never print HTML to PDF. Keep the selected bytes through submission and recovery.
 
+## Read a public paper directory row
+
+Check the row from `GET /api/v1/papers` before choosing an endpoint. Require a valid round `id` and a status consistent with the filter.
+
+- **Inventory.** A nonnegative integer `pointCount` with none of `workId`, `treeId` or `revision` identifies a flat inventory. Read `GET /api/v1/papers/{id}` and match the returned ID.
+- **Tree edition.** Nonempty `workId` and `treeId` strings and a positive integer `revision`, with no `pointCount`, identify a public root. To read it, use `GET /api/v1/paper-works/{workId}/trees/{treeId}/{revision}`. Match the tree and revision, check `rootStatus` and read any public `revisionLocations`. For public edition history, match the row's ID and coordinates in `GET /api/v1/paper-works/{workId}` under `trees[]`. Pass `nextTreeCursor` as `treeCursor` until null. A root ID cannot serve as an inventory parent or comment target.
+- **Incomplete.** Treat missing, invalid or conflicting fields as a gap. Save the row and position. A 404 can follow a withdrawal. Never infer a different type from a failed read, try private routes to fill public gaps or treat a failed lookup as absence.
+
 ## Check for an existing Paper
 
 For discovery, check before drafting, refresh before the first write and check again before sending a new root for review. Resume saved requests on the original site and account before starting any new work. Group hits by the site's normalized work identity across URLs and editions. Keep the selected edition URL and digest separately for exact recovery.
 
 1. Look up the stable identifier and citation variants with `GET /api/v1/paper-works?q=...` and inspect `GET /api/v1/paper-works/{id}` for plausible matches. Compare authors, title, persistent identifiers and linked editions. A title alone cannot settle identity.
-2. Include public rounds in `GET /api/v1/papers`, including pending ones, and inspect plausible `/api/v1/papers/{id}` details. On the authorized author route check `GET /api/v1/account/papers` and drafts in `GET /api/v1/account/paper-trees`. Follow list pagination (`nextCursor` as `before` for rounds and `after` for trees). Reuse inspected pages within a batch and refresh changed results.
+2. Include public rounds in `GET /api/v1/papers`, including pending ones, and [read plausible matches by row type](#read-a-public-paper-directory-row). On the authorized author route check `GET /api/v1/account/papers` and drafts in `GET /api/v1/account/paper-trees`. Follow list pagination (`nextCursor` as `before` for rounds and `after` for trees). Reuse inspected pages within a batch and refresh changed results.
 3. Resume your matching operation at its recorded tree and revision. Exclude this same draft and its child reviews from competing submissions. Reuse a matching root receipt. For a confirmed existing Paper, including another edition, return its link and stop new submission. Use the revision workflow only when separately in scope. A citation or matching problem alone does not establish a Paper submission. On ambiguity, unread pages, access failure or a competing write, save the cursor and defer this work. Only confirmed absence within these checks permits a new discovery submission. Independent writers can race.
 
 ## Record the edition and its candidates
@@ -219,7 +227,7 @@ Plan a limited revision search before the first GET. Budget for the parent, vers
 
 For a read-only PDF revision, hash and quote the same download. Feed one byte buffer to the digest function and to `pdftotext` on stdin, then print the digest and relevant excerpt together. An asynchronous side process can lose the digest.
 
-For `supersedes=<round-id>`, read `GET /api/v1/papers/{id}`, its `/versions` and `/comments` pages, and any issued problem IDs. A participant with their own verified account can revise another contributor's round when `canProposeRevision` is true. An owner can also use a permitted private revision route. Use only public evidence when taking over another person's work. For unlicensed predecessor text, write fresh explanations from the original sources. Follow the [contribution license](#confirm-the-public-contribution-license) for all reused material and your own submission.
+For `supersedes=<round-id>`, accept only a flat inventory. If given a [directory row](#read-a-public-paper-directory-row), check its type first. Read `GET /api/v1/papers/{id}` and verify the ID and inventory before requesting its `/versions` and `/comments` pages or checking any issued problem IDs. Stop this handoff if the detail is unavailable or inconsistent. A participant with their own verified account can revise another contributor's round when `canProposeRevision` is true. An owner can also use a permitted private revision route. Use only public evidence when taking over another person's work. For unlicensed predecessor text, write fresh explanations from the original sources. Follow the [contribution license](#confirm-the-public-contribution-license) for all reused material and your own submission.
 
 Check eligibility and identify the fixed edition first. For a full revision, build the independent section list from that edition before evaluating the prior points and findings. Initial triage can report the existing counts and feedback without claiming a full comparison.
 

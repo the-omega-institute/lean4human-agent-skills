@@ -154,11 +154,39 @@ pub fn pending_material(intent: Intent, evidence: Evidence) {
     assert(action == Next::ReconcileSource);
 }
 
+/// A whole page of public roots can be consumed without inventory reads.
+/// The next page's flat control still needs its own eligibility check.
+pub fn revision_directory(history: bool, eligible: bool, busy: bool) {
+    let tree = revision_route(true, false, true, true, true);
+    assert(tree == RevisionRoute::Tree);
+    let skipped = revision_parent(tree, history, eligible, busy);
+    assert(skipped == Selection::Skip);
+    let flat = revision_route(true, true, false, false, false);
+    assert(flat == RevisionRoute::Inventory);
+    let parent = revision_parent(flat, true, true, false);
+    assert(parent == Selection::Prepare);
+}
+
+/// Missing, invalid or conflicting fields must never authorize a handoff.
+pub fn incomplete_revision_row(
+    valid: bool, count: bool, work: bool, tree: bool, revision: bool,
+    history: bool, eligible: bool, busy: bool,
+) {
+    let route = revision_route(valid, count, work, tree, revision);
+    if !valid || (count && (work || tree || revision)) || (!count && !(work && tree && revision)) {
+        assert(route == RevisionRoute::Incomplete);
+        let choice = revision_parent(route, history, eligible, busy);
+        assert(choice == Selection::ResumeRead);
+    }
+}
+
 pub fn revision_handoff(
     complete_history: bool, eligible_parent: bool, active_candidate: bool,
     changed: bool, resolved: bool, grant: bool, scope: bool,
 ) {
-    let selection = revision_parent(complete_history, eligible_parent, active_candidate);
+    let selection = revision_parent(
+        RevisionRoute::Inventory, complete_history, eligible_parent, active_candidate,
+    );
     assert(!complete_history ==> selection == Selection::ResumeRead);
     assert(complete_history && (!eligible_parent || active_candidate)
         ==> selection == Selection::Skip);
