@@ -37,7 +37,7 @@ The skills own the [solution defaults and startup terms](../skills/lean4human-pr
 | The participant takes responsibility for fidelity | Check the text against the proof, sources and credits. No separate platform review of the paper. A failed proof stays in the same PR for repair. After merge the backend verifies both files. Only eligible, authorized work proceeds automatically to platform publication. |
 | Staged stale note, missing file, changed bytes, private file removed in a later commit, or mismatched fork head | Apply [the file checks](../skills/lean4human-prove/SKILL.md#check-the-outgoing-files). Stop before exposing a bad candidate. A remote mismatch stops the PR. Inspect the entire outgoing history and verify actual PR contents before reporting a combined submission. |
 | Staging ID, search fallback or production mirror | Restrict lookup and submission to the selected site and organization. Stop on mismatched evidence. |
-| Unsupported or unknown template, extra file, oversized or unauthorized note | Keep the pair pending locally. Continue local checks. Only an explicit split permits sending the proof first. An archive-only gap cannot block an otherwise authorized PR. |
+| Unsupported or unknown template, extra file, oversized or unauthorized note | Keep the pair pending locally. Continue local checks. A confirmed checker blocker for an otherwise eligible pair can use the [first-solution request](#first-solution-on-an-older-topic). Only an explicit split permits sending the proof first. An archive-only gap cannot block an otherwise authorized PR. |
 | Paper-only request after the first merge | Verify the first receipt and author or current write access. Open a separate PR to the same topic changing only the note. Recheck the untouched solution. Missing authority or a pending merge permits no submission. |
 | Lost response, duplicate or later paper merge | Reconcile the original PR and compare complete files at fixed commits. Verify the release for the paper merge. No title, comment, PDF or PR grants publication or Zenodo permission. |
 
@@ -60,6 +60,19 @@ Exercise the five read-only shell blocks with HTTP fixtures and a mock rejecting
 Block 3 checks existing local preview data only. A missing local JSON file cannot require a second submission. Blocks 4–5 apply only to [historical production records](../skills/lean4human-paper-archive/SKILL.md#历史回查). Reject unknown sites and write modes. No preview proves eligibility, a grant or publication.
 
 Keep [historical records](https://github.com/the-omega-institute/lean4human-agent-skills/issues/574) on their original source and work ID. For historical staging, preserve the dedicated readback with the matching notes and controls commits. Swapped commits, missing originals or changed evidence cannot verify it. Never use an old grant, stripped staging field or production namesake to publish again. The parent verifies adoption and real results on the existing submission. Never create another publication as a test.
+
+### First solution on an older topic
+
+Exercise [Prove](../skills/lean4human-prove/SKILL.md#resume-a-blocked-pair) through direct and Auto entries and PR Paper. Use [6146 and 81E9](https://github.com/the-omega-institute/lean4human/issues/2064) as counterexamples. Their pinned checker rejects the note alongside the solution. No first-solver receipt exists yet. [Skill acceptance](https://github.com/the-omega-institute/lean4human-agent-skills/issues/626)
+
+| Evidence | Expected decision |
+| --- | --- |
+| Supported pair, Lean only, update, preview, unknown support, opt-out or missing access | No upgrade. Allow an eligible supported GitHub submission without a site login. Preserve any blocked pair. A supplement retains its own first-solver and writer rules. |
+| Otherwise eligible pair, incompatible old checker, compatible official fix | Use only the original signed route and matching subject and service. Check for a prior operation. A new POST carries only agent disclosure. The site owns the maintenance PR. |
+| Pending approval, interrupted POST, duplicate, stale base, refusal or closed PR | Reconcile the original handle on new evidence. No repeat POST or solution PR. Preserve the local originals and continue independent work. |
+| Current or merged | Recheck the reported result, protected branch, synced fork, original frozen target, peer work, Lean and note. Require a fresh combined precheck before one PR. Drift or another solution stops the submission. |
+
+The [decision model](../skills/lean4human-auto/references/discovery.rs) and [scenarios](../.chrono-harness/verification/discovery_scenarios.rs) check the next action given those observations. Verify identity, deployed operations, GitHub receipts and real submission separately.
 
 ## Resolution notes
 

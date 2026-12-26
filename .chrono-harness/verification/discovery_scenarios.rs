@@ -6,6 +6,38 @@ use vstd::prelude::*;
 
 verus! {
 
+/// Before the first solution there is no accepted author's receipt.
+pub fn old_checker_blocks_pair() {
+    let request = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
+    assert(request == PairAction::Request);
+    let signed_out = combined_submission(true, true, false, NoteSupport::Ready, false, Upgrade::None);
+    assert(signed_out == PairAction::Submit);
+    let refused = combined_submission(true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
+    assert(refused == PairAction::Hold);
+    let unclear = combined_submission(true, true, false, NoteSupport::Unknown, true, Upgrade::None);
+    assert(unclear == PairAction::Hold);
+}
+
+/// A lost response, another writer or a stale receipt must not cause another write.
+pub fn recover_pair(support: NoteSupport, record: Upgrade, allowed: bool) {
+    let duplicate = combined_submission(true, true, true, support, allowed, record);
+    assert(duplicate == PairAction::Reconcile);
+    let interrupted = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Pending);
+    assert(interrupted == PairAction::Reconcile);
+    let blocked = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
+    assert(blocked == PairAction::Hold);
+    let reported = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
+    assert(reported == PairAction::Recheck);
+    let drift = combined_submission(true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
+    assert(drift == PairAction::Hold);
+    let withdrawn = combined_submission(false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    assert(withdrawn == PairAction::Hold);
+    let obsolete = combined_submission(true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
+    assert(obsolete == PairAction::Hold);
+    let verified = combined_submission(true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    assert(verified == PairAction::Submit);
+}
+
 /// Recheck at the write boundary even if the previous turn found it eligible.
 pub fn idle_paper(
     idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
