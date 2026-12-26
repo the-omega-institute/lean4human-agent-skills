@@ -6,102 +6,93 @@ use vstd::prelude::*;
 
 verus! {
 
+#[derive(Clone, Copy)]
 pub enum NoteSupport {
     Unknown,
     Obsolete,
     Ready,
 }
 
-pub enum Upgrade {
-    None,
-    Pending,  // Includes a request or approval with an unknown outcome.
-    Blocked,  // Refused, closed, stale or conflicting evidence.
-    Reported, // The site reports current or merged. Verify the actual topic.
-    Verified, // Fork synced and original target and both files rechecked.
-}
-
 pub enum PairAction {
     Hold,
     Reconcile,
-    Request,
-    Recheck,
+    PushForPrecheck,
     Submit,
 }
 
-/// Public evidence for this exact question after checking our solution.
-/// An intake-only search, changed proof or outdated evidence is SearchDue.
+/// Complete search for the same question after verifying our solution.
+/// Exclude unfinished attempts and copies. For other complete answers take
+/// the earliest publication across all sources, in common UTC units.
 #[derive(Clone, Copy)]
 pub enum AnswerSearch {
     SearchDue,
     Inconclusive,
     ProgressOnly,
     NoMatch,
-    // Inclusive UTC bounds in the same units. Use the earliest possible time
-    // across all other independent answers, excluding copies and partial work.
-    Dated { own_latest: i64, other_earliest: i64 },
+    Published { earliest: i64 },
 }
 
 #[derive(Clone, Copy)]
 pub struct Priority {
-    // Independent solution of the whole source question with a verified date.
     pub own_verified: bool,
+    // First public submission of the complete Lean files. No timestamp
+    // before the initial push, or if the event cannot be verified.
+    pub submitted_at: Option<i64>,
     pub search: AnswerSearch,
 }
 
 pub open spec fn has_priority(p: Priority) -> bool {
-    p.own_verified && match p.search {
-        AnswerSearch::Dated { own_latest, other_earliest } => own_latest < other_earliest,
+    p.own_verified && p.submitted_at.is_some() && match p.search {
+        AnswerSearch::Published { earliest } => p.submitted_at.unwrap() < earliest,
         AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
         _ => false,
     }
 }
 
-/// The caller binds dates to the first complete versions, not PR creation.
+/// Apply to the proof submission, even when the paper comes much later.
 pub fn solved_first(p: Priority) -> (first: bool)
     ensures first == has_priority(p),
 {
-    p.own_verified && match p.search {
-        AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
-        AnswerSearch::Dated { own_latest, other_earliest } => own_latest < other_earliest,
-        AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+    match p.submitted_at {
+        None => false,
+        Some(ours) => p.own_verified && match p.search {
+            AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
+            AnswerSearch::Published { earliest } => ours < earliest,
+            AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+        },
     }
 }
 
-/// Eligibility covers scope, rights and topic rules. Own verification covers
-/// independent provenance, the exact Lean files and the full source question.
-/// Match the original target and the latest verified main at each write.
-/// Request permission includes the signed route and a known compatible fix.
+/// Eligibility includes rights, scope, a matching base and required checks
+/// for the current step. A missing receipt after a push is never a fresh push.
 pub fn combined_submission(
-    priority: Priority,
-    eligible: bool, base_matches: bool, existing_submission: bool,
-    support: NoteSupport, request_allowed: bool, upgrade: Upgrade,
+    priority: Priority, eligible: bool, existing_submission: bool,
+    support: NoteSupport, initial_push: bool,
 ) -> (action: PairAction)
     ensures
-        (action == PairAction::Reconcile) == (existing_submission || upgrade == Upgrade::Pending),
-        (action == PairAction::Recheck) == (!existing_submission && eligible
-            && upgrade == Upgrade::Reported),
-        (action == PairAction::Request) == (!existing_submission && eligible && base_matches
-            && has_priority(priority)
-            && support == NoteSupport::Obsolete && request_allowed && upgrade == Upgrade::None),
-        (action == PairAction::Submit) == (!existing_submission && eligible && base_matches
-            && has_priority(priority)
-            && support == NoteSupport::Ready && (upgrade == Upgrade::None || upgrade == Upgrade::Verified)),
+        (action == PairAction::Reconcile) == existing_submission,
+        (action == PairAction::PushForPrecheck) == (!existing_submission && eligible
+            && support == NoteSupport::Ready && initial_push && priority.own_verified
+            && priority.submitted_at.is_none()
+            && (priority.search == AnswerSearch::NoMatch || priority.search == AnswerSearch::ProgressOnly)),
+        (action == PairAction::Submit) == (!existing_submission && eligible
+            && support == NoteSupport::Ready && !initial_push && has_priority(priority)),
 {
-    if existing_submission || matches!(upgrade, Upgrade::Pending) {
+    if existing_submission {
         PairAction::Reconcile
-    } else if !eligible {
+    } else if !eligible || !matches!(support, NoteSupport::Ready) {
         PairAction::Hold
-    } else if matches!(upgrade, Upgrade::Reported) {
-        PairAction::Recheck
-    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) || !solved_first(priority) {
-        PairAction::Hold
-    } else {
-        match support {
-            NoteSupport::Ready => PairAction::Submit,
-            NoteSupport::Obsolete if request_allowed && matches!(upgrade, Upgrade::None) =>
-                PairAction::Request,
-            _ => PairAction::Hold,
+    } else if initial_push {
+        if priority.own_verified && priority.submitted_at.is_none()
+            && matches!(priority.search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
+            PairAction::PushForPrecheck
+        } else {
+            PairAction::Hold
         }
+    } else if solved_first(priority) {
+        PairAction::Submit
+    } else {
+        PairAction::Hold
     }
 }
 

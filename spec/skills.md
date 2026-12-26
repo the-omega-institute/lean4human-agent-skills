@@ -37,7 +37,7 @@ The skills own the [solution defaults and startup terms](../skills/lean4human-pr
 | The participant takes responsibility for fidelity | Check the text against the proof, sources and credits. No separate platform review of the paper. A failed proof stays in the same PR for repair. After merge the backend verifies both files. Only eligible, authorized work proceeds automatically to platform publication. |
 | Staged stale note, missing file, changed bytes, private file removed in a later commit, or mismatched fork head | Apply [the file checks](../skills/lean4human-prove/SKILL.md#check-the-outgoing-files). Stop before exposing a bad candidate. A remote mismatch stops the PR. Inspect the entire outgoing history and verify actual PR contents before reporting a combined submission. |
 | Staging ID, search fallback or production mirror | Restrict lookup and submission to the selected site and organization. Stop on mismatched evidence. |
-| Unsupported or unknown template, extra file, oversized or unauthorized note | Keep the pair pending locally. Continue local checks. A confirmed checker blocker for an otherwise eligible pair can use the [first-solution request](#first-solution-on-an-older-topic). Only an explicit split permits sending the proof first. An archive-only gap cannot block an otherwise authorized PR. |
+| Unsupported or unknown template, extra file, oversized or unauthorized note | Keep the pair pending locally. Continue local checks. No upgrade request for an unaccepted pair. Only an explicit split permits sending the proof first. An archive-only gap cannot block an otherwise authorized PR. |
 | Paper-only request after the first merge | Verify the original receipt, the participant’s first complete answer against the public timeline and current authority. Open a separate PR to the same topic changing only the note. Recheck the untouched solution. Missing authority or a pending merge permits no submission. |
 | Lost response, duplicate or later paper merge | Reconcile the original PR and compare complete files at fixed commits. Verify the release for the paper merge. No title, comment, PDF or PR grants publication or Zenodo permission. |
 
@@ -72,27 +72,14 @@ Exercise [Prove's decision](../skills/lean4human-prove/SKILL.md#check-for-other-
 | Own complete proof or disproof passes locally, only intake was searched | Require a new dated search against this exact solution before writing. |
 | Earlier complete answer in an unmerged PR, discussion, code or a stronger theorem | Cite it and stop the pair even without successful CI. Never convert to an unsolicited proof-only PR or supplement. |
 | Search failed (including public site evidence on a GitHub-only task), missed a page or cannot resolve a claim | Hold this item and name the missing evidence. Continue unrelated tasks. |
-| Completed search finds only progress, a different clause or our own mirror | Allow one authorized pair. Reconcile an existing submission first. |
+| Completed search finds only progress, a different clause or our own mirror | Allow the initial combined fork push. Reconcile existing operations first and verify the file submission time before the PR. |
 | Another answer appears during upgrade, on resume or between push and PR | Refresh before each write. Compare dates and hold on earlier or unresolved competition. Preserve originals and receipts. A changed base or proof needs fresh verification then search. |
 
 Apply [the same timeline](../skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting) to joint and individual papers, manual supplements, idle backfill and independent publication. [Timeline acceptance](https://github.com/the-omega-institute/lean4human-agent-skills/issues/633)
 
-- Our original complete answer on May 2 precedes a May 1 draft first completed on May 3. Allow a June supplement even if the other solver merged first elsewhere. Compare the first complete versions in UTC, including edits, aliases and mirrors.
-- Move the other complete answer to May 1. Reject the paper and its upgrade even if we hold site credit. Equal times, overlapping date precision, unsupported local dates or missing version histories defer the decision.
-- Require the actual solver and original contribution. A maintainer or a writer with a grant alone cannot submit a paper. An existing delivery still reconciles without another write.
-
-### First solution on an older topic
-
-Exercise [Prove](../skills/lean4human-prove/SKILL.md#resume-a-blocked-pair) through direct and Auto entries and PR Paper. Use [6146 and 81E9](https://github.com/the-omega-institute/lean4human/issues/2064) as counterexamples. Their pinned checker rejects the note alongside the solution. No first-solver receipt exists yet. [Skill acceptance](https://github.com/the-omega-institute/lean4human-agent-skills/issues/626)
-
-| Evidence | Expected decision |
-| --- | --- |
-| Supported pair, Lean only, update, preview, unknown support, opt-out or missing access | No upgrade. Allow an eligible supported GitHub submission without a site login. Preserve any blocked pair. A supplement retains its own first-solver and writer rules. |
-| Otherwise eligible pair, incompatible old checker, compatible official fix | Use only the original signed route and matching subject and service. Check for a prior operation. A new POST carries only agent disclosure. The site owns the maintenance PR. |
-| Pending approval, interrupted POST, duplicate, stale base, refusal or closed PR | Reconcile the original handle on new evidence. No repeat POST or solution PR. Preserve the local originals and continue independent work. |
-| Current or merged | Recheck the reported result, protected branch, synced fork, original frozen target, peer work, Lean and note. Require a fresh combined precheck before one PR. Drift, lost topic eligibility or an earlier answer stops submission. |
-
-The [decision model](../skills/lean4human-auto/references/discovery.rs) and [scenarios](../.chrono-harness/verification/discovery_scenarios.rs) check the next action given those observations. Verify identity, deployed operations, GitHub receipts and real submission separately.
+- On May 2 the participant submits complete Lean files at 10:05 UTC. A 09:00 draft first completed at 10:06 leaves a June supplement eligible. Use the first public file submission event at the exact SHA, including helpers. Local work, verification, merge and publication dates give no priority. Follow date-only results to original timestamps, comparing time zones, edits, aliases and mirrors.
+- Move the other complete answer to 10:04 UTC on May 2. Reject the paper and its upgrade even if we hold site credit. Equal times, overlapping date precision, unsupported local dates or missing version histories defer the decision.
+- Require the actual solver and original contribution. A maintainer or a writer with a grant alone cannot submit a paper. A later correction that completes the proof moves its submission time. An existing delivery still reconciles without another write.
 
 ## Resolution notes
 
@@ -169,6 +156,8 @@ Both files can change independently. The process owns one snapshot lock and repl
 The lifecycle log contains only Unix time, phase and optional disconnect category and duration in seconds. On startup and the first event of each UTC day, expire only watcher logs older than the previous day. A logging failure warns locally without interrupting dispatch. Recovery and diagnostic reads never depend on these files. The snapshot retains the latest disconnect and first authenticated recovery time. A timeout, transport error or observed peer close describes local evidence. Leave the cause unknown when evidence is missing, even after 900 seconds.
 
 ## Credit for ideas
+
+In a paper, cite a peer's construction that supplied a missing step and explain its use. Omit a work announcement, unused advice and an independently found idea later seen elsewhere. Keep required citations and licenses. An unused earlier complete answer still rules out the paper.
 
 Every skill credits any source that materially shaped a question, method, proof step, counterexample or correction, even with an independent implementation, no imported theorem and no write access. Reading a source or noticing a similarity alone does not establish influence. In the affected output identify the source and known author, explain what it contributed and what remains the contributor's own work, and link the verified edition or full commit with a precise locator. For an editable discussion without a fixed revision, link the exact comment and state when it was checked. State any remaining gaps without guessing. Preserve required credit under optional collaboration limits. Attribution grants no permission to reuse or disclose material.
 

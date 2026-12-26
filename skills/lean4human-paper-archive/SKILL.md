@@ -7,7 +7,7 @@ metadata:
 
 # 论文归档、预演与版本回查
 
-这是可选的只读核验技能。任何用户都可以直接用 GitHub 向题仓交稿，PR 发出后即可退出。无需注册 Lean4Human、登录 Zenodo、NyxID、绑定、回调或额外投稿。缺省、预演和回查均不写入，不读取密钥，不代签，不创建或恢复站端批次。遵守用户指定的原站、版本、权限和撤回。
+这是可选的只读核验技能。通过[首解核对](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)后可直接用 GitHub 向题仓交稿，PR 发出后即可退出。无需注册 Lean4Human、登录 Zenodo、NyxID、绑定、回调或额外投稿。缺省、预演和回查均不写入，不读取密钥，不代签，不创建或恢复站端批次。遵守用户指定的原站、版本、权限和撤回。
 
 ## 同一次提交
 

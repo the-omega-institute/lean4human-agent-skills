@@ -56,13 +56,13 @@ The skills carry the selected site and verified installation or source through t
 
 Start directly from a GitHub topic repository or let your agent find a topic. A topic that accepts both files needs only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
-If an old checker blocks a first solution with its note, [Prove can ask the original site to upgrade that topic](skills/lean4human-prove/SKILL.md#resume-a-blocked-pair) using your existing signed connection. Say “no template upgrades” to opt out. Both files stay local while the request is pending or blocked. After verification the agent syncs your fork, rechecks the original target and submits both files in one PR. Lean-only requests skip this step.
+If the topic checker cannot accept the pair, both files stay local. The agent explains the blocker and preserves the verified solution.
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
 ### Papers for earlier solutions
 
-Manual and automatic supplements use [the same timeline](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting). Compare the first verifiable versions containing complete answers. If another solver posted a partial draft on May 1, you solved the question on May 2 and they finished on May 3, you can still submit your paper in June. Being first on the site alone is insufficient.
+Manual and automatic supplements use [the same timeline](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting). Your time is the first public submission of the complete Lean files. If a peer opens a draft at 09:00, you submit the complete proof at 10:05 and their first complete answer appears at 10:06 UTC that day, you can still submit a supplement months later. Being first on the site alone is insufficient. Cite the ideas that helped solve the question. Progress notices and ideas you arrived at independently need no mention.
 
 When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it can submit a missing note for your verified first solution. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
 

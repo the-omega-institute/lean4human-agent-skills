@@ -56,13 +56,13 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 可以让自己的 Agent 选题，也可以直接打开题仓。支持同投的题仓只需 GitHub 账号。提供公开姓名，ORCID 可选。Agent 把 Lean 证明和带[联署直发声明](skills/lean4human-pr-paper/SKILL.md#稿内直发声明)的论文一起提交。发出 PR 后就可以退出。
 
-旧检查器确实阻止首解和论文同投时，[Prove 可用你已有的签名连接向原站申请升级这道题](skills/lean4human-prove/SKILL.md#resume-a-blocked-pair)。说「不要升级题仓模板」即可关闭。等待或受阻时，解答和论文都留在本地。核实升级结果后，Agent 同步你的 fork，复核原题和冻结目标，再用一个 PR 同投。仅交 Lean 时跳过申请。
+题仓检查器不支持同投时，两份文件都留在本地。Agent 会说明阻碍并保留已验证的解答。
 
 合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
 ### 给以前解过的题补论文
 
-手动和自动补稿都按[同一条时间线](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting)比较双方最早可核实的完整解答。例如，别人 5 月 1 日发了未完成稿，你 5 月 2 日解出，对方 5 月 3 日才补全，你仍可以在 6 月补稿。只有站内首解记录还不够。
+手动和自动补稿都按[同一条时间线](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting)比较首次公开提交完整形式化文件的时间和他人首次公开完整解答的时间。例如按同一天的 UTC 时间，别人 09:00 发了未完成稿，你 10:05 提交完整 Lean 文件，对方 10:06 才补全，你几个月后仍可补稿。验证、合入或发论文的时间不影响先后。论文正文注明实际帮助解题的思路和来源。单纯报告进度、未采用的建议或独立想出的相同思路无需提及。
 
 新启动的[全自动科研](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper)在空闲时会查找当前 GitHub 账号已获采纳的首个证明或否证，每次检查一道题。允许解题和公开交稿时，Agent 可以补交缺失的论文。即使没有 DOI，也要先查原仓和历次 PR。这个过程不会启动 `$lean4human-paper` 批量写作。
 
