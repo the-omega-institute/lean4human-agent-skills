@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. New solutions include a topic paper, proposed joint authorship and an authorized version DOI request by default.
 metadata:
-  version: "2.17.0"
+  version: "2.17.1"
 ---
 
 # Contribute a Lean solution
@@ -24,8 +24,22 @@ Use these rules for fresh Auto, Prove and supplement tasks. Archive inherits the
 - **Bind the topic.** For a direct request, “只证明或否证下方指定命题” and “Prove or disprove only the proposition below” restrict the problem. They still include its paper. Match the supplied problem, repository URL, target ID, baseline commit, pinned target URL, target path and solution path to the original records. The target ID is a key. Obtain the digest from the site's `target.digest` and check it against the SHA-256 of the frozen bytes at that baseline. Do the same after automatic selection. Never substitute another problem or require the caller to supply a digest.
 - **Check optional inputs.** If supplied, verify `site` as the exact HTTPS origin, `problem` as the permanent ID and `target` as the 64-digit lowercase digest. A supplement's `merge` identifies the first accepted solution merge. Archive's `commit` identifies the merge containing the note. Verify both as full 40-digit lowercase Git SHAs against their own evidence. Resolve missing identifiers from the selected topic and its receipts. Reject malformed, duplicate, conflicting or unknown options before writes. Do not guess missing facts.
 - **Respect narrower limits.** Explicit Lean-only work (including `paper=lean`), updates, reviews, audits and other non-solution tasks skip bylines, writing and archiving. A paper-only limit (`paper=paper`) omits platform deposit. Preview, readback, private drafts and read-only work stay within their stated limits. Preserve an explicit individual choice or existing track. No authorship argument is needed. Only writing can use an [optional separate candidate line](../lean4human-pr-paper/SKILL.md#核对署名候选) as data.
-- **Give one startup notice.** In the user's language explain the actual scope, public GitHub files, CC BY 4.0, proposed order and responsibility, production publication or Sandbox testing as applicable, and how to decline or stop. Reuse terms already shown for that scope. Exit on refusal. Otherwise proceed under the applicable terms and verified grants without a questionnaire or repeated approvals. Defaults cannot establish authorship, permission to publish or archive, or another party's approval. Keep a blocked pair private and continue local checks and unrelated tasks.
+- **[Choose the paper scope](#choose-the-paper-scope) before the startup notice.** In the user's language explain the actual scope, public GitHub files, CC BY 4.0, proposed order and responsibility, production publication or Sandbox testing as applicable, and how to decline or stop. Reuse terms already shown for that scope. Exit on refusal. Otherwise proceed under the applicable terms and verified grants without a questionnaire or repeated approvals. Defaults cannot establish authorship, permission to publish or archive, or another party's approval. Keep a blocked pair private and continue local checks and unrelated tasks.
 - **Keep one private record per target.** Save the scope, limits, terms, account, site, verified package, problem, frozen target, branch, PR, solution and merge SHAs, edition digests and receipts as known. Carry them through each handoff. Keep all targets from one user submission tied to the same original task without widening its scope.
+
+### Choose the paper scope
+
+For a new solution or supplement, [read the signed-in user's paper preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once, even if the prompt has no name. Skip the lookup for explicit Lean-only work, updates, public previews, reviews, inventories, diagnostics, other non-writing tasks and any prohibition on private reads. A direct GitHub task works signed out.
+
+Apply the user's current choice (including a copied topic choice) first, then the account's `mode`, then the ordinary default. Keep all existing limits and withdrawals. A generic proof goal or `mode=auto|open|formalize` selects a problem, leaving the paper choice open. Decide the scope before using any author fields.
+
+| Paper choice | Result |
+| --- | --- |
+| `lean` | Proof only. Discard byline fields, skip the note and declaration, and stop a supplement without submitting. |
+| `paper` | Include the note and omit the platform publication declaration. |
+| `doi` or no preference supplied | Default to a joint note. Include the declaration only with the necessary rights and authorization for this edition. |
+
+If a signed-in read fails, preserve known limits, continue the proof and use only current task evidence. Never treat a failure as a reset to `doi` or expand publication rights. Keep any unresolved public step pending. For writing, pass the [byline candidate](../lean4human-pr-paper/SKILL.md#核对署名候选) privately with the effective scope. Reuse this decision across Auto, Prove and writing in the same run. On resume restore the original scope first. Invalidate profile data on sign-out, site or account changes or loss of verification. Never use another person's settings to finish an earlier task.
 
 ## Start the proof task
 
@@ -207,7 +221,7 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
 
 ## Check the outgoing files
 
-Keep private drafts and build outputs outside the submission worktree and its Git object store. Identify the expected files and exact public bytes for this operation. The default solution PR needs both Lean and `paper/note.tex`. A supplement needs only the note. An explicitly separate proof, permitted progress push or solution update excludes the note. A progress push must never deliver a finished solution ahead of its paper.
+Keep private drafts and build outputs outside the submission worktree and its Git object store. Identify the expected files and exact public bytes for this operation. The default solution PR needs both Lean and `paper/note.tex`. A supplement needs only the note. A Lean-only scope, explicitly separate proof, permitted progress push or solution update excludes the note. A progress push must never deliver a finished solution ahead of its paper.
 
 1. Before committing, review the entire index from the repository root with `git diff --cached --name-status`. Compare modes and staged blobs with the expected originals. Adding selected paths leaves unrelated staged changes in place.
 2. Before pushing, pin the upstream base and candidate SHA. Inspect every outgoing commit, including intermediate trees, and the complete final diff. Stop on missing, extra, changed or unauthorized content. Deleting a private file later still exposes it in history. Preserve the user's index and worktree. Rebuild from the verified base in a clean isolated workspace using only permitted originals and repeat these checks.
