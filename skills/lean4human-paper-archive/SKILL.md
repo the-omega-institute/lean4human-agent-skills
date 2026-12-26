@@ -118,9 +118,9 @@ fi
 
 ### 原解归功与版本
 
-本节只说明已接收题仓稿件的归档和回查。新解答与论文同投前须先通过 [Prove 的解答验证和检索](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving)。逐篇说明已有证明、替代论证和 Lean 形式化的来源与范围。保留 `prior-solution`、`written-proof` 和已有引文，不声称优先发现。获准的讲解、复现、形式化和补稿与其他题仓稿按同一程序自动取得本版 DOI。无需首创、首篇、题型、原解作者相同或同稿检索等判断。站内证明回执用于核对版本、作者和账号。独立的 Paper 新解写作任务不由本流程启动。
+本节只说明已接收题仓稿件的归档和回查。新稿同投和补稿前都须通过[本人首解的时间线核对](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)。逐篇说明已有证明、替代论证和 Lean 形式化的来源与范围。保留 `prior-solution`、`written-proof` 和已有引文，不声称优先发现。获准的讲解、复现、形式化和补稿与其他题仓稿按同一程序自动取得本版 DOI。历史回查保留原始记录，不能据此授权新稿。站内证明回执用于核对版本、作者和账号。独立的 Paper 新解写作任务不由本流程启动。
 
-预演、正式新件和恢复写入前，按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)确认本版解答支持稿件所称的原问结论。复用同版已有依据，核实后来的异议和勘误。缺证或失配影响该结论时，说明范围，停止该件的新投稿、上传和 DOI 申请。沿原请求核对在途结果，保留既有版本和回执。
+预演和回查时，按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)确认本版解答支持稿件所称的原问结论。复用同版已有依据，核实后来的异议和勘误。缺证或失配影响该结论时，说明范围，停止该件的新投稿、上传和 DOI 申请。沿原请求核对在途结果，保留既有版本和回执。
 
 ### 核对提交与版本
 

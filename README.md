@@ -48,9 +48,9 @@ Copy the existing Chinese or English goal from the home page, or invoke the inst
 
 If you are already signed in through a personal NyxID connection, the agent [reads your paper preferences](skills/lean4human-participate/SKILL.md#read-existing-paper-preferences) once. Your choice for this task takes priority over the saved choice of Lean only, a paper without deposit, or a paper with a DOI request. The agent can reuse your public name and optional ORCID. Signed out, it skips the lookup and continues without asking you to log in.
 
-**Before sending a paper**, the agent verifies your independent proof or disproof against the full question and runs Lean locally. It then [searches for other answers](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving) in the literature, public discussions, code and topic history. Someone still working on it can continue in parallel. A complete answer elsewhere stops the pair, even in an unmerged PR. An incomplete search puts the submission on hold.
+**Before sending a paper**, the agent verifies your independent proof or disproof against the full question and runs Lean locally. It then [searches for other answers](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving) in the literature, public discussions, code and topic history. Someone still working on it can continue in parallel. An earlier complete answer stops the paper, even in an unmerged PR. A later answer does not. Missing evidence or indistinguishable dates put the submission on hold.
 
-If the search finds no other answer, the agent normally submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+If the search establishes that you solved the question first, the agent normally submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
@@ -62,7 +62,9 @@ After acceptance the repository builds the PDF and source. Lean4Human publishes 
 
 ### Papers for earlier solutions
 
-When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it can submit a missing note. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
+Manual and automatic supplements use [the same timeline](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting). Compare the first verifiable versions containing complete answers. If another solver posted a partial draft on May 1, you solved the question on May 2 and they finished on May 3, you can still submit your paper in June. Being first on the site alone is insufficient.
+
+When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it can submit a missing note for your verified first solution. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
 
 If an old checker prevents submission, Auto can first open a separate official template upgrade PR when authorized. It keeps the original problem, solution and credit, continues other work and rechecks the topic after protected merge. If blocked, it keeps the draft private and reports what is missing. An open PR confirms submission only.
 

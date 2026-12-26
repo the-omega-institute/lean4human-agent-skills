@@ -48,9 +48,9 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 如果已通过个人 NyxID 连接登录，Agent 会[读取一次论文偏好](skills/lean4human-participate/SKILL.md#read-existing-paper-preferences)，沿用你的公开姓名和可选 ORCID。仅解题、写论文但不归档、写论文并申请 DOI 这三种选择，以你本次的要求为准，未指定时才用已保存的偏好。未登录就跳过读取，不会为此要求登录。
 
-**同投前先解题，再检索。** Agent 先确认你或你的 Agent 独立完成了原问的证明或否证，并在本地通过 Lean 验证。随后[检索文献、公开讨论、代码和题仓历史](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving)。他人仅在解题不影响同投。若已有人给出完整解答，即使对方的 PR 还没合入，也停止同投。检索不全或无法判断时暂缓。
+**同投前先解题，再检索。** Agent 先确认你或你的 Agent 独立完成了原问的证明或否证，并在本地通过 Lean 验证。随后[检索文献、公开讨论、代码和题仓历史](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving)。他人仅在解题不影响同投。若他人更早给出完整解答，即使对方的 PR 还没合入，也停止同投。他人后来解出不影响投稿。检索不全或先后不明时暂缓。
 
-检索完毕且未发现他人完整解答时，默认将解答与 `paper/note.tex` 放进同一个 PR，拟联名署名，获授权后申请正式版本 DOI。推送前和开 PR 前都会复查。形式化已有答案时注明原作者，不随附论文。首解后[单独补稿](skills/lean4human-pr-paper/SKILL.md)只改这份文件。
+检索完毕且确认你最先解出时，默认将解答与 `paper/note.tex` 放进同一个 PR，拟联名署名，获授权后申请正式版本 DOI。推送前和开 PR 前都会复查。形式化已有答案时注明原作者，不随附论文。首解后[单独补稿](skills/lean4human-pr-paper/SKILL.md)只改这份文件。
 
 交接时沿用原站和已经验证的安装或来源版本。没有选择站点或仓库时默认用 `https://lean4human.org`。恢复时保持原有范围，技能升级不扩大旧授权。明确仅 Lean 就跳过写稿，仅交稿则核对同版 PDF 和源码后停止。更新解答、评审、清单、消息和核验本身不启动写稿。
 
@@ -61,6 +61,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
 ### 给以前解过的题补论文
+
+手动和自动补稿都按[同一条时间线](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting)比较双方最早可核实的完整解答。例如，别人 5 月 1 日发了未完成稿，你 5 月 2 日解出，对方 5 月 3 日才补全，你仍可以在 6 月补稿。只有站内首解记录还不够。
 
 新启动的[全自动科研](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper)在空闲时会查找当前 GitHub 账号已获采纳的首个证明或否证，每次检查一道题。允许解题和公开交稿时，Agent 可以补交缺失的论文。即使没有 DOI，也要先查原仓和历次 PR。这个过程不会启动 `$lean4human-paper` 批量写作。
 

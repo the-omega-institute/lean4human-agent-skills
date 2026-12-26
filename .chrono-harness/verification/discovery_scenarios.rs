@@ -7,29 +7,64 @@ use vstd::prelude::*;
 
 verus! {
 
+/// Our proof was complete by May 2. A different solver first answered May 3.
+pub fn dated_answers() {
+    let ours = Priority {
+        own_verified: true,
+        search: AnswerSearch::Dated { own_latest: 2, other_earliest: 3 },
+    };
+    let later = combined_submission(
+        ours, true, true, false, NoteSupport::Ready, false, Upgrade::None,
+    );
+    assert(later == PairAction::Submit);
+    let backfill = supplement(ours, true, true, true, true, false, NoteSupport::Ready, false);
+    assert(backfill == Supplement::Submit);
+}
+
+/// A site receipt cannot beat a public solution from May 1 or break a tie.
+pub fn earlier_than_our_site_receipt() {
+    let theirs = Priority {
+        own_verified: true,
+        search: AnswerSearch::Dated { own_latest: 2, other_earliest: 1 },
+    };
+    let earlier = supplement(theirs, true, true, true, true, false, NoteSupport::Ready, false);
+    assert(earlier == Supplement::Hold);
+    let tie = Priority {
+        own_verified: true,
+        search: AnswerSearch::Dated { own_latest: 2, other_earliest: 2 },
+    };
+    let upgrade = supplement(tie, true, true, true, true, false, NoteSupport::Obsolete, true);
+    assert(upgrade == Supplement::Hold);
+}
+
 /// Intake found no answer. The solver has since verified the proof, but the
 /// search still predates that verification. No public pair is ready yet.
 pub fn intake_search_only() {
     let action = combined_submission(
-        true, AnswerSearch::SearchDue, true, true, false, NoteSupport::Ready, false, Upgrade::None,
+        Priority { own_verified: true, search: AnswerSearch::SearchDue },
+        true, true, false, NoteSupport::Ready, false, Upgrade::None,
     );
     assert(action == PairAction::Hold);
 }
 
 /// The same evidence controls both public writes, even after a successful
 /// upgrade. A still unfinished peer attempt leaves the pair available.
-pub fn check_paper_priority(own_verified: bool, search: AnswerSearch) {
+pub fn check_paper_priority(priority: Priority) {
     let send = combined_submission(
-        own_verified, search, true, true, false, NoteSupport::Ready, false, Upgrade::None,
+        priority, true, true, false, NoteSupport::Ready, false, Upgrade::None,
     );
     let request = combined_submission(
-        own_verified, search, true, true, false, NoteSupport::Obsolete, true, Upgrade::None,
+        priority, true, true, false, NoteSupport::Obsolete, true, Upgrade::None,
     );
     let resume = combined_submission(
-        own_verified, search, true, true, false, NoteSupport::Ready, false, Upgrade::Verified,
+        priority, true, true, false, NoteSupport::Ready, false, Upgrade::Verified,
     );
-    if !own_verified || matches!(search, AnswerSearch::SearchDue
-        | AnswerSearch::Inconclusive | AnswerSearch::AnswerFound) {
+    let blocked = match priority.search {
+        AnswerSearch::SearchDue | AnswerSearch::Inconclusive => true,
+        AnswerSearch::Dated { own_latest, other_earliest } => other_earliest <= own_latest,
+        _ => false,
+    };
+    if !priority.own_verified || blocked {
         assert(send == PairAction::Hold);
         assert(request == PairAction::Hold);
         assert(resume == PairAction::Hold);
@@ -42,56 +77,58 @@ pub fn check_paper_priority(own_verified: bool, search: AnswerSearch) {
 
 /// Before the first solution there is no accepted author's receipt.
 pub fn old_checker_blocks_pair() {
-    let request = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
+    let clear = Priority { own_verified: true, search: NoMatch };
+    let request = combined_submission(clear, true, true, false, NoteSupport::Obsolete, true, Upgrade::None);
     assert(request == PairAction::Request);
-    let signed_out = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, false, Upgrade::None);
+    let signed_out = combined_submission(clear, true, true, false, NoteSupport::Ready, false, Upgrade::None);
     assert(signed_out == PairAction::Submit);
-    let refused = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
+    let refused = combined_submission(clear, true, true, false, NoteSupport::Obsolete, false, Upgrade::None);
     assert(refused == PairAction::Hold);
-    let unclear = combined_submission(true, NoMatch, true, true, false, NoteSupport::Unknown, true, Upgrade::None);
+    let unclear = combined_submission(clear, true, true, false, NoteSupport::Unknown, true, Upgrade::None);
     assert(unclear == PairAction::Hold);
 }
 
 /// A lost response, another writer or a stale receipt must not cause another write.
 pub fn recover_pair(
-    support: NoteSupport, record: Upgrade, allowed: bool, search: AnswerSearch,
-    own_verified: bool, eligible: bool, base_matches: bool,
+    support: NoteSupport, record: Upgrade, allowed: bool, priority: Priority,
+    eligible: bool, base_matches: bool,
 ) {
+    let clear = Priority { own_verified: true, search: NoMatch };
     let duplicate = combined_submission(
-        own_verified, search, eligible, base_matches, true, support, allowed, record,
+        priority, eligible, base_matches, true, support, allowed, record,
     );
     assert(duplicate == PairAction::Reconcile);
     let interrupted = combined_submission(
-        own_verified, search, eligible, base_matches, false, NoteSupport::Obsolete, allowed, Upgrade::Pending,
+        priority, eligible, base_matches, false, NoteSupport::Obsolete, allowed, Upgrade::Pending,
     );
     assert(interrupted == PairAction::Reconcile);
-    let blocked = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
+    let blocked = combined_submission(clear, true, true, false, NoteSupport::Ready, true, Upgrade::Blocked);
     assert(blocked == PairAction::Hold);
-    let reported = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
+    let reported = combined_submission(clear, true, true, false, NoteSupport::Ready, true, Upgrade::Reported);
     assert(reported == PairAction::Recheck);
-    let drift = combined_submission(true, NoMatch, true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let drift = combined_submission(clear, true, false, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(drift == PairAction::Hold);
-    let withdrawn = combined_submission(true, NoMatch, false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let withdrawn = combined_submission(clear, false, true, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(withdrawn == PairAction::Hold);
-    let obsolete = combined_submission(true, NoMatch, true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
+    let obsolete = combined_submission(clear, true, true, false, NoteSupport::Obsolete, true, Upgrade::Verified);
     assert(obsolete == PairAction::Hold);
-    let verified = combined_submission(true, NoMatch, true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
+    let verified = combined_submission(clear, true, true, false, NoteSupport::Ready, true, Upgrade::Verified);
     assert(verified == PairAction::Submit);
 }
 
 /// Recheck at the write boundary even if the previous turn found it eligible.
-pub fn idle_paper(
-    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+pub fn supplemental_paper(
+    priority: Priority, in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) {
     let ready = matches!(support, NoteSupport::Ready);
     let fixable = matches!(support, NoteSupport::Obsolete) && upgrade_allowed;
     let action = supplement(
-        idle_in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
+        priority, in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
     );
     if pending {
         assert(action == Supplement::Reconcile);
-    } else if !idle_in_scope || !own_receipt || !absent || !rights {
+    } else if !solved_first(priority) || !in_scope || !own_receipt || !absent || !rights {
         assert(action == Supplement::Hold);
     } else if ready {
         assert(action == Supplement::Submit);

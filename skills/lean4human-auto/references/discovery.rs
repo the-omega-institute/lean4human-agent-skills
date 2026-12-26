@@ -34,9 +34,37 @@ pub enum PairAction {
 pub enum AnswerSearch {
     SearchDue,
     Inconclusive,
-    AnswerFound,
     ProgressOnly,
     NoMatch,
+    // Inclusive UTC bounds in the same units. Use the earliest possible time
+    // across all other independent answers, excluding copies and partial work.
+    Dated { own_latest: i64, other_earliest: i64 },
+}
+
+#[derive(Clone, Copy)]
+pub struct Priority {
+    // Independent solution of the whole source question with a verified date.
+    pub own_verified: bool,
+    pub search: AnswerSearch,
+}
+
+pub open spec fn has_priority(p: Priority) -> bool {
+    p.own_verified && match p.search {
+        AnswerSearch::Dated { own_latest, other_earliest } => own_latest < other_earliest,
+        AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+        _ => false,
+    }
+}
+
+/// The caller binds dates to the first complete versions, not PR creation.
+pub fn solved_first(p: Priority) -> (first: bool)
+    ensures first == has_priority(p),
+{
+    p.own_verified && match p.search {
+        AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
+        AnswerSearch::Dated { own_latest, other_earliest } => own_latest < other_earliest,
+        AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+    }
 }
 
 /// Eligibility covers scope, rights and topic rules. Own verification covers
@@ -44,7 +72,7 @@ pub enum AnswerSearch {
 /// Match the original target and the latest verified main at each write.
 /// Request permission includes the signed route and a known compatible fix.
 pub fn combined_submission(
-    own_verified: bool, search: AnswerSearch,
+    priority: Priority,
     eligible: bool, base_matches: bool, existing_submission: bool,
     support: NoteSupport, request_allowed: bool, upgrade: Upgrade,
 ) -> (action: PairAction)
@@ -53,10 +81,10 @@ pub fn combined_submission(
         (action == PairAction::Recheck) == (!existing_submission && eligible
             && upgrade == Upgrade::Reported),
         (action == PairAction::Request) == (!existing_submission && eligible && base_matches
-            && own_verified && (search == AnswerSearch::NoMatch || search == AnswerSearch::ProgressOnly)
+            && has_priority(priority)
             && support == NoteSupport::Obsolete && request_allowed && upgrade == Upgrade::None),
         (action == PairAction::Submit) == (!existing_submission && eligible && base_matches
-            && own_verified && (search == AnswerSearch::NoMatch || search == AnswerSearch::ProgressOnly)
+            && has_priority(priority)
             && support == NoteSupport::Ready && (upgrade == Upgrade::None || upgrade == Upgrade::Verified)),
 {
     if existing_submission || matches!(upgrade, Upgrade::Pending) {
@@ -65,8 +93,7 @@ pub fn combined_submission(
         PairAction::Hold
     } else if matches!(upgrade, Upgrade::Reported) {
         PairAction::Recheck
-    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) || !own_verified
-        || !matches!(search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
+    } else if !base_matches || matches!(upgrade, Upgrade::Blocked) || !solved_first(priority) {
         PairAction::Hold
     } else {
         match support {
@@ -85,24 +112,24 @@ pub enum Supplement {
     Submit,
 }
 
-/// One idle topic at the point of a possible public write. Absence requires
+/// One manual or idle supplement at a possible public write. Absence requires
 /// complete history. Rights cover the note. Upgrade permission also requires
 /// a verified official fix and a supported maintenance route. A pending write
 /// includes a maintenance PR until its protected merge has been verified.
 pub fn supplement(
-    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+    priority: Priority, in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) -> (action: Supplement)
     ensures
         (action == Supplement::Reconcile) == pending,
-        (action == Supplement::Submit) == (!pending && idle_in_scope && own_receipt
+        (action == Supplement::Submit) == (!pending && has_priority(priority) && in_scope && own_receipt
             && absent && rights && support == NoteSupport::Ready),
-        (action == Supplement::Upgrade) == (!pending && idle_in_scope && own_receipt
+        (action == Supplement::Upgrade) == (!pending && has_priority(priority) && in_scope && own_receipt
             && absent && rights && support == NoteSupport::Obsolete && upgrade_allowed),
 {
     if pending {
         Supplement::Reconcile
-    } else if idle_in_scope && own_receipt && absent && rights {
+    } else if in_scope && own_receipt && absent && rights && solved_first(priority) {
         match support {
             NoteSupport::Ready => Supplement::Submit,
             NoteSupport::Obsolete if upgrade_allowed => Supplement::Upgrade,
