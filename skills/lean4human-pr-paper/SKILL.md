@@ -2,12 +2,12 @@
 name: lean4human-pr-paper
 description: Submit paper/note.tex with one Lean4Human solution or in a paper-only PR after first acceptance. Verify the solver's authorship, edition rights and exact release. 单题随解答交稿或首解后补稿。
 metadata:
-  version: "2.18.0"
+  version: "2.18.1"
 ---
 
 # 给题仓的解答写论文
 
-用户或其 Agent 可以直接从 GitHub 题仓开始。通过技能取题只是一种选题方式。交稿只需 GitHub 账号，提交 PR 即完成用户操作，无需注册 Lean4Human、绑定账号或申请 NyxID。默认随解答提交本题联署稿。沿用 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults)，保留原首页和指定题输入。
+用户或其 Agent 可以直接从 GitHub 题仓开始。通过技能取题只是一种选题方式。支持交稿的题仓只需 GitHub 账号，提交 PR 即完成用户操作。旧题首次同投如需申请升级，另用原站已有的签名连接。默认随解答提交本题联署稿。沿用 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults)，保留原首页和指定题输入。
 
 - **随解答交稿。** 首页首项 Auto 持续科研，未指定题时由 Agent 选题。Prove 单题执行。只处理实际求解的这一题，沿用题号、目标、条款和限制，无须等待合入提交。“只证明或否证下方指定命题”限定本题，仍默认写稿。沿用原始提示中的题号、仓库、目标标识、基线、固定目标和文件路径，另从原站及冻结文件核实摘要。
 - **首解后补稿。** 单独调用 `$lean4human-pr-paper` 时，从指定题目或既有记录核实原站、目标、首解和授权。按 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults) 解析本次任务和已有个人连接的偏好。随解答交稿或收到 [Auto 空闲补稿](../lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) 时复用上游已确认的决定。若给出 `merge`，必须与该题首解合入提交一致。另核 `inscription.proofSha` 和实际含稿提交。补稿不重开解题流程。
@@ -70,10 +70,12 @@ metadata:
 先检查撤回和范围限制。已撤回的任务不交稿、不补稿、不申请 DOI，也不换题或转用许可。
 
 1. 由原题仓辨明环境。`lean4human/<题号>` 对应生产，`lean4human-staging/<题号>` 对应预发布。沿用 GitHub 根仓、数字 ID 和受保护的 main。若从站点选题则核对其公开信息，不要求登录。不可跨站或用镜像代替原仓。
-2. 固定题仓当前 `main` 的完整 SHA。阅读该提交的贡献说明、`lean/PROOF_SUBMISSION.md`、`lean/targets.json`、固定检查器和工作流。确认允许本次文件组合并支持合入后发布。仅有写作模板不证明可交稿。旧版不支持或能力未确认时保留完整本地稿，报告仓库、固定版本、缺失能力和需要升级的模板或检查器。不要自行更改题仓规则、工作流或保护设置。仅下述[自动补稿](#自动补稿)在确认缺少必要能力且获准时可转交独立的官方升级流程。仅在原任务明确允许单交 Lean 时按题仓规则继续。
+2. 固定题仓当前 `main` 的完整 SHA。阅读该提交的贡献说明、`lean/PROOF_SUBMISSION.md`、`lean/targets.json`、固定检查器和工作流。确认允许本次文件组合并支持合入后发布。仅有写作模板不证明可交稿。旧版不支持或能力未确认时保留完整本地稿，报告仓库、固定版本和缺失能力。不要自行更改题仓规则、工作流或保护设置。
 3. 用基线冻结目标的原始字节核对 SHA-256。已有站点摘要或指定目标时一并匹配。按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)核对题意与实际证明范围。
 
 **随新解答交稿。** 默认只开一个 PR。[Prove](../lean4human-prove/SKILL.md#write-and-verify-the-proof) 本地验证解答，本技能按同一解答写稿并试编译。推送正式候选前，将允许的 Lean 解答、必要辅助文件和本版 `paper/note.tex` 放入同一分支，一起预检、一起开 PR。证明失败就修原 PR 并同步核对论文。稿件尚不能公开时保留整份待交内容，继续本地证明、编译和其他独立工作。仅在原任务明确允许分开提交时才可先交 Lean。不得把缺稿、缺证或等待批准当作拆单许可。
+
+**旧题首次同投。** 只有旧检查器或工作流明确挡住本次组合、官方模板能修复、其余投稿条件齐备且范围允许时，才把同一题交给 [Prove 申请原站升级](../lean4human-prove/SKILL.md#resume-a-blocked-pair)。保存原解答、稿件、摘要和请求记录。拒绝、能力未知或请求未确认时继续保留本地文件。升级后按新的受保护 `main` 同步 fork，重新核实原题、冻结目标、同题竞争、解答与稿件。通过本次同投预检才开解答 PR。升级 PR 不计首解。
 
 **首解后补稿。** 在原题仓核对原解 PR、已验证提交、合入、作者数字 ID、证明方向和当前 Lean 字节。按仓库规则确认首解者或维护者能补稿。补稿 PR 只改 `paper/note.tex`，不改变原证明或计分。站端另核原接收回执。
 
