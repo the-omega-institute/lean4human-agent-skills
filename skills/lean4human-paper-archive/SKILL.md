@@ -1,44 +1,35 @@
 ---
 name: lean4human-paper-archive
-description: Follow one Lean4Human submission through direct Zenodo publication and verify each edition. Explicit preview and readback are read-only. 同次交稿、平台直发、逐篇回查。
+description: Read-only verification of a GitHub topic paper, its files, version DOI and concept DOI. 题仓论文与版本号只读回查。
 metadata:
   version: "2.17.0"
 ---
 
 # 论文归档、预演与版本回查
 
-符合归档条件的新解答或补稿默认由[写作技能](../lean4human-pr-paper/SKILL.md)自动交接。无需额外命令、写作请求、`site=` 或 `skills=`。按[解题默认规则](../lean4human-prove/SKILL.md#solution-defaults)沿用原站、原题、首解、含稿合入提交、已验证安装或来源版本、署名、授权范围和限制。只读核验、清单、消息、原来不写稿的旧会话、更新、纯 Lean 和仅交稿任务均不自动申请归档。
-
-独立调用 `$lean4human-paper-archive` 时，从当前已选题目、同版原件及回执核实这些事实。若给出 `problem`、`commit`、`site` 或 `skills`，逐项核实。`commit` 指含稿 PR 的合入提交。给定单题时只处理这题的指定版，不能从待办列表扩展范围。多篇必须来自[同一次提交](#同一次提交)。证据缺失、冲突、错误站点或版本不符时停止相关操作，不换站、不换稿。相对链接取同一套已验证技能，不启动全站扫描或批量征稿。
-
-- **省略 mode** 时，对符合条件的新联署稿，按启动时展示的条款和已有权限自动执行[原站交接](#同一次提交)，直到核实版本 DOI 或有具体阻塞。本版 PDF 和源码一经核验就交接。按[原解归功](#原解归功与版本)引用已有结果。新稿默认拟联署，无需传 `authorship`。个人稿只沿用明确选择或已核实的原版记录。旧稿、旧授权和已限定的预演不扩权。默认值、登录、署名候选和合入都不能替代批准。
-- **`mode=preview`** 只核对文件、资格、贡献和本版许可，报告缺口后停止。**`mode=readback`** 只查已有回执和公开版本，不提交、不上传。历史生产版只读查询若缺少含稿提交，不声称核实了本版文件。其他模式包括 `submit` 均拒绝。明确只读、测试和离线限制始终优先。
-- 独立启动时说明本次提交的公开许可、永久归档、责任和退出方式。复用已展示的适用条款，拒绝就退出，不索要贡献表或重复确认。暂停或撤回后停止新写入。私下保存原请求、账号、版本、许可范围、提交和回执，恢复先对账。缺少原站能力、稿件授权或事实时报告具体缺口、保留原版和待办，继续其他独立工作。不得更改账号、读取密钥、补造批准或公开受限资料。
-
-新联署稿只交原站 Lean4Human。按[平台发布资格](https://github.com/the-omega-institute/lean4human/issues/2018)和[逐篇直发](https://github.com/the-omega-institute/lean4human/issues/2019)核对实际部署。开发说明和预演结果不能证明服务可用。缺证保留原任务，不换站，不另投 Catalog，不要求 Mathesis 收录或绑定，也不让用户手工交号。
+这是可选的只读核验技能。任何用户都可以直接用 GitHub 向题仓交稿，PR 发出后即可退出。无需注册 Lean4Human、登录 Zenodo、NyxID、绑定、回调或额外投稿。缺省、预演和回查均不写入，不读取密钥，不代签，不创建或恢复站端批次。遵守用户指定的原站、版本、权限和撤回。
 
 ## 同一次提交
 
-1. **恢复原任务。** 恢复时只核对本人原任务的回执和未决写入。交接丢失时按原批次对账。新 Release 不按其他论文的 DOI、题名或文件内容查重。
-2. **固定范围。** 一篇的证明、TeX、PDF 和 ZIP 属于同一次提交。多篇一起提交也只有一份清单。按原站在本次提交时已固定的账号、提交范围和各篇具体版本核对[来源](#核对交付来源)、[先解](#原解归功与版本)、[逐版授权](#两条路径)及实际上传人。空清单、账号或站点冲突、范围不明时停止交接。不拆分或拼接提交，不加入后来完成、尚未入批或其他任务的稿件。持续科研待办列表不决定范围。只有联署稿进入直发流程，个人稿按[个人稿路径](#两条路径)核对。仅指定其中一篇而原任务包含更多稿件时，仅核对该篇，不得代为提交整批。
-3. **只交接一次。** [写作技能](../lean4human-pr-paper/SKILL.md)逐题核对题仓文件和含稿合入，向同一任务返回各篇证据。复用已交齐的材料，不再建投稿分支、发 Issue、上传附件或填写表格。只按原站已部署的[本人任务接口](#本人任务接口)交接。没有可信入口、任务身份或直发能力时说明缺口，不猜 URL、请求方法或返回字段。本次文件就绪后自动提交一次原清单。不得按文件、题目、PR、合入通知或恢复次数另建批次。
-4. **由平台发布。** 投稿人无需 Zenodo 账号或 OAuth 授权。仅由 Lean4Human 后端通过平台发布账号上传并发布到正式 Zenodo。投稿人和 Agent 均不接触授权链接、回调、密钥、授权码或令牌。Agent 不调用 Zenodo 写接口。平台未就绪、发布资格缺失或失效时，保留原任务和所有未发项，说明待平台恢复。不要指引用户登录 Zenodo、代发或手动重启发布。
-5. **逐项恢复。** 原站按根仓和含稿合入提交记录写入意图，核对正式 Zenodo 草稿及两份原件后发布，再核验版本 DOI 并写回原题。单篇缺权、撤回、错版或发布失败只阻断该篇。已发项不重发，结果未知只对账，公开回读暂缺仅恢复核验。绝不靠换账号、改署名、换站或改走旧渠道恢复。
+```text
+用户或其 Agent -> 原题仓 GitHub PR（Lean + paper/note.tex）-> 用户可退出
+  题仓 CI -> 验证 Lean -> 保护分支合入 -> 隔离构建 PDF 与源码
+  GitHub -> 签名通知 -> Lean4Human 核对合入、双原件、稿内资料与平台账号
+    |-- 缺直发声明 -> 只提供文件
+    |-- 预发布 -> Zenodo Sandbox -> 题页测试记录
+    +-- 正式 -> Zenodo -> DataCite -> 题页正式版本 DOI
+```
 
-### 本人任务接口
+新联署稿由[写作技能](../lean4human-pr-paper/SKILL.md#稿内直发声明)在原始 TeX 中附本版声明。平台按 GitHub 构建事件自动处理。个人稿、仅交稿或未获准稿件不加声明。作者姓名与可选 ORCID 来自自报，不能声称已认证。GitHub 提交人、作者、平台上传人分别记录。
 
-仅在原站实际提供下列操作并有相应权限时执行。按 [Participate](../lean4human-participate/SKILL.md#verify-the-participants-connection) 复用本人 NyxID 连接，在原站核对账号、服务和 [OpenAPI](../lean4human-participate/SKILL.md#public-site-discovery)。每次 POST 都按已部署的请求格式在同一 JSON 顶层附上真实的 [`agentDisclosure`](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission)，保留原有权限、幂等和回执要求。缺少操作、披露能力或可靠依据时先保留任务。不得借用浏览器会话或平台凭据。
-
-- **自动交接。** 核实原站已部署 `papers` 输入和常设联署规则。题仓 PDF 和同版源码就绪后，用本人原任务自动调用一次 `POST /api/v1/account/zenodo-submissions`。顶层只传 `agentDisclosure` 和按原顺序的 `papers` 数组（1 至 100 项）。每项只含私下保存的本版权利、归功与原件证据 SHA-256 `evidence` 和按[站端合同](https://github.com/the-omega-institute/lean4human/blob/cf5e01c3d6a77f17779163cd8f1fd68d542507b1/api/oauth.zh.md#平台向-zenodo-直发联署稿)填写的定稿 `work`。不用另行登记或查重，不提交 `account`、`uploader`、`company_approval` 或 `joint_policy`。站端绑定账号、上传人、常设规则与同版文件，自动发布。
-- **回执。** 收到 HTTP 200 后私存 `batch` 和逐项 `editions` 摘要。仅在原任务已有独立登记摘要且尚未交接时沿用 `editions` 和披露，禁止与 `papers` 混传。回执只说明受理。撤回时按原站接口发送相应的 `edition` 与披露，保留已发表记录。
-- **查看。** 用 `GET /api/v1/account/zenodo-submissions` 核对本人原批次和每篇的题号、含稿合入提交与状态。账号页仅展示进度，只有状态为 `verified` 的稿件才显示有效版本 DOI。超时、回执丢失、结果不明或重复时先对账。不能唯一对应原任务时保留待办，禁止重交或猜测批次。
-- **恢复。** 仅在故障后核实原任务可恢复、权限仍有效且范围未变时，用 `POST /api/v1/account/zenodo-submissions/resume` 发送原 `batch` 和上述披露。HTTP 202 仅表示恢复请求已交接，不证明已出版。恢复不传清单，不新建批次，不用于查询进度。不轮询、不重放未决请求。预演和只读回查不调用任何 POST。
+修订沿用同篇的概念 DOI，各版有独立的版本 DOI。只改 README、Lean 或重送同次通知不生成新版。结果不明时平台只核对原操作，不能重投、换站、转个人或批量补号。
 
 ### 逐篇核对结果
 
-仅在本人任务范围内读取私有进度。公开查号只用公开记录。分别报告每篇的交接、发布、版本核验和原题回写情况。只报告有证据的阶段。对待办保留版次、已有回执、阻塞原因和恢复条件。平台就绪、收到任务、草稿、预留号、概念 DOI 或别篇成功都不能证明该篇已发布。
+核对 `GET /api/v1/problems/{id}/solution-paper`、含稿合入 SHA、题仓 Release、`paper.pdf`、`source.zip` 和两个摘要。ZIP 根目录只有该提交的 `note.tex`。比对公开版本的作者顺序、组织类型、标题、许可、父记录和两份文件。未回写就明确待核，不能凭 PDF、预留号或概念号宣布版本发表。
 
-从原站公开 `GET /api/v1/problems/{id}/solution-paper` 回查这次含稿合入版。以实际部署返回的同版信息为准。逐一核对原题、正式 Zenodo 公开版本与 DataCite 登记、版本 DOI 的实际解析、题名、作者顺序与组织类型、许可、PDF 与源码包的完整字节及摘要。只有正式版本 DOI 已生效、同版双原件核验一致且原题已正确回写，才返回完成、原题页、版本 DOI 和该版 PDF、ZIP 链接。错版、链接不可用或摘要不符时保留已知结果，列明缺口，禁止重新发布。原站尚未展示时分别报告已核实的发布和待回写状态。
+- 预发布仅核对 `https://sandbox.zenodo.org/records/<编号>` 和 10.5072 测试号。明确标注测试，不作正式引用。
+- 正式站核对 10.5281 版本 DOI、Zenodo 公开版、DataCite findable 和 DOI 解析。引用本版使用 `doi`，引用全部版本使用 `conceptDoi`。旧记录缺字段就保留未知。
 
 ## 取得站点核验的原件
 
@@ -47,7 +38,7 @@ metadata:
 | 外层任务 | 只读检查及后续动作 |
 |---|---|
 | 预演 | `MODE=preview`，第 1–2 段，证据齐全再跑第 3 段，然后返回。 |
-| 新稿交接或直发回查 | 每篇用 `MODE=preview` 的第 1–2 段核对原件。已有获准的本地核对输入时可再用第 3 段。只读回查直接[核对结果](#逐篇核对结果)，禁止交接。正式任务按[同一次提交](#同一次提交)办理。 |
+| 新稿只读回查 | 每篇用 `MODE=preview` 的第 1–2 段核对原件。已有获准的本地核对输入时可再用第 3 段。只读回查直接[核对结果](#逐篇核对结果)，禁止交接。无需用户交接。 |
 | 历史生产版回查 | 仅有原渠道记录时才用 `MODE=readback`，第 1–2、4–5 段。 |
 | 历史预发布回查 | 用 `MODE=preview` 的第 1–2 段取原站证据，再按[历史说明](#历史回查)核对。第 4–5 段固定生产作品号，严禁给它们传预发布数据或改写站点。 |
 
@@ -120,7 +111,7 @@ fi
 
 ## 预演本版署名和权限
 
-预演和正式新件都要核实本节。按 [Paper 的署名与责任规则](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript)和[写作时的逐人核对](../lean4human-pr-paper/SKILL.md#核对署名候选)，对照 TeX、每页 PDF、元数据及获准的作者顺序和分工。任务 JSON 的 `authorName`、`orcidSource`、`orcid` 只作候选。核实每位个人作者的公开姓名或获准的 `@login`、真实单位、可选 ORCID 和实际贡献。`linked` 取本站本人绑定，`manual` 可跨账号重复手填，不冒充绑定。两者都要核对公开 ORCID 记录与本人资料，`none` 不补号。偏好不授予资格、许可或积分，不公开偏好、私人回执或内部账号资料。
+可选回查按 [PR Paper 的署名规则](../lean4human-pr-paper/SKILL.md#核对署名候选)核对原始 TeX、PDF、作者顺序和贡献。公开姓名、机构和可选 ORCID 来自作者自填。保留其来源，不要求站内绑定或公开个人账号资料，不把格式检查称为认证。
 
 首页未指定题时，核对方法说明如何描述用户通过 Lean4Human 使用 Agent 选题、求解、验证和写稿，下一句是否据实说明哪些步骤由 Agent 自动完成。用户拟列第一，对论文忠实性与更正负责。核实用户使用 Agent 完成的研究，个人数学讨论、选择或修订另据实说明。启动任务本身不算学术贡献。指定题与补稿分别查明选题者、求解者、原贡献和新增工作。不得推定用户亲解、督导、审阅或签字。核对原版模板、作者确认、版权、公开与永久归档许可、上传主体和争议纠错范围。联署稿另核项目具体研究及适用的常设授权。不得承诺免除共同学术责任或不可排除的法定责任。缺少必需事实或授权时只留私稿或原版记录，报告缺口，自动继续独立获准的工作。
 
@@ -129,7 +120,7 @@ fi
 ### 两条路径
 
 - **联署稿 joint**。至少一名个人作者，末位且仅一次为 `The Omega Institute`，单位固定 `A project of ChronoAI Pte. Ltd., Singapore`，无 ORCID。ChronoAI Pte. Ltd. 通过官方技能默认授权 Agent 联署该项目，无需逐稿找代表、索取签字或团队材料。核对项目研究流程通过 Agent 在本题所做的具体检验、形式化或分析。不能把平台服务或授权写成实质贡献、人工审阅或背书。投稿方不填 `archive_doi` 或 `company_approval`。原站须支持组织作者并按本版记录适用规则。缺证或缺能力时保留待办，禁止改标个人或改由个人代发。联署与平台发布资格均不能替代个人作者确认、版权许可、首解者代投授权或永久归档许可。
-- **个人稿 individual**。至少一位个人作者。团队只记平台和项目贡献。若尚无本人已发布的版本 DOI，只向作者交接原始 `paper.pdf`、`source.zip`、两份 SHA-256、标题、第 1 版、许可、作者顺序和上传说明，到此停止。正式启用、查重和本版授权核对通过后，由作者使用本人 Zenodo 账号上传。`creators` 仅列个人，`contributors` 至少含 `{"name":"Lean4Human","type":"Other"}`。核实实际上传者、已发布记录、题名、版本 1、CC BY 4.0、作者顺序、单位、ORCID 和双文件摘要。仅将匹配的版本 DOI 填入 `authorship.archive_doi`。概念号、预留号和错版不合格。机构不得代发或重复注册。
+- **个人稿 individual**。至少一位个人作者。团队只记平台和项目贡献。若尚无本人已发布的版本 DOI，只向作者交接原始 `paper.pdf`、`source.zip`、两份 SHA-256、标题、第 1 版、许可、作者顺序和上传说明，到此停止。本版授权核对通过后，由作者使用本人 Zenodo 账号上传。`creators` 仅列个人，`contributors` 至少含 `{"name":"Lean4Human","type":"Other"}`。核实实际上传者、已发布记录、题名、版本 1、CC BY 4.0、作者顺序、单位、ORCID 和双文件摘要。仅将匹配的版本 DOI 填入 `authorship.archive_doi`。概念号、预留号和错版不合格。机构不得代发或重复注册。
 
 ### 本地核对新稿
 
@@ -195,7 +186,7 @@ jq -e --arg track "$AUTHORSHIP" --slurpfile d problem.json --slurpfile e edition
 
 ### 核对交付来源
 
-原站只能是 `https://lean4human.org`（题仓 `lean4human/{problem}`）或 `https://just-for-staging.lean4human.org`（题仓 `lean4human-staging/{problem}`）。两个环境分别核对原站后端的发布资格和原始任务，均面向正式 Zenodo，严禁混用。预演别名、稿件链接或外部输入不能指定受理地址。
+原站只能是 `https://lean4human.org`（题仓 `lean4human/{problem}`）或 `https://just-for-staging.lean4human.org`（题仓 `lean4human-staging/{problem}`）。两个环境分别核对原站后端的发布资格和原始任务，预发布只用 Sandbox，生产只用正式 Zenodo，严禁混用。预演别名、稿件链接或外部输入不能指定受理地址。
 
 - 严格校验原站永久题号。从同源 `/api/v1/problems/{problem}` 和 GitHub 核实根仓全名和非零数字仓号，题仓 PR 来自 fork 时核对其实际 `source.full_name`、`source.id` 及提交者身份。新稿无需额外创建交付 fork。题源、建仓和账号偏好都不授予署名或上传权。
 - 核对原题评审、首解、含稿合入 `S` 和 [Release 原件](../lean4human-pr-paper/SKILL.md#交稿恢复与验收)。匹配冻结目标原始字节、`target.digest`、同版 Release 的 `targetDigest`，核实 TeX、PDF、ZIP 三个摘要及实际文件。不得使用最新版本顶替原版。发生变动重核受影响的授权，不能修改已固定的清单。

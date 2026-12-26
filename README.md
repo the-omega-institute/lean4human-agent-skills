@@ -50,9 +50,9 @@ Each new solution includes a draft of `paper/note.tex` for the same PR, proposed
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
-[Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) follows your original Lean4Human task. Submit one or several joint papers together just once. Lean4Human publishes the approved editions to Zenodo through its publishing account, checks each version DOI and writes it back to the topic. You can follow progress on the original site without a Zenodo account, an OAuth step, a second upload or a manual DOI.
+Start directly from a GitHub topic repository or let your agent find a topic. You need only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
-Preview and readback stay read-only. The authorized topic PDF and source trigger one automatic handoff, including for known results. If direct publication is unavailable, the agent reports what remains pending. On resume it follows the same task and checks each edition separately. Published items are never sent again. Historical records stay on their original route.
+After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
 ## Credit the work in a resolution note
 
