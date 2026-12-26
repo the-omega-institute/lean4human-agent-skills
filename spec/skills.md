@@ -51,7 +51,7 @@ For [#593](https://github.com/the-omega-institute/lean4human-agent-skills/issues
 | Files only, individual, private, withdrawn | No declaration for platform deposit. Preserve restrictions. |
 | CI release and restart | Backend owns publication. Reconcile the original operation. Repeated delivery and unrelated changes never mint a version. |
 | Revision of one paper | Keep its concept DOI, assign a new version DOI and retain the old files. Separate papers keep separate records. |
-| Public readback | Confirm the exact release and two files. Sandbox links go directly to the test record. Production requires a matching version DOI, Zenodo and DataCite. Never use one environment to repair the other. |
+| Public readback | Read the Zenodo record and both files from the configured origin. Display the service host and link to the version and concept records. Sandbox records are test results. |
 
 Exercise the five unchanged read-only shell blocks with HTTP fixtures and a mock rejecting writes. Blocks 1–2 check the site originals for each direct edition. Block 3 checks existing local preview data only. A missing local JSON file cannot require a second submission. Blocks 4–5 apply only to [historical production records](../skills/lean4human-paper-archive/SKILL.md#历史回查). Reject unknown sites, wrong merges, redirects, write modes and changed bytes. No preview proves eligibility, a grant or publication.
 

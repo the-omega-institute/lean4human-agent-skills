@@ -16,8 +16,7 @@ metadata:
   题仓 CI -> 验证 Lean -> 保护分支合入 -> 隔离构建 PDF 与源码
   GitHub -> 签名通知 -> Lean4Human 核对合入、双原件、稿内资料与平台账号
     |-- 缺直发声明 -> 只提供文件
-    |-- 预发布 -> Zenodo Sandbox -> 题页测试记录
-    +-- 正式 -> Zenodo -> DataCite -> 题页正式版本 DOI
+    +-- 联署声明齐全 -> 配置的 Zenodo 服务 -> 公开记录、PDF、源码 -> 题页 DOI
 ```
 
 新联署稿由[写作技能](../lean4human-pr-paper/SKILL.md#稿内直发声明)在原始 TeX 中附本版声明。平台按 GitHub 构建事件自动处理。个人稿、仅交稿或未获准稿件不加声明。作者姓名与可选 ORCID 来自自报，不能声称已认证。GitHub 提交人、作者、平台上传人分别记录。
@@ -28,8 +27,7 @@ metadata:
 
 核对 `GET /api/v1/problems/{id}/solution-paper`、含稿合入 SHA、题仓 Release、`paper.pdf`、`source.zip` 和两个摘要。ZIP 根目录只有该提交的 `note.tex`。比对公开版本的作者顺序、组织类型、标题、许可、父记录和两份文件。未回写就明确待核，不能凭 PDF、预留号或概念号宣布版本发表。
 
-- 预发布仅核对 `https://sandbox.zenodo.org/records/<编号>` 和 10.5072 测试号。明确标注测试，不作正式引用。
-- 正式站核对 10.5281 版本 DOI、Zenodo 公开版、DataCite findable 和 DOI 解析。引用本版使用 `doi`，引用全部版本使用 `conceptDoi`。旧记录缺字段就保留未知。
+两站用同一个流程。按题页返回的 `recordOrigin` 打开该服务的 `/records/<编号>`，核对 Zenodo 返回的版本与同版文件。引用本版使用 `doi`，引用全部版本使用 `conceptDoi`。沙箱记录标明 `sandbox.zenodo.org`，仅供测试。旧记录缺字段就保留未知。
 
 ## 取得站点核验的原件
 
