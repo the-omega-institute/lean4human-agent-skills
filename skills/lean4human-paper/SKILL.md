@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Find or draft one resolution note per solved Lean4Human problem. Verify individual or joint authorship and edition rights before publication and DOI linking through the original site.
 metadata:
-  version: "2.17.0"
+  version: "2.17.1"
 ---
 
 # Write resolution notes
@@ -54,7 +54,9 @@ Propose the user first for their task and `joint` by default. Use `individual` o
 
 For public work verify the submitting GitHub account with `gh api user`. Never request Zenodo credentials. A solver submitting their own authorized edition can attest their own rights directly. For another solver's work, verify the first solver's permission for this edition, uploader and channel. Where the existing solver grant applies, read `paper/authorization.json` on the `lean4human-paper` branch of the first solver's own public problem fork. Verify the owner ID against `acceptedSolution.githubId`. Require exactly `problem`, `proof_sha`, `authors`, `license`, `authorize_publication`, `authorize_zenodo` matching this edition and `allow_community_writer=true`. Preserve the signer and schema. Recheck the grant for each change. Never edit or reinterpret an old grant. An earlier channel's grant alone cannot authorize direct publication.
 
-Use a confirmed public name or expressly approved public `@login`. Omit unconfirmed affiliations. Verify any proposed iD against the author's own profile or verified publication and the public ORCID record. Use the bare hyphenated `orcid` and link `https://orcid.org/{orcid}` beside that author. Never infer identity from a name match or manual entry, guess an iD or repeat one. Preserve the exact approved list for community submissions.
+For a topic PR, follow [PR Paper's self-reported byline rules](../lean4human-pr-paper/SKILL.md#核对署名候选). For a separate resolution note written by the participant, reuse the supplied byline or [read existing preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once for their own candidate fields. Keep the requested writing scope. Never apply the participant's profile to another solver or overwrite an approved list.
+
+For independent resolution notes, use a confirmed public name or expressly approved public `@login`. Omit unconfirmed affiliations. Verify any proposed iD against the author's own profile or verified publication and the public ORCID record. Use the bare hyphenated `orcid` and link `https://orcid.org/{orcid}` beside that author. Never infer identity from a name match or manual entry, guess an iD or repeat one. Preserve the exact approved list for community submissions.
 
 ## Establish the exact result
 
@@ -172,7 +174,7 @@ Lean statement covers only the case $m=0$.
 find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved the initial sum, formalized it with Prove,
-ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean
+ran Lean and drafted the paper with PR Paper (skills 2.17.1). Lean
 checked only the initial sum. Lean4Human supplied proof checking and
 build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
@@ -286,7 +288,7 @@ find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved it by reversing the sum, formalized the
 identity with Prove, ran Lean and drafted the paper with PR Paper
-(skills 2.17.0). Lean checked only the formal identity. Lean4Human
+(skills 2.17.1). Lean checked only the formal identity. Lean4Human
 supplied proof checking and build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
@@ -360,7 +362,7 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
       "Through The Omega Institute's research workflow, ExampleBot formalized the initial sum and checked that the Lean statement covers only the case m=0."
     ],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.1). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -388,7 +390,7 @@ For the individual example, replace the following top-level values together. Fil
     "company": "ChronoAI Pte. Ltd.",
     "contributions": ["Mira Lee identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She takes responsibility for this edition."],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.17.1). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },

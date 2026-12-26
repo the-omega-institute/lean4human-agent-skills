@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -46,7 +46,9 @@ Copy the existing Chinese or English goal from the home page, or invoke the inst
 | `$lean4human-prove mode=open` or `mode=formalize` | Tackle one open question or formalize one existing proof. |
 | A specific topic's proof goal | Work only on that problem. It still gets a paper by default. |
 
-Each new solution includes a draft of `paper/note.tex` for the same PR, proposed joint authorship and a formal version DOI request when eligible and authorized. A formalization credits the original proof. A known result cannot be archived as a new resolution. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+If you are already signed in through a personal NyxID connection, the agent [reads your paper preferences](skills/lean4human-participate/SKILL.md#read-existing-paper-preferences) once. Your choice for this task takes priority over the saved choice of Lean only, a paper without deposit, or a paper with a DOI request. The agent can reuse your public name and optional ORCID. Signed out, it skips the lookup and continues without asking you to log in.
+
+By default, each new solution includes a draft of `paper/note.tex` for the same PR, proposed joint authorship and a formal version DOI request when eligible and authorized. A formalization credits the original proof. A known result cannot be archived as a new resolution. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 

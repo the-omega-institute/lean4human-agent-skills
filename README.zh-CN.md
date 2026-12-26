@@ -17,7 +17,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.17.1/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -45,6 +45,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 | `$lean4human-prove` 或「自动选一道题」 | 默认 `mode=auto`，只选一道题。 |
 | `$lean4human-prove mode=open` 或 `mode=formalize` | 攻克一道开放问题或形式化一份原证。 |
 | 题目页指定命题 | 只处理指定题，仍默认写稿。 |
+
+如果已通过个人 NyxID 连接登录，Agent 会[读取一次论文偏好](skills/lean4human-participate/SKILL.md#read-existing-paper-preferences)，沿用你的公开姓名和可选 ORCID。仅解题、写论文但不归档、写论文并申请 DOI 这三种选择，以你本次的要求为准，未指定时才用已保存的偏好。未登录就跳过读取，不会为此要求登录。
 
 每道新解答默认准备 `paper/note.tex`，与解答在同一 PR 交稿，拟联名署名，符合资格和授权时继续申请正式版本 DOI。原证形式化须写明原作者，已有结论不得按新解归档。首解后[单独补稿](skills/lean4human-pr-paper/SKILL.md)只改这份文件。
 
