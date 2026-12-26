@@ -1,4 +1,4 @@
-//! Decision reference for discovery, public revisions and idle topic supplements.
+//! Decision reference for discovery, public revisions and topic papers.
 //! The caller supplies observations from the original edition, account and receipts.
 //! A ready match includes the edition, selected locator, disposition, permanent ID
 //! and public readback. Reassess the answer for that exact target on resume.
@@ -6,10 +6,94 @@ use vstd::prelude::*;
 
 verus! {
 
+#[derive(Clone, Copy)]
 pub enum NoteSupport {
     Unknown,
     Obsolete,
     Ready,
+}
+
+pub enum PairAction {
+    Hold,
+    Reconcile,
+    PushForPrecheck,
+    Submit,
+}
+
+/// Complete search for the same question after verifying our solution.
+/// Exclude unfinished attempts and copies. For other complete answers take
+/// the earliest publication across all sources, in common UTC units.
+#[derive(Clone, Copy)]
+pub enum AnswerSearch {
+    SearchDue,
+    Inconclusive,
+    ProgressOnly,
+    NoMatch,
+    Published { earliest: i64 },
+}
+
+#[derive(Clone, Copy)]
+pub struct Priority {
+    pub own_verified: bool,
+    // First public submission of the complete Lean files. No timestamp
+    // before the initial push, or if the event cannot be verified.
+    pub submitted_at: Option<i64>,
+    pub search: AnswerSearch,
+}
+
+pub open spec fn has_priority(p: Priority) -> bool {
+    p.own_verified && p.submitted_at.is_some() && match p.search {
+        AnswerSearch::Published { earliest } => p.submitted_at.unwrap() < earliest,
+        AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+        _ => false,
+    }
+}
+
+/// Apply to the proof submission, even when the paper comes much later.
+pub fn solved_first(p: Priority) -> (first: bool)
+    ensures first == has_priority(p),
+{
+    match p.submitted_at {
+        None => false,
+        Some(ours) => p.own_verified && match p.search {
+            AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
+            AnswerSearch::Published { earliest } => ours < earliest,
+            AnswerSearch::NoMatch | AnswerSearch::ProgressOnly => true,
+        },
+    }
+}
+
+/// Eligibility includes rights, scope, a matching base and required checks
+/// for the current step. A missing receipt after a push is never a fresh push.
+pub fn combined_submission(
+    priority: Priority, eligible: bool, existing_submission: bool,
+    support: NoteSupport, initial_push: bool,
+) -> (action: PairAction)
+    ensures
+        (action == PairAction::Reconcile) == existing_submission,
+        (action == PairAction::PushForPrecheck) == (!existing_submission && eligible
+            && support == NoteSupport::Ready && initial_push && priority.own_verified
+            && priority.submitted_at.is_none()
+            && (priority.search == AnswerSearch::NoMatch || priority.search == AnswerSearch::ProgressOnly)),
+        (action == PairAction::Submit) == (!existing_submission && eligible
+            && support == NoteSupport::Ready && !initial_push && has_priority(priority)),
+{
+    if existing_submission {
+        PairAction::Reconcile
+    } else if !eligible || !matches!(support, NoteSupport::Ready) {
+        PairAction::Hold
+    } else if initial_push {
+        if priority.own_verified && priority.submitted_at.is_none()
+            && matches!(priority.search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
+            PairAction::PushForPrecheck
+        } else {
+            PairAction::Hold
+        }
+    } else if solved_first(priority) {
+        PairAction::Submit
+    } else {
+        PairAction::Hold
+    }
 }
 
 pub enum Supplement {
@@ -19,24 +103,24 @@ pub enum Supplement {
     Submit,
 }
 
-/// One idle topic at the point of a possible public write. Absence requires
+/// One manual or idle supplement at a possible public write. Absence requires
 /// complete history. Rights cover the note. Upgrade permission also requires
 /// a verified official fix and a supported maintenance route. A pending write
 /// includes a maintenance PR until its protected merge has been verified.
 pub fn supplement(
-    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+    priority: Priority, in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) -> (action: Supplement)
     ensures
         (action == Supplement::Reconcile) == pending,
-        (action == Supplement::Submit) == (!pending && idle_in_scope && own_receipt
+        (action == Supplement::Submit) == (!pending && has_priority(priority) && in_scope && own_receipt
             && absent && rights && support == NoteSupport::Ready),
-        (action == Supplement::Upgrade) == (!pending && idle_in_scope && own_receipt
+        (action == Supplement::Upgrade) == (!pending && has_priority(priority) && in_scope && own_receipt
             && absent && rights && support == NoteSupport::Obsolete && upgrade_allowed),
 {
     if pending {
         Supplement::Reconcile
-    } else if idle_in_scope && own_receipt && absent && rights {
+    } else if in_scope && own_receipt && absent && rights && solved_first(priority) {
         match support {
             NoteSupport::Ready => Supplement::Submit,
             NoteSupport::Obsolete if upgrade_allowed => Supplement::Upgrade,
