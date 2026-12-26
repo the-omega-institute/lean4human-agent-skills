@@ -44,7 +44,7 @@ Use the connection ID for personal login. Only for an explicitly chosen CLI-stor
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.17.1 \
+  --state-dir "$watch_state" --skills-version 2.18.0 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +52,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.17.1 \
+  --state-dir "$watch_state" --skills-version 2.18.0 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 
@@ -62,7 +62,7 @@ Use one newline per command on stdin and blocking JSON line reads on stdout. Tre
 | --- | --- |
 | `subscribe s1 discovery,proof` | New `ready` or `subscription_conflict` if the change would drop the current delivery. Stay within the authorized scope. |
 | `status q1` | Read the current delivery or null. |
-| `next q2` | Ask for an item when needed. On idle, wait for the next push. |
+| `next q2` | Ask for an item when needed. On idle, keep listening for the next push while Auto handles any [local backfill](../SKILL.md#backfill-a-missing-topic-paper). |
 | `accept a1 DELIVERY_ID` | Wait for `accepted` before working on a received item. |
 | `skip s2 DELIVERY_ID` | End a received or accepted delivery without reporting completion. |
 | `complete c1 DELIVERY_ID` | Report completion of the accepted work. Keep the underlying business receipts separately. |

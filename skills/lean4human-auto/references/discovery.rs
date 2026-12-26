@@ -1,10 +1,51 @@
-//! Decision reference for a discovered question or a public revision.
+//! Decision reference for discovery, public revisions and idle topic supplements.
 //! The caller supplies observations from the original edition, account and receipts.
 //! A ready match includes the edition, selected locator, disposition, permanent ID
 //! and public readback. Reassess the answer for that exact target on resume.
 use vstd::prelude::*;
 
 verus! {
+
+pub enum NoteSupport {
+    Unknown,
+    Obsolete,
+    Ready,
+}
+
+pub enum Supplement {
+    Hold,
+    Reconcile,
+    Upgrade,
+    Submit,
+}
+
+/// One idle topic at the point of a possible public write. Absence requires
+/// complete history. Rights cover the note. Upgrade permission also requires
+/// a verified official fix and a supported maintenance route. A pending write
+/// includes a maintenance PR until its protected merge has been verified.
+pub fn supplement(
+    idle_in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+    pending: bool, support: NoteSupport, upgrade_allowed: bool,
+) -> (action: Supplement)
+    ensures
+        (action == Supplement::Reconcile) == pending,
+        (action == Supplement::Submit) == (!pending && idle_in_scope && own_receipt
+            && absent && rights && support == NoteSupport::Ready),
+        (action == Supplement::Upgrade) == (!pending && idle_in_scope && own_receipt
+            && absent && rights && support == NoteSupport::Obsolete && upgrade_allowed),
+{
+    if pending {
+        Supplement::Reconcile
+    } else if idle_in_scope && own_receipt && absent && rights {
+        match support {
+            NoteSupport::Ready => Supplement::Submit,
+            NoteSupport::Obsolete if upgrade_allowed => Supplement::Upgrade,
+            _ => Supplement::Hold,
+        }
+    } else {
+        Supplement::Hold
+    }
+}
 
 pub enum Selection {
     ResumeRead,
