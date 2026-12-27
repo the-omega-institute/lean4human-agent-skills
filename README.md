@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.5/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.6/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -56,7 +56,7 @@ The skills carry the selected site and verified installation or source through t
 
 Start directly from a GitHub topic repository or let your agent find a topic. A topic that accepts both files needs only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
-If a verified old template accepts Lean submissions but blocks the combined PR, the agent can [submit Lean first, then upgrade and supplement](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic) within the run's scope. It verifies first acceptance before opening a separate official template upgrade PR. After protected merge it rechecks the original proof and opens a note-only PR. Missing rights or uncertain capability hold the affected delivery.
+If a verified old template accepts Lean submissions but blocks the combined PR, the agent automatically [submits Lean first, then upgrades and supplements](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic) within the run's scope. It verifies first acceptance before opening a separate official template upgrade PR. After protected merge it rechecks the original proof and opens a note-only PR. Missing rights or uncertain capability hold the affected delivery.
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
