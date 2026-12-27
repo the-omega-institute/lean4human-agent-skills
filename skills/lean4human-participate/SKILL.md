@@ -54,6 +54,8 @@ If asked about a leftover Research entry after a project upgrade, explain that t
 
 ## Choose the access needed
 
+In answers and public handoffs cite only what supports the specific item, materially helped or requires attribution. Omit passing mentions. Verify the destination and link a readable public page, document or exact comment. Never cite API endpoints or raw responses, including those in historical records. Keep them for private checks. If a readable link is unavailable, identify the source and locator in words and flag the gap.
+
 When showing a paper source, link directly to the stable public HTTPS PDF if you or the returning skill verified the work and edition. Give the locator separately. Otherwise keep the verified edition or citation page and say what remains unchecked. Retain the original round and problem links.
 
 - **Browse.** Use `GET /api/v1/paper-works` to search charted bibliographic works. Pass a returned work ID to `GET /api/v1/paper-works/{id}` to find its public rounds and ready problems by permanent problem ID. Where published, the knowledge graph gives four edge categories (`create` opens a new topic, `local` links an existing Lean4Human topic, `external` cites a result outside Lean4Human, and `derived` follows from another item in the same paper). Older external links may cite only literature. Verify the pinned Lean declaration and coverage before reporting formalization. Use `GET /api/v1/papers` and its public round details to browse by submission, public problem listings to browse by topic, and `GET /api/v1/leaderboard` for community honors. Follow the returned cursors for paginated lists. The schema and these public reads require no login.
