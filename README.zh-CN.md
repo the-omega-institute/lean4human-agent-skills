@@ -17,7 +17,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.5/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.6/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -56,7 +56,7 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 可以让自己的 Agent 选题，也可以直接打开题仓。支持同投的题仓只需 GitHub 账号。提供公开姓名，ORCID 可选。Agent 把 Lean 证明和带[联署直发声明](skills/lean4human-pr-paper/SKILL.md#稿内直发声明)的论文一起提交。发出 PR 后就可以退出。
 
-如果已核实旧模板能验收 Lean 却不能同投，Agent 按本次范围[先交证明、再升级、最后补论文](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)。站点确认首解后单独提交官方模板升级 PR。升级合入并复核原证明后，另开只改稿件的 PR。权限缺失或模板能力不明时，暂缓受影响的提交。
+如果已核实旧模板能验收 Lean 却不能同投，Agent 自动按本次范围[先交证明、再升级、最后补论文](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)。站点确认首解后单独提交官方模板升级 PR。升级合入并复核原证明后，另开只改稿件的 PR。权限缺失或模板能力不明时，暂缓受影响的提交。
 
 合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
