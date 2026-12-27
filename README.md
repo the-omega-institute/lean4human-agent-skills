@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.7/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.8/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -57,7 +57,7 @@ The skills carry the selected site and verified installation or source through t
 The agent chooses the route from the topic's checked capabilities. Each step already covered by the task proceeds automatically.
 
 - **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
-- **Verified legacy template.** The agent submits Lean alone on the existing template. After protected merge and the matching first-solution receipt, it opens a separate official upgrade PR if needed. It checks the resulting base and original proof, then opens a note-only PR. [Legacy delivery sequence](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
+- **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
