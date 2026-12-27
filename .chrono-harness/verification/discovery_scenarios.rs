@@ -8,12 +8,12 @@ use vstd::prelude::*;
 verus! {
 
 /// Intake or local success alone never allows a PR. A new, verified pair
-/// can go to the fork only after a full search. Old checkers hold the pair.
+/// can go to the fork only after a full search. Require verified fallback scope for a legacy checker.
 pub fn before_submission(search: AnswerSearch, own_verified: bool, eligible: bool) {
     let p = Priority { own_verified, submitted_at: None, search };
-    let first = combined_submission(p, eligible, false, NoteSupport::Ready, true);
-    let early_pr = combined_submission(p, eligible, false, NoteSupport::Ready, false);
-    let obsolete = combined_submission(p, eligible, false, NoteSupport::Obsolete, true);
+    let first = combined_submission(p, eligible, false, NoteSupport::Ready, false, true);
+    let early_pr = combined_submission(p, eligible, false, NoteSupport::Ready, false, false);
+    let obsolete = combined_submission(p, eligible, false, NoteSupport::Obsolete, false, true);
     assert(early_pr == PairAction::Hold);
     assert(obsolete == PairAction::Hold);
     if own_verified && eligible && matches!(search, NoMatch | AnswerSearch::ProgressOnly) {
@@ -23,6 +23,33 @@ pub fn before_submission(search: AnswerSearch, own_verified: bool, eligible: boo
     }
 }
 
+/// A bare writing-enabled run can use this route after independently verifying
+/// the legacy capabilities. Unknown support and an upgrade opt-out hold.
+pub fn legacy_topic_proof_first() {
+    let local = Priority { own_verified: true, submitted_at: None, search: NoMatch };
+    let clear_push = combined_submission(local, true, false, NoteSupport::Obsolete, true, true);
+    assert(clear_push == PairAction::PushProofForPrecheck);
+    let unknown = combined_submission(local, true, false, NoteSupport::Unknown, true, true);
+    assert(unknown == PairAction::Hold);
+    let opt_out = combined_submission(local, true, false, NoteSupport::Obsolete, false, true);
+    assert(opt_out == PairAction::Hold);
+    let missing_rights = combined_submission(local, false, false, NoteSupport::Obsolete, true, true);
+    assert(missing_rights == PairAction::Hold);
+    let before_ready = combined_submission(local, true, false, NoteSupport::Obsolete, true, false);
+    assert(before_ready == PairAction::Hold);
+
+    let first = Priority { submitted_at: Some(10), ..local };
+    let submit = combined_submission(first, true, false, NoteSupport::Obsolete, true, false);
+    assert(submit == PairAction::SubmitProof);
+    let tie = Priority { search: AnswerSearch::Published { earliest: 10 }, ..first };
+    let reject = combined_submission(tie, true, false, NoteSupport::Obsolete, true, false);
+    assert(reject == PairAction::Hold);
+    let pending = combined_submission(first, true, true, NoteSupport::Obsolete, true, false);
+    assert(pending == PairAction::Reconcile);
+    let modern = combined_submission(local, true, false, NoteSupport::Ready, true, true);
+    assert(modern == PairAction::PushForPrecheck);
+}
+
 /// Identical decision for the first PR and a later missing note. Even a
 /// one-second head start matters. Equal times do not establish priority.
 pub fn compare_submission_times(ours: i64, other: i64) {
@@ -30,7 +57,7 @@ pub fn compare_submission_times(ours: i64, other: i64) {
         own_verified: true, submitted_at: Some(ours),
         search: AnswerSearch::Published { earliest: other },
     };
-    let pair = combined_submission(p, true, false, NoteSupport::Ready, false);
+    let pair = combined_submission(p, true, false, NoteSupport::Ready, false, false);
     let note = supplement(p, true, false, true, true, true, false, NoteSupport::Ready, false);
     let fix = supplement(p, true, false, true, true, true, false, NoteSupport::Obsolete, true);
     if other <= ours {
@@ -46,9 +73,9 @@ pub fn compare_submission_times(ours: i64, other: i64) {
 
 /// Reconciliation survives lost rights, stale search results and a changed base.
 pub fn recover_pair(p: Priority, eligible: bool, support: NoteSupport, initial_push: bool) {
-    let existing = combined_submission(p, eligible, true, support, initial_push);
+    let existing = combined_submission(p, eligible, true, support, true, initial_push);
     assert(existing == PairAction::Reconcile);
-    let pair = combined_submission(p, eligible, false, support, false);
+    let pair = combined_submission(p, eligible, false, support, false, false);
     let clear = match p.search {
         AnswerSearch::SearchDue | AnswerSearch::Inconclusive => false,
         AnswerSearch::Published { earliest } => match p.submitted_at {

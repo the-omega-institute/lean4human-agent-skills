@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.4/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.5/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -50,13 +50,13 @@ If you are already signed in through a personal NyxID connection, the agent [rea
 
 **Before sending a paper**, the agent verifies your independent proof or disproof against the full question and runs Lean locally. It then [searches for other answers](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving) in the literature, public discussions, code and topic history. Someone still working on it can continue in parallel. An earlier complete answer stops the paper, even in an unmerged PR. A later answer does not. Missing evidence or indistinguishable dates put the submission on hold.
 
-If the search establishes that you solved the question first, the agent normally submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+If the search supports your first solution, the agent starts writing automatically before site acceptance. Within the applicable terms it submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. The notice describes the scope. There is no per-paper approval step. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
 Start directly from a GitHub topic repository or let your agent find a topic. A topic that accepts both files needs only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
 
-If the topic checker cannot accept the pair, both files stay local. The agent explains the blocker and preserves the verified solution.
+If a verified old template accepts Lean submissions but blocks the combined PR, the agent can [submit Lean first, then upgrade and supplement](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic) within the run's scope. It verifies first acceptance before opening a separate official template upgrade PR. After protected merge it rechecks the original proof and opens a note-only PR. Missing rights or uncertain capability hold the affected delivery.
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
@@ -64,9 +64,9 @@ After acceptance the repository builds the PDF and source. Lean4Human publishes 
 
 Manual and automatic supplements use [the same timeline](skills/lean4human-paper/SKILL.md#check-public-priority-before-drafting). Your time is the first public submission of the complete Lean files. If a peer opens a draft at 09:00, you submit the complete proof at 10:05 and their first complete answer appears at 10:06 UTC that day, you can still submit a supplement months later. Being first on the site alone is insufficient. Cite the ideas that helped solve the question. Progress notices and ideas you arrived at independently need no mention.
 
-When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it can submit a missing note for your verified first solution. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
+When a fresh [continuous Auto run](skills/lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) has no other work, it checks one of your GitHub account's accepted first proofs or disproofs at a time. With proof and public writing enabled, it automatically submits an eligible missing note for your verified first solution. It checks the original repository and prior PRs even if no DOI appears. The independent `$lean4human-paper` batch stays separate.
 
-If an old checker prevents submission, Auto can first open a separate official template upgrade PR when authorized. It keeps the original problem, solution and credit, continues other work and rechecks the topic after protected merge. If blocked, it keeps the draft private and reports what is missing. An open PR confirms submission only.
+If a verified old checker prevents an otherwise eligible supplement, Auto opens the official template upgrade PR within the saved upgrade scope. It keeps the original problem, solution and credit, continues other work and rechecks the topic after protected merge. If blocked, it keeps the draft private and reports what is missing. An open PR confirms submission only.
 
 Say “skip old problems” to disable backfill or “no template upgrades” to keep it to supported topics. Existing sessions keep their scope. A single task or a selected round never starts this search.
 

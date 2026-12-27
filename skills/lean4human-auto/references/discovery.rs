@@ -18,6 +18,8 @@ pub enum PairAction {
     Reconcile,
     PushForPrecheck,
     Submit,
+    PushProofForPrecheck,
+    SubmitProof,
 }
 
 /// Complete search for the same question after verifying our solution.
@@ -64,10 +66,12 @@ pub fn solved_first(p: Priority) -> (first: bool)
 }
 
 /// Eligibility includes rights, scope, a matching base and required checks
-/// for the current step. A missing receipt after a push is never a fresh push.
+/// for the current step. Legacy proof-first additionally requires evidence
+/// of Lean-only support, a matching official fix and maintenance in scope.
+/// Missing or uncertain support cannot start a proof-first submission.
 pub fn combined_submission(
     priority: Priority, eligible: bool, existing_submission: bool,
-    support: NoteSupport, initial_push: bool,
+    support: NoteSupport, legacy_proof_first: bool, initial_push: bool,
 ) -> (action: PairAction)
     ensures
         (action == PairAction::Reconcile) == existing_submission,
@@ -77,22 +81,37 @@ pub fn combined_submission(
             && (priority.search == AnswerSearch::NoMatch || priority.search == AnswerSearch::ProgressOnly)),
         (action == PairAction::Submit) == (!existing_submission && eligible
             && support == NoteSupport::Ready && !initial_push && has_priority(priority)),
+        (action == PairAction::PushProofForPrecheck) == (!existing_submission && eligible
+            && support == NoteSupport::Obsolete && legacy_proof_first && initial_push
+            && priority.own_verified && priority.submitted_at.is_none()
+            && (priority.search == AnswerSearch::NoMatch || priority.search == AnswerSearch::ProgressOnly)),
+        (action == PairAction::SubmitProof) == (!existing_submission && eligible
+            && support == NoteSupport::Obsolete && legacy_proof_first
+            && !initial_push && has_priority(priority)),
 {
     if existing_submission {
-        PairAction::Reconcile
-    } else if !eligible || !matches!(support, NoteSupport::Ready) {
-        PairAction::Hold
-    } else if initial_push {
-        if priority.own_verified && priority.submitted_at.is_none()
-            && matches!(priority.search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
+        return PairAction::Reconcile;
+    }
+    if !eligible || !(matches!(support, NoteSupport::Ready)
+        || (matches!(support, NoteSupport::Obsolete) && legacy_proof_first)) {
+        return PairAction::Hold;
+    }
+    if initial_push {
+        if !priority.own_verified || priority.submitted_at.is_some()
+            || !matches!(priority.search, AnswerSearch::NoMatch | AnswerSearch::ProgressOnly) {
+            return PairAction::Hold;
+        }
+        if matches!(support, NoteSupport::Ready) {
             PairAction::PushForPrecheck
         } else {
-            PairAction::Hold
+            PairAction::PushProofForPrecheck
         }
-    } else if solved_first(priority) {
+    } else if !solved_first(priority) {
+        PairAction::Hold
+    } else if matches!(support, NoteSupport::Ready) {
         PairAction::Submit
     } else {
-        PairAction::Hold
+        PairAction::SubmitProof
     }
 }
 
@@ -103,8 +122,8 @@ pub enum Supplement {
     Submit,
 }
 
-/// One supplement at a possible public write. A saved split is in scope only
-/// for its original task while the split and paper are still authorized. The
+/// One supplement at a possible public write. A saved proof-first delivery
+/// is in scope only for its original task while its saved terms still apply. The
 /// first-solver receipt must match the protected merge. Absence requires complete history. Rights cover the note. Upgrade permission also requires
 /// a verified official fix and a supported maintenance route. A pending write
 /// includes a maintenance PR until its protected merge has been verified.

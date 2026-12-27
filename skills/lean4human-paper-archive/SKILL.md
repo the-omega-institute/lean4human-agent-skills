@@ -2,7 +2,7 @@
 name: lean4human-paper-archive
 description: Read-only verification of a GitHub topic paper, its files, version DOI and concept DOI. 题仓论文与版本号只读回查。
 metadata:
-  version: "2.18.4"
+  version: "2.18.5"
 ---
 
 # 论文归档、预演与版本回查
