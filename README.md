@@ -17,7 +17,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.6/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.7/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -50,13 +50,14 @@ If you are already signed in through a personal NyxID connection, the agent [rea
 
 **Before sending a paper**, the agent verifies your independent proof or disproof against the full question and runs Lean locally. It then [searches for other answers](skills/lean4human-prove/SKILL.md#check-for-other-answers-after-solving) in the literature, public discussions, code and topic history. Someone still working on it can continue in parallel. An earlier complete answer stops the paper, even in an unmerged PR. A later answer does not. Missing evidence or indistinguishable dates put the submission on hold.
 
-If the search supports your first solution, the agent starts writing automatically before site acceptance. Within the applicable terms it submits the solution and `paper/note.tex` in one PR with proposed joint authorship and an authorized version DOI request. The notice describes the scope. There is no per-paper approval step. It rechecks before pushing and opening the PR. Formalizations of known answers credit the original proof and omit the paper. After first acceptance, [a supplement](skills/lean4human-pr-paper/SKILL.md) changes only the note.
+If the search supports your first solution, the agent starts writing automatically within the stated scope, with proposed joint authorship and an authorized version DOI request. It rechecks before pushing and opening each PR. Formalizations of known answers credit the original proof and omit the paper.
 
 The skills carry the selected site and verified installation or source through the handoff. With no site or repository selected, work starts at `https://lean4human.org`. A resume keeps the original scope, even after a skill update. Ask for Lean only to skip writing, or for the paper only to stop at the verified files. Updates, reviews, inventories, messages and checks alone skip writing.
 
-Start directly from a GitHub topic repository or let your agent find a topic. A topic that accepts both files needs only a GitHub account. Give the name you want on the paper and optionally your ORCID. The agent submits the proof and [note with the joint publication declaration](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) together. You can leave once the PR is open.
+The agent chooses the route from the topic's checked capabilities. Each step already covered by the task proceeds automatically.
 
-If a verified old template accepts Lean submissions but blocks the combined PR, the agent automatically [submits Lean first, then upgrades and supplements](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic) within the run's scope. It verifies first acceptance before opening a separate official template upgrade PR. After protected merge it rechecks the original proof and opens a note-only PR. Missing rights or uncertain capability hold the affected delivery.
+- **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
+- **Verified legacy template.** The agent submits Lean alone on the existing template. After protected merge and the matching first-solution receipt, it opens a separate official upgrade PR if needed. It checks the resulting base and original proof, then opens a note-only PR. [Legacy delivery sequence](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
