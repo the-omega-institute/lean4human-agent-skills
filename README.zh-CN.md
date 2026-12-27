@@ -27,7 +27,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 无需参数，也可指定方向、题号或题目链接 | 单题证明或否证、实际验证、PR 与论文进度 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
-| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 获准后随解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
+| [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 自动为符合条件的解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
 | [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 同一次提交或指定版本 | 跟随原任务逐篇核对正式 DOI，或显式只读预演、回查 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 

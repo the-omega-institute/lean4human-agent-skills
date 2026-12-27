@@ -20,6 +20,8 @@ The site owns the localized controls, user context and clipboard feedback. This 
 
 Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides its philosophical foundation. Every intelligible structure has a logic, so mathematics and quantum, theoretical, and statistical physics share one graph with computation and every other axiomatic science whose claims compile into closed Lean 4 propositions. Each admitted topic freezes one `P` tied to a fixed source edition and locator. A Lean kernel-checked proof of `P` or `¬P` settles the topic under its registered dependencies.
 
+<a id="optional-tex-in-a-topic-repository"></a>
+
 ## Automatic topic papers
 
 The skills own the [solution defaults and startup terms](../skills/lean4human-prove/SKILL.md#solution-defaults), contribution reporting and handoff to [PR Paper](../skills/lean4human-pr-paper/SKILL.md). Exercise the [ordinary entries](../README.md#what-happens-when-you-start-a-proof) against one verified installation. Use the [production goal builder](https://github.com/the-omega-institute/lean4human/blob/c809787be0d800b84719ec0136531fb49880e656/web/src/agentPrompt.ts#L32-L50) and its English and Chinese home messages unchanged. No extra arguments or website change. [Scope and acceptance](https://github.com/the-omega-institute/lean4human-agent-skills/issues/570)
@@ -81,6 +83,8 @@ Apply [the same timeline](../skills/lean4human-paper/SKILL.md#check-public-prior
 - On May 2 the participant submits complete Lean files at 10:05 UTC. A 09:00 draft first completed at 10:06 leaves a June supplement eligible. Use the first public file submission event at the exact SHA, including helpers. Local work, verification, merge and publication dates give no priority. Follow date-only results to original timestamps, comparing time zones, edits, aliases and mirrors.
 - Move the other complete answer to 10:04 UTC on May 2. Reject the paper and its upgrade even if we hold site credit. Equal times, overlapping date precision, unsupported local dates or missing version histories defer the decision.
 - Require the actual solver and original contribution. A maintainer or a writer with a grant alone cannot submit a paper. A later correction that completes the proof moves its submission time. An existing delivery still reconciles without another write.
+
+<a id="resume-a-paper-from-an-explicitly-authorized-split"></a>
 
 ### Resume a paper after submitting proof first
 
