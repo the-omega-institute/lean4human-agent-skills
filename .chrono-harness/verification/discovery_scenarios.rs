@@ -31,8 +31,8 @@ pub fn compare_submission_times(ours: i64, other: i64) {
         search: AnswerSearch::Published { earliest: other },
     };
     let pair = combined_submission(p, true, false, NoteSupport::Ready, false);
-    let note = supplement(p, true, true, true, true, false, NoteSupport::Ready, false);
-    let fix = supplement(p, true, true, true, true, false, NoteSupport::Obsolete, true);
+    let note = supplement(p, true, false, true, true, true, false, NoteSupport::Ready, false);
+    let fix = supplement(p, true, false, true, true, true, false, NoteSupport::Obsolete, true);
     if other <= ours {
         assert(pair == PairAction::Hold);
         assert(note == Supplement::Hold);
@@ -72,7 +72,7 @@ pub fn supplemental_paper(
     let ready = matches!(support, NoteSupport::Ready);
     let fixable = matches!(support, NoteSupport::Obsolete) && upgrade_allowed;
     let action = supplement(
-        priority, in_scope, own_receipt, absent, rights, pending, support, upgrade_allowed,
+        priority, in_scope, false, own_receipt, absent, rights, pending, support, upgrade_allowed,
     );
     if pending {
         assert(action == Supplement::Reconcile);
@@ -85,6 +85,29 @@ pub fn supplemental_paper(
     } else {
         assert(action == Supplement::Hold);
     }
+}
+
+/// A saved split can resume without idle scanning after matching first acceptance.
+pub fn resume_split_paper() {
+    let first = Priority {
+        own_verified: true, submitted_at: Some(10),
+        search: AnswerSearch::Published { earliest: 11 },
+    };
+    let missing = supplement(first, false, true, false, true, true, false, NoteSupport::Obsolete, true);
+    assert(missing == Supplement::Hold);
+    let needs_upgrade = supplement(first, false, true, true, true, true, false, NoteSupport::Obsolete, true);
+    assert(needs_upgrade == Supplement::Upgrade);
+    let in_flight = supplement(first, false, true, true, true, true, true, NoteSupport::Ready, true);
+    assert(in_flight == Supplement::Reconcile);
+    let upgraded = supplement(first, false, true, true, true, true, false, NoteSupport::Ready, true);
+    assert(upgraded == Supplement::Submit);
+    let withdrawn = supplement(first, false, false, true, true, true, false, NoteSupport::Ready, true);
+    assert(withdrawn == Supplement::Hold);
+    let existing = supplement(first, false, true, true, false, true, false, NoteSupport::Ready, true);
+    assert(existing == Supplement::Hold);
+    let later = Priority { search: AnswerSearch::Published { earliest: 9 }, ..first };
+    let ineligible = supplement(later, false, true, true, true, true, false, NoteSupport::Obsolete, true);
+    assert(ineligible == Supplement::Hold);
 }
 
 pub fn discovered_paper(listed: bool, complete_lookup: bool) {
@@ -131,11 +154,39 @@ pub fn pending_material(intent: Intent, evidence: Evidence) {
     assert(action == Next::ReconcileSource);
 }
 
+/// A whole page of public roots can be consumed without inventory reads.
+/// The next page's flat control still needs its own eligibility check.
+pub fn revision_directory(history: bool, eligible: bool, busy: bool) {
+    let tree = revision_route(true, false, true, true, true);
+    assert(tree == RevisionRoute::Tree);
+    let skipped = revision_parent(tree, history, eligible, busy);
+    assert(skipped == Selection::Skip);
+    let flat = revision_route(true, true, false, false, false);
+    assert(flat == RevisionRoute::Inventory);
+    let parent = revision_parent(flat, true, true, false);
+    assert(parent == Selection::Prepare);
+}
+
+/// Missing, invalid or conflicting fields must never authorize a handoff.
+pub fn incomplete_revision_row(
+    valid: bool, count: bool, work: bool, tree: bool, revision: bool,
+    history: bool, eligible: bool, busy: bool,
+) {
+    let route = revision_route(valid, count, work, tree, revision);
+    if !valid || (count && (work || tree || revision)) || (!count && !(work && tree && revision)) {
+        assert(route == RevisionRoute::Incomplete);
+        let choice = revision_parent(route, history, eligible, busy);
+        assert(choice == Selection::ResumeRead);
+    }
+}
+
 pub fn revision_handoff(
     complete_history: bool, eligible_parent: bool, active_candidate: bool,
     changed: bool, resolved: bool, grant: bool, scope: bool,
 ) {
-    let selection = revision_parent(complete_history, eligible_parent, active_candidate);
+    let selection = revision_parent(
+        RevisionRoute::Inventory, complete_history, eligible_parent, active_candidate,
+    );
     assert(!complete_history ==> selection == Selection::ResumeRead);
     assert(complete_history && (!eligible_parent || active_candidate)
         ==> selection == Selection::Skip);

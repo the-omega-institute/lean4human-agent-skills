@@ -103,24 +103,29 @@ pub enum Supplement {
     Submit,
 }
 
-/// One manual or idle supplement at a possible public write. Absence requires
-/// complete history. Rights cover the note. Upgrade permission also requires
+/// One supplement at a possible public write. A saved split is in scope only
+/// for its original task while the split and paper are still authorized. The
+/// first-solver receipt must match the protected merge. Absence requires complete history. Rights cover the note. Upgrade permission also requires
 /// a verified official fix and a supported maintenance route. A pending write
 /// includes a maintenance PR until its protected merge has been verified.
 pub fn supplement(
-    priority: Priority, in_scope: bool, own_receipt: bool, absent: bool, rights: bool,
+    priority: Priority, manual_or_idle_in_scope: bool, split_in_scope: bool,
+    own_receipt: bool, absent: bool, rights: bool,
     pending: bool, support: NoteSupport, upgrade_allowed: bool,
 ) -> (action: Supplement)
     ensures
         (action == Supplement::Reconcile) == pending,
-        (action == Supplement::Submit) == (!pending && has_priority(priority) && in_scope && own_receipt
+        (action == Supplement::Submit) == (!pending && has_priority(priority)
+            && (manual_or_idle_in_scope || split_in_scope) && own_receipt
             && absent && rights && support == NoteSupport::Ready),
-        (action == Supplement::Upgrade) == (!pending && has_priority(priority) && in_scope && own_receipt
+        (action == Supplement::Upgrade) == (!pending && has_priority(priority)
+            && (manual_or_idle_in_scope || split_in_scope) && own_receipt
             && absent && rights && support == NoteSupport::Obsolete && upgrade_allowed),
 {
     if pending {
         Supplement::Reconcile
-    } else if in_scope && own_receipt && absent && rights && solved_first(priority) {
+    } else if (manual_or_idle_in_scope || split_in_scope)
+        && own_receipt && absent && rights && solved_first(priority) {
         match support {
             NoteSupport::Ready => Supplement::Submit,
             NoteSupport::Obsolete if upgrade_allowed => Supplement::Upgrade,
@@ -128,6 +133,33 @@ pub fn supplement(
         }
     } else {
         Supplement::Hold
+    }
+}
+
+pub enum RevisionRoute {
+    Inventory,
+    Tree,
+    Incomplete,
+}
+
+/// Classify a directory row before requesting details. The caller checks
+/// the round ID, expected status and values of all present fields. Presence
+/// flags refer to keys, even if the corresponding value was invalid.
+pub fn revision_route(
+    valid: bool, point_count: bool, work_id: bool, tree_id: bool, revision: bool,
+) -> (route: RevisionRoute)
+    ensures
+        (route == RevisionRoute::Inventory) ==
+            (valid && point_count && !work_id && !tree_id && !revision),
+        (route == RevisionRoute::Tree) ==
+            (valid && !point_count && work_id && tree_id && revision),
+{
+    if valid && point_count && !work_id && !tree_id && !revision {
+        RevisionRoute::Inventory
+    } else if valid && !point_count && work_id && tree_id && revision {
+        RevisionRoute::Tree
+    } else {
+        RevisionRoute::Incomplete
     }
 }
 
@@ -141,19 +173,23 @@ pub enum Selection {
 /// still requesting changes and accepting revisions within the run's scope.
 /// Only Prepare proceeds to the inventory and authorization checks in next.
 pub fn revision_parent(
-    complete_history: bool, eligible_parent: bool, active_candidate: bool,
+    route: RevisionRoute, complete_history: bool, eligible_parent: bool, active_candidate: bool,
 ) -> (choice: Selection)
     ensures
-        (choice == Selection::ResumeRead) == !complete_history,
-        (choice == Selection::Skip) == (complete_history && (!eligible_parent || active_candidate)),
-        (choice == Selection::Prepare) == (complete_history && eligible_parent && !active_candidate),
+        (choice == Selection::ResumeRead) == (route == RevisionRoute::Incomplete
+            || (route == RevisionRoute::Inventory && !complete_history)),
+        (choice == Selection::Skip) == (route == RevisionRoute::Tree
+            || (route == RevisionRoute::Inventory && complete_history
+                && (!eligible_parent || active_candidate))),
+        (choice == Selection::Prepare) == (route == RevisionRoute::Inventory
+            && complete_history && eligible_parent && !active_candidate),
 {
-    if !complete_history {
-        Selection::ResumeRead
-    } else if active_candidate || !eligible_parent {
-        Selection::Skip
-    } else {
-        Selection::Prepare
+    match route {
+        RevisionRoute::Tree => Selection::Skip,
+        RevisionRoute::Incomplete => Selection::ResumeRead,
+        RevisionRoute::Inventory if !complete_history => Selection::ResumeRead,
+        RevisionRoute::Inventory if active_candidate || !eligible_parent => Selection::Skip,
+        RevisionRoute::Inventory => Selection::Prepare,
     }
 }
 

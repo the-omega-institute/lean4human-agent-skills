@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. Verify an independent solution and search for other answers before sending a topic paper with it.
 metadata:
-  version: "2.18.2"
+  version: "2.18.3"
 ---
 
 # Contribute a Lean solution
@@ -263,7 +263,7 @@ For a new solution require the [verified solution and completed search](#check-f
 
 Confirm a matching protected base and support for both files. Reconcile any prior push or PR first. Prepare the authorized solution and `paper/note.tex` on one branch and run the topic precheck. Use the [in-file declaration](../lean4human-pr-paper/SKILL.md#稿内直发声明) for joint publication. Submit one GitHub PR and return its URL. The contributor can leave immediately. The repository checks Lean, merges and builds the PDF and source. The author is responsible for accuracy and corrections.
 
-If either file cannot be submitted, keep both pending. Continue local work. Submit Lean ahead of the paper only if explicitly authorized to split the delivery. For a proof already accepted without a paper, require its original proof receipt and [first-solution timeline](../lean4human-paper/SKILL.md#check-public-priority-before-drafting) before a separate note-only PR. Follow the same topic attribution and work-event rules.
+If either file cannot be submitted, keep both pending. Continue local work. Submit Lean ahead of the paper only if explicitly authorized to split the delivery. For an authorized split, save both legs in the same target record. After matching the accepted first-solver receipt to the checked PR and protected merge, resume the same draft through [PR Paper](../lean4human-pr-paper/SKILL.md#自动补稿) with the saved scope and limits. For a proof already accepted without a paper, require its original proof receipt and [first-solution timeline](../lean4human-paper/SKILL.md#check-public-priority-before-drafting) before a separate note-only PR. Follow the same topic attribution and work-event rules.
 
 Credit sources actually used and describe the contribution. Credit alone cannot qualify a known answer for joint submission. The site receives the repository's signed release event. Use the supplied public name and optional ORCID, asking the user if needed. Treat them as self-reported. GitHub is the only account needed on a supported topic. Missing public evidence still holds a pair. A local solution alone cannot establish public priority.
 
