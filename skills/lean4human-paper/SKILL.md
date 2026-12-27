@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Find or draft a resolution note for a verified first solution. Verify individual or joint authorship and edition rights before publication and DOI linking through the original site.
 metadata:
-  version: "2.18.3"
+  version: "2.18.4"
 ---
 
 # Write resolution notes
@@ -40,7 +40,7 @@ Use the [first-solution decision](../lean4human-auto/references/discovery.rs) fo
 - Once submitted, require that timestamp on every route. Proceed only when there is no other complete answer or our submission strictly precedes every other answer. For example, our complete Lean files submitted at 10:05 UTC precede a draft posted at 09:00 and first completed at 10:06 on the same day. An authorized supplement can follow months later.
 - Cite an earlier complete answer and stop this paper, even if the other PR remains unmerged. For independent resolution notes also require public documentation before drafting, even privately. A missing required source, unresolved claim, missing submission event or genuinely indistinguishable order holds this item. Recheck on resume and before each public write, including supplement upgrades and personal handoffs. Preserve receipts and never repeat an uncertain write.
 
-**Credit in the paper.** Cite what actually helped solve the question. At the relevant step name the author, link the precise source and explain the useful construction, lemma, counterexample or correction and what you added. Keep progress announcements, unused suggestions and independently reached similarities out of the paper. Being able to derive a step yourself does not erase actual reliance on a source. Preserve required mathematical citations, licenses and attribution. The private priority search still counts an earlier complete solution even when you did not use it.
+**Credit in the paper.** Cite what actually helped solve the question. At the relevant step name the author, link the verified public edition, pinned code or exact discussion entry and explain the useful construction, lemma, counterexample or correction and what you added. Check where the link opens. Keep API endpoints and raw responses in private research notes. Omit passing mentions, progress announcements, unused suggestions and independently reached similarities. Being able to derive a step yourself does not erase actual reliance on a source. Preserve required mathematical citations, licenses and attribution. The private priority search still counts an earlier complete solution even when you did not use it.
 
 ## Permissions for a new manuscript
 
@@ -180,7 +180,7 @@ Lean statement covers only the case $m=0$.
 find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved the initial sum, formalized it with Prove,
-ran Lean and drafted the paper with PR Paper (skills 2.18.3). Lean
+ran Lean and drafted the paper with PR Paper (skills 2.18.4). Lean
 checked only the initial sum. Lean4Human supplied proof checking and
 build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
@@ -294,7 +294,7 @@ find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved it by reversing the sum, formalized the
 identity with Prove, ran Lean and drafted the paper with PR Paper
-(skills 2.18.3). Lean checked only the formal identity. Lean4Human
+(skills 2.18.4). Lean checked only the formal identity. Lean4Human
 supplied proof checking and build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
@@ -370,7 +370,7 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
       "Through The Omega Institute's research workflow, ExampleBot formalized the initial sum and checked that the Lean statement covers only the case m=0."
     ],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.3). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.4). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -398,7 +398,7 @@ For the individual example, replace the following top-level values together. Fil
     "company": "ChronoAI Pte. Ltd.",
     "contributions": ["Mira Lee identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She takes responsibility for this edition."],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.3). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.18.4). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },

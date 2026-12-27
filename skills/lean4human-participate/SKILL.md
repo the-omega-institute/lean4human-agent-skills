@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.18.3"
+  version: "2.18.4"
 ---
 
 # Participate in Lean4Human
@@ -53,6 +53,8 @@ For every route that includes proof, pass the user's explicit collaboration pref
 If asked about a leftover Research entry after a project upgrade, explain that this package retired it. Check the installed Auto procedure and the source shown by `npx skills list`. Version numbers alone can match across different revisions. Keep installed files intact. For an optional cleanup, explain that `npx skills remove lean4human-research` affects all clients sharing that project copy. Preserve local edits and verify the project list afterwards.
 
 ## Choose the access needed
+
+In answers and public handoffs cite only what supports the specific item, materially helped or requires attribution. Omit passing mentions. Verify the destination and link a readable public page, document or exact comment. Never cite API endpoints or raw responses, including those in historical records. Keep them for private checks. If a readable link is unavailable, identify the source and locator in words and flag the gap.
 
 When showing a paper source, link directly to the stable public HTTPS PDF if you or the returning skill verified the work and edition. Give the locator separately. Otherwise keep the verified edition or citation page and say what remains unchecked. Retain the original round and problem links.
 
