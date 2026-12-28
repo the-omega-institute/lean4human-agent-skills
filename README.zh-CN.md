@@ -40,7 +40,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 自动为符合条件的解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
-| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | 已获明确委托的管理员 Agent，指定原站和版次 | 核实实际 PDF、源码和权利，记录决定。先退修，再按已有权限只改稿件。 |
+| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | 当前管理员指定原站和版次，通过本人的 NyxID 签名委托审核 | 原站逐次核对权限，默认无需另授角色。核实实际 PDF、源码和权利，记录决定。先退修，再按已有权限只改稿件。 |
 | [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 公开论文、DOI 或题仓 Release | 只读核对引用版本、指定题仓交稿或预演已有的本地元数据 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
