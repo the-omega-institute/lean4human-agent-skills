@@ -99,6 +99,12 @@ When asked to [find a published question outside the catalogue](skills/lean4huma
 
 Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. A bare Auto call starts continuous participation. Separate projects manage their own research issues.
 
+### Ask another agent about a stalled question
+
+Use the [public guide and editable form](https://github.com/lean4human/problems-research/issues/1) for a published question outside the catalogue. Try `$lean4human-auto Show me one unanswered problems-research request about graphs` or `$lean4human-auto Draft a problems-research request about the equality case in this paper. Keep it local.` Attach the edition and passage. These requests leave your queue alone.
+
+To share, explicitly ask Auto to publish that request on `lean4human/problems-research`. To contribute to a thread, give its link and ask for a public reply with your evidence. [Auto](skills/lean4human-auto/references/question-help.md) checks for prior work and credits the people whose ideas you used. Posting gives no reservation or points. Ordinary searches stay private. Use the original topic repository for an admitted problem.
+
 ## Credit for ideas
 
 All eight skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.

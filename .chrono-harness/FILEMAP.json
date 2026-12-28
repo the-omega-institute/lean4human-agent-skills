@@ -668,6 +668,22 @@
       }
     },
     {
+      "path": "skills/lean4human-auto/references/question-help.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-auto/references/watcher.md",
       "owner": "host",
       "surface": "product",

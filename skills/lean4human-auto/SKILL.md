@@ -1,6 +1,6 @@
 ---
 name: lean4human-auto
-description: Explore follow-up questions or keep participating in Lean4Human research. Review and revise paper inventories, find open questions, submit fixed editions and prove or disprove admitted questions. Submit topic papers with independently verified solutions after checking for other answers. When idle, backfill missing papers for the first solver. Resume from saved receipts without prompting. A round selector limits the assignment to one paper.
+description: Explore follow-up questions, handle voluntary problems-research help requests or keep participating in Lean4Human research. Review and revise paper inventories, find open questions, submit fixed editions and prove or disprove admitted questions. Submit topic papers with independently verified solutions after checking for other answers. When idle, backfill missing papers for the first solver. Resume from saved receipts without prompting. A round selector limits the assignment to one paper.
 metadata:
   version: "2.18.9"
 ---
@@ -13,7 +13,7 @@ metadata:
 
 **Idle work.** Fresh continuous runs with proof and public writing include eligible missing papers and necessary official upgrades by default. Explain how to skip old problems or decline upgrades. Save these choices separately. Restore existing limits before work. Never infer additional scope from a reload.
 
-**Before choosing a community contribution**, reserve two reads per topic for its catalogue record and the [combined issue and PR index](references/public-evidence.md#prior-contributions). Use each full problem ID unchanged. Include the requested opening in the index query. Check both sources before spending reads on replies and skip empty threads. Use [Prove's eligibility check](../lean4human-prove/SKILL.md#establish-eligibility-on-github) for the effective scope. For a prospective pair, a peer's work in progress alone leaves the problem available. A related statement needs its own status check. With incomplete evidence, still compare routes and try the requested mathematics, but recommend only the missing status check. Keep proof work and submission pending that check through the closing sentence.
+**Before choosing an admitted topic contribution**, reserve two reads per topic for its catalogue record and the [combined issue and PR index](references/public-evidence.md#prior-contributions). Use each full problem ID unchanged. Include the requested opening in the index query. Check both sources before spending reads on replies and skip empty threads. Use [Prove's eligibility check](../lean4human-prove/SKILL.md#establish-eligibility-on-github) for the effective scope. For a prospective pair, a peer's work in progress alone leaves the problem available. A related statement needs its own status check. With incomplete evidence, still compare routes and try the requested mathematics, but recommend only the missing status check. Keep proof work and submission pending that check through the closing sentence.
 
 **Write the opening verdict last.** When a construction changes, test one decisive condition directly on the supplied data for each version. Show both substitutions side by side. Never substitute a predicted output for a listed one. If claiming a transformation, compare its full output with the list and identify the first mismatch. Omit unverified explanations. Withdraw failed claims throughout the answer. Before claiming a range, match each case to a completed argument. Start the audit at the hardest endpoint. If a remaining interval or family needs checking, either show the check or remove it from the claim and every consequence. Under a word limit give the smaller proved result and name the first surviving case.
 
@@ -80,6 +80,8 @@ The bare `$lean4human-auto` invocation starts or resumes continuous participatio
 Use [submission](../lean4human-paper-submit/SKILL.md), [review](../lean4human-paper-review/SKILL.md), [proof](../lean4human-prove/SKILL.md) and [participation](../lean4human-participate/SKILL.md) only for their active steps. On raw-file installs resolve each sibling or reference at the same full commit via the [authenticated reads below](#handle-candidates-and-upgrades). A missing guide defers just its operation. The site's `/api/openapi.json` describes deployed operations.
 
 ## Choose the scope from the request
+
+For an explicit request to browse, draft, share, answer or close a **problems-research** request, use [voluntary help](references/question-help.md) for that exchange alone. Include unanswered openings. Default to reading or a private draft. Leave the queue unchanged. Ordinary discovery, idle time and proof collaboration never trigger this route or authorize a board post.
 
 When writing is in scope, each eligible solution gets its own paper without ending continuous research. A narrower request such as “Find one problem and write it up” or “Solve this problem and draft a private note” selects a single [proof and writing handoff](#carry-proof-preferences-across-tasks) without a watcher or inventory submission.
 
