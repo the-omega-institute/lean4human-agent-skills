@@ -219,7 +219,8 @@ Keep private drafts and build outputs outside the submission worktree and its Gi
 
 1. Before committing, review the entire index from the repository root with `git diff --cached --name-status`. Compare modes and staged blobs with the expected originals. Adding selected paths leaves unrelated staged changes in place.
 2. Before pushing, pin the upstream base and candidate SHA. Inspect every outgoing commit, including intermediate trees, and the complete final diff. Stop on missing, extra, changed or unauthorized content. Deleting a private file later still exposes it in history. Preserve the user's index and worktree. Rebuild from the verified base in a clean isolated workspace using only permitted originals and repeat these checks.
-3. For a joint submission, [refresh the search](#check-for-other-answers-after-solving) before exposing the pair. Push only that verified SHA to the intended fork branch. Match the remote head and files to it before relying on a precheck or opening a PR. Stop on drift. Read back the full PR files before reporting what was submitted.
+3. If any outgoing commit contains a `% Lean4Human-Zenodo-v1` instruction, require authority for it and [check the original site's review contract](../lean4human-pr-paper/SKILL.md#核对原站逐版审核) before each exposure, including a resumed push or reopening the PR.
+4. For a joint submission, [refresh the search](#check-for-other-answers-after-solving) before exposing the pair. Push only that verified SHA to the intended fork branch. Match the remote head and files to it before relying on a precheck or opening a PR. Stop on drift. Read back the full PR files before reporting what was submitted.
 
 ## Check for other answers after solving
 

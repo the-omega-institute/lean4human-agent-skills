@@ -20,7 +20,7 @@ metadata:
 |---|---|
 | 仅 Lean 或 `paper=lean` | 仅走 Lean 流程。跳过署名、写稿和归档。独立补稿收到此限制就停止。 |
 | 仅交稿或 `paper=paper` | 交稿时省略直发声明。题仓仍构建 PDF 和源码。 |
-| 获准联署并申请平台归档 | 按[逐版归档交接](#逐版归档交接)区分 GitHub 直投与原站账号路径，交给原站审核。 |
+| 获准联署并申请平台归档 | 按[逐版归档交接](#逐版归档交接)区分 GitHub 直投与原站账号路径。写入或公开声明、申请归档前先[核对原站逐版审核](#核对原站逐版审核)。 |
 
 只有写作、预览或离线测试权限时保留私稿并返回路径。用例题走正式流程时照常交稿。解答和补稿 PR 限于原题仓。禁止把论文交在 PR 正文、评论或 Lean 注释里。不要启动批量写作或站内论文清单投稿。
 
@@ -56,9 +56,24 @@ metadata:
 
 对有值的 iD 核对格式和校验位，使用带连字符的标准形式，避免重复。偏好和绑定均不授予作者资格、公开或归档权限，无需为投稿绑定账号或领取积分。
 
+### 核对原站逐版审核
+
+旧站可能仅凭稿内声明就归档，等到 PR 评论时再查已经太晚。即使有独立单版授权，也要在下列每一步之前重新核对原站。
+
+- GitHub 路径写入或沿用声明、每次对外提交含声明的版本（包括推送、开单、重开）及发授权评论。同投、补稿、退修和断线恢复都适用。检查所有待推提交，后续删除声明仍会公开历史。
+- 账号路径的每一次归档 POST，包括获准恢复原批次。不能沿用上一步的检查结果。
+
+按[原题仓和环境](#先固定题仓和解答)锁定原 HTTPS 站点。只匿名 GET [公开说明](../lean4human-participate/SKILL.md#public-site-discovery) 中的 `/api/app`、`/api/nyxid/openapi.json` 和 `/api/openapi.json`，核对同源、无跳转的最新成功响应、Lean4Human 身份及适用的服务 ID。无需登录、绑定、探测私有接口或试投。
+
+1. 在两份 OpenAPI 中逐项匹配方法、路径和唯一的 `operationId`。令 `B=/api/v1/admin/publication-reviews`。须有 `GET B`（`listPublicationReviews`）、`GET B/{id}`（`readPublicationReview`）、`GET B/{id}/pdf`（`readPublicationReviewPdf`）、`GET B/{id}/tex`（`readPublicationReviewTex`）和 `POST B/{id}`（`updatePublicationReview`）。审核代理须同时使用 `NyxIDProxy` 和 `NyxIDDelegation`。
+2. 沿本路径各 POST 的 JSON 请求体解析引用。审核决定必须要求整数 `revision` 和字符串 `action`、`requestId`，并支持字符串 `evidence`、`expectedRightsDigest` 和布尔值 `rightsVerified`。代理目录须要求 `agentDisclosure`，完整说明须支持披露，可另含浏览器路径。可空字段仍须支持上述实际类型。
+3. 仅账号路径另核对[下文](#逐版归档交接)两个 POST 和同一批次路径的 `GET`（`getZenodoSubmissions`）。旧站也有同名操作。单版即使省略授权字段，也须确认首个 POST 支持 `work`、字符串 `evidence`、整数 `consentRevision` 和布尔值 `singleEdition`，第二个支持字符串数组 `editions`。恢复原批次还须有 `POST /api/v1/account/zenodo-submissions/resume`（`resumeZenodoSubmission`）及字符串 `batch`。
+
+缺项、过期、歧义、站点不符或有部署回退等冲突证据时，停止相关写入，私存待交稿和缺口。不得改换站点、渠道或授权方式。恢复时先按原句柄只读对账，结果不明不重发。撤回与只读核对照常。独立获准的 Lean 和无声明文件可照常提交，无需这项检查。不得擅自删声明交稿或拆分同投。兼容性只说明站点声明支持该流程，仍须核实本版权限、实际审核与归档回执。
+
 ### 稿内直发声明
 
-仅对直接从 GitHub 投稿且已获准公开、申请平台按 CC BY 4.0 归档的联署稿，在原文件 `\end{document}` 后的最后一行加入下面格式的注释。Agent 依实际内容填写，用户无需另交表格。下例为虚构格式示例。
+仅对直接从 GitHub 投稿且已获准公开、申请平台按 CC BY 4.0 归档的联署稿，先[核对原站逐版审核](#核对原站逐版审核)，再在原文件 `\end{document}` 后的最后一行加入下面格式的注释。Agent 依实际内容填写，用户无需另交表格。下例为虚构格式示例。
 
 ```tex
 % Lean4Human-Zenodo-v1 {"title":"Example","abstract":"Example result.","authors":[{"given":"Mira","family":"Lee","contribution":"Used an agent to construct and verify the proof."}],"project_contribution":"Checked the boundary cases.","ai_use":"An agent formalized the proof and drafted the note."}
@@ -68,7 +83,7 @@ metadata:
 
 ### 逐版归档交接
 
-只走已经确定的一条路径。每次新操作都先复查[权限与限制](../lean4human-participate/SKILL.md#apply-research-consent)，核准本版署名顺序、实际贡献、定稿、许可、公开身份和上传渠道。私下保留全体作者的原始依据与定稿绑定，对这份证据的确切字节计算 SHA-256。摘要只用于核对，不能代替原件。缺证就保存缺口，不发授权、不代签。个人稿和仅交文件到此停止。
+只走已经确定的一条路径。每次新操作都先复查[权限与限制](../lean4human-participate/SKILL.md#apply-research-consent)，核准本版署名顺序、实际贡献、定稿、许可、公开身份和上传渠道。私下保留全体作者的原始依据与定稿绑定，对这份证据的确切字节计算 SHA-256。摘要只用于核对，不能代替原件。缺证就保存缺口，不发授权、不代签。个人稿和仅交文件到此停止。发授权评论前和以下每次归档 POST 前分别[核对原站逐版审核](#核对原站逐版审核)。
 
 - **直接从 GitHub 交稿。** 仅在有独立授权且允许平台归档时使用上述声明。核对原 PR 投稿人与当前 GitHub 数字 ID 一致。由该投稿人或代表其执行的获授权 Agent 在原 PR 单独评论 `/lean4human authorize-doi <head> <evidence>`。替换为核实的 PR head（40 位小写十六进制）和私存依据的 SHA-256（64 位小写十六进制）。可在合入前发出。命令独占一行，必要时空一行附标准三行 v6 事件。不得公开私密原件。
   - 核对评论 ID、作者、正文和当前 head。授权评论须未经编辑（`created_at` 与 `updated_at` 相同）。同一 head 的有效授权摘要有冲突，或原投稿人已撤回时，停止交接。换 head 先重核整版，旧评论无效。
