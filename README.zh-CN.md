@@ -64,6 +64,8 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 - **支持同投。** Agent 在首解收录前把 Lean 证明和 [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) 放在同一个 PR。提交只需 GitHub 账号；署名使用公开姓名，ORCID 可选。
 - **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
+写入或公开稿内直发声明、通过账号申请归档前，Agent 会匿名[核对原站是否支持逐版审核](skills/lean4human-pr-paper/SKILL.md#核对原站逐版审核)。无法确认时暂停申请，另有许可的无声明文件仍可提交。
+
 合入后题仓构建 PDF 和源码。联署稿申请 DOI 只走[一条获准路径](skills/lean4human-pr-paper/SKILL.md#逐版归档交接)。GitHub 直投须由原投稿人在原 PR 用评论绑定本次提交和私存依据的摘要。账号投稿在核实 Release 后交接。管理员或获授权的 Agent 在每次归档前审核实际 PDF，退修后重建的版本也须重审。审核通过后仍要核实 DOI。[归档技能](skills/lean4human-paper-archive/SKILL.md#verify-a-public-edition)可以按引文或 DOI 核对任何已发表的论文。只有[核对某次题仓交稿](skills/lean4human-paper-archive/SKILL.md#verify-a-topic-release)才需要原始 GitHub Release。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
 ### 给以前解过的题补论文
