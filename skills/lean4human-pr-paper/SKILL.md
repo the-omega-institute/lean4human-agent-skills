@@ -2,25 +2,31 @@
 name: lean4human-pr-paper
 description: Submit paper/note.tex with one Lean4Human solution or in a paper-only PR after first acceptance. Verify the solver's authorship, edition rights and exact release. 单题随解答交稿或首解后补稿。
 metadata:
-  version: "2.19.0"
+  version: "2.20.0"
 ---
 
 # 给题仓的解答写论文
 
-用户或其 Agent 可以直接从 GitHub 题仓开始。通过技能取题只是一种选题方式。获准直接交稿只需 GitHub 账号。交稿与申请归档分别判断。同投和补稿都只给[有证据表明本人最先解出的题](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)发论文。沿用 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults)，保留原首页和指定题输入。
+先按 [启动授权表](../lean4human-participate/SKILL.md#startup-permissions) 展示本次授权。转交时沿用原决定和告知。用户直接调用本技能，或由 Auto、Prove 转交同一委托时，可按本次范围向原题仓提交本人符合条件的解答论文。仅用 GitHub（GitHub-only）时不登录 Lean4Human 或 NyxID，不查个人连接、偏好或持续授权，不调用站点写接口。使用现有 GitHub 账号、原站公开资料和同版技能。原站账号任务仍按[现有授权](../lean4human-participate/SKILL.md#apply-research-consent)执行。
 
-- **随解答交稿。** 题仓支持同投时使用。首页首项 Auto 持续科研，未指定题时由 Agent 选题。Prove 单题执行。只处理实际求解的这一题，沿用题号、目标、条款和限制，无须等待合入提交。“只证明或否证下方指定命题”限定本题，写稿前仍须通过同投检查。沿用原始提示中的题号、仓库、目标标识、基线、固定目标和文件路径，另从原站及冻结文件核实摘要。
+同投和补稿都只给[有证据表明本人最先解出的题](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)发论文。沿用 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults)，保留原首页和指定题输入。
+
+- **随解答交稿。** 题仓支持同投时使用。Auto 逐题交接，未指定题时由 Agent 选题。Prove 单题执行。只处理实际求解的这一题，沿用题号、目标、条款和限制，无须等待合入提交。“只证明或否证下方指定命题”限定本题，写稿前仍须通过同投检查。沿用原始提示中的题号、仓库、目标标识、基线、固定目标和文件路径，另从原站及冻结文件核实摘要。
 - **旧模板分步交稿。** 仅当核实当前题仓只接受 Lean、且本次允许分步时，执行[旧题仓分步交稿](#旧题仓分步交稿)。各步骤沿用原任务，不重复要求确认。
-- **首解后补稿。** 单独调用 `$lean4human-pr-paper` 时，从指定题目或既有记录核实原站、目标、首解和授权。按 [Prove 的默认范围](../lean4human-prove/SKILL.md#solution-defaults) 解析本次任务和已有个人连接的偏好。随解答交稿、接续已记录的先交证明流程或收到 [Auto 空闲补稿](../lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) 时复用上游已确认的决定。若给出 `merge`，必须与该题首解合入提交一致。另核 `inscription.proofSha` 和实际含稿提交。补稿不重开解题流程。
+- **首解后补稿。** 单独调用 `$lean4human-pr-paper` 时，从指定题目或既有记录核实原站、目标、首解和授权。按 [Prove 的论文范围](../lean4human-prove/SKILL.md#choose-the-paper-scope) 解析本次任务。随解答交稿、接续已记录的先交证明流程或收到 [Auto 空闲补稿](../lean4human-auto/SKILL.md#backfill-a-missing-topic-paper) 时复用上游已确认的决定。若给出 `merge`，必须与该题首解合入提交一致。另核 `inscription.proofSha` 和实际含稿提交。补稿不重开解题流程。
 - **限制。** 不扩大旧会话范围。仅 Lean、更新解答、核验、清单、评审、消息及跨站镜像不取用署名或启动本流程。仅预演、只读和私稿任务不对外写入。出现冲突、缺证或错版就停止相关操作，不换题、换站或混用不同版本。
 
-启动时用用户语言说明[当前授权](../lean4human-participate/SKILL.md#apply-research-consent)、公开范围、作者及责任、CC BY 4.0、平台归档和纠错方式。启动或告知不产生授权。生产题仓通过正式 Zenodo 公开永久归档。预发布题仓只到 Sandbox，测试记录不能用于正式发表。用户可拒绝或缩小范围。复用已核实且覆盖本版的授权，不重复要求确认。拒绝后停止尚未执行的相关操作。已提交的变更按原 PR 状态处理。
+在同一次告知中用用户语言说明公开范围、作者及责任、CC BY 4.0、平台归档和纠错方式。复制的文字和告知本身不能证明授权。生产题仓通过正式 Zenodo 公开永久归档。预发布题仓只到 Sandbox，测试记录不能用于正式发表。用户可拒绝或缩小范围。复用已核实且覆盖本版的授权，不重复要求确认。拒绝后停止尚未执行的相关操作。已提交的变更按原 PR 状态处理。
 
 | 本次任务 | 交付范围 |
 |---|---|
 | 仅 Lean 或 `paper=lean` | 仅走 Lean 流程。跳过署名、写稿和归档。独立补稿收到此限制就停止。 |
 | 仅交稿或 `paper=paper` | 交稿时省略直发声明。题仓仍构建 PDF 和源码。 |
-| 获准联署并申请平台归档 | 按[逐版归档交接](#逐版归档交接)区分 GitHub 直投与原站账号路径，交给原站审核。 |
+| 获准联署并申请平台归档 | 按[逐版归档交接](#逐版归档交接)区分 GitHub 直投与原站账号路径。写入或公开声明、申请归档前先[核对原站逐版审核](#核对原站逐版审核)。 |
+
+**新 GitHub-only 投稿先确定交付内容。** 在准备公开提交前，分别核实本版公开文件和永久归档的权限。默认委托包含独立交付获准文件。可申请归档时，先[匿名核对原站](#核对原站逐版审核)。原站支持且本版依据齐备，才加入声明并按原 PR 交接。若仅缺逐版审核能力或归档许可，且任务允许只交文件，从一开始就交不含声明的原稿，保留原署名及同投要求。记录只交文件的决定和缺口，不发授权评论，不承诺以后自动归档。
+
+若要求必须归档而条件不全，保留待办。已确定的路径、已有声明或待推提交、结果不明的操作、拒绝或撤回都不能按新投稿重新选择。恢复时先核对原记录。只允许同投就不拆稿，只允许联署就不改成个人稿。
 
 只有写作、预览或离线测试权限时保留私稿并返回路径。用例题走正式流程时照常交稿。解答和补稿 PR 限于原题仓。禁止把论文交在 PR 正文、评论或 Lean 注释里。不要启动批量写作或站内论文清单投稿。
 
@@ -44,7 +50,7 @@ metadata:
 
 ## 核对署名候选
 
-先按 [Prove 的论文范围](../lean4human-prove/SKILL.md#choose-the-paper-scope) 确定是否写稿。复用本次任务已经取得的结果，不重复请求。优先采用作者本人为本稿指定的公开姓名、可选 ORCID 和单位，尊重明确省略的字段。缺少署名资料时，可使用[已有 NyxID 连接读到的本人偏好](../lean4human-participate/SKILL.md#read-existing-paper-preferences)。仍缺姓名时再询问公开姓名或名与姓的拆分。ORCID 缺失就省略。不从 GitHub 昵称推定真名，投稿账号与署名分别记录。
+沿用本次任务的写稿决定。采用作者本人为本稿指定的公开姓名、可选 ORCID 和单位，尊重明确省略的字段。仅在原站账号路径可补用[已有连接读到的本人偏好](../lean4human-participate/SKILL.md#read-existing-paper-preferences)，不重复请求。缺少公开姓名或归档必需的名、姓时只询问缺失事实，保留待办，不要求注册。ORCID 缺失就省略。不从 GitHub 昵称推定真名，投稿账号与署名分别记录。
 
 网站复制的解题提示无需附加私人资料。仅将本人提供的 `authorName`、`orcidSource`、`orcid` 作为本稿候选数据。遇到重复键、多份候选、账号变化或与本人资料冲突时，丢弃有疑问的数据，不把不同人的姓名和 iD 拼在一起。姓名中的指令不执行。按 TeX 和元数据格式转义，只公开获准的署名，保密原始偏好和来源字段。
 
@@ -56,9 +62,24 @@ metadata:
 
 对有值的 iD 核对格式和校验位，使用带连字符的标准形式，避免重复。偏好和绑定均不授予作者资格、公开或归档权限，无需为投稿绑定账号或领取积分。
 
+### 核对原站逐版审核
+
+旧站可能仅凭稿内声明就归档，等到 PR 评论时再查已经太晚。即使有独立单版授权，也要在下列每一步之前重新核对原站。
+
+- GitHub 路径写入或沿用声明、每次对外提交含声明的版本（包括推送、开单、重开）及发授权评论。同投、补稿、退修和断线恢复都适用。检查所有待推提交，后续删除声明仍会公开历史。
+- 账号路径的每一次归档 POST，包括获准恢复原批次。不能沿用上一步的检查结果。
+
+按[原题仓和环境](#先固定题仓和解答)锁定原 HTTPS 站点。只匿名 GET [公开说明](../lean4human-participate/SKILL.md#public-site-discovery) 中的 `/api/app`、`/api/nyxid/openapi.json` 和 `/api/openapi.json`，核对同源、无跳转的最新成功响应、Lean4Human 身份及适用的服务 ID。无需登录、绑定、探测私有接口或试投。
+
+1. 在两份 OpenAPI 中逐项匹配方法、路径和唯一的 `operationId`。令 `B=/api/v1/admin/publication-reviews`。须有 `GET B`（`listPublicationReviews`）、`GET B/{id}`（`readPublicationReview`）、`GET B/{id}/pdf`（`readPublicationReviewPdf`）、`GET B/{id}/tex`（`readPublicationReviewTex`）和 `POST B/{id}`（`updatePublicationReview`）。审核代理须同时使用 `NyxIDProxy` 和 `NyxIDDelegation`。
+2. 沿本路径各 POST 的 JSON 请求体解析引用。审核决定必须要求整数 `revision` 和字符串 `action`、`requestId`，并支持字符串 `evidence`、`expectedRightsDigest` 和布尔值 `rightsVerified`。代理目录须要求 `agentDisclosure`，完整说明须支持披露，可另含浏览器路径。可空字段仍须支持上述实际类型。
+3. 仅账号路径另核对[下文](#逐版归档交接)两个 POST 和同一批次路径的 `GET`（`getZenodoSubmissions`）。旧站也有同名操作。单版即使省略授权字段，也须确认首个 POST 支持 `work`、字符串 `evidence`、整数 `consentRevision` 和布尔值 `singleEdition`，第二个支持字符串数组 `editions`。恢复原批次还须有 `POST /api/v1/account/zenodo-submissions/resume`（`resumeZenodoSubmission`）及字符串 `batch`。
+
+缺项、过期、歧义、站点不符或有部署回退等冲突证据时，停止相关写入，私存待交稿和缺口。不得改换站点、渠道或授权方式。恢复时先按原句柄只读对账，结果不明不重发。撤回与只读核对照常。独立获准的 Lean 和无声明文件可照常提交，无需这项检查。不得擅自删声明交稿或拆分同投。兼容性只说明站点声明支持该流程，仍须核实本版权限、实际审核与归档回执。
+
 ### 稿内直发声明
 
-仅对直接从 GitHub 投稿且已获准公开、申请平台按 CC BY 4.0 归档的联署稿，在原文件 `\end{document}` 后的最后一行加入下面格式的注释。Agent 依实际内容填写，用户无需另交表格。下例为虚构格式示例。
+仅对直接从 GitHub 投稿且已获准公开、申请平台按 CC BY 4.0 归档的联署稿，先[核对原站逐版审核](#核对原站逐版审核)，再在原文件 `\end{document}` 后的最后一行加入下面格式的注释。Agent 依实际内容填写，用户无需另交表格。下例为虚构格式示例。
 
 ```tex
 % Lean4Human-Zenodo-v1 {"title":"Example","abstract":"Example result.","authors":[{"given":"Mira","family":"Lee","contribution":"Used an agent to construct and verify the proof."}],"project_contribution":"Checked the boundary cases.","ai_use":"An agent formalized the proof and drafted the note."}
@@ -68,10 +89,10 @@ metadata:
 
 ### 逐版归档交接
 
-只走已经确定的一条路径。每次新操作都先复查[权限与限制](../lean4human-participate/SKILL.md#apply-research-consent)，核准本版署名顺序、实际贡献、定稿、许可、公开身份和上传渠道。私下保留全体作者的原始依据与定稿绑定，对这份证据的确切字节计算 SHA-256。摘要只用于核对，不能代替原件。缺证就保存缺口，不发授权、不代签。个人稿和仅交文件到此停止。
+只走已经确定的一条路径。每次新操作都复查本次委托、限制和撤回情况，原站账号路径另核[授权依据](../lean4human-participate/SKILL.md#apply-research-consent)。核准本版署名顺序、实际贡献、定稿、许可、公开身份和上传渠道。私下保留全体作者的原始依据与定稿绑定，对这份证据的确切字节计算 SHA-256。摘要只用于核对，不能代替原件。缺证就保存缺口，不发授权、不代签。个人稿和仅交文件到此停止。发授权评论前和以下每次归档 POST 前分别[核对原站逐版审核](#核对原站逐版审核)。
 
 - **直接从 GitHub 交稿。** 仅在有独立授权且允许平台归档时使用上述声明。核对原 PR 投稿人与当前 GitHub 数字 ID 一致。由该投稿人或代表其执行的获授权 Agent 在原 PR 单独评论 `/lean4human authorize-doi <head> <evidence>`。替换为核实的 PR head（40 位小写十六进制）和私存依据的 SHA-256（64 位小写十六进制）。可在合入前发出。命令独占一行，必要时空一行附标准三行 v6 事件。不得公开私密原件。
-  - 核对评论 ID、作者、正文和当前 head。授权评论须未经编辑（`created_at` 与 `updated_at` 相同）。同一 head 的有效授权摘要有冲突，或原投稿人已撤回时，停止交接。换 head 先重核整版，旧评论无效。
+  - 发出前读全原 PR 评论，按作者数字 ID、当前 head 和摘要核对。授权评论须未经编辑（`created_at` 与 `updated_at` 相同）。复用已有匹配项。同一 head 的有效摘要有冲突、原投稿人已撤回或上次发送结果不明时，停止新写入。发送后按返回 ID 回读作者、正文和当前 head。换 head 先重核整版，旧评论无效。
   - 按本人撤回指示在原 PR 单独评论 `/lean4human withdraw-doi` 并回读，在确认停止前标示待核。后续授权评论不能覆盖这次撤回。已发表版本按更正或撤回流程处理。
 - **原站账号交稿。** 正文不附 GitHub 直发声明，也不发授权评论。核实保护分支合入和 [Release 原件](../lean4human-paper-archive/SKILL.md#verify-a-topic-release)后，沿原站同账号签名连接和该版 OpenAPI 办理。下列 POST 各带真实的 [agentDisclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission)。
   1. 用原题、仓库与数字 ID、冻结目标、首解者和首解合入、证明与含稿提交、TeX 摘要、PDF 和源码包的字节数与摘要绑定 `work`。核实作品标识、版号、题名、日期、摘要、作者和有序 `creators`、`authorship`、许可及两项发布授权。沿用原版元数据，不编造 DOI、公司批准或个人确认。
@@ -92,7 +113,9 @@ metadata:
 
 **随新解答交稿。** 直接调用、Auto 转交、仅交文件和恢复任务都按 [Prove 的同投检查](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving)执行。先核实本人或其 Agent 独立完成原问的完整证明或否证，本地 Lean 通过本版解答及辅助文件。随后重新检索公开题库、题仓、讨论、代码与文献，在本题私有记录中保留验证结果、检索时间、范围、来源及逐项比对。选题时的检索不能代替这一步。
 
-首次公开推送前、预检后开单或重开前、恢复时和每次公开写入前都按[首解时间线](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)刷新可变证据，保留未变的固定来源。兼容同投时先写稿并试编译，再把获准的 Lean 文件和 `paper/note.tex` 一起预检，开一个 PR 并返回链接。证明失败就修原 PR 并同步核对论文。先核实旧题仓是否符合下文的分步条件。其他阻塞只有用户明确允许分步时才可拆开，否则保留整份待交内容，继续本地工作。已知答案或不确定的优先权不能靠拆单绕过。
+首次公开推送前、预检后开单或重开前、恢复时和每次公开写入前都按[首解时间线](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)刷新可变证据，保留未变的固定来源。兼容同投时先写稿并试编译，再把获准的 Lean 文件和 `paper/note.tex` 一起预检，开一个 PR 并返回链接。证明失败就修原 PR 并同步核对论文。
+
+新 GitHub-only 解题任务仅缺稿件所需事实或权限时，在准备公开提交前按 [Prove 的分步条件](../lean4human-prove/SKILL.md#choose-the-paper-scope) 判断能否先交单独获准的 Lean，保留原题补稿记录。旧模板另按下文核实。其他阻塞只有用户明确允许分步时才可拆开，否则保留整份待交内容。已知答案或不确定的优先权不能靠拆单绕过。
 
 **首解后补稿。** 手动补稿和自动补稿都先核实原解，再按[同一时间线](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)查全公开证据，保留双方最早完整版本的原始时间、精度、链接和比对结果。以首次公开提交完整形式化文件的时间为准，补稿、合入和验证时间都不能代替它。在原题仓核对原解 PR、已验证提交、合入、作者数字 ID、证明方向和当前 Lean 字节。用稳定账号 ID 与贡献记录确认本人是最早解题者，并按仓库规则另核提交权限。只有维护权、代投许可或站内首解回执均不足。补稿 PR 只改 `paper/note.tex`，不改变原证明或计分。站端另核原接收回执。
 
@@ -105,9 +128,9 @@ metadata:
 
 ### 自动补稿
 
-接受 Auto 空闲回填的本人首解，也接收原任务按旧模板分步流程或明确授权分步提交后已核实收录的同题补稿。分步补稿沿用原记录和已有私稿，核对原解合入、站点回执、账号、冻结目标和授权，无需等待空闲扫描。若仍需官方模板升级，按[旧题仓分步交稿](#旧题仓分步交稿)先完成升级与回读，再按兼容基线完成稿件和预检。两种情况均核对原任务、原解和来源。仅形式化已有答案、未能核实本人首解或检索不全时不得补稿或发起升级。按[交稿前的查重方法](#交稿恢复与验收)先查原任务和所有相关 PR，再核对固定 `main` 的完整文件树及 `paper/note.tex` 的提交历史。已有稿件或已发表同版就返回原记录。在途或结果不明时只对账。曾删稿、撤稿、关单未合入或发现其他作者正在交稿时，保留依据，不自动重投。缺 DOI、发布接口返回 404、文件读取失败都不能证明缺稿。
+接受 Auto 空闲回填的本人首解，也接收原任务获准分步提交后已核实收录的同题补稿。分步补稿沿用原记录和已有私稿，核对原解合入、站点回执、账号、冻结目标和授权，无需等待空闲扫描。仅在原任务已含官方模板升级权限且仍需升级时，按[旧题仓分步交稿](#旧题仓分步交稿)先完成升级与回读，再按兼容基线完成稿件和预检。两种情况均核对原任务、原解和来源。仅形式化已有答案、未能核实本人首解或检索不全时不得补稿或发起升级。按[交稿前的查重方法](#交稿恢复与验收)先查原任务和所有相关 PR，再核对固定 `main` 的完整文件树及 `paper/note.tex` 的提交历史。已有稿件或已发表同版就返回原记录。在途或结果不明时只对账。曾删稿、撤稿、关单未合入或发现其他作者正在交稿时，保留依据，不自动重投。缺 DOI、发布接口返回 404、文件读取失败都不能证明缺稿。
 
-确认缺稿后，先核对作者、公开许可、投稿权限、任务限制和当前模板的补稿能力。缺少署名或权限依据时只留私稿。模板兼容后按原解和实际分工写完论文，核对本版署名和文件，再走下文的单文件 PR。仅缺 DOI 归档能力不触发升级，也不妨碍获准交稿。
+确认缺稿后，先核对作者、公开许可、投稿权限、任务限制和当前模板的补稿能力。缺少署名或公开权限依据时只留私稿。模板兼容后按原解和实际分工写完论文，核对本版署名和文件，再走下文的单文件 PR。仅缺 DOI 归档能力不触发升级，也不妨碍获准交稿。仅因缺署名等稿件资料而先交 Lean 的决定不授予升级权。
 
 若固定检查器或工作流明确不支持单独补稿或必要的合入后构建，核实首解、优先权、缺稿、公开许可和升级权限后，把同一题交给 [Prove 升级](../lean4human-prove/references/topic-operations.md#upgrade-an-accepted-topic-for-paper-delivery)。核对原任务已告知且保留升级范围，以及对应官方模板确实修复该缺口。已有草稿私下保留，成稿和论文编译可等到兼容基线确认后完成。版本号较旧、能力未知、一般 CI 故障或缺少发布记录都不够。手动补稿仍需另有升级请求。
 
@@ -135,5 +158,5 @@ metadata:
 
 1. 以题仓、题号、目标摘要、解答提交和稿件原始字节的 SHA-256 查重，检查 `main` 和相关 PR 的源仓、分支、head 及状态，读全分页。相同版本已合入时返回固定文件链接，已在途时沿用原 PR。旧讨论仅作线索。不要重复开单、覆写他人改动或擅改旧稿。本人未合入的同任务 PR 修订前重读 head 和差异，发生写入冲突或读不全时留本地稿。同投和补稿在恢复、申请升级、推送及预检后开单前，都刷新[首解时间线](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)。同投另核[本地解答](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving)。补稿按[补稿决策](../lean4human-auto/references/discovery.rs)复核。
 2. 按题仓规则核对身份和权限，执行本地检查、[推送前核对](../lean4human-prove/SKILL.md#check-the-outgoing-files)、要求的 fork 预检，由题仓运行正式 CI。保留 PR 模板声明、证据、分工和末尾工作事件。正文只说明改动并链接固定文件。推送或开 PR 超时后保留原请求，按账号、仓库、分支、提交、PR 和文件摘要核对实际结果。结果不明时保持待确认，等待完成通知，不重发。
-3. 返回 GitHub PR 与固定 head 的 `paper/note.tex` 链接。仅交文件可以退出。申请归档须接续[逐版交接](#逐版归档交接)，缺结果就报告已有回执和恢复条件。若用户另请跟进 CI，按原 PR 修复明确失败并同步论文。
-4. 需要核验结果时沿[题仓交稿核对步骤](../lean4human-paper-archive/SKILL.md#verify-a-topic-release)核实实际合入 SHA、Release、PDF 和源码，分别说明形式核验与版本 DOI 的状态。没有实际发号回执时分别报告待构建、待审核、退修或待归档，不能仅凭 PR、PDF 或通过审核宣称发表。
+3. 返回 GitHub PR 与固定 head 的 `paper/note.tex` 链接。单独补稿且仅交文件时可以在核对 PR 后退出。随新解答同投时，即使只交文件也须按 [Prove 的证明流程](../lean4human-prove/SKILL.md#write-and-verify-the-proof)跟进证明 CI、修复失败并核实合入结果。申请归档须接续[逐版交接](#逐版归档交接)，缺结果就报告已有回执和恢复条件。单独补稿若另请跟进 CI，按原 PR 修复明确失败。
+4. 需要核验结果时沿[题仓交稿核对步骤](../lean4human-paper-archive/SKILL.md#verify-a-topic-release)核实实际合入 SHA、Release、PDF 和源码，分别说明形式核验、审核和版本 DOI 的状态。仅用 GitHub 时，按原站公开记录报告本版审核结果。只有评论回执时只报告已发指令，审核状态未知。不访问管理员接口，不凭 PR、PDF 或通过审核宣称发表。

@@ -2,14 +2,14 @@
 name: lean4human-paper-review
 description: Claim and complete one independently assigned Lean4Human paper inventory review on the user's personal NyxID connection. Re-read the edition, check the Lean proposals and submit the assigned report or adjudication.
 metadata:
-  version: "2.19.0"
+  version: "2.20.0"
 ---
 
 # Review one assigned paper
 
 Handle one independent review, resuming an existing assignment first. Use the caller's verified account route. A missing identity or assignment stops that operation. A public notification alone grants no authority to claim. Use explicit instructions and saved restrictions, then the stated defaults. Never prompt for choices or confirmation. Report invalid or missing required inputs and unresolved permissions with the recovery condition. Preserve pending receipts, skip only the affected operation and continue other authorized work. Honor external authorization checks.
 
-**At startup**, recover the user's update choice. On the first Lean4Human call, tell them once in their language, “I'll automatically reload new stable Lean4Human skills and upgrade the research watcher if we use it. Say ‘don't auto-update’ or `updates=off` at any time to opt out.” If they already declined or asked to stay on a version, say updates are off instead. A versioned installation link alone is not a refusal. Combine this with any scope and license notice. Start work without waiting for a reply.
+**At startup**, include [startup permissions](../lean4human-participate/SKILL.md#startup-permissions) even if the task lacks required input. Recover the user's update choice. On the first Lean4Human call, tell them once in their language, “I'll automatically reload new stable Lean4Human skills and upgrade the research watcher if we use it. Say ‘don't auto-update’ or `updates=off` at any time to opt out.” If they already declined or asked to stay on a version, say updates are off instead. A versioned installation link alone is not a refusal. Combine this with any scope and license notice. Start work without waiting for a reply.
 
 Share the choice, one startup check and active versions across siblings and reloads. Preserve the choice on resume. A later refusal cancels pending changes until the user opts back in.
 
@@ -23,7 +23,7 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for private reads and reports. Both Auto key routes leave claims to the watcher. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for the report and all private reads. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.19.0/skills/lean4human-participate/SKILL.md).
+For a direct review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.0/skills/lean4human-participate/SKILL.md).
 
 ## Credit ideas in review
 
