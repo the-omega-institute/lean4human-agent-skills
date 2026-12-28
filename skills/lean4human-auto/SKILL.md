@@ -9,7 +9,7 @@ metadata:
 
 **Continuous research.** A fresh `$lean4human-auto` with no arguments starts continuous work. The same applies to the home page's `/goal 使用 lean4human-auto 技能，` and `/goal Use the lean4human-auto skill.` followed by the research task, update instructions and repository link. The agent chooses problems when none is specified. The second entry, `$lean4human-prove mode=auto`, handles one problem.
 
-**Load only the current procedure.** When proof is in scope, use [Prove's defaults](../lean4human-prove/SKILL.md#solution-defaults) once and carry the private decision across handoffs. Solve and verify before opening solution-paper guides. For writing in scope, explain that a public pair normally travels together. In that case explain at startup that a verified legacy topic gets Lean first, any necessary official upgrade after confirmed acceptance, then its note. Preserve the user's choice and verified package on resume and reload.
+**Load only the current procedure.** When proof is in scope, use [Prove's defaults](../lean4human-prove/SKILL.md#solution-defaults) once and carry the private decision across handoffs. Solve and verify before opening solution-paper guides. For public writing, explain at startup that the proof and paper normally share one PR. A verified legacy topic gets Lean first, any necessary official upgrade after confirmed acceptance, then its note. Preserve the user's choice and verified package on resume and reload.
 
 **Idle work.** Fresh continuous runs with proof and public writing include eligible missing papers and necessary official upgrades by default. Explain how to skip old problems or decline upgrades. Save these choices separately. Restore existing limits before work. Never infer additional scope from a reload.
 
