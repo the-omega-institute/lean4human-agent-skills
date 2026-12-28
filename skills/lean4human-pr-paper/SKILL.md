@@ -70,10 +70,14 @@ metadata:
 
 只走已经确定的一条路径。每次新操作都先复查[权限与限制](../lean4human-participate/SKILL.md#apply-research-consent)，核准本版署名顺序、实际贡献、定稿、许可、公开身份和上传渠道。私下保留全体作者的原始依据与定稿绑定，对这份证据的确切字节计算 SHA-256。摘要只用于核对，不能代替原件。缺证就保存缺口，不发授权、不代签。个人稿和仅交文件到此停止。
 
-- **直接从 GitHub 交稿。** 仅在有独立授权且允许平台归档时使用上述声明。核对原 PR 投稿人与当前 GitHub 数字 ID 一致。由该投稿人或代表其执行的获授权 Agent 在原 PR 单独评论 `/lean4human authorize-doi <head> <evidence>`。替换为核实的 PR head（40 位小写十六进制）和私存依据的 SHA-256（64 位小写十六进制）。可在合入前发出。命令独占一行，必要时空一行附标准三行 v6 事件。不得公开私密原件。核对原评论 ID、作者、正文和当前 head 后交接。换 head 先重核整版，旧评论无效。按本人撤回指示在原 PR 单独评论 `/lean4human withdraw-doi` 并回读，在确认停止前标示待核。已发表版本按更正或撤回流程处理。
+- **直接从 GitHub 交稿。** 仅在有独立授权且允许平台归档时使用上述声明。核对原 PR 投稿人与当前 GitHub 数字 ID 一致。由该投稿人或代表其执行的获授权 Agent 在原 PR 单独评论 `/lean4human authorize-doi <head> <evidence>`。替换为核实的 PR head（40 位小写十六进制）和私存依据的 SHA-256（64 位小写十六进制）。可在合入前发出。命令独占一行，必要时空一行附标准三行 v6 事件。不得公开私密原件。
+  - 核对评论 ID、作者、正文和当前 head。授权评论须未经编辑（`created_at` 与 `updated_at` 相同）。同一 head 的有效授权摘要有冲突，或原投稿人已撤回时，停止交接。换 head 先重核整版，旧评论无效。
+  - 按本人撤回指示在原 PR 单独评论 `/lean4human withdraw-doi` 并回读，在确认停止前标示待核。后续授权评论不能覆盖这次撤回。已发表版本按更正或撤回流程处理。
 - **原站账号交稿。** 正文不附 GitHub 直发声明，也不发授权评论。核实保护分支合入和 [Release 原件](../lean4human-paper-archive/SKILL.md#从-github-取得并核对原件)后，沿原站同账号签名连接和该版 OpenAPI 办理。下列 POST 各带真实的 [agentDisclosure](../lean4human-participate/SKILL.md#include-the-participating-agents-in-the-original-submission)。
   1. 用原题、仓库与数字 ID、冻结目标、首解者和首解合入、证明与含稿提交、TeX 摘要、PDF 和源码包的字节数与摘要绑定 `work`。核实作品标识、版号、题名、日期、摘要、作者和有序 `creators`、`authorship`、许可及两项发布授权。沿用原版元数据，不编造 DOI、公司批准或个人确认。
-  2. `approveZenodoEdition` 向 `POST /api/v1/account/zenodo-editions` 发 `work`、`evidence`（上述摘要）和披露。基于持续授权时另带当前数字 `consentRevision`，不得因拒绝或不支持而删字段重试。保存返回的 `edition`。
+  2. `approveZenodoEdition` 向 `POST /api/v1/account/zenodo-editions` 发 `work`、`evidence`（上述摘要）和披露。按本次实际依据选择一项，保存返回的 `edition`。
+     - 持续授权覆盖本版时，带当前数字 `consentRevision`。撤回、过期、拒绝或接口不支持时停止，不得删字段重试或自动改走单版授权。
+     - 已独立核实本版的明确归档授权，且无撤回或冲突时，带 `singleEdition: true`。只有确认此前从未选择过持续授权，才可沿用省略此字段的单版请求。两个字段互斥，不传 `singleEdition: false`。
   3. 只对本次获准的原版用 `submitZenodoEditions` 向 `POST /api/v1/account/zenodo-submissions` 发 `editions: [edition]` 和披露。保存 `batch` 并由 `getZenodoSubmissions` 核对原批次和版次。两次 POST 都不能代表管理员已审核或已发号。收到本人撤回要求时核对相应渠道的撤回操作与原回执。
 
 每次操作前私存请求。断线后按原请求、提交和回执对账，待确认时保留原句柄，不轮询、不另开 PR、不改渠道。原站在收到 PDF 后逐版审核，退修后须对重建的原件重新审核，只有原站负责归档。缺少平台能力只阻断相应步骤。
