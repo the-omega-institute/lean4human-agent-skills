@@ -2,7 +2,7 @@
 name: lean4human-paper-archive
 description: Verify a public paper or DOI, compare an exact Lean4Human topic release with its published files, or preview existing local metadata. Read only.
 metadata:
-  version: "2.20.0"
+  version: "2.20.1"
 ---
 
 # Verify a paper or topic release
