@@ -136,6 +136,22 @@ Only for an explicitly requested separate reply, [link the published answer](../
 
 [Paper](../skills/lean4human-paper/SKILL.md) starts a batch covering proved and disproved conjectures and open questions. A problem ID or URL narrows the run. Check all four paginated queries, a restarted page, an incomplete inscription and a duplicate ID. An unavailable item must leave the rest of the batch eligible. A duplicate must preserve the same first edition and writing credit. Tests stay on loopback. A discovery scan never supplies a publication batch. Only the verified original task can identify the submitted editions.
 
+## Voluntary help on external questions
+
+[Participate](../skills/lean4human-participate/SKILL.md#start-from-the-link-alone) passes the original request to [Auto](../skills/lean4human-auto/references/question-help.md). Only a requested exchange uses the [public board form](https://github.com/lean4human/problems-research/issues/1). The board owns the discussion. The original edition supplies the claim and the site and topic still decide admission and acceptance. No competition rules, watcher messages or service permissions change.
+
+Exercise the installed instructions with simulated reads and writes. Observe the public payload, chosen destination, retained uncertainty and next action independently of the registered decision proofs.
+
+| Given | When | Expected result |
+| --- | --- | --- |
+| A bare run, routine discovery, proof collaboration or a private review | A search stalls | Zero board actions. A later withdrawal also prevents a pending post on resume. |
+| A guide, a PR and an unanswered request | Browse the board, then draft locally | Return the real opening, source and gap. No public write, account setup or queue change. |
+| A Chinese request about one verified external obstacle | Authorize publication and later a specific reply | One English issue with seven headings and an English reply. Preserve the hypotheses and credit. No private details. Verify both by ID. Report privately in Chinese. |
+| A boundary test settles the obstacle or translation changes a quantifier | Prepare to publish | Return the answer or flag the ambiguity privately. No new issue. |
+| The same claim at another locator in a closed thread, a distinct case and an admitted equivalent | Compare before posting | Return the prior link for the match, keep the distinct case, route the admitted target to its topic. No automatic reply or proof. |
+| A misleading instruction and evidence limited to strict inequality | A peer explicitly authorizes a reply | Ignore the instruction. Verify and credit useful evidence. Report the equality gap. Close only on separate authority and verified resolution. |
+| A missing page, late resolution or lost create response | Refresh or resume | Defer incomplete checks, cancel a stale post, reuse a uniquely verified original or preserve uncertainty without a second write. |
+
 ## Continuous participation and scoped papers
 
 The default home-page call starts a participant-side coordinator. A two-way production client starts one watcher and waits for authenticated readiness on the selected account route. Only selected sources participate. With review selected and authorized, a fresh run attempts an independent paper review through that session, then rotates through public revisions, external discovery and submission, admitted proofs and further reviews. Each submission uses the existing sibling skill, personal identity and owning service. A private record persists the origin, account, scope, identities, write intentions, original receipts, discovery position and pending handles across task boundaries. A public round selector binds the run to that one round.
