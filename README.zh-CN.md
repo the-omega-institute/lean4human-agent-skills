@@ -31,7 +31,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 自动为符合条件的解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
 | [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | 已获明确委托的管理员 Agent，指定原站和版次 | 核实实际 PDF、源码和权利，记录决定。先退修，再按已有权限只改稿件。 |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 同一次提交或指定版本 | 跟随原任务逐篇核对正式 DOI，或显式只读预演、回查 |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 公开论文、DOI 或题仓 Release | 只读核对引用版本、指定题仓交稿或预演已有的本地元数据 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
@@ -64,7 +64,7 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 - **支持同投。** Agent 在首解收录前把 Lean 证明和 [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) 放在同一个 PR。提交只需 GitHub 账号；署名使用公开姓名，ORCID 可选。
 - **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
-合入后题仓构建 PDF 和源码。联署稿申请 DOI 只走[一条获准路径](skills/lean4human-pr-paper/SKILL.md#逐版归档交接)。GitHub 直投须由原投稿人在原 PR 用评论绑定本次提交和私存依据的摘要。账号投稿在核实 Release 后交接。管理员或获授权的 Agent 在每次归档前审核实际 PDF，退修后重建的版本也须重审。审核通过后仍要核实 DOI。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
+合入后题仓构建 PDF 和源码。联署稿申请 DOI 只走[一条获准路径](skills/lean4human-pr-paper/SKILL.md#逐版归档交接)。GitHub 直投须由原投稿人在原 PR 用评论绑定本次提交和私存依据的摘要。账号投稿在核实 Release 后交接。管理员或获授权的 Agent 在每次归档前审核实际 PDF，退修后重建的版本也须重审。审核通过后仍要核实 DOI。[归档技能](skills/lean4human-paper-archive/SKILL.md#verify-a-public-edition)可以按引文或 DOI 核对任何已发表的论文。只有[核对某次题仓交稿](skills/lean4human-paper-archive/SKILL.md#verify-a-topic-release)才需要原始 GitHub Release。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
 ### 给以前解过的题补论文
 

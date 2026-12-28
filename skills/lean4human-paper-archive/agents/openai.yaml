@@ -1,4 +1,4 @@
 interface:
   display_name: "Lean4Human Paper Archive"
-  short_description: "Follow one submission and verify each paper’s version DOI"
-  default_prompt: "Use $lean4human-paper-archive for optional public readback only. Check the original release, version and concept DOIs, PDF and source. Distinguish Sandbox test records from production. Do not submit or request credentials."
+  short_description: "Check a public citation, DOI or Lean4Human topic release"
+  default_prompt: "Use $lean4human-paper-archive to verify the cited public edition. For a topic delivery, also check the original release, PDF, source and DOI records. Label Sandbox results as tests. Report gaps without submitting or requesting credentials."
