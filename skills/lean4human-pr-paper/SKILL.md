@@ -158,5 +158,5 @@ metadata:
 
 1. 以题仓、题号、目标摘要、解答提交和稿件原始字节的 SHA-256 查重，检查 `main` 和相关 PR 的源仓、分支、head 及状态，读全分页。相同版本已合入时返回固定文件链接，已在途时沿用原 PR。旧讨论仅作线索。不要重复开单、覆写他人改动或擅改旧稿。本人未合入的同任务 PR 修订前重读 head 和差异，发生写入冲突或读不全时留本地稿。同投和补稿在恢复、申请升级、推送及预检后开单前，都刷新[首解时间线](../lean4human-paper/SKILL.md#check-public-priority-before-drafting)。同投另核[本地解答](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving)。补稿按[补稿决策](../lean4human-auto/references/discovery.rs)复核。
 2. 按题仓规则核对身份和权限，执行本地检查、[推送前核对](../lean4human-prove/SKILL.md#check-the-outgoing-files)、要求的 fork 预检，由题仓运行正式 CI。保留 PR 模板声明、证据、分工和末尾工作事件。正文只说明改动并链接固定文件。推送或开 PR 超时后保留原请求，按账号、仓库、分支、提交、PR 和文件摘要核对实际结果。结果不明时保持待确认，等待完成通知，不重发。
-3. 返回 GitHub PR 与固定 head 的 `paper/note.tex` 链接。仅交文件可以退出。申请归档须接续[逐版交接](#逐版归档交接)，缺结果就报告已有回执和恢复条件。若用户另请跟进 CI，按原 PR 修复明确失败并同步论文。
+3. 返回 GitHub PR 与固定 head 的 `paper/note.tex` 链接。单独补稿且仅交文件时可以在核对 PR 后退出。随新解答同投时，即使只交文件也须按 [Prove 的证明流程](../lean4human-prove/SKILL.md#write-and-verify-the-proof)跟进证明 CI、修复失败并核实合入结果。申请归档须接续[逐版交接](#逐版归档交接)，缺结果就报告已有回执和恢复条件。单独补稿若另请跟进 CI，按原 PR 修复明确失败。
 4. 需要核验结果时沿[题仓交稿核对步骤](../lean4human-paper-archive/SKILL.md#verify-a-topic-release)核实实际合入 SHA、Release、PDF 和源码，分别说明形式核验、审核和版本 DOI 的状态。仅用 GitHub 时，按原站公开记录报告本版审核结果。只有评论回执时只报告已发指令，审核状态未知。不访问管理员接口，不凭 PR、PDF 或通过审核宣称发表。
