@@ -952,6 +952,28 @@
       }
     },
     {
+      "path": "skills/lean4human-publication-review/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-publication-review/agents/openai.yaml",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-paper-archive/SKILL.md",
       "owner": "host",
       "surface": "product",

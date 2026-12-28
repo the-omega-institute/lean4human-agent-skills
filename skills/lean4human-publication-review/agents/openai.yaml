@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lean4Human Publication Review"
+  short_description: "Review a final topic PDF before the portal issues a DOI"
+  default_prompt: "Use $lean4human-publication-review within my existing administrator delegation. Check the release, rendered pages, source, proof, rights and credits. Record and verify a decision. Return defects before any authorized note-only correction."
+policy:
+  allow_implicit_invocation: false

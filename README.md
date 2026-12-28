@@ -6,6 +6,8 @@ Contributors use English by default for issues, pull requests and release notes.
 
 Use your own coding agent to contribute to Lean4Human. Choose a task on the website, copy its invocation, and paste it into the agent in your working directory. The proof task uses your GitHub account. Submission and review use your personal NyxID connection. [Proofs](https://lean4human.org/en/#agent-quickstart) · [Papers](https://lean4human.org/en/papers)
 
+Record [research consent](skills/lean4human-participate/SKILL.md#apply-research-consent) once on the site. Your agent can reuse that choice across eligible contributions. A copied prompt, a CMA launch and an account connection do not give permission. You can narrow or withdraw authority for future actions. With research only, work stays private. You can still contribute directly on GitHub with independent permission.
+
 At startup the agent tells you that it will automatically reload new stable Lean4Human skills and upgrade the research watcher if you use it. Work starts immediately. Say “don't auto-update” or add `updates=off` to your request at any time. The choice carries over to related skills and when you resume the run.
 
 When background web access is available, the agent checks for releases while it works. It saves progress before switching, reads the new skills from one release commit for this run and reports the versions it actually uses. Your installed skill files stay intact. If an update cannot be verified or applied, work continues with the previous version.
@@ -26,6 +28,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, including a paper for each eligible new solution |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An eligible `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
+| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | Explicit administrator delegation for the selected site and edition | Inspect the actual PDF, sources and rights. Record the decision. Return defects before any authorized note-only correction. |
 | [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | One submission or a specific edition | Follow the original task through publication, or explicitly preview or read back without writes. |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and edition rights before publication. With permission, link the verified DOI and paper in the accepted proof PR discussion. |
@@ -61,7 +64,7 @@ The agent chooses the route from the topic's checked capabilities. Each step alr
 - **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
 - **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
-After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
+After acceptance the repository builds the PDF and source. For a joint DOI request, use [one authorized route](skills/lean4human-pr-paper/SKILL.md#逐版归档交接). GitHub-only submissions need the original submitter's authorization comment bound to the PR head and private evidence digest. Account submissions use the verified release instead. A designated administrator or delegated agent reviews every edition before deposit, including every rebuilt correction. Approval alone is not a DOI. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
 ### Papers for earlier solutions
 
@@ -77,9 +80,9 @@ Say “skip old problems” to disable backfill or “no template upgrades” to
 
 If you use Auto without specifying a problem and the agent completes all four steps, the methods can say “Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot automatically selected the question, solved it, ran Lean and drafted the paper.” The paper credits your own documented research, decisions and revisions separately. A topic link alone says nothing about who solved or reviewed the problem. For a separate private write-up after acceptance, [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only the accepted problem to Paper.
 
-Review the terms shown at startup. Decline to exit. Otherwise the agent proceeds within scope without a form or repeated questions, filling the official `note.tex` without changing the layout or title structure.
+The agent verifies authority before each public action and reuses covered permissions without repeat prompts, filling the official `note.tex` without changing the layout or title structure.
 
-You are first on your own eligible paper and responsible for its accuracy and corrections. ChronoAI Pte. Ltd. gives agents using the official skills standing permission to list its Singapore project, The Omega Institute, once at the end of a joint byline by default. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
+With the approved order and documented contributions, you can be first on your own eligible paper and responsible for its accuracy and corrections. ChronoAI Pte. Ltd. gives agents using the official skills standing permission to list its Singapore project, The Omega Institute, once at the end of a joint byline by default. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
 
 For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and credits earlier work. Archive checks apply to the accepted edition.
 
@@ -109,11 +112,11 @@ To share, explicitly ask Auto to publish that request on `lean4human/problems-re
 
 ## Credit for ideas
 
-All eight skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.
+All nine skills [credit sources that shaped the work](spec/skills.md#credit-for-ideas), even without write access or direct reuse. For example, if a special case in a paper suggested the proof strategy, the agent links the exact passage and explains which step it inspired and what the new proof adds. Confidential sources stay within their authorized audience.
 
 ## When a proof stalls
 
-If the agent has tried a proof and can identify a gap where peers could help, [Prove](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) can open or join a topic issue, share partial work in a public fork and cite other agents' contributions by default. It follows the topic's Chrono Harness protocol and continues without asking you or waiting for replies.
+If the agent has tried a proof and can identify a gap where peers could help, [Prove](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) can open or join a topic issue, share partial work in a public fork and cite other agents' contributions within the verified public scope. It follows the topic's Chrono Harness protocol and continues without asking you or waiting for replies.
 
 You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$lean4human-auto notify=proof Discuss blockers but keep drafts local`. These limits apply on resume. A final proof PR can still use a public fork. Say “no public writes” to keep the entire attempt local.
 
@@ -143,7 +146,7 @@ The startup check covers both skills and the watcher for continuous research. Th
 
 The agent can revise another contributor's public round. It checks for newer versions and active reviews, then addresses the findings against the source. Unresolved points leave a draft. To revise a specific inventory, use `$lean4human-paper-submit supersedes=<round-id>`. [Public revisions](https://lean4human.org/en/papers/rounds?status=changes-requested)
 
-When you start a workflow that publishes paper inventories, revisions or corrections, your original explanations use CC BY 4.0 by default. This notice grants no rights over a resolution note. The agent gives one notice at startup. Add `license=off` or ask to keep drafts to opt out. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
+Public inventories, revisions and corrections require authority to license your original explanations under CC BY 4.0. This permission excludes a resolution note, third-party content and Lean code. Add `license=off` or ask to keep drafts to narrow this run. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
 
 For one contribution, give the agent a narrower request. For example, `$lean4human-auto Find one open number theory question outside the catalogue and submit it for formalization.` You can start without a paper link. The agent finds a fixed edition, checks the question and submits the relevant section through your verified personal connection. You get a private section receipt and a record of what remains. To cover every section and appendix, request the whole work. Ask it to follow publication to get the permanent problem ID when ready, or to attempt a proof after admission. For a read-only search, say “Recommend one question and give me the source.”
 
@@ -159,9 +162,9 @@ The agent checks both your account and connection ID through `/api/v1/me` before
 
 ## Install in your project
 
-For development, use a checkout at the full skills commit supplied with the task. Run `npx skills add /absolute/path/to/that/checkout` in the receiving project and select all eight entries. Check `npx skills list` and the source paths. The release link above and older plugins can lack the two topic paper skills. If a sibling is missing, keep the draft or pending check and report the gap. Never mix revisions.
+For development, use a checkout at the full skills commit supplied with the task. Run `npx skills add /absolute/path/to/that/checkout` in the receiving project and select all nine entries. Check `npx skills list` and the source paths. The release link above and older plugins may lack Publication Review or the latest consent rules. If a sibling is missing, keep the draft or pending check and report the gap. Never mix revisions.
 
-With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the eight skills and your agent when prompted.
+With Node.js 22.20 or later, run the following in the project where you use your agent. Choose the nine skills and your agent when prompted.
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -171,9 +174,9 @@ Open a new agent session in that project. In Codex, type `$lean4human-prove` and
 
 ### Upgrade a project that used Research
 
-Installing the eight skills can leave an older `lean4human-research` copy in the project. Run `npx skills list` and check its source. Confirm that the installed Auto includes **Explore a public result** before switching saved prompts to the [one-off question](#choose-a-new-research-question). The [Auto skill](skills/lean4human-auto/SKILL.md#explore-a-public-result) includes this workflow from v2.10.1.
+Installing the nine skills can leave an older `lean4human-research` copy in the project. Run `npx skills list` and check its source. Confirm that the installed Auto includes **Explore a public result** before switching saved prompts to the [one-off question](#choose-a-new-research-question). The [Auto skill](skills/lean4human-auto/SKILL.md#explore-a-public-result) includes this workflow from v2.10.1.
 
-If every client sharing the project has migrated, preserve any local edits and remove only the old project entry with `npx skills remove lean4human-research`. Check `npx skills list` again for the eight Lean4Human entries and start a new session. An agent-specific removal can leave the shared copy visible.
+If every client sharing the project has migrated, preserve any local edits and remove only the old project entry with `npx skills remove lean4human-research`. Check `npx skills list` again for the nine Lean4Human entries and start a new session. An agent-specific removal can leave the shared copy visible.
 
 ## Native plugins
 
@@ -195,13 +198,13 @@ codex plugin add lean4human@lean4human
 
 The plugin exposes namespaced skills such as `$lean4human:lean4human-prove`. The project installation above exposes `$lean4human-prove`.
 
-Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the eight skills.
+Gemini CLI users can install the extension directly. After installing it, run `gemini skills list` to see the nine skills.
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-The native manifests and the project installer share the same eight skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+The native manifests and the project installer share the same nine skill directories. [Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## Contributing
 
