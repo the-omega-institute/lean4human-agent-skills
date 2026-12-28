@@ -83,7 +83,7 @@ Use [submission](../lean4human-paper-submit/SKILL.md), [review](../lean4human-pa
 
 ## Choose the scope from the request
 
-Restore the original route, limits and unresolved handles first. Never change routes on resume or reload. Keep a single task, public round, lookup or diagnosis on its own procedure. For ongoing work decide before installation, login or watcher startup.
+Read the saved route and limits first. Keep pending handles intact. For a signed run verify identity before opening private work or resolving those handles. Never change routes on resume or reload. Keep a single task, public round, lookup or diagnosis on its own procedure. For ongoing work decide before installation, login or watcher startup.
 
 - **GitHub-only** (including “不登录” or “仅用 GitHub”) skips even NyxID discovery. Reject a conflict with an explicit notification selector, key or signed route before setup or writes. Leave private requests unavailable. Use the [public proof pass](#github-only-proof-pass) only within the requested scope.
 - **Signed** applies to a saved account run, selected service or key, explicit notification selector, account task or requested login. Preserve the binding and verify it on its original route. Never turn denial, lost access, an expired session or an uncertain result into GitHub-only permission.
