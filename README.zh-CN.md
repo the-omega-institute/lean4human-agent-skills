@@ -37,6 +37,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 
 ## 启动解题后会做什么
 
+Auto 和 Prove 启动时先确定任务范围，随后核对原文、求解并在本地运行 Lean。准备交论文时，只有完整解答通过验证后才读取首解检索指南，确认符合条件再读取写作指南。只想解题可以直接说“仅 Lean”，或用 `$lean4human-prove paper=lean`。
+
 直接复制首页原有的中文或英文目标，或调用已安装的技能。无需添加参数、另选署名方式或专门要求写稿。
 
 | 入口 | 任务范围 |
@@ -57,7 +59,7 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步骤无需逐次确认。
 
 - **支持同投。** Agent 在首解收录前把 Lean 证明和 [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) 放在同一个 PR。提交只需 GitHub 账号；署名使用公开姓名，ORCID 可选。
-- **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
+- **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
 合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
@@ -92,6 +94,8 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 把题号和具体操作交给[证明技能](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template)。题目已有采纳记录时，即便后续工作流失败，也保留原解答。维护者可以主动要求升级到最新官方模板。若旧模板阻断采纳，获授权的管理员可以归档旧仓、保留投稿历史，再独立发布新题。
 
 ## 发现新的研究问题
+
+让 Auto [到站外找已发表的开放题](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition)时，速度轨寻找有短证明或小反例线索的问题，深度轨沿引文和相关成果寻找长期未解的问题。两轨共用一次预算，同一个 Agent 就能完成，也可以只指定其中一轨。时间或访问受限时，Agent 会说明还有哪些范围没查。站内选题解题仍走题库流程。
 
 附上公开证明链接，试试 `$lean4human-auto 这条定理的哪个条件值得削弱？`。这次只读调用会比较研究路线、做一次初步检验并给出尚未解决的问题，保持现有队列不变。原来使用 `$lean4human-research` 的地方请改用这种明确提问的方式。单独调用 Auto 会启动持续参与。独立项目自行管理研究 Issue。
 

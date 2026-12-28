@@ -636,6 +636,22 @@
       }
     },
     {
+      "path": "skills/lean4human-auto/references/backfill.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-auto/references/public-evidence.md",
       "owner": "host",
       "surface": "product",
@@ -970,6 +986,17 @@
     },
     {
       "path": "skills/lean4human-prove/SKILL.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-prove/references/topic-operations.md",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
