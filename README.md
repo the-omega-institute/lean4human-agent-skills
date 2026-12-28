@@ -37,6 +37,8 @@ For example, a round report might say “Skipped Theorem 2. The paper proves it 
 
 ## What happens when you start a proof
 
+Auto and Prove settle the scope at startup. They check the source and solve the problem before reading solution-paper guides. After a complete answer passes local Lean verification, a paper request triggers a fresh search for earlier answers. The agent opens the writing guide only if the result qualifies. To stay with Lean alone, say “Lean only” or use `$lean4human-prove paper=lean`.
+
 Copy the existing Chinese or English goal from the home page, or invoke the installed skill directly. No additional settings or paper request are needed.
 
 | Start | Scope |
@@ -57,7 +59,7 @@ The skills carry the selected site and verified installation or source through t
 The agent chooses the route from the topic's checked capabilities. Each step already covered by the task proceeds automatically.
 
 - **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
-- **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
+- **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
 After acceptance the repository builds the PDF and source. Lean4Human publishes automatically. [Archive](skills/lean4human-paper-archive/SKILL.md#同一次提交) is optional public readback. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
@@ -92,6 +94,8 @@ On a site offering [community nominations](skills/lean4human-paper-submit/SKILL.
 Give [Prove](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template) an exact topic ID and your request. It leaves accepted solutions intact even if a later workflow fails. A maintainer can request an upgrade to the official template. If an old template blocks acceptance, an authorized administrator can archive the old repository with its submission history and publish a new topic separately.
 
 ## Choose a new research question
+
+When asked to [find a published question outside the catalogue](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition), Auto shares one budget between a quick search for short proof or counterexample routes and a deep search following citations and related results. The same agent can do both. Ask for either track alone to narrow the scope. Auto reports gaps when time or access runs out. Selecting an admitted topic for proof stays separate.
 
 Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. A bare Auto call starts continuous participation. Separate projects manage their own research issues.
 
