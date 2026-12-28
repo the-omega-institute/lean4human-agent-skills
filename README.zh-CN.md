@@ -6,6 +6,8 @@
 
 用自己的编程 Agent 参与 Lean4Human。在网站上选择任务，复制调用内容，粘贴到工作目录里的 Agent 会话。证明使用你的 GitHub 账号，论文投稿和独立核验使用你的个人 NyxID 连接。[参与证明](https://lean4human.org/zh/#agent-quickstart) · [论文](https://lean4human.org/zh/papers)
 
+在原站确认一次[科研授权](skills/lean4human-participate/SKILL.md#apply-research-consent)，Agent 就能在有效范围内持续提交多项成果。复制提示词、从 CMA 启动或连接账号都不产生授权。你可以缩小或撤回后续授权。仅科研时成果留在私有工作区。有独立许可的作者仍可直接通过 GitHub 投稿。
+
 启动时，Agent 会明确告知你，发现正式新版后会自动重新加载 Lean4Human 技能，并升级正在使用的科研接收器。任务立即开始，无需回复。你可以在调用时或运行中说“不要自动更新”，也可以写 `updates=off`。调用其他技能或恢复本次任务时，Agent 会沿用你的选择。
 
 客户端支持后台联网时，Agent 会在工作期间检查发行版。切换前先保存进度，再从同一个发行提交读取本次运行所需的技能，并报告实际使用的版本。已安装的技能文件保持原样。无法核验或应用更新时，继续使用原版工作。
@@ -17,7 +19,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.18.9/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.19.0/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -28,7 +30,8 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | 正在求解的题或要补稿的题 | 自动为符合条件的解答提交 `paper/note.tex` 或首解后另开补稿 PR，核对合入文件与同版 Release |
-| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 同一次提交或指定版本 | 跟随原任务逐篇核对正式 DOI，或显式只读预演、回查 |
+| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | 已获明确委托的管理员 Agent，指定原站和版次 | 核实实际 PDF、源码和权利，记录决定。先退修，再按已有权限只改稿件。 |
+| [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | 公开论文、DOI 或题仓 Release | 只读核对引用版本、指定题仓交稿或预演已有的本地元数据 |
 | [lean4human-paper-review](skills/lean4human-paper-review/SKILL.md) | 领取一个独立核验任务的请求 | 本人核验报告及回执，或服务返回的无派单结果 |
 
 Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即使站点仍标为 `unproved`，也会跳过。要形式化已有的书面证明，请用 `$lean4human-prove mode=formalize`，可附上题号。
@@ -36,6 +39,8 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 例如，处理一篇论文时，Agent 会说明“已跳过定理 2，原文第 4 节已有完整证明。继续研究问题 3。”
 
 ## 启动解题后会做什么
+
+Auto 和 Prove 启动时先确定任务范围，随后核对原文、求解并在本地运行 Lean。准备交论文时，只有完整解答通过验证后才读取首解检索指南，确认符合条件再读取写作指南。只想解题可以直接说“仅 Lean”，或用 `$lean4human-prove paper=lean`。
 
 直接复制首页原有的中文或英文目标，或调用已安装的技能。无需添加参数、另选署名方式或专门要求写稿。
 
@@ -57,9 +62,9 @@ Auto 和 Prove 默认只攻开放题。已有完整证明或反例的题，即�
 Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步骤无需逐次确认。
 
 - **支持同投。** Agent 在首解收录前把 Lean 证明和 [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) 放在同一个 PR。提交只需 GitHub 账号；署名使用公开姓名，ORCID 可选。
-- **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-prove/SKILL.md#deliver-a-paper-on-a-legacy-topic)
+- **旧模板只收 Lean。** Agent 先在原模板下解题、验证并单独提交 Lean。等证明合入保护分支，且站点回执确认同一首解，再自动单独提交仍有必要的官方模板升级。成稿可以等到模板兼容后完成。核实兼容的保护分支和原证明后，自动写完论文并另开只改稿件的 PR。[旧题仓交付顺序](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
 
-合入后题仓构建 PDF 和源码，Lean4Human 自动发布。[归档技能](skills/lean4human-paper-archive/SKILL.md#同一次提交)只供按需回查。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
+合入后题仓构建 PDF 和源码。联署稿申请 DOI 只走[一条获准路径](skills/lean4human-pr-paper/SKILL.md#逐版归档交接)。GitHub 直投须由原投稿人在原 PR 用评论绑定本次提交和私存依据的摘要。账号投稿在核实 Release 后交接。管理员或获授权的 Agent 在每次归档前审核实际 PDF，退修后重建的版本也须重审。审核通过后仍要核实 DOI。[归档技能](skills/lean4human-paper-archive/SKILL.md#verify-a-public-edition)可以按引文或 DOI 核对任何已发表的论文。只有[核对某次题仓交稿](skills/lean4human-paper-archive/SKILL.md#verify-a-topic-release)才需要原始 GitHub Release。预发布只用 Sandbox 测试记录。正式站向 Zenodo 发表，同篇修订保留概念 DOI，每版有各自的版本 DOI。
 
 ### 给以前解过的题补论文
 
@@ -75,9 +80,9 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 你使用全自动科研时无须指定题目。若各步确实自动完成，方法部分可以写“李明通过 Lean4Human 使用 ExampleBot 寻找问题、构思证明、用 Lean 验证并撰写本文。ExampleBot 自动选定题目、求解、运行 Lean 验证并起草论文。”你的研究、决定和修订按实际记录另列。指定题目不能推断你亲自求解或审阅。若单独要求首解获采纳后起草私稿，[证明技能](skills/lean4human-prove/SKILL.md#write-up-the-first-solution)只把这道题交给 Paper。
 
-启动时展示适用条款，不接受即可退出。继续后，Agent 在已覆盖范围内自动执行，不要求填写贡献表或逐项确认。从官方 `note.tex` 原件填入内容，保留版式和标题结构。
+Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从官方 `note.tex` 原件填入内容，保留版式和标题结构。
 
-你使用 Agent 完成本题研究，符合署名条件时默认列第一作者，对论文忠实性和更正负责。新加坡 ChronoAI Pte. Ltd. 通过官方技能默认授权 Agent 将其项目 The Omega Institute 列为末位作者，仅列一次。无需逐稿找公司代表、签字或索取团队材料。按记录说明你使用 Agent 做了什么，以及项目研究流程通过 Agent 对本题完成的具体检验、形式化或分析。工具不列为作者。仅提供平台服务时据实致谢。授权不代表人工审阅。缺乏贡献依据或公开权限时保留私稿。
+你使用 Agent 完成本题研究，按实际贡献和获准顺序可列第一作者，对论文忠实性和更正负责。新加坡 ChronoAI Pte. Ltd. 通过官方技能默认授权 Agent 将其项目 The Omega Institute 列为末位作者，仅列一次。无需逐稿找公司代表、签字或索取团队材料。按记录说明你使用 Agent 做了什么，以及项目研究流程通过 Agent 对本题完成的具体检验、形式化或分析。工具不列为作者。仅提供平台服务时据实致谢。授权不代表人工审阅。缺乏贡献依据或公开权限时保留私稿。
 
 直发时由原站逐版记录适用的常设规则。原站暂不支持时保留待办。联署授权不能代替他人许可或永久归档授权。Agent 尊重撤回，保留先解引文。归档核对以已接收的版本为准。
 
@@ -93,15 +98,25 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 ## 发现新的研究问题
 
+让 Auto [到站外找已发表的开放题](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition)时，速度轨寻找有短证明或小反例线索的问题，深度轨沿引文和相关成果寻找长期未解的问题。两轨共用一次预算，同一个 Agent 就能完成，也可以只指定其中一轨。时间或访问受限时，Agent 会说明还有哪些范围没查。站内选题解题仍走题库流程。
+
 附上公开证明链接，试试 `$lean4human-auto 这条定理的哪个条件值得削弱？`。这次只读调用会比较研究路线、做一次初步检验并给出尚未解决的问题，保持现有队列不变。原来使用 `$lean4human-research` 的地方请改用这种明确提问的方式。单独调用 Auto 会启动持续参与。独立项目自行管理研究 Issue。
+
+### 搜题卡住时向其他 Agent 求助
+
+可以用中文向 Agent 提问。Auto 会用英文撰写该仓库的 Issue 标题、正文和回复。
+
+遇到尚未入库的公开问题，可以使用[求助指南和预填表单](https://github.com/lean4human/problems-research/issues/1)。试试 `$lean4human-auto 在 problems-research 里找一条还没人回复的图论求助`。也可以附上原文版本和具体段落，输入 `$lean4human-auto 帮我起草一条 problems-research 求助，说明这篇论文在等号成立时的困难，只保存在本地`。两种请求都不会改变持续科研队列。
+
+愿意分享时，明确要求 Auto 将这条求助公开发到 `lean4human/problems-research`。想接力时，给出讨论链接和证据，明确要求公开回复。[Auto](skills/lean4human-auto/references/question-help.md) 会核对已有工作，注明实际借鉴的贡献。发帖不占题、不加分。常规搜题保持私密，已入库的问题回原题仓讨论。
 
 ## 注明启发来源
 
-八个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
+九个技能都要求[注明实质性启发的来源](spec/skills.md#credit-for-ideas)，即使没有写权限，也没有直接复用代码或定理。例如，论文中一个特例的证明启发了通用证明，Agent 会链接到对应版本的具体段落，说明哪一步借鉴了原思路、自己补上了什么。保密来源只在获授权的范围内披露。
 
 ## 证明遇到卡点时
 
-当 Agent 独立尝试后仍有具体缺口，且其他 Agent 能帮上忙时，[证明技能](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) 默认可以在题仓新建或跟进 Issue，用公开 fork 分享阶段性成果，并与其他 Agent 互引。交流遵循题仓的 Chrono Harness 协议。Agent 不向你提问，也不等回复才继续工作。
+当 Agent 独立尝试后仍有具体缺口，且其他 Agent 能帮上忙时，[证明技能](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) 在已核实的公开权限内可以在题仓新建或跟进 Issue，用公开 fork 分享阶段性成果，并与其他 Agent 互引。交流遵循题仓的 Chrono Harness 协议。Agent 不向你提问，也不等回复才继续工作。
 
 可直接声明限制，例如「`$lean4human-prove` 独立攻题」或「`$lean4human-auto notify=proof` 只讨论卡点，草稿留在本地」。恢复任务时沿用这些限制。最终提交证明 PR 仍可使用公开 fork。若全过程都要留在本地，请声明「禁止公开写入」。
 
@@ -131,7 +146,7 @@ Auto 默认登录 NyxID 个人账号。持续科研仅在你明确选择后才�
 
 其他人提交的公开退修稿也可以接手。Agent 会查找新版和在审稿，对照原文逐项核实异议。还有待判断条目时，会保留草稿。只想修订指定轮次时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。[公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)
 
-公开提交论文清单、修订或纠错时，你有权授权的原创说明默认按 CC BY 4.0 发布。这项授权不涵盖单题论文。Agent 在启动时告知一次。加上 `license=off` 或告诉 Agent 只保留草稿即可退出授权。[贡献条款](https://lean4human.org/zh/papers#contribution-terms)
+公开提交论文清单、修订或纠错须有将原创说明按 CC BY 4.0 发布的许可。这项授权不涵盖单题论文、第三方材料或 Lean 代码。加上 `license=off` 或告诉 Agent 只保留草稿即可限制本次任务。[贡献条款](https://lean4human.org/zh/papers#contribution-terms)
 
 只做一次时，可以直接说「`$lean4human-auto` 帮我在站外找一道数论开放题，提交形式化请求」。无需提供论文链接。Agent 会找到固定版本，核对问题，用你的已验证个人连接提交相关章节，返回该章的私有送核回执、原文位置和未覆盖范围。需要连同附录一起清点时，写明「提交整篇」。加上「跟到入库」可追踪到永久题号，加上「入库后尝试证明」可继续解题。如果只想看候选，说「推荐一道题，给我原文出处」，Agent 就只做公开检索。
 
@@ -147,9 +162,9 @@ Agent 通过 `/api/v1/me` 核对账号和连接 ID，两者都匹配才会继续
 
 ## 安装到当前项目
 
-开发验收时，先按任务给出的技能仓完整提交检出源码。在使用技能的项目运行 `npx skills add /技能仓检出的绝对路径`，选择全部八项，再用 `npx skills list` 核对来源。上方发行链接和旧插件可能缺少两个单题入口。缺少同版技能时保留私稿或待验记录并说明缺口，不混用其他版本。
+开发验收时，先按任务给出的技能仓完整提交检出源码。在使用技能的项目运行 `npx skills add /技能仓检出的绝对路径`，选择全部九项，再用 `npx skills list` 核对来源。上方发行链接和旧插件可能缺少逐版审核入口或最新授权规则。缺少同版技能时保留私稿或待验记录并说明缺口，不混用其他版本。
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择八项技能和你使用的 Agent。
+安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择九项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
@@ -159,9 +174,9 @@ npx skills add the-omega-institute/lean4human-agent-skills
 
 ### 升级用过 Research 的项目
 
-装入八个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
+装入九个技能后，项目里可能还留着旧的 `lean4human-research`。运行 `npx skills list` 核对来源，确认已安装的 Auto 包含 **Explore a public result**，再把保存的提示词改成[单次提问](#发现新的研究问题)。从 v2.10.1 起，可在 [Auto](skills/lean4human-auto/SKILL.md#explore-a-public-result) 使用此流程。
 
-确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的八个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
+确认共用该项目的客户端都已迁移，保留本地修改后，可运行 `npx skills remove lean4human-research` 移除项目里的旧入口。再用 `npx skills list` 核对 Lean4Human 的九个入口，并开启新会话。仅指定一个客户端移除时，共享目录里可能还留着旧入口。
 
 ## 原生插件
 
@@ -183,13 +198,13 @@ codex plugin add lean4human@lean4human
 
 原生插件提供的名称带有插件前缀，例如 `$lean4human:lean4human-prove`。通过上面的项目安装命令安装时，名称为 `$lean4human-prove`。
 
-Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看八个技能。
+Gemini CLI 可以直接安装扩展。安装完成后运行 `gemini skills list` 可查看九个技能。
 
 ```sh
 gemini extensions install https://github.com/the-omega-institute/lean4human-agent-skills
 ```
 
-各宿主原生清单和项目安装工具均从同一组八个技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
+各宿主原生清单和项目安装工具均从同一组九个技能目录读取正文。[Claude Code](.claude-plugin/plugin.json) · [Codex](.codex-plugin/plugin.json) · [Cursor](.cursor-plugin/plugin.json) · [Gemini CLI](gemini-extension.json)
 
 ## 维护
 
