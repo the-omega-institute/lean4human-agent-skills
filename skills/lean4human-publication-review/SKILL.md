@@ -2,7 +2,7 @@
 name: lean4human-publication-review
 description: Review an exact Lean4Human topic PDF for DOI deposit under delegated administrator authority. Claim, inspect, decide, return for a note-only correction and review the rebuilt release. 管理员及获授权 Agent 逐版审核论文与 DOI 申请。
 metadata:
-  version: "2.18.9"
+  version: "2.19.0"
 ---
 
 # Review a topic release for DOI deposit
