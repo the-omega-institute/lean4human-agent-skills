@@ -85,7 +85,7 @@ For an unqualified solution or supplement without a saved or requested account r
 | Collaboration | Topic discussion, progress pushes and citations within proof limits | Public drafts may be visible. External board actions and separate publication replies need their own request. |
 | Manuscript | Write, revise and submit an eligible note or supplement | Verify first solution, contributions, final text and rights. State paired or proof-first delivery and any authorized upgrade. |
 | Joint credit | Propose The Omega Institute with documented work | Check each contributor, order, responsibility for accuracy and corrections. Respect individual choice. |
-| Author identity and transfer | Use approved public name and optional ORCID for the selected destinations | State whether identity goes abroad to GitHub or Zenodo. Check any separate permission before disclosure. |
+| Author details | Use the approved public name and optional ORCID iD | Say which details each selected service receives. GitHub displays them with the public paper. Zenodo archives them as metadata for the approved edition. Check applicable law and any separate permission before disclosure. |
 | Public paper files | Publish the permitted TeX, PDF and source | GitHub can expose files before review. CC BY 4.0 allows attributed adaptation and commercial reuse. |
 | Platform deposit | Request Lean4Human review for an authorized edition | Check rights and original site support. Identify production Zenodo or test Sandbox. Files, metadata and version DOIs can persist. |
 | Public readback | Verify original PRs, receipts, releases or DOI | Archive and previews never trigger publication. |
