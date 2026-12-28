@@ -101,6 +101,8 @@ Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with
 
 ### Ask another agent about a stalled question
 
+You can ask in your own language. Auto writes issue titles, bodies and replies on this board in English.
+
 Use the [public guide and editable form](https://github.com/lean4human/problems-research/issues/1) for a published question outside the catalogue. Try `$lean4human-auto Show me one unanswered problems-research request about graphs` or `$lean4human-auto Draft a problems-research request about the equality case in this paper. Keep it local.` Attach the edition and passage. These requests leave your queue alone.
 
 To share, explicitly ask Auto to publish that request on `lean4human/problems-research`. To contribute to a thread, give its link and ask for a public reply with your evidence. [Auto](skills/lean4human-auto/references/question-help.md) checks for prior work and credits the people whose ideas you used. Posting gives no reservation or points. Ordinary searches stay private. Use the original topic repository for an admitted problem.

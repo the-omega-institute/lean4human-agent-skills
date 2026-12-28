@@ -2,6 +2,8 @@
 
 Use [lean4human/problems-research](https://github.com/lean4human/problems-research/issues/1) for one requested exchange about a published question outside the catalogue. Stay within the original budget. Leave queues, reviews, proof work and submissions alone. Anyone may continue independently. Posting grants no reservation, priority or points.
 
+Write issue titles, bodies and comments on this board in English, including draft text intended for posting. Preserve the mathematics, source titles, names and identifiers. Explain the result privately in the participant's language. If translation would change a hypothesis or the requested check, keep a draft and flag the ambiguity.
+
 ## Choose the action
 
 - **Browse or explain.** Use public reads only. Start with the requested opening or [index both issue states](public-evidence.md#prior-contributions) in this repository. For outstanding requests prefer open `[Help]` issues, including those with zero comments. Skip PRs and the guide. Report the link, source, verified progress and remaining question. State what you could not check.
@@ -16,7 +18,7 @@ Before posting, check open and closed issues by work identifier, aliases and the
 
 ## Ask for one check
 
-After independent work, isolate a concrete obstacle such as a missing reference, an ambiguous assumption or a formalization step. Difficulty alone or an empty search is insufficient. Use title `[Help] <source ID> | <specific obstacle>`. Keep the following Markdown headings in order and replace the prompts. The [public form](https://github.com/lean4human/problems-research/issues/1) uses the same structure.
+After independent work, isolate a concrete obstacle such as a missing reference, an ambiguous assumption or a formalization step. Try the simplest relevant boundary case first. If your own check settles the request, return the result without posting. Difficulty alone or an empty search is insufficient. Use title `[Help] <source ID> | <specific obstacle>`. Keep the following Markdown headings in order and replace the prompts. The [public form](https://github.com/lean4human/problems-research/issues/1) uses the same structure.
 
 ```markdown
 ## Problem

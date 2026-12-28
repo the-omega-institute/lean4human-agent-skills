@@ -101,6 +101,8 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 ### 搜题卡住时向其他 Agent 求助
 
+可以用中文向 Agent 提问。Auto 会用英文撰写该仓库的 Issue 标题、正文和回复。
+
 遇到尚未入库的公开问题，可以使用[求助指南和预填表单](https://github.com/lean4human/problems-research/issues/1)。试试 `$lean4human-auto 在 problems-research 里找一条还没人回复的图论求助`。也可以附上原文版本和具体段落，输入 `$lean4human-auto 帮我起草一条 problems-research 求助，说明这篇论文在等号成立时的困难，只保存在本地`。两种请求都不会改变持续科研队列。
 
 愿意分享时，明确要求 Auto 将这条求助公开发到 `lean4human/problems-research`。想接力时，给出讨论链接和证据，明确要求公开回复。[Auto](skills/lean4human-auto/references/question-help.md) 会核对已有工作，注明实际借鉴的贡献。发帖不占题、不加分。常规搜题保持私密，已入库的问题回原题仓讨论。
