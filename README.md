@@ -29,7 +29,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -38,7 +38,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Public proof pass or signed continuous research, including a paper for each eligible new solution |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An eligible `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
-| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | Explicit administrator delegation for the selected site and edition | Inspect the actual PDF, sources and rights. Record the decision. Return defects before any authorized note-only correction. |
+| [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | The current administrator's request for a site and edition through their signed NyxID delegation | The portal checks access on each request. No extra role assignment by default. Inspect the actual PDF, sources and rights. Record the decision. Return defects before any authorized note-only correction. |
 | [lean4human-paper-archive](skills/lean4human-paper-archive/SKILL.md) | A public paper, DOI or topic release | Check the cited edition, verify a specific topic delivery or preview local metadata without writes. |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | A public edition URL, local PDF or round to revise | Section or whole-work inventory and receipt. A local PDF stays private unless a public copy matches byte for byte. |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper` or an optional `problem=<ID>` | Find an earlier answer or draft a resolution note. Check authors and edition rights before publication. With permission, link the verified DOI and paper in the accepted proof PR discussion. |

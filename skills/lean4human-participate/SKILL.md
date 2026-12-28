@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.20.0"
+  version: "2.20.1"
 ---
 
 # Participate in Lean4Human
@@ -42,7 +42,7 @@ Use skills from the same installation. For a raw Markdown entry, resolve the sib
 | Find an external open question to recommend or submit, optionally follow publication or attempt a proof after admission | `skills/lean4human-auto/SKILL.md` with the original request and its limits |
 | Browse, draft, publish, answer or close a voluntary [problems-research](https://github.com/lean4human/problems-research/issues/1) request | [Auto](../lean4human-auto/SKILL.md#choose-the-scope-from-the-request) with the exact action, source or thread and restrictions. Skip NyxID setup, continuous work and paper submission. Reading or drafting grants no public write. |
 | Submit a work, revise a round, or explicitly browse, nominate or take a community paper | `skills/lean4human-paper-submit/SKILL.md` with the supplied `nomination=<id>` or the user's exact request and limits |
-| Decide whether a final topic PDF can proceed to DOI deposit | [Publication Review](../lean4human-publication-review/SKILL.md) only on explicit administrator delegation. |
+| Decide whether a final topic PDF can proceed to DOI deposit | [Publication Review](../lean4human-publication-review/SKILL.md) only for an explicit task from the current administrator through their own signed NyxID delegation. |
 | Independently review one random assignment | `skills/lean4human-paper-review/SKILL.md` |
 | Prove, disprove or formalize a problem | [Prove](../lean4human-prove/SKILL.md). Within [verified authority](#apply-research-consent), consider a joint topic paper and version DOI request only after [verifying that we solved the question first](../lean4human-prove/SKILL.md#check-for-other-answers-after-solving). Ongoing work alone does not bar a pair. Updates, known-answer formalizations and Lean-only requests skip these steps. |
 | Add only the approved TeX after the first solution merged | [Topic paper](../lean4human-pr-paper/SKILL.md) for the original topic. Verify the frozen target, first merge and [dated priority of the participant’s solution](../lean4human-paper/SKILL.md#check-public-priority-before-drafting). |
@@ -85,7 +85,7 @@ For an unqualified solution or supplement without a saved or requested account r
 | Collaboration | Topic discussion, progress pushes and citations within proof limits | Public drafts may be visible. External board actions and separate publication replies need their own request. |
 | Manuscript | Write, revise and submit an eligible note or supplement | Verify first solution, contributions, final text and rights. State paired or proof-first delivery and any authorized upgrade. |
 | Joint credit | Propose The Omega Institute with documented work | Check each contributor, order, responsibility for accuracy and corrections. Respect individual choice. |
-| Author identity and transfer | Use approved public name and optional ORCID for the selected destinations | State whether identity goes abroad to GitHub or Zenodo. Check any separate permission before disclosure. |
+| Author details | Use the approved public name and optional ORCID iD | Say which details each selected service receives. GitHub displays them with the public paper. Zenodo archives them as metadata for the approved edition. Check applicable law and any separate permission before disclosure. |
 | Public paper files | Publish the permitted TeX, PDF and source | GitHub can expose files before review. CC BY 4.0 allows attributed adaptation and commercial reuse. |
 | Platform deposit | Request Lean4Human review for an authorized edition | Check rights and original site support. Identify production Zenodo or test Sandbox. Files, metadata and version DOIs can persist. |
 | Public readback | Verify original PRs, receipts, releases or DOI | Archive and previews never trigger publication. |
