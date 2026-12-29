@@ -50,19 +50,19 @@ For a GitHub-only submission the user's direct task delegates delivery of their 
 
 **Home-page Auto example.** With no question specified, the user can use agents through Lean4Human to find a problem, develop a proof, check it in Lean and prepare a paper. Describe what each agent actually automated in the [methods disclosure](#english-tex-examples). A topic ID passed on by Auto does not imply human selection. For a direct topic or supplement, trace the original selection and solution separately. Credit a mathematical discussion only when the record shows who suggested what and how it affected the result.
 
-Propose the qualifying user first and `joint` only when in scope and the project’s research contribution is documented. Use `individual` only on explicit choice. Distinguish a proposed private byline from an approved one. Never switch tracks, reorder an approved list or sign for someone else. Missing facts, eligibility or required permissions leave a private draft. Report the gap and continue independent authorized work.
+**Joint authorship is the default proposal for eligible work.** Propose `joint` when the mandate covers it, the record shows a substantive project contribution and the channel accepts group authorship. Give the initiating first solver priority for first authorship if eligible. Respect the approved order based on contributions and channel rules. List The Omega Institute once, last. Reuse the authorized choice without asking again. Use `individual` only on explicit choice. Keep a proposed byline private until verified. Never switch tracks, reorder an approved list or sign for someone else. If evidence or rights are missing, keep the draft private, report the specific gap and continue independent authorized work.
 
-1. **Reconstruct the work.** For a new combined submission use the exact locally checked solution, fresh priority search and contributor record before acceptance. For a supplement or resolution note use the accepted proof and its receipts. Check the relevant history, handoff and credits across accounts. Match contributors by stable GitHub ID. Preserve the first solver, original authors, formalizers, reviewers and writer in their actual roles. In a batch or community submission, check each solution separately. Other people's records can be checked or credited. Only a verified first solver qualifies for a new paper.
+1. **Reconstruct the work.** For a combined submission use the locally checked solution, fresh priority search and contributor record before acceptance. For a supplement or resolution note use the accepted proof and its receipts. Verify first-solver eligibility for each new paper. Evaluate coauthors separately on their own work and authorization. Match contributors across accounts and handoffs by stable GitHub ID. Credit the original authors, solver, formalizers, reviewers and writer in their actual roles. For parallel work, cite any idea used at the step it informed. Apply the same priority check even to independent answers.
 2. **Verify each proposed author.** In `authorship.contributions[0]` say what the user accomplished using agents on this problem and what the result establishes. The user is responsible for fidelity to the proof, sources and credits and for correcting errors. Record personal decisions, revisions or research separately when documented. Automation can cover the entire mathematical workflow. Never invent manual work, supervision, review or a signature. A launch, account, ORCID or proof receipt alone cannot establish a contribution. Check other authors separately.
    **Describe the methods.** In the manuscript and `authorship.ai_use` say who used which agents through Lean4Human and for what purpose. Follow with the steps each agent actually automated. Name the models, skills and versions and distinguish project software, methods and infrastructure. Never add fields or list a model as an author.
-3. **Apply the standing authorization.** Through the official skills, ChronoAI Pte. Ltd. authorizes agents by default to include its Singapore project The Omega Institute as a joint author. List at least one qualifying individual. Put The Omega Institute once, last, with affiliation `A project of ChronoAI Pte. Ltd., Singapore` and no ORCID. The project has no separate legal personality. For `individual`, list only qualifying people, at least one. Never list the platform, the company or an agent as an additional author.
+3. **Apply the standing authorization.** ChronoAI Pte. Ltd. authorizes agents using the official skills to include its Singapore project The Omega Institute as a joint author. Use `A project of ChronoAI Pte. Ltd., Singapore` and no ORCID for the project. It has no separate legal personality. Both tracks require at least one qualifying individual. For `individual`, list only people. Never add the platform, the company or an agent as an author.
 
    For the project, describe the specific test, formalization or analysis performed through its research workflow and agents. Cite the result or evidence and identify its limits. The same work can be described from the user's and project's perspectives without claiming two independent proofs. Hosting, generic tooling and permission alone establish no research contribution. The standing grant covers the byline only. It implies no human review, endorsement or signature. Do not seek a representative, signature or team materials for each manuscript. Use the existing task evidence. If it does not support joint credit, keep the draft private and report the gap.
-4. **Verify the edition.** Match each individual's permitted public identity, order, contribution, final text and responsibilities against the applicable terms and grants. Complete this check from existing evidence when available. Bind the exact final text, approved order, contribution record, responsibilities and authorized destinations to private evidence for each edition. Existing authority can cover these checks without another prompt. Never assert a personal review or approval that did not happen. Preserve the user's assurance that they may submit the material. Verify other rightsholders, third-party permissions, public CC BY 4.0 rights and any solver grant separately. Recheck scope and withdrawal before writing. A Lean verdict covers the formal claim alone. Missing public rights or unsupported authorship keeps the [combined submission](../lean4human-prove/SKILL.md#submit-a-topic-paper) private. Check uploader and permanent archive authority separately. An archive-only gap leaves that step pending. For joint deposit follow [the authorized route](../lean4human-pr-paper/SKILL.md#稿内直发声明). The site requires a fresh administrative decision on each release before deposit.
+4. **Verify the edition.** Before public disclosure, check that each individual author reviewed and approved the same final text, author order, conclusions and uses. Match the public identities, contributions, responsibilities and destinations to private evidence for this edition. Reuse matching evidence without another prompt. A standing grant permits the actions it covers. By itself it cannot show that a person reviewed or approved a particular text. Never claim a review or approval that did not occur. Preserve the submitter's assurance of their rights. Verify other rightsholders, third-party permissions, public CC BY 4.0 rights and any solver grant separately. Recheck scope and withdrawal before each write. A Lean verdict covers the formal claim alone. Missing public rights or unsupported authorship keeps the [combined submission](../lean4human-prove/SKILL.md#submit-a-topic-paper) private. Check uploader and permanent archive authority separately. An archive-only gap holds only that step. For joint deposit follow [the selected route](../lean4human-pr-paper/SKILL.md#edition-archive-handoff). The site reviews each release before deposit.
 
 Before a public GitHub write verify the submitting account with `gh api user`. Never request Zenodo credentials. A solver submitting their own authorized edition can attest their own rights directly. Reading or citing a public paper requires no publication grant. If the task separately requires verifying a solver's grant, check the exact edition, uploader and channel. Such a grant cannot qualify the reader to publish a new paper. Where the existing solver grant applies, read `paper/authorization.json` on the `lean4human-paper` branch of the first solver's own public problem fork. Verify the owner ID against `acceptedSolution.githubId`. Require exactly `problem`, `proof_sha`, `authors`, `license`, `authorize_publication`, `authorize_zenodo` matching this edition and `allow_community_writer=true`. Preserve the signer and schema. Recheck the grant for each change. Never edit or reinterpret an old grant. An earlier channel's grant alone cannot authorize direct publication.
 
-For a topic PR, follow [PR Paper's self-reported byline rules](../lean4human-pr-paper/SKILL.md#核对署名候选). For a separate resolution note use the public byline supplied for this work. Only on the account route may you [read existing preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once for missing candidate fields. Never apply the participant's profile to another solver or overwrite an approved list.
+For a topic PR, follow [PR Paper's self-reported byline rules](../lean4human-pr-paper/SKILL.md#verify-byline-candidates). For a separate resolution note use the public byline supplied for this work. Only on the account route may you [read existing preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once for missing candidate fields. Never apply the participant's profile to another solver or overwrite an approved list.
 
 For independent resolution notes, use a confirmed public name or expressly approved public `@login`. Omit unconfirmed affiliations. Verify any proposed iD against the author's own profile or verified publication and the public ORCID record. Use the bare hyphenated `orcid` and link `https://orcid.org/{orcid}` beside that author. Never infer identity from a name match or manual entry, guess an iD or repeat one. Preserve the exact approved list for community submissions.
 
@@ -95,7 +95,15 @@ Use these checks from the writing trials when applicable.
 
 ## English TeX examples
 
-**Home-page Auto, no specified problem.** For a fully automated run the methods can say “Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot automatically selected the question, solved it, ran Lean and drafted the paper.” Adjust both sentences to the evidence. If Lee supplied the question, omit automatic selection and describe the actual starting point. Record any personal research or revision separately. If the run shows the project workflow checked a particular case, state which case and what it established. Never infer a human examiner. Keep unsupported claims out of the manuscript.
+**Fully automated research.** Write the note in English. Use the same recorded facts in the manuscript and metadata. For a joint run, adapt these sentences to the evidence. Remove unsupported clauses and replace every bracketed value before public submission.
+
+> **Contributions.** [Name] used [agent] to [specific result]. As part of this work, The Omega Institute's research workflow [specific analysis, formalization or check and its outcome]. [State the limits of that result.]
+>
+> **Methods.** [Name] used [agent] through Lean4Human to [research objective]. [Agent and model] selected [problem], derived [argument], checked [exact statement] in Lean and drafted the note using [skills and versions]. Lean4Human provided [specific infrastructure].
+>
+> **Responsibility.** The authors are responsible for the accuracy of this edition and for correcting errors. [Name] is the corresponding author and handles questions and corrections at [public contact].
+
+If the user chose the question, attribute selection accordingly. Include personal decisions or revisions only when documented. A shared run needs no invented human step or second reviewer. Describe the uploader and archive destination only to the extent authorized for this edition. Keep platform review separate from peer review.
 
 The two fictional examples below show the original template filled with known identities. They demonstrate disclosure and layout only. Neither result qualifies as a new discovery. In both examples assume independently established author eligibility, approval of this edition and rights. Use the verified original file for real work. Replace every example detail with supported facts and link the actual pinned Lean source. No sample grants permission.
 
@@ -172,11 +180,12 @@ Only $n^2$ and $-m^2$ remain. Taking $m=0$ gives the initial sums.
 % - Add acknowledgements, consequences or open questions when they add content.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
-\paragraph{Contributions.} Mira Lee identified the missing empty
-interval, extended the statement to equal endpoints and supplied the
-zero case of the proof. Through The Omega Institute's research
-workflow, ExampleBot formalized the initial sum and checked that the
-Lean statement covers only the case $m=0$.
+\paragraph{Contributions.} Mira Lee used ExampleBot to derive the
+initial sum. She identified the missing empty interval, extended the
+statement to equal endpoints and supplied the zero case. In the same
+run, ExampleBot used The Omega Institute's research workflow to
+formalize the initial sum and check that the Lean statement covers
+only the case $m=0$.
 
 \paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
 find a problem, develop a proof, check it in Lean and prepare this
@@ -188,11 +197,11 @@ build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
 
-\paragraph{Responsibility.} Mira Lee (GitHub mira-example) used ExampleBot
-for writing and confirms the right to submit. She is responsible for
-the fidelity of this account and for corrections. Contact her at
-\texttt{joint@example.org}. She authorized Lean4Human to publish
-this edition to Zenodo through the platform's publishing account.
+\paragraph{Responsibility.} The authors are responsible for the accuracy
+of this edition and for correcting errors. Mira Lee (GitHub mira-example)
+confirms the right to submit and handles questions and corrections at
+\texttt{joint@example.org}. She authorized Lean4Human to publish this
+edition to Zenodo through the platform's publishing account.
 
 \begin{thebibliography}{9}
 % Give checked bibliographic details. Use an actual DOI/arXiv identifier when
@@ -287,9 +296,10 @@ Division by two gives the result.
 % - Add acknowledgements, consequences or open questions when they add content.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
-\paragraph{Contributions.} Mira Lee identified the fixed point of the
-reversal for odd lengths and revised the proof to explain why the
-middle term counts twice. She takes responsibility for this edition.
+\paragraph{Contributions.} Mira Lee used ExampleBot to derive the sum
+by pairing terms. She identified the fixed point of the reversal for
+odd lengths and revised the proof to explain why the middle term
+counts twice.
 
 \paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
 find a problem, develop a proof, check it in Lean and prepare this
@@ -301,10 +311,10 @@ supplied proof checking and build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
 
-\paragraph{Responsibility.} GitHub submitter mira-example used ExampleBot for writing and
-confirms the right to submit. Mira Lee handles corrections at
-\texttt{author@example.org} and is the uploader through her own
-Zenodo account.
+\paragraph{Responsibility.} Mira Lee (GitHub mira-example) confirms
+the right to submit and is responsible for accuracy and corrections.
+Contact her at \texttt{author@example.org}. She deposits this edition
+through her own Zenodo account.
 
 \begin{thebibliography}{9}
 % Give checked bibliographic details. Use an actual DOI/arXiv identifier when
@@ -341,14 +351,14 @@ For a writing-only request, keep the checked `note.tex` and `paper.pdf` in the p
 Before either route [recheck the timeline](#check-public-priority-before-drafting) for each paper. Do not publish a second answer or use a different route to bypass missing evidence.
 
 - **Joint.** Use the original [topic paper](../lean4human-pr-paper/SKILL.md) and its verified release. If only a private draft exists, retain it unless the user also authorized the topic submission. A post-acceptance supplement changes only `paper/note.tex` in the same topic. Never publish a local rebuild in place of the release. Verify the original target, solver, proof, paper merge, TeX, PDF and ZIP, ordered authors, the applicable standing rule, actual project contribution, uploader and public and permanent rights for each edition. Keep the team as an organization. For a fresh GitHub-only task choose the allowed files or review route in PR Paper before preparing public commits. Preserve the byline if only the files can proceed.
-- Follow [the authorized submission](../lean4human-pr-paper/SKILL.md#逐版归档交接) through the original Lean4Human task. Keep the original submission grouping and a separate release, rights record and review result for each edition. Lean4Human publishes to Zenodo through the platform's publishing account. Contributors need no Zenodo account or OAuth. Never combine independent items from discovery, start OAuth, upload files again, open an intake issue, ask the user to supply a joint DOI or fall back to a different publisher. Confirm the [published edition](../lean4human-paper-archive/SKILL.md#check-the-topic-publication) separately from the review decision. Where platform publishing is unavailable, keep the task pending. Never ask the user to publish in its place.
+- Follow [the authorized submission](../lean4human-pr-paper/SKILL.md#edition-archive-handoff) through the original Lean4Human task. Keep the original submission grouping and a separate release, rights record and review result for each edition. Lean4Human publishes to Zenodo through the platform's publishing account. Contributors need no Zenodo account or OAuth. Never combine independent items from discovery, start OAuth, upload files again, open an intake issue, ask the user to supply a joint DOI or fall back to a different publisher. Confirm the [published edition](../lean4human-paper-archive/SKILL.md#check-the-topic-publication) separately from the review decision. Where platform publishing is unavailable, keep the task pending. Never ask the user to publish in its place.
 - **Individual.** Only for an authorized personal delivery, give the author the original `paper.pdf`, `source.zip`, both SHA-256 digests, title, edition, license, ordered authors and instructions for their own Zenodo account. Credit Lean4Human under `contributors` with type `Other`. Keep this work out of joint authorization. Verify the author's published version DOI, title, edition, ordered personal creators, affiliations, iDs, CC BY 4.0 and both file hashes. With no matching version DOI stop at the personal handoff. A read-only lookup never triggers a handoff or deposit.
 
 ## Edition metadata examples
 
 Use these examples only to compare the [fictional TeX notes](#english-tex-examples) with the optional private consistency check. Do not submit them or treat them as a site API schema. No separate `paper.json` or delivery fork is required for the new joint route. Check publication permission for both tracks and permanent delegated upload authority only for joint work. Do not treat any field as evidence of consent.
 
-Use the existing authorization records. Never invent approvals, fill in a grant on someone's behalf or request a user-completed JSON form. The illustrative JSON below assumes verified approvals and checks. Use exactly the indicated snake_case keys in `authorship`. Keep the platform, project and company strings fixed. Provide one nonempty contribution per author in order (1–500 UTF-8 bytes each). Set `corresponding_author` to the zero-based index of a responsible individual and `ai_use` to 1–1000 UTF-8 bytes. For these examples, `authors_approved=true` requires documented contributions, applicable personal permissions and responsibilities for the final edition and, for joint work, the applicable standing grant. It never certifies human review. Never supply `company_approval` in a submission.
+Use the existing authorization records. Never invent approvals, fill in a grant on someone's behalf or request a user-completed JSON form. The illustrative JSON below assumes verified approvals and checks. Use exactly the indicated snake_case keys in `authorship`. Keep the platform, project and company strings fixed. Provide one nonempty contribution per author in order (1–500 UTF-8 bytes each). Set `corresponding_author` to the zero-based index of a responsible individual and `ai_use` to 1–1000 UTF-8 bytes. For these examples, `authors_approved=true` requires documented contributions, individual authors’ review and approval of this edition, applicable permissions and responsibilities and, for joint work, the applicable standing grant. The flag itself cannot establish that a review took place. Never supply `company_approval` in a submission.
 
 ```json
 {
@@ -398,7 +408,7 @@ For the individual example, replace the following top-level values together. Fil
     "platform": "Lean4Human",
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
-    "contributions": ["Mira Lee identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She takes responsibility for this edition."],
+    "contributions": ["Mira Lee used ExampleBot to derive the sum by pairing terms. She identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She is responsible for accuracy and corrections."],
     "corresponding_author": 0,
     "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.20.6). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
