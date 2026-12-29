@@ -199,7 +199,7 @@ if printf 'sha256:%s\n' "${{digest_record%% *}}" | cmp -s - "$scratch/pin"; then
             Next::RejectChecksum | Next::Prepare => unreachable!(),
         }
     }
-    println!("fi");
+    println!("fi\nsh .chrono-harness/setup-maintenance.sh");
 }
 
 #[verifier::external]
