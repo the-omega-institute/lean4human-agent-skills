@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. Verify an independent solution and search for other answers before sending a topic paper with it.
 metadata:
-  version: "2.20.4"
+  version: "2.20.5"
 ---
 
 # Contribute a Lean solution
@@ -187,7 +187,9 @@ Keep the thread URL, fork, branch, SHA, unresolved step and pending writes with 
 
 ## Choose the topic checkout
 
-Verify the target repository, pinned base and physical checkout path. Use a dedicated checkout outside the skills checkout. Read the target's contribution guide to select its workspace and verification commands. Run any required Chrono Harness commands from the target checkout with the target's registered tool versions, configuration and lifecycle. If the target documents an ordinary Git clone and branch for the operation, use that route. A Worktree failure in the skills repository affects work in that repository only.
+Verify the target repository, pinned base and physical checkout path. Use a dedicated checkout outside the skills checkout. Read the target's contribution guide to select its workspace and verification commands. If the target calls for Chrono Worktree, use its registered lifecycle. If it documents an ordinary Git clone and branch for this operation, use that route.
+
+Run required Chrono Harness commands with the target checkout as the working directory and, where applicable, the host root. Resolve tools and `.chrono-harness` configuration there. The skills package supplies instructions. Keep its setup, Worktree records, tool pins and checks out of the target workflow. If Worktree fails in the skills repository, continue the target workflow using the target's documented entry points.
 
 On resume, reconcile any existing checkout, branch and remote operation before creating another. Preserve an original failure from a required target operation and continue independent work. Keep the target's contribution rules, checkout protection and required checks in force.
 
@@ -225,7 +227,7 @@ With this verifier a named `required_declaration` requires a proof. A negated ty
 
 ## Check the outgoing files
 
-Keep private drafts and build outputs outside the submission worktree and its Git object store. Identify the expected files and exact public bytes for this operation. An eligible pair needs both Lean and `paper/note.tex`. A known-answer formalization excludes the note. A supplement needs only the note. A Lean-only scope, a proof-first submission under the saved legacy route or authorized split, a permitted progress push or a solution update excludes the note. A progress push must never deliver a finished solution ahead of its paper.
+Keep private drafts and build outputs outside the submission checkout and its Git object store. Identify the expected files and exact public bytes for this operation. An eligible pair needs both Lean and `paper/note.tex`. A known-answer formalization excludes the note. A supplement needs only the note. A Lean-only scope, a proof-first submission under the saved legacy route or authorized split, a permitted progress push or a solution update excludes the note. A progress push must never deliver a finished solution ahead of its paper.
 
 1. Before committing, review the entire index from the repository root with `git diff --cached --name-status`. Compare modes and staged blobs with the expected originals. Adding selected paths leaves unrelated staged changes in place.
 2. Before pushing, pin the upstream base and candidate SHA. Inspect every outgoing commit, including intermediate trees, and the complete final diff. Stop on missing, extra, changed or unauthorized content. Deleting a private file later still exposes it in history. Preserve the user's index and worktree. Rebuild from the verified base in a clean isolated workspace using only permitted originals and repeat these checks.
