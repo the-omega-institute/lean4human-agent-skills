@@ -2,7 +2,7 @@
 name: lean4human-pr-paper
 description: Submit paper/note.tex with one Lean4Human solution or in a paper-only PR after first acceptance. Verify the solver's authorship, edition rights and exact release. 单题随解答交稿或首解后补稿。
 metadata:
-  version: "2.20.3"
+  version: "2.20.4"
 ---
 
 # 给题仓的解答写论文
@@ -107,7 +107,7 @@ metadata:
 
 先检查撤回和范围限制。已撤回的任务不交稿、不补稿、不申请 DOI，也不换题或转用许可。
 
-1. 由原题仓辨明环境。`lean4human/<题号>` 对应生产，`lean4human-staging/<题号>` 对应预发布。沿用 GitHub 根仓、数字 ID 和受保护的 main。若从站点选题则核对其公开信息，不要求登录。不可跨站或用镜像代替原仓。
+1. 由原题仓辨明环境。`lean4human/<题号>` 对应生产，`lean4human-staging/<题号>` 对应预发布。沿用 GitHub 根仓、数字 ID 和受保护的 main。若从站点选题则核对其公开信息，不要求登录。不可跨站或用镜像代替原仓。按 [Prove 的题仓检出规则](../lean4human-prove/SKILL.md#choose-the-topic-checkout) 使用题仓自己的工作区和检查入口。
 2. 固定题仓当前 `main` 的完整 SHA。阅读该提交的贡献说明、`lean/PROOF_SUBMISSION.md`、`lean/targets.json`、固定检查器和工作流。确认允许本次文件组合并支持合入后发布。仅有写作模板不证明可交稿。核实旧版阻止同投时检查[分步条件](#旧题仓分步交稿)。能力未确认时保留本地工作，报告仓库、固定版本和缺失能力。不要自行更改题仓规则、工作流或保护设置。
 3. 用基线冻结目标的原始字节核对 SHA-256。已有站点摘要或指定目标时一并匹配。按 [Prove 的原问核对方法](../lean4human-prove/SKILL.md#check-what-the-solution-establishes)核对题意与实际证明范围。
 

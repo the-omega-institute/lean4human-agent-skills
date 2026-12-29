@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. Verify an independent solution and search for other answers before sending a topic paper with it.
 metadata:
-  version: "2.20.3"
+  version: "2.20.4"
 ---
 
 # Contribute a Lean solution
@@ -185,6 +185,12 @@ For an authorized write, send literal Markdown without shell or backslash expans
 
 Keep the thread URL, fork, branch, SHA, unresolved step and pending writes with the target. Reconcile uncertain results against the original account and remote object before any retry. If one channel is unavailable, continue through allowed channels or locally. Do not wait for replies. Resume on new evidence, recheck eligibility and update the thread when permitted. Once an issue you manage meets its stated criteria, link the evidence, close it as completed and confirm closure. A shared lemma or closed issue never establishes proof acceptance.
 
+## Choose the topic checkout
+
+Verify the target repository, pinned base and physical checkout path. Use a dedicated checkout outside the skills checkout. Read the target's contribution guide to select its workspace and verification commands. Run any required Chrono Harness commands from the target checkout with the target's registered tool versions, configuration and lifecycle. If the target documents an ordinary Git clone and branch for the operation, use that route. A Worktree failure in the skills repository affects work in that repository only.
+
+On resume, reconcile any existing checkout, branch and remote operation before creating another. Preserve an original failure from a required target operation and continue independent work. Keep the target's contribution rules, checkout protection and required checks in force.
+
 ## Write and verify the proof
 
 Before drafting the first file or a peer repair, read `forbidden_in` and `imports` in `api/crates/verifier/src/lib.rs` at the topic's `harness_revision`. The checker scans plain text before Lean runs. Even in comments and notices, each line containing `import` must be a single allowed import command. Both file roles reject `«`, `»` and whole words such as `constant`, `init`, `set_option`, `attribute`, `notation`, `macro`, `export`, `syntax`, `axiom` and `sorry`.
@@ -201,7 +207,7 @@ Before writing a solution or offering a peer repair, check how the verifier sele
 
 With this verifier a named `required_declaration` requires a proof. A negated type under the proof name can compile locally while selecting the wrong verdict. Check the selected declaration against the [expected type](https://github.com/the-omega-institute/mathesis/blob/d1b183641e0034958572fd9d11ea0f424bd7d938/api/crates/verifier/src/lib.rs#L978-L983) even when CI stopped earlier. If the topic pins a different revision, use its rules.
 
-1. Start from the pinned upstream in a local checkout. Read the topic's README, AGENTS.md, CONTRIBUTING.md and linked proof submission guide. Recheck the admitted target, solution history and competing PRs before starting. For an allowed progress push or final submission, reuse the user's matching fork or run `gh repo fork --remote` from the topic checkout. Verify `origin` points to that fork and `upstream` to the topic before pushing. Prepare `feat/lean-proof` from the verified upstream base with only the permitted solution changes. If the user excludes public forks, keep the work local wherever delivery requires one.
+1. Start from the pinned upstream in a [dedicated topic checkout](#choose-the-topic-checkout). Read the topic's README, AGENTS.md, CONTRIBUTING.md and linked proof submission guide. Recheck the admitted target, solution history and competing PRs before starting. For an allowed progress push or final submission, reuse the user's matching fork or run `gh repo fork --remote` from the topic checkout. Verify `origin` points to that fork and `upstream` to the topic before pushing. Prepare `feat/lean-proof` from the verified upstream base with only the permitted solution changes. If the user excludes public forks, keep the work local wherever delivery requires one.
 2. Use this package's [source comparison](#check-what-the-solution-establishes) and [argument checks](#challenge-the-argument). For an open question test the premises, try a proof and search for a counterexample. For a written result map each step of the cited argument to the frozen definitions and prove the intermediate claims in dependency order. Check each helper against the pinned environment. No other skill installation or loading is required. Keep the prior-work lookup above. If importing trureturing modules, pin the revision checked at selection or resolve the full dev SHA for a written result, follow the topic guide and start the solution with `-- trureturing-ref: <SHA>`.
 3. In the topic's pinned `elan` and `lake` environment, use the dependencies allowed by the target. For a standalone Lean core or Std model, use the frozen types, definitions, and assumptions. Prove the exact required declaration for P or ¬P with all hypotheses. Limit Lean changes to `lean/proofs/<id>/Solution.lean` and the helpers allowed by the topic. Preserve the target, registered source manuscript, registry, toolchain and workflows. Use no `sorry`, placeholders or new axioms. Run the local Lean check from the topic guide and inspect `git status` and `git diff`. NanoDa and the comparator run in the fork precheck and the PR's trusted check, so a local pass is not a receipt.
 
