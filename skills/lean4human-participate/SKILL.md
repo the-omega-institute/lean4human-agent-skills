@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.20.2"
+  version: "2.20.3"
 ---
 
 # Participate in Lean4Human
@@ -66,13 +66,15 @@ When showing a paper source, link directly to the stable public HTTPS PDF if you
 - **Discover.** Route explicit [community nomination requests](../lean4human-paper-submit/SKILL.md#community-nominations) to the submission skill even without a link. For ordinary discovery without a source link, use the auto skill. A recommendation uses public reads. “Find and submit” selects one inventory. Check [authority](#apply-research-consent) before sharing it. Return the selected question's source locator with its round receipt. Preserve any user-requested follow-up through publication or proof.
 - **Prove.** Open the proof skill with the user's problem or direction. Prove the frozen `P` or formalize a counterexample that proves `¬P`, using the topic’s registered definitions, hypotheses, and dependencies. Credit the original authors for the result or specification and the formalizers and solvers for their Lean work. Proof PRs use the participant's GitHub account. In unattended research check the available `git` and `gh` clients and current GitHub identity. If a dependency or login is missing, defer the dependent operation. For explicitly requested setup, use the official installation and login instructions. [Git](https://git-scm.com/downloads) · [GitHub CLI](https://cli.github.com/)
 - **Work through problems.** Hand off to [Auto](../lean4human-auto/SKILL.md#choose-the-scope-from-the-request) before login or service setup. Preserve the route, duration, expected user ID and site. GitHub-only research can continue across public topics and literature without a subscription. Only signed continuous participation subscribes. An explicit `round=auto` or `round=<id>` limits work to one public round.
-- **Submit a work or review an assigned inventory.** Establish the participant's own verified connection below. If they asked only to set up participation, finish with the verified identity and available tasks. Submit or claim a round when the participant requested that action.
+- **Submit a work or review an assigned inventory.** For a [direct Auto handoff](#direct-service-actions) use only existing access. For standalone work establish the participant's own verified connection below. If they asked only to set up participation, finish with the verified identity and available tasks. Submit or claim a round when the participant requested that action.
 
 ## Startup permissions
 
 **Pick the route before setup.** Restore the task, route, expected actor, site, limits and withdrawals first. Preserve unresolved writes and verify the actor before loading private work. Keep the original route on resume. For fresh work, “GitHub only”, “no Lean4Human sign-in”, “without login”, “无需登录 Lean4Human”, “不登录” and “仅用 GitHub” select public access even on a machine with a personal profile. Skip every NyxID command, watcher, private site read, site write and account prompt. Use public site reads and the participant’s existing GitHub identity for delivery. A request only for public evidence, a local draft, diagnosis or a preview skips account discovery too. A request for private services with login excluded leaves those operations unavailable.
 
-For an unqualified solution or supplement without a saved or requested account route, use an existing verified personal connection if available. Otherwise, for eligible writing or account discovery, [step 1 below](#read-existing-paper-preferences) can distinguish personal login from no client or confirmed sign-out. The latter cases use GitHub-only automatically. For standalone Lean-only work, updates and known-result formalizations with no account context use GitHub-only directly. Reuse this decision. Follow [Auto's selection](../lean4human-auto/SKILL.md#choose-the-scope-from-the-request) for multiple tasks. Never infer sign-out from an error, expired binding, denied request or ambiguous identity. A signed task stays signed. Do not start setup just to check preferences or authority.
+For Auto, apply [its selection](../lean4human-auto/SKILL.md#choose-the-scope-from-the-request) before any profile check. A direct mandate can cover several services. Keep each handoff scoped to the operation, including the GitHub route for topic delivery and a separate existing connection for any delegated site action.
+
+For an unqualified standalone solution or supplement without a saved or requested account route, use an existing verified personal connection if available. Otherwise, for eligible writing or account discovery, [step 1 below](#read-existing-paper-preferences) can distinguish personal login from no client or confirmed sign-out. The latter cases use GitHub-only automatically. For standalone Lean-only work, updates and known-result formalizations with no account context use GitHub-only directly. Reuse this decision. Never infer sign-out from an error, expired binding, denied request or ambiguous identity. A signed task stays signed. Do not start setup just to check preferences or authority.
 
 **Show this table in the first response** of every invocation and resume, in the user's language. Name the skill, loaded version, site, route and task limit. Render all rows with three columns, action, current status and consequence or missing condition. Include the specific operations from the middle column in the action summary. Show their status as **delegated**, **conditional**, **excluded** or **unavailable** for this run. Split rows when decisions differ. Label unchecked service access as pending. Skip unnecessary probes. Include the applicable update and license notices, and how to narrow or stop. Never print private identifiers, grants, approval evidence or keys.
 
@@ -109,6 +111,14 @@ For [paper defaults](../lean4human-prove/SKILL.md#choose-the-paper-scope), use *
 
    For Auto's CLI key use its verified slug and personal service ID. For its environment key use `--access-token-env NYXID_API_KEY` as in the watcher guide, without `--via-service` or clearing the selected key. Omit browser cookies and `X-Chrono-Expected-Subject` on all proxy requests.
 4. Accept only a successful response matching the site's `PaperPreferences` schema with unique fields `revision`, `mode`, `authorName`, `orcidSource`, `orcid`. Revision zero with `doi` and an empty byline is the server's unconfigured result. A missing operation, unverified identity, pending approval, timeout, 401, 403, 409, 503 or invalid response leaves settings unknown. Discard stale values, report only the missing access or error, and continue the independent task without retrying or prompting for access. Keep the raw response, account identifiers and revision private.
+
+## Direct service actions
+
+For a [direct Auto mandate](../lean4human-auto/SKILL.md#direct-research-across-services), the user's instruction determines the actions. The service checks whether this identity may perform them. A GitHub submission does not restrict the whole run to GitHub. No direct action reads or changes the website's standing mandate.
+
+Only for a requested operation that requires the site, reuse the verified personal route or apply **only steps 1 and 2** of [existing access discovery](#read-existing-paper-preferences). Verify the subject and service on the exact origin, the advertised operation and available permissions. Skip step 3, enrollment, login, credential changes and watcher setup. Pass the existing route and the specific authorization to the receiving skill. Apply the required content license, actual contributor disclosure and original receipt rules. Preserve known refusals, restrictions and withdrawals.
+
+Missing access, an incompatible schema or denial defers only this operation. If the service requires a standing grant for it, report that dependency and keep the item pending. Never substitute another route or drop required fields. Reconcile an uncertain write under its original identity before considering a retry.
 
 ## Apply research consent
 
