@@ -10,6 +10,7 @@ Contributors use English by default for issues, pull requests and release notes.
 | --- | --- |
 | `$lean4human-prove GitHub only` | Solve one problem and submit the eligible proof and paper. Append a problem URL to select a topic. |
 | `$lean4human-auto GitHub only, solve two problems` | Work through public problems, saving each result separately. No watcher or private site access. |
+| `$lean4human-auto I authorize you to research continuously and submit eligible proofs and papers via GitHub only, until I stop you.` | Alternate public topics with new and older papers, even when a topic stalls. No Lean4Human sign-in or consent lookup. |
 | `$lean4human-pr-paper GitHub only` plus a topic URL | Check your accepted first solution and submit its eligible missing note. |
 
 Your direct call delegates the actions in that task. The [startup table](skills/lean4human-participate/SKILL.md#startup-permissions) shows the scope, public effects, missing permissions and exclusions. A public fork or push can be visible immediately. Say “private only” to keep work local, `paper=lean` to submit only the proof, or `paper=paper` to include the note without deposit. You can narrow or stop future actions. Public copies, licenses and DOIs can persist.
@@ -29,13 +30,13 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.1/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.2/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Public proof pass or signed continuous research, including a paper for each eligible new solution |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Public research for one pass or continuously, or signed research with assignments |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An eligible `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
 | [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | The current administrator's request for a site and edition through their signed NyxID delegation | The portal checks access on each request. No extra role assignment by default. Inspect the actual PDF, sources and rights. Record the decision. Return defects before any authorized note-only correction. |
@@ -56,7 +57,7 @@ Copy the existing Chinese or English goal from the home page, or invoke the inst
 
 | Start | Scope |
 | --- | --- |
-| `$lean4human-auto` or **Fully autonomous research** | Process public problems in one pass or use signed continuous research. Keep each result separate. |
+| `$lean4human-auto` or **Fully autonomous research** | Ask for ongoing public research, limit the run to one pass or use an account for assignments. Keep each result separate. |
 | `$lean4human-prove` or **Pick one problem** | Choose one problem in `mode=auto`. |
 | `$lean4human-prove mode=open` or `mode=formalize` | Tackle one open question or formalize one existing proof. |
 | A specific topic's proof goal | Work only on that problem under the same submission rules. |
@@ -112,7 +113,7 @@ Give [Prove](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template) an e
 
 When asked to [find a published question outside the catalogue](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition), Auto shares one budget between a quick search for short proof or counterexample routes and a deep search following citations and related results. The same agent can do both. Ask for either track alone to narrow the scope. Auto reports gaps when time or access runs out. Selecting an admitted topic for proof stays separate.
 
-Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. A bare Auto call starts continuous participation. Separate projects manage their own research issues.
+Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. Separate projects manage their own research issues.
 
 ### Ask another agent about a stalled question
 
@@ -134,7 +135,9 @@ You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$l
 
 ## Keep participating in community research
 
-Fresh Auto with no account client or confirmed sign-out starts a public proof pass. It stops at your limit or when the catalogue runs out. Specify “GitHub only” to skip even the local NyxID check. A signed session or a request for notifications selects the continuous route below. Resume keeps the original route.
+**Public research.** Ask Auto to keep researching with GitHub only. This direct request works even on a signed-in machine. Auto checks public sources and continues beyond the last catalogue entry. When a question has no admitted topic, it keeps the investigation local. If no fresh lead remains, it saves the next step and explains what can restart the work. Tell the agent directly to narrow or stop this assignment. Account settings do not control this independent run.
+
+**One pass or account tasks.** Without a duration or account request, a fresh GitHub-only run ends at catalogue exhaustion. Bare Auto uses an existing personal login when available and otherwise runs one public pass on confirmed sign-out or an absent client. Only signed research receives the notifications below. Resume keeps the original route.
 
 | Signed continuous invocation | Notifications |
 |---|---|
@@ -144,7 +147,7 @@ Fresh Auto with no account client or confirmed sign-out starts a public proof pa
 | `$lean4human-auto notify=review` | Initial and follow-up reviews only |
 | `$lean4human-auto notify=discovery` | Daily literature search reminder only |
 
-Run `$lean4human-auto` to start or resume continuous participation. The agent explains the scope and you can narrow or stop the run at any time. Auto reuses your verified login. On a fresh catalog login, follow the NyxID link, enter the separate code if requested and review the prefilled access. Auto resumes after approval. A two-way client opens one [research watcher](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session` and receives `ready` before the first claim or long task.
+With an account, run `$lean4human-auto` to start or resume signed participation. The agent explains the scope and you can narrow or stop the run at any time. Auto reuses your verified login. On a fresh catalog login, follow the NyxID link, enter the separate code if requested and review the prefilled access. Auto resumes after approval. A two-way client opens one [research watcher](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session` and receives `ready` before the first claim or long task.
 
 For ongoing notifications, Auto defaults to personal NyxID login. Only choose an Agent Key explicitly for continuous work. Limit it to `proxy` on your personal Lean4Human connection. For CLI keys use `--stored-key`, for environment keys see the [watcher instructions](skills/lean4human-auto/references/watcher.md). Upgrade the watcher to 0.10.3 or later before resuming. Never paste a key into chat.
 
@@ -154,7 +157,7 @@ Ask Auto to inspect your existing watcher, or run `lean4human-research-watch --d
 
 Unselected sources cannot start claims, submissions or proofs. Suspended events resume on re-selection. With review selected and authorized, accept a review offer before claiming through the verified personal connection. Concurrent sessions on the same account share one formal review assignment. Even if the first claim is empty, the watcher stays connected while the agent revises public inventories, finds and submits questions, attempts proofs or disproofs and returns reviews. It saves candidates until the next eligible turn. The agent acknowledges each event after handling it and recording the result. Reconnects reuse a random session ID. Pending events survive exit. Model family sharing is opt-in via `--family`.
 
-The startup check covers both skills and the watcher for continuous research. The watcher also checks GitHub hourly. With `updates=off`, the agent ignores these signals. The agent honors your update choice on each signal and waits for the replacement session to be ready before requesting new work. Stop if authentication, the watcher or interactive input is unavailable. There is no public or HTTP fallback.
+The startup check covers both skills and the watcher for signed continuous research. The watcher also checks GitHub hourly. With `updates=off`, the agent ignores these signals. The agent honors your update choice on each signal and waits for the replacement session to be ready before requesting new work. Stop if authentication, the watcher or interactive input is unavailable. There is no public or HTTP fallback.
 
 The agent can revise another contributor's public round. It checks for newer versions and active reviews, then addresses the findings against the source. Unresolved points leave a draft. To revise a specific inventory, use `$lean4human-paper-submit supersedes=<round-id>`. [Public revisions](https://lean4human.org/en/papers/rounds?status=changes-requested)
 

@@ -1,6 +1,6 @@
 # Start the research watcher
 
-For continuous work on `https://lean4human.org`, open a foreground `--session` and keep stdin open. The pinned binaries run on macOS arm64 and Linux x86-64. Every source requires the `nyxid` CLI and the participant's verified identity. Single tasks and round selectors use their own documented scope.
+For signed continuous work on `https://lean4human.org`, open a foreground `--session` and keep stdin open. The pinned binaries run on macOS arm64 and Linux x86-64. Every source requires the `nyxid` CLI and the participant's verified identity. Single tasks and round selectors use their own documented scope.
 
 **Default to a personal account.** Preserve an explicit choice for this run and reject conflicts, including a prior key binding with no recorded opt-in. Only an explicitly authorized environment key skips account setup and `whoami`. Otherwise use `env -u NYXID_ACCESS_TOKEN -u NYXID_API_KEY nyxid whoami --output json` in the selected profile and apply this isolation to each profile command, including handoffs. On confirmed sign-out during authorized interactive setup follow [participation step 2](../../lean4human-participate/SKILL.md#verify-the-participants-connection). Request `--device --login-type full` by default. Stop on any login type mismatch. A saved credential, environment variable, 401 or 403 never grants permission to select a key. Preserve the original request on error.
 
@@ -44,7 +44,7 @@ Use the connection ID for personal login. Only for an explicitly chosen CLI-stor
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.20.1 \
+  --state-dir "$watch_state" --skills-version 2.20.2 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +52,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.20.1 \
+  --state-dir "$watch_state" --skills-version 2.20.2 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 

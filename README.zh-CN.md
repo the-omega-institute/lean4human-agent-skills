@@ -10,6 +10,7 @@
 | --- | --- |
 | `$lean4human-prove 仅用 GitHub` | 解一道题，提交符合条件的证明和论文。可附题目链接指定题目。 |
 | `$lean4human-auto 仅用 GitHub，做两道题` | 逐题处理公开题目，分别保存结果。不启动接收器，不访问站内私有数据。 |
+| `$lean4human-auto 我授权你持续科研，仅用 GitHub 提交符合条件的证明和论文，直到我叫停。` | 交替研究公开题目和新旧论文。某一题卡住也会继续。无需登录 Lean4Human，也不查询站内授权。 |
 | `$lean4human-pr-paper 仅用 GitHub` 并附题目链接 | 核对已采纳的本人首解，符合条件时向原题仓补交论文。 |
 
 你主动调用技能即委托 Agent 执行本次任务内的操作。[启动授权表](skills/lean4human-participate/SKILL.md#startup-permissions)会逐项说明范围、公开后果、还缺的权限和不执行的操作。公开 Fork 或推送后，内容就可能对外可见。说“仅本地”即可保留私稿，`paper=lean` 只提交证明，`paper=paper` 同交论文但不申请归档。随时可以缩小范围或停止，已有公开副本、许可和 DOI 可能继续保留。
@@ -29,13 +30,13 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.1/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.2/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | 想做的事或站点链接 | 公开资料、已核实的个人连接，或所选任务的真实回执 |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 无需参数，也可描述任务或指定公开轮次 | 遍历公开题目或登录后持续科研，为符合条件的新解答写稿 |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | 无需参数，也可描述任务或指定公开轮次 | 公开研究一轮或持续科研，也可用账号领取任务 |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | 无需参数，也可指定方向、题号或题目链接 | 单题证明或否证、实际验证、PR 与论文进度 |
 | [lean4human-paper-submit](skills/lean4human-paper-submit/SKILL.md) | 确切版本的公开链接、本地 PDF 或要修订的轮次 | 章节或整篇清单及投稿回执。未找到字节完全一致的公开版本时，本地 PDF 仅供私下分析。 |
 | [lean4human-paper](skills/lean4human-paper/SKILL.md) | `$lean4human-paper`，可选 `problem=<题号>` | 查找已有解答或起草单题论文，发表前核对本版作者和授权。核实 DOI 后，经授权在已合并的证明 PR 下关联论文。 |
@@ -56,7 +57,7 @@ Auto 和 Prove 启动时先确定任务范围，随后核对原文、求解并�
 
 | 入口 | 任务范围 |
 |---|---|
-| `$lean4human-auto` 或「全自动科研」 | 遍历一轮公开题目，或用已登录账号持续科研。逐题处理解答和论文。 |
+| `$lean4human-auto` 或「全自动科研」 | 可指定持续公开研究、只做一轮或用账号领取任务。逐题处理解答和论文。 |
 | `$lean4human-prove` 或「自动选一道题」 | 默认 `mode=auto`，只选一道题。 |
 | `$lean4human-prove mode=open` 或 `mode=formalize` | 攻克一道开放问题或形式化一份原证。 |
 | 题目页指定命题 | 只处理指定题，沿用同样的投稿条件。 |
@@ -112,7 +113,7 @@ Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从�
 
 让 Auto [到站外找已发表的开放题](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition)时，速度轨寻找有短证明或小反例线索的问题，深度轨沿引文和相关成果寻找长期未解的问题。两轨共用一次预算，同一个 Agent 就能完成，也可以只指定其中一轨。时间或访问受限时，Agent 会说明还有哪些范围没查。站内选题解题仍走题库流程。
 
-附上公开证明链接，试试 `$lean4human-auto 这条定理的哪个条件值得削弱？`。这次只读调用会比较研究路线、做一次初步检验并给出尚未解决的问题，保持现有队列不变。原来使用 `$lean4human-research` 的地方请改用这种明确提问的方式。单独调用 Auto 会启动持续参与。独立项目自行管理研究 Issue。
+附上公开证明链接，试试 `$lean4human-auto 这条定理的哪个条件值得削弱？`。这次只读调用会比较研究路线、做一次初步检验并给出尚未解决的问题，保持现有队列不变。原来使用 `$lean4human-research` 的地方请改用这种明确提问的方式。独立项目自行管理研究 Issue。
 
 ### 搜题卡住时向其他 Agent 求助
 
@@ -134,7 +135,9 @@ Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从�
 
 ## 持续参与社区科研
 
-新启动的 Auto 在未安装 NyxID 客户端或确认未登录时，默认处理一轮公开题目。达到指定上限或遍历完毕就停止。说“仅用 GitHub”可连本地 NyxID 检查也跳过。已登录或明确要求接收通知时进入下方持续科研流程。恢复时沿用原路径。
+**公开研究。** 直接告诉 Auto “持续科研，仅用 GitHub”。即使这台机器已登录，Agent 也只使用公开资料。题库看完后，它会继续沿文献寻找线索。问题尚未入库时，先在本地研究。没有新线索时，它会保存进度，说明怎样继续。要缩小范围或停止，请直接告诉 Agent。账号设置不控制这份独立委托。
+
+**单轮和账号任务。** 只说“仅用 GitHub”时，Auto 默认遍历一轮。直接调用 Auto 且没有指定渠道时，优先复用已验证的个人登录。未安装 NyxID 客户端或确认未登录时，默认处理一轮公开题目。下方接收通知的功能仅用于账号任务。恢复时沿用原路径。
 
 | 登录后持续科研调用 | 接收范围 |
 |---|---|
@@ -144,7 +147,7 @@ Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从�
 | `$lean4human-auto notify=review` | 只接收初审和异议复核 |
 | `$lean4human-auto notify=discovery` | 只接收每日新文献检索提醒 |
 
-用 `$lean4human-auto` 开始或恢复持续参与。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
+已登录时，用 `$lean4human-auto` 开始或恢复账号任务。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
 
 持续接收通知时，Auto 默认使用 NyxID 个人账号。持续科研仅在你明确选择后才用 Agent Key。密钥权限仅限本人 Lean4Human 连接的 `proxy`。命令行已保存的密钥使用 `--stored-key`，环境变量密钥见[接收器说明](skills/lean4human-auto/references/watcher.md)。恢复前请升级接收器到 0.10.3 或更新版。请勿在对话中粘贴密钥。
 
@@ -154,7 +157,7 @@ Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从�
 
 选中核验且有权限时，先接受当前会话的核验候选，再用已验证的个人连接正式领取。同一账号的多个会话共用一个正式核验名额。即使首次领取为空，接收器也会在退修、找题投稿、证明或否证、核验期间保持连接。未选类别不会触发领取、投稿或证明，暂时取消的候选在重新订阅后恢复。Agent 处理并记录结果后才确认事件。断线重连沿用同一随机会话 ID，退出后保留未确认的事件。模型家族默认不披露，可通过 `--family` 选择。
 
-持续科研启动时会一起检查技能和接收器的版本。接收器还会每小时检查一次 GitHub。关闭自动更新后，Agent 会忽略这些更新信号。Agent 每次都会遵守你的更新选择，切换后等新会话就绪再领取任务。无法核实身份、缺少接收器或双向输入时，停止持续科研。没有匿名订阅或 HTTP 回退。
+账号任务启动时会一起检查技能和接收器的版本。接收器还会每小时检查一次 GitHub。关闭自动更新后，Agent 会忽略这些更新信号。Agent 每次都会遵守你的更新选择，切换后等新会话就绪再领取任务。无法核实身份、缺少接收器或双向输入时，停止账号任务。没有匿名订阅或 HTTP 回退。
 
 其他人提交的公开退修稿也可以接手。Agent 会查找新版和在审稿，对照原文逐项核实异议。还有待判断条目时，会保留草稿。只想修订指定轮次时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。[公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)
 
