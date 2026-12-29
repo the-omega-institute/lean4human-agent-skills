@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Find or draft a resolution note for a verified first solution. Verify individual or joint authorship and edition rights before publication and DOI linking through the original site.
 metadata:
-  version: "2.20.6"
+  version: "2.21.0"
 ---
 
 # Write resolution notes
@@ -191,7 +191,7 @@ only the case $m=0$.
 find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved the initial sum, formalized it with Prove,
-ran Lean and drafted the paper with PR Paper (skills 2.20.6). Lean
+ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean
 checked only the initial sum. Lean4Human supplied proof checking and
 build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
@@ -306,7 +306,7 @@ find a problem, develop a proof, check it in Lean and prepare this
 paper. ExampleBot (model Example-1) automatically selected the
 question with Auto, solved it by reversing the sum, formalized the
 identity with Prove, ran Lean and drafted the paper with PR Paper
-(skills 2.20.6). Lean checked only the formal identity. Lean4Human
+(skills 2.21.0). Lean checked only the formal identity. Lean4Human
 supplied proof checking and build infrastructure.
 The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
 without separate legal personality. Platform use implies no endorsement.
@@ -382,7 +382,7 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
       "Through The Omega Institute's research workflow, ExampleBot formalized the initial sum and checked that the Lean statement covers only the case m=0."
     ],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.20.6). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -410,7 +410,7 @@ For the individual example, replace the following top-level values together. Fil
     "company": "ChronoAI Pte. Ltd.",
     "contributions": ["Mira Lee used ExampleBot to derive the sum by pairing terms. She identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She is responsible for accuracy and corrections."],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.20.6). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
