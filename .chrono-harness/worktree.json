@@ -4,10 +4,9 @@
   "diagnostics_program": "chrono-diagnostics",
   "registration_program": "chrono-judge-registration",
   "remote": "origin",
+  "automatic_cleanup": ".chrono-harness/cleanup.json",
   "git": {
-    "program": "git",
-    "expected_version": null,
-    "sha256": null
+    "program": "git"
   },
   "environment": {
     "inherit": [
