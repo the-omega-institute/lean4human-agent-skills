@@ -45,3 +45,4 @@ fi
 if [ -f .chrono-harness/setup-check-retention.sh ]; then
     sh .chrono-harness/setup-check-retention.sh
 fi
+sh .chrono-harness/setup-maintenance.sh

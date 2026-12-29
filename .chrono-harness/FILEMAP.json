@@ -1065,6 +1065,46 @@
         "role": "data",
         "roots": []
       }
+    },
+    {
+      "path": ".chrono-harness/cleanup.json",
+      "owner": "host",
+      "surface": "judge-policy",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/worktree.json"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": ".chrono-harness/maintenance-worker.toml",
+      "owner": "host",
+      "surface": "membership",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/setup-maintenance.sh"
+        }
+      ]
+    },
+    {
+      "path": ".chrono-harness/setup-maintenance.sh",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "runtime-input",
+          "to": "file:.chrono-harness/setup.sh"
+        }
+      ]
     }
   ],
   "project_edges": [

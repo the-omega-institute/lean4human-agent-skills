@@ -61,4 +61,5 @@ rust_contracts: true
 strict_host_adapters: {}
 tool_install_channels: stable
 tool_versions: {}
-worktree_maintenance: false
+worktree_maintenance: true
+worktree_operations: []
