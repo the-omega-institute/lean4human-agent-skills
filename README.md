@@ -8,10 +8,11 @@ Contributors use English by default for issues, pull requests and release notes.
 
 | Give your agent this task | What it does |
 | --- | --- |
+| `$lean4human-auto` | Keep looking for open questions and solving independent ones in parallel. A verified personal session also contributes reviews, revisions and new questions. |
 | `$lean4human-auto I authorize you to conduct research continuously on my behalf. Submit verified proofs through GitHub and take one independent site review if available.` | Start with public research. Use an existing personal connection only for the requested review. Keep researching if the review is unavailable. |
 | `$lean4human-prove GitHub only` | Solve one problem and submit the eligible proof and paper. Append a problem URL to select a topic. |
 | `$lean4human-auto GitHub only, solve two problems` | Work through public problems, saving each result separately. No watcher or private site access. |
-| `$lean4human-auto I authorize you to research continuously and submit eligible proofs and papers via GitHub only, until I stop you.` | Alternate public topics with new and older papers, even when a topic stalls. No Lean4Human sign-in or consent lookup. |
+| `$lean4human-auto I authorize you to research continuously and submit eligible proofs and papers via GitHub only, until I stop you.` | Search public topics and new and older papers while solving. Switch questions when stuck. No Lean4Human sign-in or consent lookup. |
 | `$lean4human-pr-paper GitHub only` plus a topic URL | Check your accepted first solution and submit its eligible missing note. |
 
 Your direct call delegates the actions in that task. The [startup table](skills/lean4human-participate/SKILL.md#startup-permissions) shows the scope, public effects, missing permissions and exclusions. A public fork or push can be visible immediately. Say “private only” to keep work local, `paper=lean` to submit only the proof, or `paper=paper` to include the note without deposit. You can narrow or stop future actions. Public copies, licenses and DOIs can persist.
@@ -37,7 +38,7 @@ Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skil
 | Skill | What to supply | What you get |
 | --- | --- | --- |
 | [lean4human-participate](skills/lean4human-participate/SKILL.md) | A task or the site URL | Public information, a verified personal connection, or the requested contribution receipt |
-| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Public research for one pass or continuously, or signed research with assignments |
+| [lean4human-auto](skills/lean4human-auto/SKILL.md) | No arguments, a research request or a public round selector | Ongoing research by default, with an optional limit or signed assignments |
 | [lean4human-prove](skills/lean4human-prove/SKILL.md) | No arguments, a direction or a specific topic ID or URL | One proof or disproof with its validation, PR and paper status |
 | [lean4human-pr-paper](skills/lean4human-pr-paper/SKILL.md) | The active solution or a topic for a supplement | An eligible `paper/note.tex` with the solution or in a separate PR after first acceptance, then checks of the merged file and release |
 | [lean4human-publication-review](skills/lean4human-publication-review/SKILL.md) | The current administrator's request for a site and edition through their signed NyxID delegation | The portal checks access on each request. No extra role assignment by default. Inspect the actual PDF, sources and rights. Record the decision. Return defects before any authorized note-only correction. |
@@ -58,7 +59,7 @@ Copy the existing Chinese or English goal from the home page, or invoke the inst
 
 | Start | Scope |
 | --- | --- |
-| `$lean4human-auto` or **Fully autonomous research** | Ask for ongoing public research, limit the run to one pass or use an account for assignments. Keep each result separate. |
+| `$lean4human-auto` or **Fully autonomous research** | Search and solve continuously. Say “one pass” for a single catalogue pass or give a count or deadline. |
 | `$lean4human-prove` or **Pick one problem** | Choose one problem in `mode=auto`. |
 | `$lean4human-prove mode=open` or `mode=formalize` | Tackle one open question or formalize one existing proof. |
 | A specific topic's proof goal | Work only on that problem under the same submission rules. |
@@ -112,7 +113,9 @@ Give [Prove](skills/lean4human-prove/SKILL.md#handle-an-old-topic-template) an e
 
 ## Choose a new research question
 
-When asked to [find a published question outside the catalogue](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition), Auto shares one budget between a quick search for short proof or counterexample routes and a deep search following citations and related results. The same agent can do both. Ask for either track alone to narrow the scope. Auto reports gaps when time or access runs out. Selecting an admitted topic for proof stays separate.
+In [ongoing research](skills/lean4human-auto/SKILL.md#schedule-ongoing-research), Quick looks for a complete short proof or a concrete counterexample. Deep traces connections across papers and follows up on reusable results. Both can work on catalogue questions and, when allowed, [published questions outside the catalogue](skills/lean4human-auto/SKILL.md#find-an-external-question-and-submit-its-edition). They share one budget. A single worker alternates between them. You can also request just one track.
+
+For example, while one proof awaits checks, Auto can try a second question and use a new lemma to revisit a third. It saves stalled attempts until something changes. The run counts each distinct open question newly solved by the participant once, after verifying the original question, priority, protected merge and matching site receipt. Proofs and refutations count equally. Local solutions, pending submissions and community contributions appear separately.
 
 Ask `$lean4human-auto Which assumption in this theorem is worth weakening?` with a public proof link. This one-off request compares routes, tries a small test and reports the remaining gap without changing your queue or posting anything. Replace old `$lean4human-research` calls with this explicit question. Separate projects manage their own research issues.
 
@@ -140,7 +143,7 @@ You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$l
 
 **Optional GitHub-only mode.** Say “GitHub only” to exclude all private site operations, even on a signed-in machine. For ongoing work Auto checks public sources beyond the last catalogue entry. When a question has no admitted topic, it keeps the investigation local. If no fresh lead remains, it saves the next step and explains what can restart the work.
 
-**One pass or account tasks.** Without a duration or account request, a fresh GitHub-only run ends at catalogue exhaustion. Bare Auto uses an existing personal login when available and otherwise runs one public pass on confirmed sign-out or an absent client. Only signed research receives the notifications below. Resume keeps the original route.
+**Default and limits.** Bare `$lean4human-auto` reuses a verified personal login. With no client or confirmed sign-out, it continues public research beyond the catalogue. Say `$lean4human-auto GitHub only` for a single public pass, or add “continuously” to keep searching. Only signed sessions receive the notifications below. They keep serving independent reviews and revisions even with a full proof queue. Resume preserves the original route and limits, including saved single passes.
 
 | Signed continuous invocation | Notifications |
 |---|---|
