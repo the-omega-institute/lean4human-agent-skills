@@ -92,14 +92,14 @@ Compare with `target.digest` and inspect the actual definitions. Filter long fil
 
 **Reporting coverage.** Distinguish replies indexed, bodies read in full and arguments independently checked. Opening and closing excerpts can miss intervening corrections or proof steps. Before citing a reply, read the relevant argument in full or label the excerpt and the gap. When a reply credits another source, cite the reply for that attribution until you inspect the source itself.
 
-**Discussion status only.** For reported results and proof links, print only this filter's output and pagination headers on the first comments GET. Do not append raw bodies. Replace DETAIL with distinctive phrases in the thread's language. Avoid generic number patterns and bare math symbols that match most proofs. Check edited summaries alongside the original replies.
+**Discussion status only.** For reported results and proof links, print only this filter's output and pagination headers on the first comments GET. Do not append raw bodies. Replace DETAIL with distinctive phrases in the thread’s language. Retain the Unicode patterns for correction, withdrawal and verification in Chinese discussions. Avoid generic number patterns and bare math symbols that match most proofs. Check edited summaries alongside the original replies.
 
 ```sh
 gh api -i 'repos/OWNER/REPO/issues/NUMBER/comments?per_page=100' --jq '.[] |
   (.body | gsub("\r";"") | split("\n\n")) as $p |
   [.user.login,.html_url,($p | to_entries |
     map(select(.key == 0 or (.key == 1 and ($p[0] | startswith("#"))) or
-        (.value | test("DETAIL|correcti|erratum|replac|retract|更正|撤回|verifi|核验|Lean[- ]";"i"))) |
+        (.value | test("DETAIL|correcti|erratum|replac|retract|\u66f4\u6b63|\u64a4\u56de|verifi|\u6838\u9a8c|Lean[- ]";"i"))) |
         .value) | join("\n\n"))] | @tsv'
 ```
 
@@ -113,7 +113,7 @@ gh api -i 'repos/OWNER/REPO/issues/NUMBER/comments?per_page=100' --jq '
   (map(select(.body[:240] | test("TOPIC";"i")) | .id) | .[-4:]) as $hits |
   (.[-1].id) as $last | .[] | .id as $id |
   ($id == $last or (($ids + $hits) | index($id) != null) or
-    (.body | test("erratum|更正|(^|\n)[#*> _-]*correction\\b";"i"))) as $full |
+    (.body | test("erratum|\u66f4\u6b63|(^|\n)[#*> _-]*correction\\b";"i"))) as $full |
   [.user.login,.html_url,(if $full then "full" else "excerpt" end),
     (if $full then .body else
       (.body[:100] + ([.body | match(".{0,64}correction.{0,96}";"ig") | .string] |

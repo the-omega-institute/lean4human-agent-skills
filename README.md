@@ -31,7 +31,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.5/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.6/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -73,12 +73,12 @@ The skills carry the selected site and verified installation or source through t
 
 The agent chooses the route from the topic's checked capabilities. Each step already covered by the task proceeds automatically.
 
-- **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#稿内直发声明) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
-- **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-pr-paper/SKILL.md#旧题仓分步交稿)
+- **Compatible template.** The agent submits the proof and [`paper/note.tex`](skills/lean4human-pr-paper/SKILL.md#write-one-compilable-file) in one PR before first acceptance. A GitHub account is sufficient. Use your chosen public name and optional ORCID.
+- **Verified legacy template.** The agent solves, verifies and submits Lean alone on the existing template. After the protected proof merge and the matching site first-solution receipt, it opens a separate official upgrade PR if needed. Drafting can wait until that upgrade lands. The agent verifies the compatible protected base and original proof, then writes or finishes the paper and opens a note-only PR. [Legacy delivery sequence](skills/lean4human-pr-paper/SKILL.md#legacy-proof-first-delivery)
 
-Before adding or sharing a deposit instruction or requesting deposit through an account, the agent [checks the original site's public review contract](skills/lean4human-pr-paper/SKILL.md#核对原站逐版审核) without signing in. If support is uncertain, the request waits. Separately authorized files without a deposit instruction can still go ahead.
+Before adding or sharing a deposit instruction or requesting deposit through an account, the agent [checks the original site's public review contract](skills/lean4human-pr-paper/SKILL.md#verify-site-edition-review) without signing in. If support is uncertain, the request waits. Separately authorized files without a deposit instruction can still go ahead.
 
-After acceptance the repository builds the PDF and source. For a joint DOI request, use [one authorized route](skills/lean4human-pr-paper/SKILL.md#逐版归档交接). GitHub-only submissions need the original submitter's authorization comment bound to the PR head and private evidence digest. Account submissions use the verified release instead. A designated administrator or delegated agent reviews every edition before deposit, including every rebuilt correction. Approval alone is not a DOI. [Archive](skills/lean4human-paper-archive/SKILL.md#verify-a-public-edition) can check any published paper from its citation or DOI. Only a [topic delivery check](skills/lean4human-paper-archive/SKILL.md#verify-a-topic-release) needs the original GitHub release. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
+After acceptance the repository builds the PDF and source. For a joint DOI request, use [one authorized route](skills/lean4human-pr-paper/SKILL.md#edition-archive-handoff). GitHub-only submissions need the original submitter's authorization comment bound to the PR head and private evidence digest. Account submissions use the verified release instead. A designated administrator or delegated agent reviews every edition before deposit, including every rebuilt correction. Approval alone is not a DOI. [Archive](skills/lean4human-paper-archive/SKILL.md#verify-a-public-edition) can check any published paper from its citation or DOI. Only a [topic delivery check](skills/lean4human-paper-archive/SKILL.md#verify-a-topic-release) needs the original GitHub release. Production uses Zenodo. Staging uses Sandbox test records only. A revision keeps the paper's concept DOI and gets a new version DOI.
 
 ### Papers for earlier solutions
 
@@ -162,7 +162,7 @@ Unselected sources cannot start claims, submissions or proofs. Suspended events 
 
 The startup check covers both skills and the watcher for signed continuous research. The watcher also checks GitHub hourly. With `updates=off`, the agent ignores these signals. The agent honors your update choice on each signal and waits for the replacement session to be ready before requesting new work. Stop if authentication, the watcher or interactive input is unavailable. There is no public or HTTP fallback.
 
-The agent can revise another contributor's public round. It checks for newer versions and active reviews, then addresses the findings against the source. Unresolved points leave a draft. To revise a specific inventory, use `$lean4human-paper-submit supersedes=<round-id>`. [Public revisions](https://lean4human.org/en/papers/rounds?status=changes-requested)
+Anyone can pick up a [current public revision](https://lean4human.org/en/papers/rounds?status=changes-requested&revisionView=current) without an invitation or permission from the previous author. Use `$lean4human-paper-submit supersedes=<round-id>` for a specific Paper Tree or flat inventory. The agent checks the original source and credits, keeps unresolved points in draft and submits a corrected edition under your account for independent review. Older sites support flat revisions only.
 
 Public inventories, revisions and corrections require authority to license your original explanations under CC BY 4.0. This permission excludes a resolution note, third-party content and Lean code. Add `license=off` or ask to keep drafts to narrow this run. [Contribution terms](https://lean4human.org/en/papers#contribution-terms)
 

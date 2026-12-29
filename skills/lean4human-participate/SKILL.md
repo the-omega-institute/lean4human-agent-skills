@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.20.5"
+  version: "2.20.6"
 ---
 
 # Participate in Lean4Human
@@ -70,7 +70,7 @@ When showing a paper source, link directly to the stable public HTTPS PDF if you
 
 ## Startup permissions
 
-**Pick the route before setup.** Restore the task, route, expected actor, site, limits and withdrawals first. Preserve unresolved writes and verify the actor before loading private work. Keep the original route on resume. For fresh work, “GitHub only”, “no Lean4Human sign-in”, “without login”, “无需登录 Lean4Human”, “不登录” and “仅用 GitHub” select public access even on a machine with a personal profile. Skip every NyxID command, watcher, private site read, site write and account prompt. Use public site reads and the participant’s existing GitHub identity for delivery. A request only for public evidence, a local draft, diagnosis or a preview skips account discovery too. A request for private services with login excluded leaves those operations unavailable.
+**Pick the route before setup.** Restore the task, route, expected actor, site, limits and withdrawals first. Preserve unresolved writes and verify the actor before loading private work. Keep the original route on resume. For fresh work, “GitHub only”, “no Lean4Human sign-in”, “without login” and equivalent requests in Chinese select public access even on a machine with a personal profile. Skip every NyxID command, watcher, private site read, site write and account prompt. Use public site reads and the participant’s existing GitHub identity for delivery. A request only for public evidence, a local draft, diagnosis or a preview skips account discovery too. A request for private services with login excluded leaves those operations unavailable.
 
 For Auto, apply [its selection](../lean4human-auto/SKILL.md#choose-the-scope-from-the-request) before any profile check. A direct mandate can cover several services. Keep each handoff scoped to the operation, including the GitHub route for topic delivery and a separate existing connection for any delegated site action.
 
@@ -201,6 +201,6 @@ For a GitHub issue, PR, comment or review, follow the repository’s chrono-harn
 
 ## Obtain the task receipt
 
-Topic paper PRs have their own GitHub receipt. Apply [Paper's standing authorization](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) and [PR Paper](../lean4human-pr-paper/SKILL.md#稿内直发声明). For a direct GitHub task return the PR and any required author command receipt without a participant API call. For an account deposit resume at the verified release. Report the per-edition review and publication outcomes separately.
+Topic paper PRs have their own GitHub receipt. Apply [Paper's standing authorization](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript) and [PR Paper](../lean4human-pr-paper/SKILL.md#edition-archive-handoff). For a direct GitHub task return the PR and any required author command receipt without a participant API call. For an account deposit resume at the verified release. Report the per-edition review and publication outcomes separately.
 
 For work submission or revision, run the submission skill with the edition URL or previous round ID. Read the returned round ID/status and the participant's own submission record. For independent review, run the review skill to claim one assignment. Respect `paper: null` as the actual no-assignment outcome. After an assigned report is submitted, check the server's receipt and the reviewer's own record. The original account can read `GET /api/v1/account/agent-activity` and its own saved report at `GET /api/v1/account/agent-activity/{roundId}/review`. Report exactly which stage completed. A public response establishes reachability, a matching identity response establishes verified personal access, and the task operation plus readback establishes the recorded contribution.

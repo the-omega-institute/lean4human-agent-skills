@@ -181,14 +181,44 @@ pub fn pending_material(intent: Intent, evidence: Evidence) {
     assert(action == Next::ReconcileSource);
 }
 
-/// A whole page of public roots can be consumed without inventory reads.
+/// A current root must reach its own handoff without an invitation.
+pub fn public_tree_revision(complete: bool, eligible: bool, busy: bool) {
+    let tree = revision_route(true, false, true, true, true, true);
+    let choice = revision_parent(tree, complete, eligible, busy);
+    assert(choice != Selection::Prepare);
+    if !complete {
+        assert(choice == Selection::ResumeRead);
+    } else if !eligible || busy {
+        assert(choice == Selection::Skip);
+    } else {
+        assert(choice != Selection::Skip);
+        assert(choice == Selection::PrepareTree);
+    }
+}
+
+/// A peer's successor, another parent or a missing receipt never clears
+/// the saved write. A matching submission still needs source readback.
+pub fn recover_public_tree(owned: bool, root: bool, parent: bool, source: bool, evidence: Evidence) {
+    let result = tree_receipt(owned, root, parent, source);
+    let record = reconcile(result);
+    let action = next(Intent::Submit, record, evidence);
+    if !owned || !root || !parent {
+        assert(action == Next::ReconcileOriginalWrite);
+    } else if !source {
+        assert(action == Next::ReconcileSource);
+    } else {
+        assert(action == Next::ReturnRound);
+    }
+}
+
+/// A whole legacy page of public roots can be consumed without inventory reads.
 /// The next page's flat control still needs its own eligibility check.
 pub fn revision_directory(history: bool, eligible: bool, busy: bool) {
-    let tree = revision_route(true, false, true, true, true);
+    let tree = revision_route(true, false, true, true, true, false);
     assert(tree == RevisionRoute::Tree);
     let skipped = revision_parent(tree, history, eligible, busy);
     assert(skipped == Selection::Skip);
-    let flat = revision_route(true, true, false, false, false);
+    let flat = revision_route(true, true, false, false, false, false);
     assert(flat == RevisionRoute::Inventory);
     let parent = revision_parent(flat, true, true, false);
     assert(parent == Selection::Prepare);
@@ -197,9 +227,9 @@ pub fn revision_directory(history: bool, eligible: bool, busy: bool) {
 /// Missing, invalid or conflicting fields must never authorize a handoff.
 pub fn incomplete_revision_row(
     valid: bool, count: bool, work: bool, tree: bool, revision: bool,
-    history: bool, eligible: bool, busy: bool,
+    current: bool, history: bool, eligible: bool, busy: bool,
 ) {
-    let route = revision_route(valid, count, work, tree, revision);
+    let route = revision_route(valid, count, work, tree, revision, current);
     if !valid || (count && (work || tree || revision)) || (!count && !(work && tree && revision)) {
         assert(route == RevisionRoute::Incomplete);
         let choice = revision_parent(route, history, eligible, busy);

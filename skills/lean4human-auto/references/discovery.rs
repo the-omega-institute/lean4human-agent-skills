@@ -158,25 +158,29 @@ pub fn supplement(
 pub enum RevisionRoute {
     Inventory,
     Tree,
+    CurrentTree,
     Incomplete,
 }
 
 /// Classify a directory row before requesting details. The caller checks
 /// the round ID, expected status and values of all present fields. Presence
-/// flags refer to keys, even if the corresponding value was invalid.
+/// flags refer to keys, even if the corresponding value was invalid. Only
+/// current-view rows on sites supporting root supersedes set current_view.
 pub fn revision_route(
-    valid: bool, point_count: bool, work_id: bool, tree_id: bool, revision: bool,
+    valid: bool, point_count: bool, work_id: bool, tree_id: bool, revision: bool, current_view: bool,
 ) -> (route: RevisionRoute)
     ensures
         (route == RevisionRoute::Inventory) ==
             (valid && point_count && !work_id && !tree_id && !revision),
         (route == RevisionRoute::Tree) ==
-            (valid && !point_count && work_id && tree_id && revision),
+            (valid && !point_count && work_id && tree_id && revision && !current_view),
+        (route == RevisionRoute::CurrentTree) ==
+            (valid && !point_count && work_id && tree_id && revision && current_view),
 {
     if valid && point_count && !work_id && !tree_id && !revision {
         RevisionRoute::Inventory
     } else if valid && !point_count && work_id && tree_id && revision {
-        RevisionRoute::Tree
+        if current_view { RevisionRoute::CurrentTree } else { RevisionRoute::Tree }
     } else {
         RevisionRoute::Incomplete
     }
@@ -186,28 +190,34 @@ pub enum Selection {
     ResumeRead,
     Skip,
     Prepare,
+    PrepareTree,
 }
 
 /// For one fixed edition, an eligible parent is the newest public round,
 /// still requesting changes and accepting revisions within the run's scope.
-/// Only Prepare proceeds to the inventory and authorization checks in next.
+/// A complete read requires flat history or a current lookup and pinned
+/// public tree evidence. Only Prepare takes the flat path through next.
 pub fn revision_parent(
-    route: RevisionRoute, complete_history: bool, eligible_parent: bool, active_candidate: bool,
+    route: RevisionRoute, complete_read: bool, eligible_parent: bool, active_candidate: bool,
 ) -> (choice: Selection)
     ensures
         (choice == Selection::ResumeRead) == (route == RevisionRoute::Incomplete
-            || (route == RevisionRoute::Inventory && !complete_history)),
+            || ((route == RevisionRoute::Inventory || route == RevisionRoute::CurrentTree)
+                && !complete_read)),
         (choice == Selection::Skip) == (route == RevisionRoute::Tree
-            || (route == RevisionRoute::Inventory && complete_history
+            || ((route == RevisionRoute::Inventory || route == RevisionRoute::CurrentTree) && complete_read
                 && (!eligible_parent || active_candidate))),
         (choice == Selection::Prepare) == (route == RevisionRoute::Inventory
-            && complete_history && eligible_parent && !active_candidate),
+            && complete_read && eligible_parent && !active_candidate),
+        (choice == Selection::PrepareTree) == (route == RevisionRoute::CurrentTree
+            && complete_read && eligible_parent && !active_candidate),
 {
     match route {
         RevisionRoute::Tree => Selection::Skip,
         RevisionRoute::Incomplete => Selection::ResumeRead,
-        RevisionRoute::Inventory if !complete_history => Selection::ResumeRead,
-        RevisionRoute::Inventory if active_candidate || !eligible_parent => Selection::Skip,
+        _ if !complete_read => Selection::ResumeRead,
+        _ if active_candidate || !eligible_parent => Selection::Skip,
+        RevisionRoute::CurrentTree => Selection::PrepareTree,
         RevisionRoute::Inventory => Selection::Prepare,
     }
 }
@@ -378,6 +388,27 @@ pub enum Recovery {
     /// All required source checks for the original route have passed.
     OwnedMatchingInventory,
     OriginalEndedWithoutEffect,
+}
+
+/// Interpret the exact root review receipt on the original account. A
+/// conflicting or missing receipt cannot establish that a POST had no effect.
+pub fn tree_receipt(
+    owned: bool, frozen_root_matches: bool, parent_matches: bool, source_verified: bool,
+) -> (result: Recovery)
+    ensures
+        (result == Recovery::Unknown) == (!owned || !frozen_root_matches || !parent_matches),
+        (result == Recovery::OwnedPendingSource) ==
+            (owned && frozen_root_matches && parent_matches && !source_verified),
+        (result == Recovery::OwnedMatchingInventory) ==
+            (owned && frozen_root_matches && parent_matches && source_verified),
+{
+    if !owned || !frozen_root_matches || !parent_matches {
+        Recovery::Unknown
+    } else if source_verified {
+        Recovery::OwnedMatchingInventory
+    } else {
+        Recovery::OwnedPendingSource
+    }
 }
 
 pub fn reconcile(observation: Recovery) -> (record: Record)
