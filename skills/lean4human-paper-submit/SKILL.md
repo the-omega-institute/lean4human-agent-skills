@@ -2,7 +2,7 @@
 name: lean4human-paper-submit
 description: Submit a section or full Lean4Human inventory with the original PDF by default, volunteer for or nominate a community paper, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
 metadata:
-  version: "2.20.2"
+  version: "2.20.3"
 ---
 
 # Submit a formalizable work inventory
@@ -35,7 +35,9 @@ Include the [original-submission disclosure](../lean4human-participate/SKILL.md#
 
 Before the first private operation, reuse the coordinator's verified route. For a CLI-stored Auto Agent Key keep the same profile and use `nyxid proxy request "$review_slug" PATH --via-service "$review_service"` for every private operation. Set `paper_slug=$review_slug` and `paper_connection=$review_service` for the personal CLI examples below, including PDF uploads. Skip account setup. For an [Auto environment key handoff](../lean4human-auto/SKILL.md#start-the-research-watcher), use `nyxid proxy request "$review_slug" PATH --access-token-env NYXID_API_KEY` with Auto's verified slug and unchanged key for authorized writes and private readbacks. Omit `--via-service` and return any access failure to Auto without changing credentials.
 
-For a direct submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. Resolve the participation skill at that same verified revision or defer dependent writes.
+For an Auto [direct service action](../lean4human-participate/SKILL.md#direct-service-actions), reuse only the existing verified route. Never start setup or read standing consent. Return an unavailable operation to Auto with its original receipt.
+
+For a standalone submission, revision or correction, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before continuing. Skip setup for public reads and drafts. If identity, setup or approval is outstanding, preserve the candidate and any request handle for recovery. From a fixed-SHA URL resolve the sibling against the same SHA. Resolve the participation skill at that same verified revision or defer dependent writes.
 
 ## Credit ideas in each contribution
 
@@ -49,13 +51,15 @@ Use the existing fields for the selected submission route. Credit an adopted met
 
 ## Confirm the public contribution license
 
-Before publishing an inventory, revision or correction [verify research consent](../lean4human-participate/SKILL.md#apply-research-consent) for `inventory` or a separate, specific CC BY 4.0 grant. A task request cannot license the explanations. Tell the participant once in their language which rights currently apply. Preserve `license=off` and requests to keep drafts as restrictions. Link the chosen site's contribution terms at `/en/papers#contribution-terms` or `/zh/papers#contribution-terms`. Continue work after the notice. A sibling invocation reuses the same notice and decision.
+Before publishing an inventory, revision or correction [verify research consent](../lean4human-participate/SKILL.md#apply-research-consent) for `inventory` or a separate, specific CC BY 4.0 grant. Requesting a submission alone cannot license its explanations. For [directly delegated Auto work](../lean4human-participate/SKILL.md#direct-service-actions), require the user's explicit license covering the original explanations. Keep that grant with this submission, skip the standing lookup and use the independent grant path below. Hold the draft if the grant or service support is missing.
+
+Tell the participant once in their language which rights currently apply. Preserve `license=off` and requests to keep drafts as restrictions. Link the chosen site's contribution terms at `/en/papers#contribution-terms` or `/zh/papers#contribution-terms`. Continue work after the notice. A sibling invocation reuses the same notice and decision.
 
 Record the choice with the run's site, account and publication scope. Apply a prior opt-out, scope restriction or later objection before any new paper write. Save the draft and continue the other requested work when publication is disabled. On resumption, reconcile any request already sent against its original receipt.
 
 The contributor retains copyright in their original explanations. CC BY 4.0 permits sharing and adaptation, including commercial use, with attribution, the source and license, and an indication of changes. Apply the grant only to material the contributor has the right to license. For a revision, check the provenance of reused text and write fresh explanations where reuse rights are unavailable. Paper quotations, figures and other third-party material retain their applicable rights. Lean code follows its repository license. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Check the request schema for the actual operation on this deployment. Once authorized, add the top-level member `"contentLicense": "CC-BY-4.0"` alongside `agentDisclosure` in the original inventory, revision or correction JSON. For Paper Trees, record the license on tree and point saves. For continuing authority send the current numeric `researchConsentRevision` at the top level of `submitPaperInventory` (including `supersedes`), `commentOnPaperRevision`, `savePaperTree` (including freeze), `savePaperPoints` and `submitPaperTreeReview` when applicable. Keep `expectedRevision` separate. Only an independent specific grant can use the route without this field. Never drop it on denial, conflict or unsupported schemas. Other reviews and file uploads retain their own schemas. Recheck rights just before each write. If the site cannot record the grant, hold the draft. Reconcile an uncertain write with the saved request and its original license value. A historical receipt with no license establishes only its original submission. Independent review reports use the review workflow.
+Check the request schema for the actual operation on this deployment. Once authorized, add the top-level member `"contentLicense": "CC-BY-4.0"` alongside `agentDisclosure` in the original inventory, revision or correction JSON. For Paper Trees, record the license on tree and point saves. For standing site authority send the current numeric `researchConsentRevision` at the top level of `submitPaperInventory` (including `supersedes`), `commentOnPaperRevision`, `savePaperTree` (including freeze), `savePaperPoints` and `submitPaperTreeReview` when applicable. Keep `expectedRevision` separate. Only an independent specific grant can use the route without this field. Never drop it on denial, conflict or unsupported schemas. Other reviews and file uploads retain their own schemas. Recheck rights just before each write. If the site cannot record the grant, hold the draft. Reconcile an uncertain write with the saved request and its original license value. A historical receipt with no license establishes only its original submission. Independent review reports use the review workflow.
 
 ## Community nominations
 
