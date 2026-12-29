@@ -116,7 +116,9 @@ cmp note.tex archived.tex
 
 Check the matching public `edition.json` from the release comparison. Without a version DOI there, report the verified files, any known handoff and `reviewStatus` if returned. A GitHub instruction alone cannot establish that review started. Leave unavailable decisions unknown and keep the original PR and merge for later readback. Never query a private review or submit an instruction here.
 
-For a matching release with a version DOI, check the [public edition](#verify-a-public-edition) at `recordOrigin`. Require `https://zenodo.org` for production and `https://sandbox.zenodo.org` for staging. Open the service's `/records/<id>` links for the version and concept. Match the parent record, version, title, license, ordered creators and their types. Compare both published files byte for byte with the release.
+For a matching release with a version DOI, check the [public edition](#verify-a-public-edition) at `recordOrigin`. Require `https://zenodo.org` for production and `https://sandbox.zenodo.org` for staging. Open the service's `/records/<id>` links for the version and concept. Match the parent record, version, title, license, ordered creators and their types.
+
+For a Lean4Human platform deposit, list the files on the exact Zenodo version record. New deposits contain only `paper.pdf`. Compare that file byte for byte with the pinned GitHub Release. A historical two-file deposit contains exactly `paper.pdf` and `source.zip`. Compare both files with that same release. If the inventory differs or a required file cannot be verified, report the file comparison as unresolved. The GitHub release comparison above still checks the manifest, PDF and source ZIP for either kind of platform deposit.
 
 Report the service host and both record links. Cite `doi` for this version and `conceptDoi` for the series. A revision keeps the concept and gets a new version DOI. Replayed events and unrelated changes create no version. A PR, PDF, approval, reserved number or concept DOI alone cannot confirm publication. Report missing site writeback separately from verified files or an independently located publication.
 
