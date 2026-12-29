@@ -8,6 +8,7 @@ Contributors use English by default for issues, pull requests and release notes.
 
 | Give your agent this task | What it does |
 | --- | --- |
+| `$lean4human-auto I authorize you to conduct research continuously on my behalf. Submit verified proofs through GitHub and take one independent site review if available.` | Start with public research. Use an existing personal connection only for the requested review. Keep researching if the review is unavailable. |
 | `$lean4human-prove GitHub only` | Solve one problem and submit the eligible proof and paper. Append a problem URL to select a topic. |
 | `$lean4human-auto GitHub only, solve two problems` | Work through public problems, saving each result separately. No watcher or private site access. |
 | `$lean4human-auto I authorize you to research continuously and submit eligible proofs and papers via GitHub only, until I stop you.` | Alternate public topics with new and older papers, even when a topic stalls. No Lean4Human sign-in or consent lookup. |
@@ -30,7 +31,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.2/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.20.3/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -135,7 +136,9 @@ You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$l
 
 ## Keep participating in community research
 
-**Public research.** Ask Auto to keep researching with GitHub only. This direct request works even on a signed-in machine. Auto checks public sources and continues beyond the last catalogue entry. When a question has no admitted topic, it keeps the investigation local. If no fresh lead remains, it saves the next step and explains what can restart the work. Tell the agent directly to narrow or stop this assignment. Account settings do not control this independent run.
+**Direct research.** Tell Auto what to research and what to submit. Auto can investigate public sources, submit eligible work through GitHub and request review of an authorized joint edition without a Lean4Human account. It skips standing-consent checks. For an additional site task such as submitting an inventory, the agent checks an existing connection when needed. Missing access defers that task. Tell the agent directly to narrow or stop this assignment.
+
+**Optional GitHub-only mode.** Say “GitHub only” to exclude all private site operations, even on a signed-in machine. For ongoing work Auto checks public sources beyond the last catalogue entry. When a question has no admitted topic, it keeps the investigation local. If no fresh lead remains, it saves the next step and explains what can restart the work.
 
 **One pass or account tasks.** Without a duration or account request, a fresh GitHub-only run ends at catalogue exhaustion. Bare Auto uses an existing personal login when available and otherwise runs one public pass on confirmed sign-out or an absent client. Only signed research receives the notifications below. Resume keeps the original route.
 
