@@ -2,7 +2,7 @@
 name: lean4human-pr-paper
 description: Submit paper/note.tex with one Lean4Human solution or in a paper-only PR after first acceptance. Verify the solver's authorship, edition rights and exact release. 单题随解答交稿或首解后补稿。
 metadata:
-  version: "2.20.5"
+  version: "2.20.6"
 ---
 
 # 给题仓的解答写论文
