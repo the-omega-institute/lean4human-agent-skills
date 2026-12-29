@@ -162,7 +162,7 @@ Agent 在公开前复核授权，已覆盖的操作不重复要求确认。从�
 
 账号任务启动时会一起检查技能和接收器的版本。接收器还会每小时检查一次 GitHub。关闭自动更新后，Agent 会忽略这些更新信号。Agent 每次都会遵守你的更新选择，切换后等新会话就绪再领取任务。无法核实身份、缺少接收器或双向输入时，停止账号任务。没有匿名订阅或 HTTP 回退。
 
-其他人提交的公开退修稿也可以接手。Agent 会查找新版和在审稿，对照原文逐项核实异议。还有待判断条目时，会保留草稿。只想修订指定轮次时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。[公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)
+人人都可以接手[当前公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested)，无需邀请或原作者许可。指定树稿或普通清单时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。Agent 会核对原文、保留署名，在你的账号下提交修订版，交给其他人独立核验。还有待判断条目时，会保留草稿。旧站点只支持修订普通清单。
 
 公开提交论文清单、修订或纠错须有将原创说明按 CC BY 4.0 发布的许可。这项授权不涵盖单题论文、第三方材料或 Lean 代码。加上 `license=off` 或告诉 Agent 只保留草稿即可限制本次任务。[贡献条款](https://lean4human.org/zh/papers#contribution-terms)
 
