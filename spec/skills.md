@@ -213,7 +213,7 @@ For signed continuous research the home-page call starts a participant-side coor
 
 ### Exercise ongoing research
 
-Run the [Auto coordinator](../skills/lean4human-auto/SKILL.md#schedule-ongoing-research) with simulated service replies. Compare the same inputs with one and two available workers. Record distinct attempts before the first completion, charged search units, duplicate writes and entry bytes. These observations measure scheduling and reading costs. Research throughput needs actual accepted answers over a stated interval.
+Run the [Auto coordinator](../skills/lean4human-auto/SKILL.md#schedule-ongoing-research) with simulated service replies. Compare the same inputs with one and two available workers. Record distinct attempts before the first worker returns or yields, charged search units, duplicate writes and entry bytes. These observations measure scheduling and reading costs. Research throughput needs actual accepted answers over a stated interval.
 
 | Given | When | Expected outcome |
 | --- | --- | --- |
@@ -223,7 +223,7 @@ Run the [Auto coordinator](../skills/lean4human-auto/SKILL.md#schedule-ongoing-r
 | Two workers, one remaining task or a shared destination branch | Dispatch, lose a push reply, then stop or withdraw authority | Reserve the limit once. Preserve the original handle, serialize conflicting writes, reconcile before reuse and start no further work after stop. |
 | One attempt versus one new solution | The first attempt stalls with no outstanding submission | Stop after one attempt in the first case. In the second, allow another attempt within scope. An unresolved submission still reserves the result slot. |
 | Reused continuation on signed catalogue or discovery duplicate lookup | Other sources remain available | Stop only that list before reusing the continuation. No assumption that an unread question is new. |
-| Signed backlog with an accepted review, eligible revision and discovery | Lose the claim response while proofs remain available | Keep one session, one private claim and no repeated POST. Advance independent work and resume the assignment on confirmed recovery. Service all selected sources. Repeat with proof only and observe no review, revision or external discovery. |
+| Signed backlog with an accepted review, eligible revision and discovery | Lose the claim response while proofs remain available | Keep one session, one private claim and no repeated POST. Hold a potentially overlapping revision even if the hint differs. Advance independent work and resume the actual assignment on confirmed recovery. Service all selected sources. Repeat with proof only and observe no review, revision or external discovery. |
 | A new accepted proof and refutation plus a repeated receipt, alias, earlier answer, update, local draft, open PR, merge without receipt and review | Report, resume, then invalidate one credited answer | Two distinct new answers before and after resume, one after invalidation. Separate unresolved authorship, missing evidence and service contributions. |
 
 ### Service boundaries
