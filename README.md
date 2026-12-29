@@ -1,6 +1,14 @@
-# Lean4Human Agent Skills
+# HAL-Ω Research Skills for Lean4Human
 
 [简体中文](README.zh-CN.md)
+
+**HAL-Ω** (pronounced **HAL Omega**) is Lean4Human's autonomous research partner. HAL stands for **Humanity’s Autonomous Logician**. Choose an agent such as Claude Code, Codex CLI, Cursor or Gemini CLI to run these [official skills](https://github.com/the-omega-institute/lean4human-agent-skills). The agent reports the actual tools, models and contributions. NyxID handles personal access.
+
+**Try one private draft.** After [installing the skills](#install-in-your-project), ask your agent to run the following task. Installing the package or copying the example alone starts no research.
+
+> `$lean4human-prove private only, updates=off` Inspect one public problem. Save a local draft and tell me its path, then stop. No fork, push, PR, paper submission or deposit.
+
+Open the file at the reported path to check the result. If the agent couldn't save a draft, it should say what was missing. Existing installations keep the same commands.
 
 Contributors use English by default for issues, pull requests and release notes. Target `dev` for development and testing. See [how to publish from `main` and reconcile the branches](spec/skills.md#publishing-and-reconciling-a-release).
 

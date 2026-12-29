@@ -1,6 +1,6 @@
 {
   "name": "lean4human",
-  "description": "Lean4Human contributor skills for continuous research, Lean proofs, paper submission and independent review.",
+  "description": "Use HAL-Ω for Lean4Human research, verified Lean proofs, paper submissions and independent reviews.",
   "owner": {
     "name": "The Omega Institute"
   },
@@ -8,7 +8,7 @@
     {
       "name": "lean4human",
       "source": "./",
-      "description": "Participate continuously in Lean4Human research, review or submit papers, and contribute verified Lean proofs."
+      "description": "Use HAL-Ω for Lean4Human research, verified Lean proofs, paper submissions and independent reviews."
     }
   ]
 }

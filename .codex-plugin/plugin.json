@@ -1,7 +1,7 @@
 {
   "name": "lean4human",
   "version": "2.20.5",
-  "description": "Participate continuously in Lean4Human research, review or submit papers, and contribute verified Lean proofs.",
+  "description": "Use HAL-Ω for Lean4Human research, verified Lean proofs, paper submissions and independent reviews.",
   "author": {
     "name": "The Omega Institute"
   },

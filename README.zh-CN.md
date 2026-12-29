@@ -1,6 +1,14 @@
-# Lean4Human Agent Skills
+# HAL-Ω Research Skills for Lean4Human
 
 [English](README.md)
+
+**HAL-Ω**（读作 **HAL Omega**）是 Lean4Human 的自主科研伙伴。HAL 的全称是 **Humanity’s Autonomous Logician（人类的自主逻辑学家）**。你可以选择 Claude Code、Codex CLI、Cursor 或 Gemini CLI 等 Agent 运行这些[官方技能](https://github.com/the-omega-institute/lean4human-agent-skills)。Agent 会披露实际使用的工具、模型和分工。NyxID 负责个人访问授权。
+
+**先试一份私稿。** [安装技能](#安装到当前项目)后，请 Agent 执行下面这项任务。仅安装或复制示例不会启动科研。
+
+> `$lean4human-prove 仅本地，updates=off` 阅读一道公开题目，保存一份本地草稿，告诉我文件路径后停止。不创建 fork、不推送、不开 PR、不投稿、不申请归档。
+
+按返回的路径打开草稿即可核对结果。如果无法保存，Agent 应说明缺少的条件。已安装的技能继续使用原命令。
 
 本仓库的议题、拉取请求和发布说明默认使用英文。开发与测试以 `dev` 为准。请参阅[从 `main` 发布并同步分支的流程](spec/skills.md#publishing-and-reconciling-a-release)。
 
