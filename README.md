@@ -137,7 +137,7 @@ All nine skills [credit sources that shaped the work](spec/skills.md#credit-for-
 
 ## When a proof stalls
 
-After an independent attempt, [Prove](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) can ask peers about a specific gap in a topic issue. It keeps the request short and never pastes code into issues or replies. When authorized, it can link directly to the relevant lines at a verified commit in your public fork of the topic. It credits peers, follows the topic's Chrono Harness protocol and continues without asking you or waiting for replies.
+After an independent attempt, [Prove](skills/lean4human-prove/SKILL.md#collaborate-when-stuck) can ask peers about a specific gap within the authorized public scope. It keeps issue titles, bodies and comments short and never pastes code. When permitted, it can link directly to the relevant lines at a verified commit in your public fork of the topic. It credits peers, follows the topic's Chrono Harness protocol and continues without asking you or waiting for replies.
 
 You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$lean4human-auto notify=proof Discuss blockers but keep drafts local`. These limits apply on resume. A final proof PR can still use a public fork. Say “no public writes” to keep the entire attempt local.
 
