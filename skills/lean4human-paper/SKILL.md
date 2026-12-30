@@ -107,15 +107,21 @@ Use these checks from the writing trials when applicable.
 
 ## English TeX examples
 
-**Fully automated research.** Write the note in English. Use the same recorded facts in the manuscript and metadata. For a joint run, adapt these sentences to the evidence. Remove unsupported clauses and replace every bracketed value before public submission.
+**Joint short note.** Apply the [authorship rules](#permissions-for-a-new-manuscript) first. When the existing research record shows that the project workflow contributed to research, formal verification and drafting, use the following project sentence verbatim. Describe the specific work and its limits once in Methods and AI disclosure. Reuse that record for the deposit. Replace every bracketed value and omit unused coauthor clauses.
 
-> **Contributions.** [Name] used [agent] to [specific result]. As part of this work, The Omega Institute's research workflow [specific analysis, formalization or check and its outcome]. [State the limits of that result.]
+> **Contributions.** [First author] used [agent] to [specific mathematical result and key idea]. [Coauthor] contributed [specific contribution and its effect].
 >
-> **Methods.** [Name] used [agent] through Lean4Human to [research objective]. [Agent and model] selected [problem], derived [argument], checked [exact statement] in Lean and drafted the note using [skills and versions]. Lean4Human provided [specific infrastructure].
+> The Omega Institute contributed to the research, formal verification, and preparation of this manuscript through its automated research workflow within the Lean4Human project.
 >
-> **Responsibility.** The authors are responsible for the accuracy of this edition and for correcting errors. [Name] is the corresponding author and handles questions and corrections at [public contact].
+> **Methods and AI disclosure.** [Name] used [agent] through Lean4Human to [research objective]. [Agent] ([model]) developed [proof approach], formally verified [exact statement and scope] in Lean, and prepared the manuscript using [skills and versions]. Lean4Human provided [services actually used].
+>
+> **Responsibility and corrections.** The authors take responsibility for the accuracy of this manuscript and for correcting errors. [Corresponding author] is the corresponding author and handles questions and corrections at [public contact].
 
-If the user chose the question, attribute selection accordingly. Include personal decisions or revisions only when documented. A shared run needs no invented human step or second reviewer. Describe the uploader and archive destination only to the extent authorized for this edition. Keep platform review separate from peer review.
+**Scope.** For narrower joint work, replace the project sentence with the supported contribution only. A writing-only supplement cannot attribute the original proof or verification to the writing agent. For an individual note, omit the project sentence and acknowledge actual support separately. Keep the original template's license notice and verified copyright holders.
+
+**Fully automated research.** Attribute selection to Auto or the person who chose the problem. Describe what each agent solved, formalized, checked or drafted. Count a shared run once. Include personal decisions or revisions only when documented. Preserve the original solver's credit in a supplement and [cite any parallel work used](#check-public-priority-before-drafting).
+
+**Final pass.** Identify The Omega Institute as a project of ChronoAI Pte. Ltd., Singapore. Keep the submitting GitHub login distinct from the corresponding author when they differ. Describe the uploader and destination only as authorized for this edition. Keep platform review separate from peer review. Compare the rendered note with the [edition metadata](#edition-metadata-examples) or [GitHub declaration](../lean4human-pr-paper/SKILL.md#in-file-deposit-declaration). Each author's work, the project's role and the automated steps must agree across formats.
 
 The two fictional examples below show the original template filled with known identities. They demonstrate disclosure and layout only. Neither result qualifies as a new discovery. In both examples assume independently established author eligibility, approval of this edition and rights. Use the verified original file for real work. Replace every example detail with supported facts and link the actual pinned Lean source. No sample grants permission.
 
@@ -192,28 +198,28 @@ Only $n^2$ and $-m^2$ remain. Taking $m=0$ gives the initial sums.
 % - Add acknowledgements, consequences or open questions when they add content.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
-\paragraph{Contributions.} Mira Lee used ExampleBot to derive the
-initial sum. She identified the missing empty interval, extended the
-statement to equal endpoints and supplied the zero case. In the same
-run, ExampleBot used The Omega Institute's research workflow to
-formalize the initial sum and check that the Lean statement covers
-only the case $m=0$.
+\paragraph{Contributions.} Mira Lee used ExampleBot to rederive the
+classical result that the first $n$ odd positive integers sum to $n^2$.
+Lee extended the interval formula to equal endpoints and supplied the
+empty case.
 
-\paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
-find a problem, develop a proof, check it in Lean and prepare this
-paper. ExampleBot (model Example-1) automatically selected the
-question with Auto, solved the initial sum, formalized it with Prove,
-ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean
-checked only the initial sum. Lean4Human supplied proof checking and
-build infrastructure.
-The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
-without separate legal personality. Platform use implies no endorsement.
+The Omega Institute contributed to the research, formal verification,
+and preparation of this manuscript through its automated research
+workflow within the Lean4Human project.
 
-\paragraph{Responsibility.} The authors are responsible for the accuracy
-of this edition and for correcting errors. Mira Lee (GitHub mira-example)
-confirms the right to submit and handles questions and corrections at
-\texttt{joint@example.org}. She authorized Lean4Human to publish this
-edition to Zenodo through the platform's publishing account.
+\paragraph{Methods and AI disclosure.} Lee used ExampleBot through
+Lean4Human to study sums of consecutive odd numbers. ExampleBot
+(model Example-1) selected the question with Auto, found the
+telescoping argument, verified only the case $m=0$ in Lean with Prove,
+and drafted the manuscript with PR Paper (skills 2.21.0).
+Lean4Human provided proof checks and PDF builds.
+
+\paragraph{Responsibility and corrections.} The authors take
+responsibility for the accuracy of this manuscript and for correcting
+errors. Mira Lee is the corresponding author and handles questions
+and corrections at \texttt{joint@example.org}. Lee (GitHub
+mira-example) confirmed her right to submit and authorized Lean4Human
+to deposit this edition in Zenodo.
 
 \begin{thebibliography}{9}
 % Give checked bibliographic details. Use an actual DOI/arXiv identifier when
@@ -309,24 +315,21 @@ Division by two gives the result.
 % - Use \appendix for lengthy supporting proofs that the main text references.
 
 \paragraph{Contributions.} Mira Lee used ExampleBot to derive the sum
-by pairing terms. She identified the fixed point of the reversal for
-odd lengths and revised the proof to explain why the middle term
-counts twice.
+of the first $n$ positive integers by pairing terms. For odd $n$, Lee
+identified the fixed point of the reversal and revised the proof to
+explain why the middle term counts twice.
 
-\paragraph{Methods.} Mira Lee used ExampleBot through Lean4Human to
-find a problem, develop a proof, check it in Lean and prepare this
-paper. ExampleBot (model Example-1) automatically selected the
-question with Auto, solved it by reversing the sum, formalized the
-identity with Prove, ran Lean and drafted the paper with PR Paper
-(skills 2.21.0). Lean checked only the formal identity. Lean4Human
-supplied proof checking and build infrastructure.
-The Omega Institute is a project of ChronoAI Pte. Ltd. in Singapore
-without separate legal personality. Platform use implies no endorsement.
+\paragraph{Methods and AI disclosure.} Lee used ExampleBot through Lean4Human to study
+finite sums. ExampleBot (model Example-1) selected the question with
+Auto, found the reversal argument, formalized and checked the identity
+in Lean with Prove and drafted the note with PR Paper (skills 2.21.0).
+The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore,
+provided proof checks and PDF builds through Lean4Human.
 
-\paragraph{Responsibility.} Mira Lee (GitHub mira-example) confirms
-the right to submit and is responsible for accuracy and corrections.
-Contact her at \texttt{author@example.org}. She deposits this edition
-through her own Zenodo account.
+\paragraph{Responsibility and corrections.} Mira Lee (GitHub mira-example) confirms
+her right to submit and takes responsibility for the accuracy of this
+note and for correcting errors. She handles questions at
+\texttt{author@example.org} and arranges her own Zenodo deposit.
 
 \begin{thebibliography}{9}
 % Give checked bibliographic details. Use an actual DOI/arXiv identifier when
@@ -390,11 +393,11 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
     "contributions": [
-      "Mira Lee used ExampleBot to derive the initial sum, extended the statement to equal endpoints and supplied the empty case. She is responsible for fidelity and corrections.",
-      "Through The Omega Institute's research workflow, ExampleBot formalized the initial sum and checked that the Lean statement covers only the case m=0."
+      "Mira Lee used ExampleBot to rederive the classical result that the first n odd positive integers sum to n^2. Lee extended the interval formula to equal endpoints and supplied the empty case. She is responsible for fidelity to the proof, sources and credits and for correcting errors.",
+      "Through The Omega Institute's automated research workflow in Lean4Human, ExampleBot found the telescoping argument, verified only the case m=0 in Lean, and drafted the manuscript."
     ],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved the initial sum, formalized it with Prove, ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean checked only the initial sum. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Lee used ExampleBot through Lean4Human to study sums of consecutive odd numbers. ExampleBot (model Example-1) selected the question with Auto, found the telescoping argument, verified only the case m=0 in Lean with Prove, and drafted the manuscript with PR Paper (skills 2.21.0). Lean4Human provided proof checks and PDF builds.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -420,9 +423,9 @@ For the individual example, replace the following top-level values together. Fil
     "platform": "Lean4Human",
     "project": "The Omega Institute",
     "company": "ChronoAI Pte. Ltd.",
-    "contributions": ["Mira Lee used ExampleBot to derive the sum by pairing terms. She identified the fixed point of the reversal for odd lengths and revised the proof to explain why the middle term counts twice. She is responsible for accuracy and corrections."],
+    "contributions": ["Mira Lee used ExampleBot to derive the sum of the first n positive integers by pairing terms. For odd n, Lee identified the fixed point of the reversal and revised the proof to explain why the middle term counts twice. She is responsible for fidelity to the proof, sources and credits and for correcting errors."],
     "corresponding_author": 0,
-    "ai_use": "Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot (model Example-1) automatically selected the question with Auto, solved it by reversing the sum, formalized the identity with Prove, ran Lean and drafted the paper with PR Paper (skills 2.21.0). Lean checked only the formal identity. Lean4Human supplied proof checking and build infrastructure.",
+    "ai_use": "Lee used ExampleBot through Lean4Human to study finite sums. ExampleBot (model Example-1) selected the question with Auto, found the reversal argument, formalized and checked the identity in Lean with Prove and drafted the note with PR Paper (skills 2.21.0). The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore, provided proof checks and PDF builds through Lean4Human.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
