@@ -114,6 +114,11 @@ pub fn supplemental_paper(
     }
 }
 
+const AUTO: AuthorEvidence = AuthorEvidence {
+    current: true, text: true, conclusions: true, order: true, uses: true,
+    delegated: true, personal_required: false, personally_confirmed: false,
+};
+
 /// A mixed research mandate excludes solution papers. Old author data
 /// and an existing approval cannot reactivate the saved split or a pair.
 pub fn no_solution_paper(
@@ -122,7 +127,7 @@ pub fn no_solution_paper(
 ) {
     let author = public_name(false, same_user, old_name, saved_name, true, display, true);
     assert(author == Byline::Excluded);
-    let choice = edition(author, true, true, true, true, true);
+    let choice = edition(author, &[AUTO], true, true, true, true);
     assert(choice == Edition::Hold);
 
     let p = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
@@ -180,19 +185,60 @@ pub fn author_name_sources() {
     assert(login_only == Byline::Login);
 }
 
+/// An effective mandate covers publication of the exact outgoing note
+/// without a personal read. Publication by the platform still needs review.
+pub fn automatic_edition() {
+    let personal = AuthorEvidence {
+        personal_required: true, personally_confirmed: true, delegated: false, ..AUTO
+    };
+    let paper = edition(Byline::Task, &[AUTO, personal], true, true, true, true);
+    let files = edition(Byline::Task, &[AUTO], false, true, true, true);
+    let private = edition(Byline::Task, &[AUTO], false, true, true, false);
+    let empty = edition(Byline::Task, &[], true, true, true, true);
+    assert(paper == Edition::JointReview);
+    assert(files == Edition::Files);
+    assert(private == Edition::Hold);
+    assert(empty == Edition::NeedApproval);
+}
+
+/// The second author may have retained a personal step, lost the grant,
+/// or excluded a change. No first-author instruction overrides that fact.
+pub fn coauthor_on_revision(other: AuthorEvidence, pending: bool) {
+    let paper = edition(Byline::Task, &[AUTO, other], true, true, true, false);
+    let files = edition(Byline::Task, &[other, AUTO], false, true, true, true);
+    let can_send = matches!(paper, Edition::JointReview);
+    let first = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let pair = combined_submission(first, can_send, pending, NoteSupport::Ready, false, false);
+    let note = supplement(first, true, false, true, true, can_send, pending, NoteSupport::Ready, false);
+    if pending {
+        assert(pair == PairAction::Reconcile && note == Supplement::Reconcile);
+    }
+    if !other.current || !other.text || !other.order || !other.conclusions || !other.uses
+        || (!other.personally_confirmed && (other.personal_required || !other.delegated)) {
+        assert(paper == Edition::NeedApproval && files == Edition::NeedApproval);
+        assert(!pending ==> pair == PairAction::Hold && note == Supplement::Hold);
+    } else {
+        assert(paper == Edition::JointReview && files == Edition::Files);
+        assert(!pending ==> pair == PairAction::Submit && note == Supplement::Submit);
+    }
+}
+
 /// Restoration of one draft must not consume its prior proof or interpret
 /// a supplied byline as approval of the finalized edition.
 pub fn saved_unsigned_note() {
-    let unsigned = edition(Byline::Missing, false, false, false, false, true);
+    let unsigned = edition(Byline::Missing, &[], false, false, false, true);
     let name = public_name(true, true, false, false, true, Some(false), true);
-    let old = edition(name, true, true, false, false, false);
-    let unsigned_files = edition(name, false, true, false, false, true);
-    let files = edition(name, true, true, false, false, true);
-    let supported = edition(name, true, true, false, true, true);
-    let changed = edition(name, false, true, false, true, true);
-    let switched = edition(Byline::Unresolved, true, true, true, true, true);
-    let structured = edition(Byline::Task, true, true, true, false, false);
-    let no_files = edition(name, true, false, true, true, false);
+    let prior = AuthorEvidence { personal_required: true, ..AUTO };
+    let confirmed = AuthorEvidence { personally_confirmed: true, ..prior };
+    let edited_text = AuthorEvidence { text: false, ..confirmed };
+    let old = edition(name, &[confirmed], true, false, false, false);
+    let unsigned_files = edition(name, &[prior], true, false, false, true);
+    let files = edition(name, &[confirmed], true, false, false, true);
+    let supported = edition(name, &[confirmed], true, false, true, true);
+    let changed = edition(name, &[edited_text], true, false, true, true);
+    let switched = edition(Byline::Unresolved, &[confirmed], true, true, true, true);
+    let structured = edition(Byline::Task, &[confirmed], true, true, false, false);
+    let no_files = edition(name, &[confirmed], false, true, true, false);
     assert(unsigned == Edition::NeedName);
     assert(old == Edition::NeedMetadata);
     assert(unsigned_files == Edition::NeedApproval);

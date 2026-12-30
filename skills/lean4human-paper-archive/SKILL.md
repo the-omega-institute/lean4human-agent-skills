@@ -134,6 +134,8 @@ Check [what the proof establishes](../lean4human-prove/SKILL.md#check-what-the-s
 
 ## Preview local metadata
 
+This optional consistency check uses an existing personal approval record. Skip it on delegated delivery. The [per-author authority check](../lean4human-paper/SKILL.md#check-each-authors-authority) and release verification do not require this file. Never infer a personal read from a portal flag.
+
 Run block 3 only in an explicit preview with an existing authorized private `approved.json`. Use schema version 1, the complete `edition` snapshot at approval and the closed `paper` fields from [Paper's examples](../lean4human-paper/SKILL.md#edition-metadata-examples). Never create or upload this file for publication, request a form or fill in permissions. A changed snapshot requires reconciliation for this preview only.
 
 Compare the rendered PDF, TeX, title, byline, contributions, corrections, uploader and rights with the [edition terms](../lean4human-paper/SKILL.md#permissions-for-a-new-manuscript). Distinguish the submitter, authors and uploader. Treat self-reported names and optional ORCIDs as such. Check the manuscript for `Lean4Human`, `The Omega Institute`, `ChronoAI Pte. Ltd.`, `CC BY 4.0`, the submitter's GitHub login and the exact agent label. Preserve the scope of any solver grant. A standing joint byline grant alone cannot authorize permanent publication.

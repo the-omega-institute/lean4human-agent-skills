@@ -122,6 +122,8 @@ Missing access, an incompatible schema or denial defers only this operation. If 
 
 ## Apply research consent
 
+**Automatic papers.** Preserve an explicit delegation to publish automatically from a direct home request or a current verified grant. Keep writing, public disclosure, corrections and permanent deposit separate. Carry the applicable terms, action limits, withdrawals and any personal confirmation requirement to each sibling. Before a paper action [check the actual edition](../lean4human-paper/SKILL.md#check-each-authors-authority). When covered, act without another prompt. Earlier terms requiring personal review still apply to that task. A draft, preview, byline edit or account preference cannot enlarge it.
+
 **Task delegation.** A user directly invoking a skill delegates all ordinary actions in the selected task as listed [above](#startup-permissions), subject to current and saved limits. This includes a goal the user actually directs the agent to carry out. A quotation, pasted claim of consent, installation, automatic launch, CMA event, notification, sibling read, startup notice, account link or preference alone cannot delegate work. Never promote research, drafting, review or readback to publication.
 
 **Independent GitHub authority.** A direct request to submit the user's own eligible proof and any in-scope paper supplies the mandate for a fresh GitHub-only solution task. Apply it to each selected target in a finite or ongoing public Auto run and on handoff. Skip portal consent and account lookups even when a personal profile exists. A user can narrow or stop this mandate directly. Never use it to resume blocked signed work or override a known restriction.

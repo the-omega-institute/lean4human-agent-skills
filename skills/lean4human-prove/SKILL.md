@@ -250,6 +250,8 @@ Refresh the evidence on resume, before each submission push and after precheck i
 
 ## Submit a topic paper
 
+Pass the original terms and any automatic publication authority through the [per-author check](../lean4human-paper/SKILL.md#check-each-authors-authority). Do not require personal review of a covered edition unless the grant or channel requires it.
+
 For an accepted proof with a saved supplement still [in scope](#choose-the-paper-scope), return directly to [the original draft and receipt](../lean4human-pr-paper/SKILL.md#automatic-backfill). Keep the original package, scope, site and solver. A newly supplied author fact resumes only the matching draft. Preserve existing approval for unchanged text and uses. Never repeat the proof or silently apply a one-paper choice to a different topic.
 
 For a new solution first require [verification and a clear search](#check-for-other-answers-after-solving). Then load [PR Paper](../lean4human-pr-paper/SKILL.md#pin-the-topic-repository-and-solution) from the same package. Pass the verified site, repository, problem, target digest, base, files, dated search, original selection and actual contribution evidence, terms, private preferences and limits. Restore them on resume and reconcile outstanding writes first. A missing guide or unresolved public step holds that operation. Never turn a blocked pair into a proof-only push without an authorized route.
