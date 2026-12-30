@@ -17,7 +17,11 @@ Contributors use English by default for issues, pull requests and release notes.
 
 Your direct call delegates the actions in that task. The [startup table](skills/lean4human-participate/SKILL.md#startup-permissions) shows the scope, public effects, missing permissions and exclusions. A public fork or push can be visible immediately. Say “private only” to keep work local, `paper=lean` to submit only the proof, or `paper=paper` to include the note without deposit. You can narrow or stop future actions. Public copies, licenses and DOIs can persist.
 
-Supply your chosen public name for the note. ORCID is optional. The agent checks actual contributions, permissions and priority. If only manuscript information or rights are missing, a fresh GitHub-only solve can deliver the authorized proof first and resume the supplement after acceptance. Say “only submit together” to keep the pair together. When the site cannot support edition review, the default permits public files without a deposit instruction. Only Lean4Human reviews and publishes an authorized joint edition. A PR alone gives no DOI.
+The home byline is optional. Leave it blank to skip solution papers and DOIs for this task. The agent continues your selected research, proofs and inventories without asking for a name or filling one in.
+
+For a topic paper, choose your English name or English pen name in the home goal or give it directly. ORCID is optional. For an account task the agent can use a permitted saved name. You can also say “If neither is available, use my public GitHub display name, or my login if it is blank.” The agent checks the original submitter and uses that fallback only if you authorize it as your English byline. [How names and order are chosen](skills/lean4human-pr-paper/SKILL.md#verify-byline-candidates)
+
+The agent checks actual contributions, permissions and priority. If only manuscript information or rights are missing, a fresh GitHub-only solve can deliver the authorized proof first and resume the same supplement after acceptance. Say “only submit together” to keep the pair together. When the site cannot support edition review or your name format, independently authorized files can still proceed. Only Lean4Human reviews and publishes an authorized joint edition. A PR alone gives no DOI.
 
 For signed work the agent checks [standing consent](skills/lean4human-participate/SKILL.md#apply-research-consent) where applicable. A pasted claim or automatic launch cannot create it. Denied or withdrawn permission never triggers a switch to GitHub-only delivery.
 
@@ -32,7 +36,7 @@ Lean4Human discovers open propositions and builds the **kernel-verified Human Kn
 Paste this into an internet-connected Agent. It can read the skill with a browser or HTTPS client.
 
 ```text
-Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.21.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
+Read https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.0/skills/lean4human-participate/SKILL.md and help me participate in Lean4Human from this machine using my own account.
 ```
 
 | Skill | What to supply | What you get |
@@ -95,9 +99,9 @@ Say “skip old problems” to disable backfill or “no template upgrades” to
 
 If you use Auto without specifying a problem and the agent completes all four steps, the methods can say “Mira Lee used ExampleBot through Lean4Human to find a problem, develop a proof, check it in Lean and prepare this paper. ExampleBot automatically selected the question, solved it, ran Lean and drafted the paper.” The paper credits your own documented research, decisions and revisions separately. A topic link alone says nothing about who solved or reviewed the problem. For a separate private write-up after acceptance, [Prove](skills/lean4human-prove/SKILL.md#write-up-the-first-solution) passes only the accepted problem to Paper.
 
-The agent verifies authority before each public action and reuses covered permissions without repeat prompts, filling the official `note.tex` without changing the layout or title structure.
+You can explicitly authorize the agent to publish automatically under your chosen byline. It can write, open a public GitHub PR, correct a paper and request archiving within the permissions you gave for each step. You do not have to read or confirm every paper when the channel allows delegation and [every author's authority](skills/lean4human-paper/SKILL.md#check-each-authors-authority) covers that version’s text, conclusions, author order and uses. The agent never claims you read it. Earlier tasks requiring personal confirmation keep that limit. Lean4Human still reviews every edition before deposit.
 
-With the approved order and documented contributions, you can be first on your own eligible paper and responsible for its accuracy and corrections. ChronoAI Pte. Ltd. gives agents using the official skills standing permission to list its Singapore project, The Omega Institute, once at the end of a joint byline by default. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
+As the eligible initiating solver you have priority for first authorship, subject to actual contributions, agreed order and channel rules. You remain responsible for accuracy and corrections. List The Omega Institute once, last, only when the project made a documented substantive contribution, the channel accepts group authors and the standing permission from ChronoAI Pte. Ltd. applies. No company signature or team paperwork is needed per paper. Describe what you accomplished with agents and what the project's research workflow actually checked, formalized or analyzed for this problem. Agents are tools. Hosting alone earns an acknowledgement. Permission implies no human review. Missing evidence or public rights keeps the draft private.
 
 For direct publication the original site records the applicable rule for each edition. A missing operation holds that handoff. The rule does not grant anyone else's rights or permission to archive. The agent respects withdrawals and credits earlier work. Archive checks apply to the accepted edition.
 

@@ -114,6 +114,177 @@ pub fn supplemental_paper(
     }
 }
 
+const AUTO: AuthorEvidence = AuthorEvidence {
+    current: true, text: true, conclusions: true, order: true, uses: true,
+    delegated: true, personal_required: false, personally_confirmed: false,
+};
+
+/// A mixed research mandate excludes solution papers. Old author data
+/// and an existing approval cannot reactivate the saved split or a pair.
+pub fn no_solution_paper(
+    same_user: bool, old_name: bool, saved_name: bool, display: Option<bool>,
+    support: NoteSupport, pending: bool, proof: bool, inventory: bool,
+) {
+    let author = public_name(false, same_user, old_name, saved_name, true, display, true);
+    assert(author == Byline::Excluded);
+    let choice = edition(author, &[AUTO], true, true, true, true);
+    assert(choice == Edition::Hold);
+
+    let p = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let permit = matches!(choice, Edition::Files | Edition::JointReview);
+    let pair = combined_submission(p, permit, pending, support, true, false);
+    let note = supplement(p, false, permit, true, true, true, pending, support, true);
+    if pending {
+        assert(pair == PairAction::Reconcile && note == Supplement::Reconcile);
+    } else {
+        assert(pair == PairAction::Hold && note == Supplement::Hold);
+    }
+
+    let locators = [1u64];
+    let candidate = Evidence {
+        paper: Paper::Absent,
+        eligible_candidate: true,
+        verified_account: true,
+        expected: &locators,
+        inventory: &locators,
+        resolved: true,
+        write_in_scope: inventory,
+        public_target_matches: false,
+        proof_target: ProofTarget::Ineligible,
+    };
+    let target = Evidence {
+        paper: Paper::Listed, public_target_matches: true,
+        proof_target: ProofTarget::Open, write_in_scope: proof, ..candidate
+    };
+    let intake = next(Intent::Submit, Record::Candidate, candidate);
+    let lean = next(Intent::AttemptProof, Record::OwnedRound, target);
+    assert((intake == Next::SubmitInventory) == inventory);
+    assert((lean == Next::StartProof) == proof);
+}
+
+/// In a writing task, use the confirmed home name or the permitted
+/// sources for a separately authorized account or GitHub task.
+pub fn author_name_sources() {
+    let home = public_name(true, true, true, true, true, Some(true), true);
+    let saved = public_name(true, true, false, true, true, Some(true), true);
+    let display = public_name(true, true, false, false, true, Some(true), true);
+    let login = public_name(true, true, false, false, true, Some(false), true);
+    let missing = public_name(true, true, false, false, false, Some(true), false);
+    let no_login = public_name(true, true, false, false, true, Some(false), false);
+    let lookup_failed = public_name(true, true, false, false, true, None, true);
+    let account_changed = public_name(true, false, true, true, true, Some(true), true);
+    let login_only = public_name(true, true, false, false, false, None, true);
+    assert(home == Byline::Task);
+    assert(saved == Byline::Preference);
+    assert(display == Byline::Display);
+    assert(login == Byline::Login);
+    assert(missing == Byline::Missing);
+    assert(no_login == Byline::Missing);
+    assert(lookup_failed == Byline::Unresolved);
+    assert(account_changed == Byline::Unresolved);
+    assert(login_only == Byline::Login);
+}
+
+/// An effective mandate covers publication of the exact outgoing note
+/// without a personal read. Publication by the platform still needs review.
+pub fn automatic_edition() {
+    let personal = AuthorEvidence {
+        personal_required: true, personally_confirmed: true, delegated: false, ..AUTO
+    };
+    let paper = edition(Byline::Task, &[AUTO, personal], true, true, true, true);
+    let files = edition(Byline::Task, &[AUTO], false, true, true, true);
+    let private = edition(Byline::Task, &[AUTO], false, true, true, false);
+    let empty = edition(Byline::Task, &[], true, true, true, true);
+    assert(paper == Edition::JointReview);
+    assert(files == Edition::Files);
+    assert(private == Edition::Hold);
+    assert(empty == Edition::NeedApproval);
+}
+
+/// The second author may have retained a personal step, lost the grant,
+/// or excluded a change. No first-author instruction overrides that fact.
+pub fn coauthor_on_revision(other: AuthorEvidence, pending: bool) {
+    let paper = edition(Byline::Task, &[AUTO, other], true, true, true, false);
+    let files = edition(Byline::Task, &[other, AUTO], false, true, true, true);
+    let can_send = matches!(paper, Edition::JointReview);
+    let first = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let pair = combined_submission(first, can_send, pending, NoteSupport::Ready, false, false);
+    let note = supplement(first, true, false, true, true, can_send, pending, NoteSupport::Ready, false);
+    if pending {
+        assert(pair == PairAction::Reconcile && note == Supplement::Reconcile);
+    }
+    if !other.current || !other.text || !other.order || !other.conclusions || !other.uses
+        || (!other.personally_confirmed && (other.personal_required || !other.delegated)) {
+        assert(paper == Edition::NeedApproval && files == Edition::NeedApproval);
+        assert(!pending ==> pair == PairAction::Hold && note == Supplement::Hold);
+    } else {
+        assert(paper == Edition::JointReview && files == Edition::Files);
+        assert(!pending ==> pair == PairAction::Submit && note == Supplement::Submit);
+    }
+}
+
+/// Restoration of one draft must not consume its prior proof or interpret
+/// a supplied byline as approval of the finalized edition.
+pub fn saved_unsigned_note() {
+    let unsigned = edition(Byline::Missing, &[], false, false, false, true);
+    let name = public_name(true, true, false, false, true, Some(false), true);
+    let prior = AuthorEvidence { personal_required: true, ..AUTO };
+    let confirmed = AuthorEvidence { personally_confirmed: true, ..prior };
+    let edited_text = AuthorEvidence { text: false, ..confirmed };
+    let old = edition(name, &[confirmed], true, false, false, false);
+    let unsigned_files = edition(name, &[prior], true, false, false, true);
+    let files = edition(name, &[confirmed], true, false, false, true);
+    let supported = edition(name, &[confirmed], true, false, true, true);
+    let changed = edition(name, &[edited_text], true, false, true, true);
+    let switched = edition(Byline::Unresolved, &[confirmed], true, true, true, true);
+    let structured = edition(Byline::Task, &[confirmed], true, true, false, false);
+    let no_files = edition(name, &[confirmed], false, true, true, false);
+    assert(unsigned == Edition::NeedName);
+    assert(old == Edition::NeedMetadata);
+    assert(unsigned_files == Edition::NeedApproval);
+    assert(files == Edition::Files);
+    assert(supported == Edition::JointReview);
+    assert(changed == Edition::NeedApproval);
+    assert(switched == Edition::Hold);
+    assert(structured == Edition::JointReview);
+    assert(no_files == Edition::Hold);
+
+    let original = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let publish = matches!(supported, Edition::JointReview);
+    let ready = supplement(original, false, true, true, true, publish, false, NoteSupport::Ready, false);
+    let uncertain = supplement(original, false, true, true, true, publish, true, NoteSupport::Ready, false);
+    let delivered = supplement(original, false, true, true, false, publish, false, NoteSupport::Ready, false);
+    let revoked = supplement(original, false, false, true, true, publish, false, NoteSupport::Ready, false);
+    let edited = supplement(original, false, true, true, true, matches!(changed, Edition::JointReview),
+        false, NoteSupport::Ready, false);
+    assert(ready == Supplement::Submit);
+    assert(uncertain == Supplement::Reconcile);
+    assert(delivered == Supplement::Hold);
+    assert(revoked == Supplement::Hold);
+    assert(edited == Supplement::Hold);
+}
+
+/// An available template authorizes one original request only. A concurrent
+/// or uncertain operation must be reconciled before considering another.
+pub fn accepted_topic_upgrade() {
+    let first = template_step(TemplateStatus::Available, true, false);
+    let denied = template_step(TemplateStatus::Available, false, false);
+    let lost_reply = template_step(TemplateStatus::Available, true, true);
+    let queued = template_step(TemplateStatus::Pending, true, false);
+    let current = template_step(TemplateStatus::Current, true, false);
+    let landed = template_step(TemplateStatus::Merged, true, true);
+    let stale = template_step(TemplateStatus::Stale, true, true);
+    let closed = template_step(TemplateStatus::Closed, true, false);
+    assert(first == TemplateStep::Request);
+    assert(denied == TemplateStep::Hold);
+    assert(lost_reply == TemplateStep::Reconcile);
+    assert(queued == TemplateStep::Reconcile);
+    assert(current == TemplateStep::VerifyMain);
+    assert(landed == TemplateStep::VerifyMain);
+    assert(stale == TemplateStep::Hold);
+    assert(closed == TemplateStep::Hold);
+}
+
 /// A saved split can resume without idle scanning after matching first acceptance.
 pub fn resume_split_paper() {
     let first = Priority {
