@@ -118,6 +118,8 @@ Check the matching public `edition.json` from the release comparison. Without a 
 
 For a matching release with a version DOI, check the [public edition](#verify-a-public-edition) at `recordOrigin`. Require `https://zenodo.org` for production and `https://sandbox.zenodo.org` for staging. Open the service's `/records/<id>` links for the version and concept. Match the parent record, version, title, license, ordered creators and their types.
 
+For a personal creator with an unsegmented public name, compare the whole `family_name` to the exact published byline. Require absent `given_name` and an identical display name if returned. Check supplied components separately for segmented names. Preserve author order, affiliations and authorized ORCIDs. A guessed split or organizational substitute leaves the match unverified.
+
 For a Lean4Human platform deposit, list the files on the exact Zenodo version record. New deposits contain only `paper.pdf`. Compare that file byte for byte with the pinned GitHub Release. A historical two-file deposit contains exactly `paper.pdf` and `source.zip`. Compare both files with that same release. If the inventory differs or a required file cannot be verified, report the file comparison as unresolved. The GitHub release comparison above still checks the manifest, PDF and source ZIP for either kind of platform deposit.
 
 Report the service host and both record links. Cite `doi` for this version and `conceptDoi` for the series. A revision keeps the concept and gets a new version DOI. Replayed events and unrelated changes create no version. A PR, PDF, approval, reserved number or concept DOI alone cannot confirm publication. Report missing site writeback separately from verified files or an independently located publication.

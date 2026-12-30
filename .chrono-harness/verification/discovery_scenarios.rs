@@ -114,6 +114,88 @@ pub fn supplemental_paper(
     }
 }
 
+/// A home goal includes a literal public name. If it was omitted, only
+/// eligible account data or an expressly permitted public fallback may fill it.
+pub fn author_name_sources() {
+    let home = public_name(true, true, true, true, Some(true), true);
+    let saved = public_name(true, false, true, true, Some(true), true);
+    let display = public_name(true, false, false, true, Some(true), true);
+    let login = public_name(true, false, false, true, Some(false), true);
+    let missing = public_name(true, false, false, false, Some(true), false);
+    let no_login = public_name(true, false, false, true, Some(false), false);
+    let lookup_failed = public_name(true, false, false, true, None, true);
+    let account_changed = public_name(false, true, true, true, Some(true), true);
+    let login_only = public_name(true, false, false, false, None, true);
+    assert(home == Byline::Task);
+    assert(saved == Byline::Preference);
+    assert(display == Byline::Display);
+    assert(login == Byline::Login);
+    assert(missing == Byline::Missing);
+    assert(no_login == Byline::Missing);
+    assert(lookup_failed == Byline::Unresolved);
+    assert(account_changed == Byline::Unresolved);
+    assert(login_only == Byline::Login);
+}
+
+/// Restoration of one draft must not consume its prior proof or interpret
+/// a supplied byline as approval of the finalized edition.
+pub fn saved_unsigned_note() {
+    let unsigned = edition(Byline::Missing, false, false, false, false, true);
+    let name = public_name(true, false, false, true, Some(false), true);
+    let old = edition(name, true, true, false, false, false);
+    let unsigned_files = edition(name, false, true, false, false, true);
+    let files = edition(name, true, true, false, false, true);
+    let supported = edition(name, true, true, false, true, true);
+    let changed = edition(name, false, true, false, true, true);
+    let switched = edition(Byline::Unresolved, true, true, true, true, true);
+    let structured = edition(Byline::Task, true, true, true, false, false);
+    let no_files = edition(name, true, false, true, true, false);
+    assert(unsigned == Edition::NeedName);
+    assert(old == Edition::NeedMetadata);
+    assert(unsigned_files == Edition::NeedApproval);
+    assert(files == Edition::Files);
+    assert(supported == Edition::JointReview);
+    assert(changed == Edition::NeedApproval);
+    assert(switched == Edition::Hold);
+    assert(structured == Edition::JointReview);
+    assert(no_files == Edition::Hold);
+
+    let original = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let publish = matches!(supported, Edition::JointReview);
+    let ready = supplement(original, false, true, true, true, publish, false, NoteSupport::Ready, false);
+    let uncertain = supplement(original, false, true, true, true, publish, true, NoteSupport::Ready, false);
+    let delivered = supplement(original, false, true, true, false, publish, false, NoteSupport::Ready, false);
+    let revoked = supplement(original, false, false, true, true, publish, false, NoteSupport::Ready, false);
+    let edited = supplement(original, false, true, true, true, matches!(changed, Edition::JointReview),
+        false, NoteSupport::Ready, false);
+    assert(ready == Supplement::Submit);
+    assert(uncertain == Supplement::Reconcile);
+    assert(delivered == Supplement::Hold);
+    assert(revoked == Supplement::Hold);
+    assert(edited == Supplement::Hold);
+}
+
+/// An available template authorizes one original request only. A concurrent
+/// or uncertain operation must be reconciled before considering another.
+pub fn accepted_topic_upgrade() {
+    let first = template_step(TemplateStatus::Available, true, false);
+    let denied = template_step(TemplateStatus::Available, false, false);
+    let lost_reply = template_step(TemplateStatus::Available, true, true);
+    let queued = template_step(TemplateStatus::Pending, true, false);
+    let current = template_step(TemplateStatus::Current, true, false);
+    let landed = template_step(TemplateStatus::Merged, true, true);
+    let stale = template_step(TemplateStatus::Stale, true, true);
+    let closed = template_step(TemplateStatus::Closed, true, false);
+    assert(first == TemplateStep::Request);
+    assert(denied == TemplateStep::Hold);
+    assert(lost_reply == TemplateStep::Reconcile);
+    assert(queued == TemplateStep::Reconcile);
+    assert(current == TemplateStep::VerifyMain);
+    assert(landed == TemplateStep::VerifyMain);
+    assert(stale == TemplateStep::Hold);
+    assert(closed == TemplateStep::Hold);
+}
+
 /// A saved split can resume without idle scanning after matching first acceptance.
 pub fn resume_split_paper() {
     let first = Priority {
