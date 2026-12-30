@@ -7,6 +7,8 @@ metadata:
 
 # Write a solution paper for the topic repository
 
+Check the [effective paper scope](../lean4human-prove/SKILL.md#choose-the-paper-scope) first, including for a saved supplement. If the task excludes papers, return to the caller before any author lookup, draft or paper workflow. Keep independently authorized contributions active.
+
 Show [startup permissions](../lean4human-participate/SKILL.md#startup-permissions) once in the user's language. Reuse the notice, decisions and limits on handoff. Direct requests and handoffs from Auto or Prove cover the participant's eligible paper in the original topic repository within the current task.
 
 - **Direct research.** Keep the [requested services and limits](../lean4human-participate/SKILL.md#direct-service-actions). A public GitHub delivery uses the GitHub rules below even when another action uses a personal connection. Do not infer an account submission from a home goal.

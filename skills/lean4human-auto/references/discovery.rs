@@ -117,6 +117,7 @@ pub fn combined_submission(
 
 #[derive(Clone, Copy)]
 pub enum Byline {
+    Excluded,
     Unresolved,
     Missing,
     Task,
@@ -125,26 +126,34 @@ pub enum Byline {
     Login,
 }
 
-/// Choose a source for one person. Require an unambiguous, unchanged
+/// Apply the effective task scope before consulting any author source.
+/// Excluding a paper leaves proof and inventory permissions independent.
+/// For a paper, require an unambiguous, unchanged
 /// identity. Only supply a permitted, nonempty same-account preference.
 /// The two GitHub permissions are independent. A failed public lookup is
 /// distinct from an observed empty display name.
 pub fn public_name(
-    identity_matches: bool, explicit: bool, preference: bool,
+    writing_in_scope: bool, identity_matches: bool, explicit: bool, preference: bool,
     allow_display: bool, display_present: Option<bool>, allow_login: bool,
 ) -> (source: Byline)
     ensures
-        (source == Byline::Unresolved) == (!identity_matches ||
-            (!explicit && !preference && allow_display && display_present.is_none())),
-        (source == Byline::Task) == (identity_matches && explicit),
-        (source == Byline::Preference) == (identity_matches && !explicit && preference),
-        (source == Byline::Display) == (identity_matches && !explicit && !preference
-            && allow_display && display_present == Some(true)),
-        (source == Byline::Login) == (identity_matches && !explicit && !preference
-            && (!allow_display || display_present == Some(false)) && allow_login),
-        (source == Byline::Missing) == (identity_matches && !explicit && !preference
-            && (!allow_display || display_present == Some(false)) && !allow_login),
+        (source == Byline::Excluded) == !writing_in_scope,
+        writing_in_scope ==> {
+            &&& (source == Byline::Unresolved) == (!identity_matches ||
+                (!explicit && !preference && allow_display && display_present.is_none()))
+            &&& (source == Byline::Task) == (identity_matches && explicit)
+            &&& (source == Byline::Preference) == (identity_matches && !explicit && preference)
+            &&& (source == Byline::Display) == (identity_matches && !explicit && !preference
+                && allow_display && display_present == Some(true))
+            &&& (source == Byline::Login) == (identity_matches && !explicit && !preference
+                && (!allow_display || display_present == Some(false)) && allow_login)
+            &&& (source == Byline::Missing) == (identity_matches && !explicit && !preference
+                && (!allow_display || display_present == Some(false)) && !allow_login)
+        },
 {
+    if !writing_in_scope {
+        return Byline::Excluded;
+    }
     if !identity_matches {
         return Byline::Unresolved;
     }
@@ -184,8 +193,8 @@ pub fn edition(
 ) -> (result: Edition)
     ensures
         (result == Edition::NeedName) == (name == Byline::Missing),
-        name == Byline::Unresolved ==> result == Edition::Hold,
-        name != Byline::Unresolved && name != Byline::Missing ==> {
+        name == Byline::Excluded || name == Byline::Unresolved ==> result == Edition::Hold,
+        name != Byline::Excluded && name != Byline::Unresolved && name != Byline::Missing ==> {
             let ready = joint_review && (all_segmented || unsegmented_supported);
             &&& (result == Edition::Hold) == (!joint_review && !files_independent)
             &&& (result == Edition::JointReview) == (ready && approved)
@@ -195,7 +204,7 @@ pub fn edition(
         },
 {
     match name {
-        Byline::Unresolved => return Edition::Hold,
+        Byline::Excluded | Byline::Unresolved => return Edition::Hold,
         Byline::Missing => return Edition::NeedName,
         _ => {},
     }
