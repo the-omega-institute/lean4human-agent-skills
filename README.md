@@ -19,7 +19,7 @@ Your direct call delegates the actions in that task. The [startup table](skills/
 
 The home byline is optional. Leave it blank to skip solution papers and DOIs for this task. The agent continues your selected research, proofs and inventories without asking for a name or filling one in.
 
-For a paper, choose a public name or pen name in the home goal or give it directly. ORCID is optional. For an account task the agent can use a permitted saved name. You can also say “If neither is available, use my public GitHub display name, or my login if it is blank.” The agent checks the original submitter and uses that fallback only with your permission. [How names and order are chosen](skills/lean4human-pr-paper/SKILL.md#verify-byline-candidates)
+For a topic paper, choose your English name or English pen name in the home goal or give it directly. ORCID is optional. For an account task the agent can use a permitted saved name. You can also say “If neither is available, use my public GitHub display name, or my login if it is blank.” The agent checks the original submitter and uses that fallback only if you authorize it as your English byline. [How names and order are chosen](skills/lean4human-pr-paper/SKILL.md#verify-byline-candidates)
 
 The agent checks actual contributions, permissions and priority. If only manuscript information or rights are missing, a fresh GitHub-only solve can deliver the authorized proof first and resume the same supplement after acceptance. Say “only submit together” to keep the pair together. When the site cannot support edition review or your name format, independently authorized files can still proceed. Only Lean4Human reviews and publishes an authorized joint edition. A PR alone gives no DOI.
 
