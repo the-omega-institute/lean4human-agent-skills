@@ -17,7 +17,9 @@
 
 你主动调用技能即委托 Agent 执行本次任务内的操作。[启动授权表](skills/lean4human-participate/SKILL.md#startup-permissions)会逐项说明范围、公开后果、还缺的权限和不执行的操作。公开 Fork 或推送后，内容就可能对外可见。说“仅本地”即可保留私稿，`paper=lean` 只提交证明，`paper=paper` 同交论文但不申请归档。随时可以缩小范围或停止，已有公开副本、许可和 DOI 可能继续保留。
 
-写稿时请提供希望公开的姓名，ORCID 可省略。Agent 核实实际贡献、权利和首解时间。新发起的 GitHub 解题任务若只缺稿件资料或权限，可先交独立获准的证明，获采纳后再补稿。要求“必须同投”时保留整份待交内容。站点暂不支持逐版审核时，默认可交不带归档指令的公开文件。获准归档的联署稿由 Lean4Human 审阅并发布。仅开 PR 不会取得 DOI。
+在首页目标中选定公开姓名或笔名，也可直接告诉 Agent。ORCID 可省略。账号任务还可按许可使用已保存的署名。你也可以说“都没填时，请用我的 GitHub 公开显示名，显示名为空就用登录名”。Agent 会核对原投稿账号，只在你允许时使用这些替代名。[署名来源和作者顺序](skills/lean4human-pr-paper/SKILL.md#verify-byline-candidates)
+
+Agent 核实实际贡献、权利和首解时间。新发起的 GitHub 解题任务若只缺稿件资料或权限，可先交独立获准的证明，获采纳后继续原稿。要求“必须同投”时保留整份待交内容。站点暂不支持逐版审核或你的署名格式时，仍可交付单独获准的文件。获准归档的联署稿由 Lean4Human 审阅并发布。仅开 PR 不会取得 DOI。
 
 使用站内账号时，按需核对[持续科研授权](skills/lean4human-participate/SKILL.md#apply-research-consent)。复制的声明或自动启动不会建立这份授权。遇到拒绝或撤回，不会改走 GitHub 直投。
 

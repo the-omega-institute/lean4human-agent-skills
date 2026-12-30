@@ -115,6 +115,142 @@ pub fn combined_submission(
     }
 }
 
+#[derive(Clone, Copy)]
+pub enum Byline {
+    Unresolved,
+    Missing,
+    Task,
+    Preference,
+    Display,
+    Login,
+}
+
+/// Choose a source for one person. Require an unambiguous, unchanged
+/// identity. Only supply a permitted, nonempty same-account preference.
+/// The two GitHub permissions are independent. A failed public lookup is
+/// distinct from an observed empty display name.
+pub fn public_name(
+    identity_matches: bool, explicit: bool, preference: bool,
+    allow_display: bool, display_present: Option<bool>, allow_login: bool,
+) -> (source: Byline)
+    ensures
+        (source == Byline::Unresolved) == (!identity_matches ||
+            (!explicit && !preference && allow_display && display_present.is_none())),
+        (source == Byline::Task) == (identity_matches && explicit),
+        (source == Byline::Preference) == (identity_matches && !explicit && preference),
+        (source == Byline::Display) == (identity_matches && !explicit && !preference
+            && allow_display && display_present == Some(true)),
+        (source == Byline::Login) == (identity_matches && !explicit && !preference
+            && (!allow_display || display_present == Some(false)) && allow_login),
+        (source == Byline::Missing) == (identity_matches && !explicit && !preference
+            && (!allow_display || display_present == Some(false)) && !allow_login),
+{
+    if !identity_matches {
+        return Byline::Unresolved;
+    }
+    if explicit {
+        return Byline::Task;
+    }
+    if preference {
+        return Byline::Preference;
+    }
+    if allow_display {
+        match display_present {
+            None => return Byline::Unresolved,
+            Some(true) => return Byline::Display,
+            Some(false) => {},
+        }
+    }
+    if allow_login { Byline::Login } else { Byline::Missing }
+}
+
+pub enum Edition {
+    Hold,
+    NeedName,
+    NeedMetadata,
+    NeedApproval,
+    Files,
+    JointReview,
+}
+
+/// Only after scope, identity, priority and outstanding writes are checked.
+/// joint_review includes authority and review support except for the name
+/// format. approved refers to the final files, order and uses on the chosen
+/// route. An independent files-only edition requires its own permission
+/// before committing to an archive route.
+pub fn edition(
+    name: Byline, approved: bool, joint_review: bool, all_segmented: bool,
+    unsegmented_supported: bool, files_independent: bool,
+) -> (result: Edition)
+    ensures
+        (result == Edition::NeedName) == (name == Byline::Missing),
+        name == Byline::Unresolved ==> result == Edition::Hold,
+        name != Byline::Unresolved && name != Byline::Missing ==> {
+            let ready = joint_review && (all_segmented || unsegmented_supported);
+            &&& (result == Edition::Hold) == (!joint_review && !files_independent)
+            &&& (result == Edition::JointReview) == (ready && approved)
+            &&& (result == Edition::Files) == (!ready && files_independent && approved)
+            &&& (result == Edition::NeedMetadata) == (joint_review && !ready && !files_independent)
+            &&& (result == Edition::NeedApproval) == (!approved && (ready || files_independent))
+        },
+{
+    match name {
+        Byline::Unresolved => return Edition::Hold,
+        Byline::Missing => return Edition::NeedName,
+        _ => {},
+    }
+    if joint_review && (all_segmented || unsegmented_supported) {
+        if approved { Edition::JointReview } else { Edition::NeedApproval }
+    } else if files_independent {
+        if approved { Edition::Files } else { Edition::NeedApproval }
+    } else if joint_review {
+        Edition::NeedMetadata
+    } else {
+        Edition::Hold
+    }
+}
+
+pub enum TemplateStatus {
+    Available,
+    Current,
+    Pending,
+    Merged,
+    Stale,
+    Closed,
+}
+
+pub enum TemplateStep {
+    Hold,
+    Request,
+    Reconcile,
+    VerifyMain,
+}
+
+/// Only for a matching, signed response on the original accepted topic.
+/// Verification is a read. It cannot itself authorize a submission.
+pub fn template_step(
+    status: TemplateStatus, authorized: bool, outstanding: bool,
+) -> (step: TemplateStep)
+    ensures
+        (step == TemplateStep::Request) == (status == TemplateStatus::Available
+            && authorized && !outstanding),
+        (step == TemplateStep::Reconcile) == (status == TemplateStatus::Pending
+            || (status == TemplateStatus::Available && outstanding)),
+        (step == TemplateStep::VerifyMain) == (status == TemplateStatus::Merged
+            || status == TemplateStatus::Current),
+        (step == TemplateStep::Hold) == (status == TemplateStatus::Stale
+            || status == TemplateStatus::Closed
+            || (status == TemplateStatus::Available && !authorized && !outstanding)),
+{
+    match status {
+        TemplateStatus::Current | TemplateStatus::Merged => TemplateStep::VerifyMain,
+        TemplateStatus::Pending => TemplateStep::Reconcile,
+        TemplateStatus::Available if outstanding => TemplateStep::Reconcile,
+        TemplateStatus::Available if authorized => TemplateStep::Request,
+        _ => TemplateStep::Hold,
+    }
+}
+
 pub enum Supplement {
     Hold,
     Reconcile,

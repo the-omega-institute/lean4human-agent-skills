@@ -33,7 +33,7 @@ Use these rules for fresh Auto, Prove and supplement tasks. Archive inherits the
 
 ### Choose the paper scope
 
-On GitHub-only work, take any public name and optional ORCID from the author's own instructions for this work. Skip NyxID, the site profile and the standing consent lookup. On the signed route for a new solution or supplement, [read existing preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once. Skip preference discovery for Lean-only work, known-answer formalizations, updates, public previews, reviews, inventories, diagnostics, other non-writing tasks and any prohibition on private reads.
+Carry the author's exact public name or explicit GitHub fallback and optional ORCID privately. Direct home goals and GitHub-only work skip site preferences and standing consent lookup. GitHub-only work also skips NyxID. On the signed account route for a new solution or supplement, [read existing preferences](../lean4human-participate/SKILL.md#read-existing-paper-preferences) once. Skip preference discovery for Lean-only work, known-answer formalizations, updates, public previews, reviews, inventories, diagnostics, other non-writing tasks and any prohibition on private reads.
 
 Apply the user's explicit instructions first, then the account's `mode`, then the ordinary default. Keep all existing limits and withdrawals. A generic proof goal or `mode=auto|open` leaves the paper choice open. Preferences, bylines and DOI requests cannot override the solution and search requirements. An explicit request to formalize a known answer permits eligible Lean work with credit, without a joint submission. If both files are required, keep the pair pending. Decide the scope before using any author fields.
 
@@ -245,6 +245,8 @@ Apply this to every new solution with a topic paper, including a direct PR Paper
 Refresh the evidence on resume, before each submission push and after precheck immediately before opening or reopening the PR. Reuse unchanged fixed sources and refresh moving ones. A target mismatch stops the attempt. On the same frozen target, a changed base, solution or helper requires a new local verification followed by a new search. Preserve originals and reconcile uncertain writes without replay. Retain the first submission event if the original files already solved the question. When a repair completes an unfinished proof, date the solution from the corrected submission. Never use a split or a supplement to evade the priority check.
 
 ## Submit a topic paper
+
+For an accepted proof with a saved supplement, return directly to [the original draft and receipt](../lean4human-pr-paper/SKILL.md#automatic-backfill). Keep the original package, scope, site and solver. A newly supplied author fact resumes only the matching draft. Preserve existing approval for unchanged text and uses. Never repeat the proof or silently apply a one-paper choice to a different topic.
 
 For a new solution first require [verification and a clear search](#check-for-other-answers-after-solving). Then load [PR Paper](../lean4human-pr-paper/SKILL.md#pin-the-topic-repository-and-solution) from the same package. Pass the verified site, repository, problem, target digest, base, files, dated search, original selection and actual contribution evidence, terms, private preferences and limits. Restore them on resume and reconcile outstanding writes first. A missing guide or unresolved public step holds that operation. Never turn a blocked pair into a proof-only push without an authorized route.
 
