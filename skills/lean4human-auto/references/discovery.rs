@@ -117,6 +117,7 @@ pub fn combined_submission(
 
 #[derive(Clone, Copy)]
 pub enum Byline {
+    Excluded,
     Unresolved,
     Missing,
     Task,
@@ -125,26 +126,34 @@ pub enum Byline {
     Login,
 }
 
-/// Choose a source for one person. Require an unambiguous, unchanged
+/// Apply the effective task scope before consulting any author source.
+/// Excluding a paper leaves proof and inventory permissions independent.
+/// For a paper, require an unambiguous, unchanged
 /// identity. Only supply a permitted, nonempty same-account preference.
 /// The two GitHub permissions are independent. A failed public lookup is
 /// distinct from an observed empty display name.
 pub fn public_name(
-    identity_matches: bool, explicit: bool, preference: bool,
+    writing_in_scope: bool, identity_matches: bool, explicit: bool, preference: bool,
     allow_display: bool, display_present: Option<bool>, allow_login: bool,
 ) -> (source: Byline)
     ensures
-        (source == Byline::Unresolved) == (!identity_matches ||
-            (!explicit && !preference && allow_display && display_present.is_none())),
-        (source == Byline::Task) == (identity_matches && explicit),
-        (source == Byline::Preference) == (identity_matches && !explicit && preference),
-        (source == Byline::Display) == (identity_matches && !explicit && !preference
-            && allow_display && display_present == Some(true)),
-        (source == Byline::Login) == (identity_matches && !explicit && !preference
-            && (!allow_display || display_present == Some(false)) && allow_login),
-        (source == Byline::Missing) == (identity_matches && !explicit && !preference
-            && (!allow_display || display_present == Some(false)) && !allow_login),
+        (source == Byline::Excluded) == !writing_in_scope,
+        writing_in_scope ==> {
+            &&& (source == Byline::Unresolved) == (!identity_matches ||
+                (!explicit && !preference && allow_display && display_present.is_none()))
+            &&& (source == Byline::Task) == (identity_matches && explicit)
+            &&& (source == Byline::Preference) == (identity_matches && !explicit && preference)
+            &&& (source == Byline::Display) == (identity_matches && !explicit && !preference
+                && allow_display && display_present == Some(true))
+            &&& (source == Byline::Login) == (identity_matches && !explicit && !preference
+                && (!allow_display || display_present == Some(false)) && allow_login)
+            &&& (source == Byline::Missing) == (identity_matches && !explicit && !preference
+                && (!allow_display || display_present == Some(false)) && !allow_login)
+        },
 {
+    if !writing_in_scope {
+        return Byline::Excluded;
+    }
     if !identity_matches {
         return Byline::Unresolved;
     }
@@ -173,41 +182,87 @@ pub enum Edition {
     JointReview,
 }
 
+/// Evidence for one person and one proposed action on the actual edition.
+/// "current" requires the original actor, valid terms and no withdrawal.
+/// A personal step required by the original mandate or the channel remains
+/// mandatory. Delegation alone never establishes a personal confirmation.
+#[derive(Clone, Copy)]
+pub struct AuthorEvidence {
+    pub current: bool,
+    pub text: bool,
+    pub conclusions: bool,
+    pub order: bool,
+    pub uses: bool,
+    pub delegated: bool,
+    pub personal_required: bool,
+    pub personally_confirmed: bool,
+}
+
+pub open spec fn covers_action(e: AuthorEvidence) -> bool {
+    e.current && e.text && e.conclusions && e.order && e.uses
+        && (e.personally_confirmed || (e.delegated && !e.personal_required))
+}
+
+pub open spec fn all_covered(authors: &[AuthorEvidence]) -> bool {
+    authors.len() > 0 && forall|i: int|
+        0 <= i < authors.len() ==> covers_action(#[trigger] authors[i])
+}
+
+fn verify_authors(authors: &[AuthorEvidence]) -> (ready: bool)
+    ensures ready == all_covered(authors),
+{
+    let mut i = 0;
+    while i < authors.len()
+        invariant
+            i <= authors.len(),
+            forall|j: int| 0 <= j < i ==> covers_action(#[trigger] authors[j]),
+        decreases authors.len() - i,
+    {
+        let e = authors[i];
+        if !e.current || !e.text || !e.conclusions || !e.order || !e.uses
+            || (!e.personally_confirmed && (!e.delegated || e.personal_required)) {
+            return false;
+        }
+        i += 1;
+    }
+    !authors.is_empty()
+}
+
 /// Only after scope, identity, priority and outstanding writes are checked.
-/// joint_review includes authority and review support except for the name
-/// format. approved refers to the final files, order and uses on the chosen
-/// route. An independent files-only edition requires its own permission
-/// before committing to an archive route.
+/// Check the complete ordered list of people. Verify any project credit and
+/// its separate grant first. joint_review requires deposit authority and
+/// platform review support except for the name format. Evaluate a permitted
+/// files-only route against its own evidence before preparing public commits.
 pub fn edition(
-    name: Byline, approved: bool, joint_review: bool, all_segmented: bool,
+    name: Byline, authors: &[AuthorEvidence], joint_review: bool, all_segmented: bool,
     unsegmented_supported: bool, files_independent: bool,
 ) -> (result: Edition)
     ensures
         (result == Edition::NeedName) == (name == Byline::Missing),
-        name == Byline::Unresolved ==> result == Edition::Hold,
-        name != Byline::Unresolved && name != Byline::Missing ==> {
+        name == Byline::Excluded || name == Byline::Unresolved ==> result == Edition::Hold,
+        name != Byline::Excluded && name != Byline::Unresolved && name != Byline::Missing ==> {
             let ready = joint_review && (all_segmented || unsegmented_supported);
+            let covered = all_covered(authors);
             &&& (result == Edition::Hold) == (!joint_review && !files_independent)
-            &&& (result == Edition::JointReview) == (ready && approved)
-            &&& (result == Edition::Files) == (!ready && files_independent && approved)
+            &&& (result == Edition::JointReview) == (ready && covered)
+            &&& (result == Edition::Files) == (!ready && files_independent && covered)
             &&& (result == Edition::NeedMetadata) == (joint_review && !ready && !files_independent)
-            &&& (result == Edition::NeedApproval) == (!approved && (ready || files_independent))
+            &&& (result == Edition::NeedApproval) == (!covered && (ready || files_independent))
         },
 {
     match name {
-        Byline::Unresolved => return Edition::Hold,
+        Byline::Excluded | Byline::Unresolved => return Edition::Hold,
         Byline::Missing => return Edition::NeedName,
         _ => {},
     }
-    if joint_review && (all_segmented || unsegmented_supported) {
-        if approved { Edition::JointReview } else { Edition::NeedApproval }
-    } else if files_independent {
-        if approved { Edition::Files } else { Edition::NeedApproval }
-    } else if joint_review {
-        Edition::NeedMetadata
-    } else {
-        Edition::Hold
+    let ready = joint_review && (all_segmented || unsegmented_supported);
+    if !ready && !files_independent {
+        return if joint_review { Edition::NeedMetadata } else { Edition::Hold };
     }
+    if !verify_authors(authors) {
+        return Edition::NeedApproval;
+    }
+    if ready { Edition::JointReview } else { Edition::Files }
 }
 
 pub enum TemplateStatus {
