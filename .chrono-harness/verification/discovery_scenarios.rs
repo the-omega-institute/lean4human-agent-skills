@@ -114,18 +114,61 @@ pub fn supplemental_paper(
     }
 }
 
-/// A home goal includes a literal public name. If it was omitted, only
-/// eligible account data or an expressly permitted public fallback may fill it.
+/// A mixed research mandate excludes solution papers. Old author data
+/// and an existing approval cannot reactivate the saved split or a pair.
+pub fn no_solution_paper(
+    same_user: bool, old_name: bool, saved_name: bool, display: Option<bool>,
+    support: NoteSupport, pending: bool, proof: bool, inventory: bool,
+) {
+    let author = public_name(false, same_user, old_name, saved_name, true, display, true);
+    assert(author == Byline::Excluded);
+    let choice = edition(author, true, true, true, true, true);
+    assert(choice == Edition::Hold);
+
+    let p = Priority { own_verified: true, submitted_at: Some(10), search: NoMatch };
+    let permit = matches!(choice, Edition::Files | Edition::JointReview);
+    let pair = combined_submission(p, permit, pending, support, true, false);
+    let note = supplement(p, false, permit, true, true, true, pending, support, true);
+    if pending {
+        assert(pair == PairAction::Reconcile && note == Supplement::Reconcile);
+    } else {
+        assert(pair == PairAction::Hold && note == Supplement::Hold);
+    }
+
+    let locators = [1u64];
+    let candidate = Evidence {
+        paper: Paper::Absent,
+        eligible_candidate: true,
+        verified_account: true,
+        expected: &locators,
+        inventory: &locators,
+        resolved: true,
+        write_in_scope: inventory,
+        public_target_matches: false,
+        proof_target: ProofTarget::Ineligible,
+    };
+    let target = Evidence {
+        paper: Paper::Listed, public_target_matches: true,
+        proof_target: ProofTarget::Open, write_in_scope: proof, ..candidate
+    };
+    let intake = next(Intent::Submit, Record::Candidate, candidate);
+    let lean = next(Intent::AttemptProof, Record::OwnedRound, target);
+    assert((intake == Next::SubmitInventory) == inventory);
+    assert((lean == Next::StartProof) == proof);
+}
+
+/// In a writing task, use the confirmed home name or the permitted
+/// sources for a separately authorized account or GitHub task.
 pub fn author_name_sources() {
-    let home = public_name(true, true, true, true, Some(true), true);
-    let saved = public_name(true, false, true, true, Some(true), true);
-    let display = public_name(true, false, false, true, Some(true), true);
-    let login = public_name(true, false, false, true, Some(false), true);
-    let missing = public_name(true, false, false, false, Some(true), false);
-    let no_login = public_name(true, false, false, true, Some(false), false);
-    let lookup_failed = public_name(true, false, false, true, None, true);
-    let account_changed = public_name(false, true, true, true, Some(true), true);
-    let login_only = public_name(true, false, false, false, None, true);
+    let home = public_name(true, true, true, true, true, Some(true), true);
+    let saved = public_name(true, true, false, true, true, Some(true), true);
+    let display = public_name(true, true, false, false, true, Some(true), true);
+    let login = public_name(true, true, false, false, true, Some(false), true);
+    let missing = public_name(true, true, false, false, false, Some(true), false);
+    let no_login = public_name(true, true, false, false, true, Some(false), false);
+    let lookup_failed = public_name(true, true, false, false, true, None, true);
+    let account_changed = public_name(true, false, true, true, true, Some(true), true);
+    let login_only = public_name(true, true, false, false, false, None, true);
     assert(home == Byline::Task);
     assert(saved == Byline::Preference);
     assert(display == Byline::Display);
@@ -141,7 +184,7 @@ pub fn author_name_sources() {
 /// a supplied byline as approval of the finalized edition.
 pub fn saved_unsigned_note() {
     let unsigned = edition(Byline::Missing, false, false, false, false, true);
-    let name = public_name(true, false, false, true, Some(false), true);
+    let name = public_name(true, true, false, false, true, Some(false), true);
     let old = edition(name, true, true, false, false, false);
     let unsigned_files = edition(name, false, true, false, false, true);
     let files = edition(name, true, true, false, false, true);
