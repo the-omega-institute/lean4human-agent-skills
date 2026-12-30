@@ -118,9 +118,13 @@ Check the matching public `edition.json` from the release comparison. Without a 
 
 For a matching release with a version DOI, check the [public edition](#verify-a-public-edition) at `recordOrigin`. Require `https://zenodo.org` for production and `https://sandbox.zenodo.org` for staging. Open the service's `/records/<id>` links for the version and concept. Match the parent record, version, title, license, ordered creators and their types.
 
+Read `GET /api/records/<version-id>` anonymously on that origin with `Accept: application/vnd.inveniordm.v1+json`. The default JSON can flatten names and omit name components. Match `id`, `parent.id`, `pids.doi.identifier` and `parent.pids.doi.identifier` against the version and concept. Use `metadata.version` and the ordered `metadata.creators[].person_or_org`. A display string alone leaves the component check unresolved.
+
 For a personal creator with an unsegmented public name, compare the whole `family_name` to the exact published byline. Require absent `given_name` and an identical display name if returned. Check supplied components separately for segmented names. Preserve author order, affiliations and authorized ORCIDs. A guessed split or organizational substitute leaves the match unverified.
 
 For a Lean4Human platform deposit, list the files on the exact Zenodo version record. New deposits contain only `paper.pdf`. Compare that file byte for byte with the pinned GitHub Release. A historical two-file deposit contains exactly `paper.pdf` and `source.zip`. Compare both files with that same release. If the inventory differs or a required file cannot be verified, report the file comparison as unresolved. The GitHub release comparison above still checks the manifest, PDF and source ZIP for either kind of platform deposit.
+
+For each entry in `files.entries`, use its `links.content` on the verified origin and version path. Zenodo can redirect the file download to its HTTPS storage at CERN. Verify the destination before following and send no credentials. Keep signed download links private. Compare only the completed HTTP 200 file, checking its size and bytes. A redirect page, an interrupted transfer or a different host without verified provenance leaves the download unresolved.
 
 Report the service host and both record links. Cite `doi` for this version and `conceptDoi` for the series. A revision keeps the concept and gets a new version DOI. Replayed events and unrelated changes create no version. A PR, PDF, approval, reserved number or concept DOI alone cannot confirm publication. Report missing site writeback separately from verified files or an independently located publication.
 
