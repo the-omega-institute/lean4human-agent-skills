@@ -8,6 +8,12 @@
 
 **Reporting an accepted proof.** Open with exactly what the frozen proposition guarantees. For a stronger helper, read its full declaration and state its hypotheses and conclusion separately. For an existential result, include a sentence naming any extra properties of the constructed witnesses that the declaration does not guarantee. Check each against the proof body or attribute it to the contributor. Keep those details out of the opening verdict.
 
+## Cite sources and link original papers
+
+**Citations for readers.** Cite only sources that support a specific claim, contributed to this item or require attribution. Omit passing mentions, unused revisions and search hits. Open the final destination and link the verified public page, document, code lines or exact discussion entry. Never cite an API endpoint or raw response, even through a redirect. Keep lookup URLs private. If a historical record offers only an API, give the source and locator in words, flag the missing readable link and defer any publication requiring it.
+
+**Linking original papers.** In recommendations, research answers and handoffs, prefer a direct public HTTPS PDF of the cited edition. Follow the source's PDF link within the read budget and reuse any file already checked. Verify the downloaded document, version and passage. For arXiv keep the version in the PDF link (e.g. `/pdf/1706.03762v1`). Give the locator separately. If the file is inaccessible, temporary or a different version, use the verified edition or citation page and flag any unchecked text. Keep links to code, discussions and receipts distinct.
+
 ## Compare revisions
 
 For focused triage, add this selection to the detail filter alongside the required counts, unresolved locators, edition and eligibility fields. Index all points and expand only disputed ones. Pass a distinctive phrase from the previous claim or a renamed locator with `jq --arg re '...'`. Use `--arg re '^$'` for the first round.

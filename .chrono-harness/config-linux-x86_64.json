@@ -133,6 +133,11 @@
         "presence": "present"
       },
       {
+        "id": "installed-skills",
+        "location": ".chrono-harness/bin/chrono-skills",
+        "presence": "present"
+      },
+      {
         "id": "proof-verus-launcher",
         "location": ".chrono-harness/bin/verus",
         "presence": "present"
@@ -281,6 +286,17 @@
         "inputs": [
           "tool:verus",
           "input:proof-verus-launcher"
+        ]
+      },
+      {
+        "id": "auto-entry",
+        "consumer": "script:discovery-decisions",
+        "kind": "registered-tool-execution",
+        "inputs": [
+          "tool:chrono-skills",
+          "input:installed-skills",
+          "environment:PATH",
+          "environment:HOME"
         ]
       },
       {
@@ -461,6 +477,14 @@
     {
       "id": "chrono-inputs",
       "program": ".chrono-harness/bin/chrono-inputs",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ]
+    },
+    {
+      "id": "chrono-skills",
+      "program": ".chrono-harness/bin/chrono-skills",
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
