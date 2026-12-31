@@ -2,7 +2,7 @@
 name: lean4human-participate
 description: Start participating in Lean4Human. Prefer the site's official NyxID catalog for personal access for participation, ongoing research, paper submissions and reviews. Route public recommendations and proofs.
 metadata:
-  version: "2.22.3"
+  version: "2.22.4"
 ---
 
 # Participate in Lean4Human
@@ -116,7 +116,7 @@ For [paper defaults](../lean4human-prove/SKILL.md#choose-the-paper-scope), use *
 
 For a [direct Auto mandate](../lean4human-auto/SKILL.md#direct-research-across-services), the user's instruction determines the actions. The service checks whether this identity may perform them. A GitHub submission does not restrict the whole run to GitHub. No direct action reads or changes the website's standing mandate.
 
-Only for a requested operation that requires the site, reuse the verified personal route or apply **only steps 1 and 2** of [existing access discovery](#read-existing-paper-preferences). Verify the subject and service on the exact origin, the advertised operation and available permissions. Skip step 3, enrollment, login, credential changes and watcher setup. Pass the existing route and the specific authorization to the receiving skill. Apply the required content license, actual contributor disclosure and original receipt rules. Preserve known refusals, restrictions and withdrawals.
+Only for a requested operation that requires the site, reuse the verified personal route or apply **only steps 1 and 2** of [existing access discovery](#read-existing-paper-preferences). Verify the subject and service on the exact origin, the advertised operation and available permissions. Skip step 3, enrollment, login and credential changes. Only Auto may start a watcher for explicitly requested ongoing community work. Individual actions never start one. Pass the existing route and the specific authorization to the receiving skill. Apply the required content license, actual contributor disclosure and original receipt rules. Preserve known refusals, restrictions and withdrawals.
 
 Missing access, an incompatible schema or denial defers only this operation. If the service requires a standing grant for it, report that dependency and keep the item pending. Never substitute another route or drop required fields. Reconcile an uncertain write under its original identity before considering a retry.
 

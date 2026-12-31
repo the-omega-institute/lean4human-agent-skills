@@ -6,7 +6,7 @@ For signed continuous work on `https://lean4human.org`, open a foreground `--ses
 
 **Explicit CLI Agent Key only.** Check this case before interpreting a top-level account ID. For `auth.kind=agent_key` use `auth.api_key` and require `owner_type=personal` with `owner_id` as the subject. For `credential_type=agent_key` require `status=active` and use the top-level `id` and grant. Require exactly `proxy`, no account scopes, `allow_all_services=false` and just the personal Lean4Human connection in `allowed_service_ids`. Match any saved or supplied subject and connection. Set `review_subject` to that verified owner, `review_service` to the sole connection and `review_slug` to the exact site's public `/api/app` field `agentService.catalogSlug`. Keep the credential in the CLI profile. Skip service and catalog management. Use the command below with both `--stored-key` and `--nyxid-service`. On every private operation use `--via-service "$review_service"`. The watcher checks the direct site slug and catalog ID and compares the proxied `/api/v1/me` subject and signing ID before opening state. The connection ID routes the call and the catalog ID verifies the signature.
 
-**Account session.** After login run [personal connection setup](../../lean4human-participate/SKILL.md#verify-the-participants-connection) for the selected site and account. Prefer the site's official catalog for a new ordinary session. Include the setup notice in the scope message. Require both `/api/v1/me` checks to pass. Set `review_slug`, `review_service` and `review_subject` to the actual personal slug, connection ID and subject. The personal ID routes `--via-service`. For a catalog connection the watcher separately verifies the site's catalog ID against the NyxID row, `/api/v1/me` and each dispatch ticket.
+**Account session.** For [direct ongoing community work](../SKILL.md#direct-research-across-services), reuse only the existing verified binding. For authorized account setup after login run [personal connection setup](../../lean4human-participate/SKILL.md#verify-the-participants-connection) for the selected site and account. Prefer the site's official catalog for a new ordinary session. Include the setup notice in the scope message. Require both `/api/v1/me` checks to pass. Set `review_slug`, `review_service` and `review_subject` to the actual personal slug, connection ID and subject. The personal ID routes `--via-service`. For a catalog connection the watcher separately verifies the site's catalog ID against the NyxID row, `/api/v1/me` and each dispatch ticket.
 
 **Environment key (continuous Auto only).** Require an existing nonempty `NYXID_API_KEY` supplied privately by the launcher, scoped to `proxy` on the personal Lean4Human connection alone. Never read a stored key from disk. Set `review_subject` to the expected NyxID user ID from the participant or a previously verified binding for this site. Never infer it from the key's own response. Set `review_slug` to the official catalog slug, reading the target site’s public `/api/app` directly if needed. Skip profile, service and catalog commands. Before opening the journal the watcher reads `/api/app` directly at that origin, requires `agentService.catalogSlug` to match and requires a nonempty `agentService.id`. Its proxied `/api/v1/me` must return the expected user as `subject` and that catalog ID as `serviceId`. Reject missing values and conflicts with saved or supplied evidence.
 
@@ -44,7 +44,7 @@ Use the connection ID for personal login. Only for an explicitly chosen CLI-stor
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.22.3 \
+  --state-dir "$watch_state" --skills-version 2.22.4 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +52,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.22.3 \
+  --state-dir "$watch_state" --skills-version 2.22.4 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 
