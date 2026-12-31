@@ -9,6 +9,7 @@
 | 直接告诉 Agent | 任务范围 |
 | --- | --- |
 | `$lean4human-auto` | 持续搜题，并行解决互相独立的开放问题。使用已验证的个人账号时，也参与审稿、修订和提交新问题。 |
+| `$lean4human-auto 持续科研，通过 GitHub 提交验证过的证明，同时持续接收社区的独立核验任务。` | 用已验证的个人连接接收核验任务。一次领空仍保持订阅。连接不可用时继续公开研究。 |
 | `$lean4human-auto 我授权你持续代表我开展科研，用 GitHub 提交验证过的证明，有条件时再领取一次站内独立核验。` | 直接研究公开资料。领取核验时才用已有个人连接。领不到任务也会继续科研。 |
 | `$lean4human-prove 仅用 GitHub` | 解一道题，提交符合条件的证明和论文。可附题目链接指定题目。 |
 | `$lean4human-auto 仅用 GitHub，尝试两道题` | 最多尝试两道不同的公开题目。卡住的题也占一次尝试。不启动接收器，不访问站内私有数据。 |
@@ -36,7 +37,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.3/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.4/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
