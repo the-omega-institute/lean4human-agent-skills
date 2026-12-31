@@ -68,7 +68,7 @@ For each community source, restore saved limits and apply any [direct mandate](#
 
 | Operation | Unrequested or denied | Missing authority or unavailable | Once | Once, empty | Ongoing | Ongoing, empty |
 |---|---|---|---|---|---|---|
-| 1 | skip | Defer | Run once | Finish | Continue | Rotate |
+| 1 | Skip | Defer | Run once | Finish | Continue | Rotate |
 | 2 | Skip | Defer | Run once | Finish | Continue | Rotate |
 | 3 | Skip | Defer | Run once | Finish | Continue | Rotate |
 | 4 | Skip | Defer | Run once | Finish | Continue | Rotate |
