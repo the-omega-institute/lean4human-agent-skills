@@ -53,6 +53,38 @@
       "path": "skills/lean4human-auto/references/discovery.rs",
       "test_script": "discovery-decisions-tests",
       "actions": {
+        "generate": {
+          "operation": "generate.auto-entry",
+          "tool": "chrono-skills",
+          "argv": ["generate", "skills/lean4human-auto"]
+        },
+        "check": {
+          "operation": "validate.auto-entry",
+          "tool": "chrono-skills",
+          "argv": ["check", "skills/lean4human-auto"]
+        },
+        "limits": {
+          "operation": "verify.auto-limits",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/verify.auto-limits.rlib,dep-info=.chrono-harness/state/verify.auto-limits.rlib.d",
+            "skills/lean4human-auto/policy.rs",
+            "-o",
+            ".chrono-harness/state/verify.auto-limits.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        },
         "verify": {
           "operation": "verify.discovery-decisions",
           "tool": "verus",
