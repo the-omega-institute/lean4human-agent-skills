@@ -434,6 +434,22 @@
       "edges": []
     },
     {
+      "path": ".config/mise/conf.d/auto-entry.toml",
+      "owner": "host",
+      "surface": "membership",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": ".config/mise/conf.d/chrono-harness.toml",
       "owner": "host",
       "surface": "membership",
@@ -620,6 +636,43 @@
       }
     },
     {
+      "path": "skills/lean4human-auto/SKILL.in.md",
+      "owner": "discovery-decisions",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/policy.rs",
+      "owner": "discovery-decisions",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "program",
+        "roots": [
+          {
+            "operation": "verify.auto-limits",
+            "path": "skills/lean4human-auto/policy.rs"
+          }
+        ]
+      }
+    },
+    {
       "path": "skills/lean4human-auto/SKILL.md",
       "owner": "host",
       "surface": "product",
@@ -652,6 +705,22 @@
       }
     },
     {
+      "path": "skills/lean4human-auto/references/one-round.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
       "path": "skills/lean4human-auto/references/public-evidence.md",
       "owner": "host",
       "surface": "product",
@@ -669,6 +738,22 @@
     },
     {
       "path": "skills/lean4human-auto/references/question-help.md",
+      "owner": "host",
+      "surface": "product",
+      "cost": "unmeasured",
+      "edges": [
+        {
+          "kind": "test-execution",
+          "to": "test:discovery-decisions-tests"
+        }
+      ],
+      "verification": {
+        "role": "data",
+        "roots": []
+      }
+    },
+    {
+      "path": "skills/lean4human-auto/references/reasoning.md",
       "owner": "host",
       "surface": "product",
       "cost": "unmeasured",
@@ -1344,6 +1429,26 @@
       "to": "operation:prepare.check.local"
     },
     {
+      "from": "tool:chrono-skills",
+      "kind": "runtime-input",
+      "to": "script:discovery-decisions"
+    },
+    {
+      "from": "input:installed-skills",
+      "kind": "runtime-input",
+      "to": "script:discovery-decisions"
+    },
+    {
+      "from": "environment:HOME",
+      "kind": "runtime-input",
+      "to": "script:discovery-decisions"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "runtime-input",
+      "to": "script:discovery-decisions"
+    },
+    {
       "from": "script:discovery-decisions",
       "kind": "test-execution",
       "to": "test:discovery-decisions-tests"
@@ -1560,6 +1665,8 @@
     "test:discovery-decisions-tests": {
       "operations": [
         "validate.discovery-decisions-contracts",
+        "verify.auto-limits",
+        "validate.auto-entry",
         "verify.discovery-decisions",
         "verify.discovery-scenarios"
       ],

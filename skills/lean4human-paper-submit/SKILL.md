@@ -2,7 +2,7 @@
 name: lean4human-paper-submit
 description: Submit a section or full Lean4Human inventory with the original PDF by default, volunteer for or nominate a community paper, revise a round, publish a correction, find public Paper metadata gaps, or maintain and recover the user's own Paper supplements. Check prior formalizations and prepare Lean targets for new problems.
 metadata:
-  version: "2.22.4"
+  version: "2.22.5"
 ---
 
 # Submit a formalizable work inventory
