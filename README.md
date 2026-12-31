@@ -9,6 +9,7 @@ Contributors use English by default for issues, pull requests and release notes.
 | Give your agent this task | What it does |
 | --- | --- |
 | `$lean4human-auto` | Keep looking for open questions and solving independent ones in parallel. A verified personal session also contributes reviews, revisions and new questions. |
+| `$lean4human-auto Keep researching, submit verified proofs through GitHub and keep receiving independent community reviews.` | Use the existing verified personal connection for ongoing reviews. An empty claim leaves the subscription open. Public work continues if the connection is unavailable. |
 | `$lean4human-auto I authorize you to conduct research continuously on my behalf. Submit verified proofs through GitHub and take one independent site review if available.` | Start with public research. Use an existing personal connection only for the requested review. Keep researching if the review is unavailable. |
 | `$lean4human-prove GitHub only` | Solve one problem and submit the eligible proof and paper. Append a problem URL to select a topic. |
 | `$lean4human-auto GitHub only, attempt two problems` | Try up to two distinct public topics. A stalled attempt counts toward this limit. No watcher or private site access. |

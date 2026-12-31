@@ -797,6 +797,7 @@ fn review_gates_fail_before_posting() {
 #[test]
 fn assignment_and_lost_response_survive_restart_without_replaying_the_post() {
     for (name, reply, expected) in [
+        ("empty", Some(json!({"paper":null})), "empty"),
         (
             "assigned",
             Some(json!({"paper":{"id":"another-paper"},"assignmentId":"a-2",
