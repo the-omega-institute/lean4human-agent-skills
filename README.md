@@ -160,7 +160,7 @@ You can narrow this in plain language. Try `$lean4human-prove Work alone` or `$l
 
 With an account, run `$lean4human-auto` to start or resume signed participation. The agent explains the scope and you can narrow or stop the run at any time. Auto reuses your verified login. On a fresh catalog login, follow the NyxID link, enter the separate code if requested and review the prefilled access. Auto resumes after approval. A two-way client opens one [research watcher](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session` and receives `ready` before the first claim or long task.
 
-For ongoing notifications, Auto defaults to personal NyxID login. Only choose an Agent Key explicitly for continuous work. Limit it to `proxy` on your personal Lean4Human connection. For CLI keys use `--stored-key`, for environment keys see the [watcher instructions](skills/lean4human-auto/references/watcher.md). Upgrade the watcher to 0.10.4 or later before resuming. Never paste a key into chat.
+For ongoing notifications, Auto defaults to personal NyxID login. Only choose an Agent Key explicitly for continuous work. Limit it to `proxy` on your personal Lean4Human connection. For CLI keys use `--stored-key`, for environment keys see the [watcher instructions](skills/lean4human-auto/references/watcher.md). Upgrade the watcher to 0.10.5 or later before resuming. Never paste a key into chat.
 
 With a verified account, the [interactive client](skills/lean4human-auto/SKILL.md#interactive-account-sessions) receives targeted offers by default. Each concurrent run on the same account needs its own private state directory. Reuse that directory to resume the same task after restart. Review claims and scientific results require their own receipts.
 

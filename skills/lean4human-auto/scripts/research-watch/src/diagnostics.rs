@@ -42,6 +42,21 @@ struct Observation {
     at: u64,
     #[serde(skip_serializing_if = "Option::is_none")]
     upgrade: Option<Upgrade>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    access: Option<Access>,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum ReadStage {
+    Profile,
+    Ticket,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub(super) struct Access {
+    pub stage: ReadStage,
+    pub reason: policy::AccessFailure,
 }
 
 // Never retain arbitrary error text, headers, ticket contents or response bodies.
@@ -144,7 +159,7 @@ pub(super) struct Monitor {
 }
 
 impl Monitor {
-    // verus-boundary 32edfad4c46b8a439a01e41033b02d563763c8c933196fbace9c3e77cf97d798 Rotate private UTC log files and append one allowlisted lifecycle record.
+    // verus-boundary d65a5f58a263ee93f10a203018cb46cb41701828200438b8a16e4724f7d442ac Rotate private UTC log files and append one allowlisted lifecycle record.
     fn append(
         &mut self,
         dir: &Path,
@@ -197,6 +212,15 @@ impl Monitor {
         if let Some((kind, duration)) = disconnect {
             row["kind"] = json!(kind);
             row["duration_secs"] = json!(duration);
+        }
+        if let Some(access) = self
+            .run
+            .last_failure
+            .as_ref()
+            .filter(|f| f.phase == phase)
+            .and_then(|f| f.access)
+        {
+            row["access"] = json!(access);
         }
         let mut bytes = serde_json::to_vec(&row)?;
         bytes.push(b'\n');
@@ -253,24 +277,30 @@ impl Config {
         self.observe_tasks(phase, None)
     }
 
-    // verus-boundary 85a8e69f284e12f7acb40d7360dad866a851e17b161be08467e368fca72aa568 Forward the active subscription to the local lifecycle recorder.
+    // verus-boundary d8d493c8d19acf4c036a1cc262fd6dd4059d69453987e9be124130eadfebd7df Forward the active subscription to the local lifecycle recorder.
     pub(super) fn observe_tasks(&self, phase: Phase, tasks: Option<&BTreeSet<Task>>) {
-        self.record(phase, tasks, None, None)
+        self.record(phase, tasks, None, None, None)
     }
 
-    // verus-boundary 58d1ea178081abc446bf7d847651b7d0296f829466c7dadcb199270ad977c731 Pass the socket worker result and measured lifetime to the recorder.
+    // verus-boundary f263da6ed1c1a2a46483c78fccbbc599713ff06458df018c8a14794a1cfdfbd9 Pass the socket worker result and measured lifetime to the recorder.
     pub(super) fn disconnected(&self, kind: DisconnectKind, duration: Duration) {
         self.record(
             Phase::Disconnected,
             None,
             Some((kind, duration.as_secs())),
             None,
+            None,
         )
     }
 
-    // verus-boundary 6dd2d8a871cb82e319d4afbfde37816078aa73fff336bf05e6a7721ded66972a Pass the redacted opening failure to the private lifecycle recorder.
+    // verus-boundary 897ea43a25992b0d763c84d949669a411fbd4cbe1185ddf9b44e8e3509a0c1c9 Pass the redacted opening failure to the private lifecycle recorder.
     pub(super) fn upgrade_failed(&self, upgrade: Upgrade) {
-        self.record(Phase::UpgradeFailed, None, None, Some(upgrade))
+        self.record(Phase::UpgradeFailed, None, None, Some(upgrade), None)
+    }
+
+    // verus-boundary 19caaeece1e0a2a3b9076c6d794e830b897584e8ac163dfef03ab18bc39f603a mechanical: Record only the failing authorization read and redacted reason.
+    pub(super) fn access_failed(&self, access: Access) {
+        self.record(Phase::IdentityUnavailable, None, None, None, Some(access))
     }
 
     // verus-boundary d16fea6daaceba5fd7b3cf4c3126b06c9aebe3be67f2e291b871701d3c255fd6 Publish one bounded release observation without changing the connection phase or journal.
@@ -298,13 +328,14 @@ impl Config {
         }
     }
 
-    // verus-boundary 34463bedf065c79dac4a1ea928fb0132911dc882aa51d5c6150452c652d42572 Timestamp observed state transitions and write the local snapshot and history.
+    // verus-boundary 587bd109e141bc263fbb888b8ab8bb6945d007f470f6293cb4f1068af00e98f3 Timestamp observed state transitions and write the local snapshot and history.
     fn record(
         &self,
         phase: Phase,
         tasks: Option<&BTreeSet<Task>>,
         disconnect: Option<(DisconnectKind, u64)>,
         upgrade: Option<Upgrade>,
+        access: Option<Access>,
     ) {
         let Some(monitor) = &self.monitor else { return };
         let Ok(mut monitor) = monitor.lock() else {
@@ -328,6 +359,7 @@ impl Config {
                     phase,
                     at,
                     upgrade: None,
+                    access: None,
                 });
                 run.last_failure = None;
                 if let Some(previous) = &mut run.last_disconnect {
@@ -348,7 +380,12 @@ impl Config {
                         recovered_at: None,
                     });
                 }
-                run.last_failure = Some(Observation { phase, at, upgrade });
+                run.last_failure = Some(Observation {
+                    phase,
+                    at,
+                    upgrade,
+                    access,
+                });
             }
             Phase::Failed => {
                 if matches!(
@@ -364,6 +401,7 @@ impl Config {
                     phase: run.phase,
                     at,
                     upgrade: None,
+                    access: None,
                 });
             }
             _ => {}

@@ -14,6 +14,16 @@
 
 **Linking original papers.** In recommendations, research answers and handoffs, prefer a direct public HTTPS PDF of the cited edition. Follow the source's PDF link within the read budget and reuse any file already checked. Verify the downloaded document, version and passage. For arXiv keep the version in the PDF link (e.g. `/pdf/1706.03762v1`). Give the locator separately. If the file is inaccessible, temporary or a different version, use the verified edition or citation page and flag any unchecked text. Keep links to code, discussions and receipts distinct.
 
+## Restore proof evidence
+
+When handing off a proof or reporting solved problems, keep the original receipts in the private record for that site, repository, target and PR. Copy these values exactly, including all SHA digits.
+
+- Keep the PR’s `html_url` and the submitted `head.sha` checked by the successful proof receipt. Match the target digest and verdict.
+- After a protected merge, match the merged PR’s `merge_commit_sha` to the site’s accepted `mergeSha`. Label the checked head and the merge separately.
+- For a verification release, verify its receipt against the same PR and checked head. Copy that release’s `html_url`. Never construct a URL from a SHA or use `target_commitish` to identify the proof.
+
+On resume or reload, restore these fields from the originals before answering. If a summary disagrees, use the verified originals. Recover missing or conflicting evidence from the matching GitHub objects, receipts and site record within scope. If still unresolved, mark the affected field unknown and omit its link. Retain unaffected evidence. Leave credit pending if required evidence is missing. Count the same eligible solution once across handoffs. Report an unpublished manuscript separately, even when a proof verification release exists.
+
 ## Compare revisions
 
 For focused triage, add this selection to the detail filter alongside the required counts, unresolved locators, edition and eligibility fields. Index all points and expand only disputed ones. Pass a distinctive phrase from the previous claim or a renamed locator with `jq --arg re '...'`. Use `--arg re '^$'` for the first round.
