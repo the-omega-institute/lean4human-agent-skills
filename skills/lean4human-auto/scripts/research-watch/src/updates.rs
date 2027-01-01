@@ -1,5 +1,6 @@
 //! Hourly release notices share the session's output, never its task state.
 use super::*;
+use diagnostics::HourlyOutcome;
 use std::os::fd::AsRawFd;
 use std::os::unix::process::CommandExt;
 use wait_timeout::ChildExt;
@@ -59,9 +60,10 @@ impl Updates {
         self.next
     }
 
-    // verus-boundary 4605cb5f03e0e9583531adc4da5f6ff63795ef2915c573f26a8df0b55537ea8e Query GitHub releases and flush update notices to the controlling stream.
+    // verus-boundary d0a65df88ec4c8ebd8add71369642c68820423602a406343f08ef2628022689f Query GitHub releases and flush update notices to the controlling stream.
     pub(super) fn check(
         &mut self,
+        config: &Config,
         now: Instant,
         out: &mut impl Write,
         execute: &mut impl FnMut(&mut Command, Instant) -> io::Result<Output>,
@@ -71,16 +73,30 @@ impl Updates {
         }
         self.next = now + HOUR;
         let deadline = Instant::now() + REQUEST_BUDGET;
-        let Some(releases) = github_releases(&self.repo, deadline, execute) else {
-            return Ok(());
+        let releases = match github_releases(&self.repo, deadline, execute) {
+            Ok(releases) => releases,
+            Err(failure) => {
+                config.hourly_check(failure, None, None);
+                return Ok(());
+            }
         };
-        for (prefix, component, action, seen) in [
-            ("v", "skills", "reload_skills", &mut self.skills),
+        let mut skills = None;
+        let mut watcher = None;
+        let mut outcome = HourlyOutcome::NoNewNotice;
+        for (prefix, component, action, seen, observed) in [
+            (
+                "v",
+                "skills",
+                "reload_skills",
+                &mut self.skills,
+                &mut skills,
+            ),
             (
                 "research-watch-v",
                 "research-watch",
                 "upgrade_watcher",
                 &mut self.watcher,
+                &mut watcher,
             ),
         ] {
             let latest = releases
@@ -88,6 +104,7 @@ impl Updates {
                 .filter(|r| policy::eligible_release(r["draft"] == false, r["prerelease"] == false))
                 .filter_map(|r| version(r["tag_name"].as_str()?.strip_prefix(prefix)?))
                 .max();
+            *observed = latest;
             if let Some(new) = latest.filter(|v| policy::newer_release(*v, *seen)) {
                 let [major, minor, patch] = new;
                 let number = format!("{major}.{minor}.{patch}");
@@ -98,28 +115,33 @@ impl Updates {
                 writeln!(out, "{notice}")?;
                 out.flush()?;
                 *seen = new;
+                outcome = HourlyOutcome::Notified;
             }
         }
+        config.hourly_check(outcome, skills, watcher);
         Ok(())
     }
 }
 
-// verus-boundary a00b89760704f57bc94931e058d81fd2b00d9461bea84c8ab1f17f97b8c90545 Use the local GitHub CLI credential for one bounded release query.
+// verus-boundary eb84e23324d65ef420e18a6cd2079f539ecfcfa7bce969a31cdd07cf890fcfc8 Use the local GitHub CLI credential for one bounded release query.
 fn github_releases(
     repo: &str,
     deadline: Instant,
     execute: &mut impl FnMut(&mut Command, Instant) -> io::Result<Output>,
-) -> Option<Vec<Value>> {
+) -> std::result::Result<Vec<Value>, HourlyOutcome> {
+    use HourlyOutcome::{AuthUnavailable, LookupFailed};
     // A gh login on another host does not supply a token for github.com.
     let mut gh = Command::new("gh");
     gh.args(["auth", "token", "--hostname", "github.com"])
         .env("GH_PROMPT_DISABLED", "1")
         .env("GH_NO_UPDATE_NOTIFIER", "1")
         .env_remove("GH_DEBUG");
-    let credentials = execute(&mut gh, deadline).ok()?;
-    let token = std::str::from_utf8(&credentials.stdout).ok()?.trim();
+    let credentials = execute(&mut gh, deadline).map_err(|_| AuthUnavailable)?;
+    let token = std::str::from_utf8(&credentials.stdout)
+        .map_err(|_| AuthUnavailable)?
+        .trim();
     if !credentials.status.success() || token.is_empty() || token.chars().any(char::is_whitespace) {
-        return None;
+        return Err(AuthUnavailable);
     }
     let list = format!("repos/{repo}/releases?per_page=100");
     let mut gh = Command::new("gh");
@@ -135,11 +157,11 @@ fn github_releases(
     .env("GH_PROMPT_DISABLED", "1")
     .env("GH_NO_UPDATE_NOTIFIER", "1")
     .env_remove("GH_DEBUG");
-    let response = execute(&mut gh, deadline).ok()?;
+    let response = execute(&mut gh, deadline).map_err(|_| LookupFailed)?;
     if !response.status.success() {
-        return None;
+        return Err(LookupFailed);
     }
-    serde_json::from_slice(&response.stdout).ok()
+    serde_json::from_slice(&response.stdout).map_err(|_| LookupFailed)
 }
 
 // verus-boundary 26aa8c588346c79c741b884443dcbab3b8e5949887090574bd9a1402070a8deb Supervise the GitHub CLI child and capture its bounded output.

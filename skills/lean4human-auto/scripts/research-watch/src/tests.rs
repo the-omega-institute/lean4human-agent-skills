@@ -941,6 +941,10 @@ fn mock_github_token(cmd: &mut Command) -> io::Result<Output> {
 
 #[test]
 fn updates_compare_both_release_families_hourly_and_emit_each_new_version_once() {
+    let mut config = claim_fixture("updates");
+    config.start_diagnostics();
+    config.observe(Phase::WebsocketReady);
+    let snapshot = || diagnostics::report(&config.state)["run"].clone();
     let start = Instant::now();
     let hour = Duration::from_secs(3600);
     let mut updates = updates::Updates::new(start, "2.9.0", "my-org/skills").unwrap();
@@ -948,11 +952,13 @@ fn updates_compare_both_release_families_hourly_and_emit_each_new_version_once()
     assert_eq!(updates.deadline(), start + hour);
     updates
         .check(
+            &config,
             start + hour - Duration::from_millis(1),
             &mut notices,
             &mut |_, _| panic!("early release check"),
         )
         .unwrap();
+    assert!(snapshot()["last_hourly"].is_null());
     let mut calls = 0;
     let mut auth_deadline = None;
     let mut releases = |cmd: &mut Command, deadline| {
@@ -992,9 +998,26 @@ fn updates_compare_both_release_families_hourly_and_emit_each_new_version_once()
     };
     for offset in [1, 1, 2] {
         updates
-            .check(start + hour * offset, &mut notices, &mut releases)
+            .check(&config, start + hour * offset, &mut notices, &mut releases)
             .unwrap();
+        let run = snapshot();
+        assert_eq!(run["phase"], "websocket_ready");
+        assert_eq!(run["active"], true);
+        let hourly = &run["last_hourly"];
+        assert_eq!(
+            hourly["outcome"],
+            if offset == 1 {
+                "notified"
+            } else {
+                "no_new_notice"
+            }
+        );
+        assert!(hourly["at"].is_u64());
+        assert_eq!(hourly["skills"], json!([2, 10, 0]));
+        assert_eq!(hourly["watcher"], json!([99, 0, 0]));
+        assert!(!run.to_string().contains("fixture-github-token"));
     }
+    fs::remove_dir_all(&config.state).unwrap();
     assert_eq!(calls, 2);
     let lines: Vec<Value> = String::from_utf8(notices)
         .unwrap()
@@ -1014,6 +1037,9 @@ fn updates_compare_both_release_families_hourly_and_emit_each_new_version_once()
 
 #[test]
 fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_versions() {
+    let mut config = claim_fixture("hourly-failures");
+    config.start_diagnostics();
+    let hourly = || diagnostics::report(&config.state)["run"]["last_hourly"].clone();
     let start = Instant::now();
     for repo in ["invalid", "org/..", "org/a/b", "org/a?x=y"] {
         assert!(updates::Updates::new(start, "2.6.0", repo).is_err());
@@ -1023,7 +1049,7 @@ fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_version
     let mut notices = Vec::new();
     let due = updates.deadline();
     updates
-        .check(due, &mut notices, &mut |cmd, _| {
+        .check(&config, due, &mut notices, &mut |cmd, _| {
             assert_eq!(
                 cmd.get_args().next().unwrap(),
                 "auth",
@@ -1037,11 +1063,14 @@ fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_version
         })
         .unwrap();
     assert_eq!(updates.deadline(), due + Duration::from_secs(3600));
+    assert_eq!(hourly()["outcome"], "auth_unavailable");
     updates
-        .check(due, &mut notices, &mut |_, _| panic!("immediate retry"))
+        .check(&config, due, &mut notices, &mut |_, _| {
+            panic!("immediate retry")
+        })
         .unwrap();
     updates
-        .check(updates.deadline(), &mut notices, &mut |cmd, _| {
+        .check(&config, updates.deadline(), &mut notices, &mut |cmd, _| {
             if cmd.get_args().next().unwrap() == "auth" {
                 return mock_github_token(cmd);
             }
@@ -1051,7 +1080,9 @@ fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_version
             ))
         })
         .unwrap();
-    updates.check(updates.deadline(), &mut notices, &mut |cmd, _| {
+    assert_eq!(hourly()["outcome"], "lookup_failed");
+    assert!(hourly()["skills"].is_null() && hourly()["watcher"].is_null());
+    updates.check(&config, updates.deadline(), &mut notices, &mut |cmd, _| {
         if cmd.get_args().next().unwrap() == "auth" {
             return mock_github_token(cmd);
         }
@@ -1061,8 +1092,9 @@ fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_version
         ]))
     }).unwrap();
     assert!(notices.is_empty());
+    assert_eq!(hourly()["outcome"], "no_new_notice");
     updates
-        .check(updates.deadline(), &mut notices, &mut |cmd, _| {
+        .check(&config, updates.deadline(), &mut notices, &mut |cmd, _| {
             if cmd.get_args().next().unwrap() == "auth" {
                 return mock_github_token(cmd);
             }
@@ -1071,4 +1103,23 @@ fn release_check_recovers_next_hour_without_a_retry_or_repeating_current_version
         .unwrap();
     let notice: Value = serde_json::from_slice(&notices).unwrap();
     assert_eq!(notice["version"], "2.6.1");
+    assert_eq!(hourly()["outcome"], "notified");
+    assert_eq!(hourly()["skills"], json!([2, 6, 1]));
+    assert!(hourly()["watcher"].is_null());
+    let emitted = notices.clone();
+    updates
+        .check(&config, updates.deadline(), &mut notices, &mut |cmd, _| {
+            if cmd.get_args().next().unwrap() == "auth" {
+                return mock_github_token(cmd);
+            }
+            output(json!({"error": "private-server-message"}))
+        })
+        .unwrap();
+    assert_eq!(hourly()["outcome"], "lookup_failed");
+    assert!(hourly()["skills"].is_null() && hourly()["watcher"].is_null());
+    assert_eq!(notices, emitted);
+    assert!(!fs::read_to_string(config.state.join("run.json"))
+        .unwrap()
+        .contains("private-server-message"));
+    fs::remove_dir_all(&config.state).unwrap();
 }

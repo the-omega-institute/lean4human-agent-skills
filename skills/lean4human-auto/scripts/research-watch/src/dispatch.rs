@@ -136,13 +136,13 @@ struct Client<'a> {
 }
 
 impl<'a> Client<'a> {
-    // verus-boundary 0feed92a8232d6a86b6d987b875992e2ab2eec24a77d0ac5044d9fcd50ed80f4 Obtain a one-use ticket for the saved session on every socket open.
+    // verus-boundary c71a39d2584e4a1581f7f1e560f3968b069cc31716cfa3cd420f05536e51b262 Obtain a one-use ticket for the saved session on every socket open.
     fn connect<T>(
         &self,
         host: &'static str,
         out: &mut impl Write,
         execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
-        open: impl FnOnce(&'static str, &str) -> Result<T>,
+        open: impl FnOnce(&'static str, &str) -> std::result::Result<T, diagnostics::Upgrade>,
     ) -> Result<T> {
         self.config.observe(Phase::Authorizing);
         let access = if self.config.catalog_key.is_some() {
@@ -168,10 +168,10 @@ impl<'a> Client<'a> {
         self.config.observe(Phase::Connecting);
         match open(host, &token) {
             Ok(socket) => Ok(socket),
-            Err(_) => {
-                self.config.observe(Phase::UpgradeFailed);
+            Err(problem) => {
+                self.config.upgrade_failed(problem);
                 emit(&error(None, "upgrade_failed"), out)?;
-                Err("Private WebSocket unavailable. Check the signed connection and host before resuming.".into())
+                Err("Private WebSocket upgrade failed. Inspect --diagnose for the HTTP status or transport error. Resume the same session when WebSocket access is available.".into())
             }
         }
     }
@@ -538,7 +538,7 @@ impl<'a> Client<'a> {
         Ok(false)
     }
 
-    // verus-boundary c76a3dc78e48cac710aeff471630276e1b182883c3aadc782359d0c7b1e55601 Multiplex coordinator input and dispatch datagrams until stop or disconnect.
+    // verus-boundary ac516aedc098eecead32b61e0ccccb02a1bcc2ed69e121c3449f698f67544d1e Multiplex coordinator input and dispatch datagrams until stop or disconnect.
     fn converse(
         &mut self,
         channel: &UnixDatagram,
@@ -554,7 +554,12 @@ impl<'a> Client<'a> {
         loop {
             let mut deadline = Instant::now() + IDLE_TIMEOUT;
             if let Some(u) = updates {
-                u.check(Instant::now(), &mut *output, &mut updates::github_output)?;
+                u.check(
+                    self.config,
+                    Instant::now(),
+                    &mut *output,
+                    &mut updates::github_output,
+                )?;
                 deadline = deadline.min(u.deadline());
             }
             if session::input_ready(input.as_raw_fd(), channel.as_raw_fd(), deadline)? {
@@ -912,6 +917,97 @@ mod tests {
         }).unwrap();
         assert_eq!(calls, if catalog { 2 } else { 5 });
         cfg
+    }
+
+    #[test]
+    fn upgrade_refusal_reports_only_status_or_transport_and_preserves_the_journal() {
+        let response = tungstenite::http::Response::builder()
+            .status(403)
+            .header("set-cookie", "private-cookie")
+            .body(Some(b"private-body".to_vec()))
+            .unwrap();
+        for (problem, expected) in [
+            (
+                tungstenite::Error::Http(Box::new(response)),
+                json!({"http_status":403}),
+            ),
+            (
+                tungstenite::Error::Io(io::Error::new(
+                    io::ErrorKind::ConnectionRefused,
+                    "private-host",
+                )),
+                json!({"transport":"refused"}),
+            ),
+            (
+                tungstenite::Error::Io(io::ErrorKind::TimedOut.into()),
+                json!({"transport":"timeout"}),
+            ),
+            (
+                tungstenite::Error::Io(io::ErrorKind::ConnectionReset.into()),
+                json!({"transport":"io"}),
+            ),
+            (
+                tungstenite::Error::ConnectionClosed,
+                json!({"transport":"handshake"}),
+            ),
+        ] {
+            let mut cfg = routed_watch(true);
+            cfg.start_diagnostics();
+            let client = bound(&cfg, History::default());
+            let original = load(&cfg);
+            let session = &client.journal().session;
+            let mut out = Vec::new();
+            let mut calls = 0;
+            let mut ticket = |cmd: &mut Command| {
+                calls += 1;
+                check_proxy(
+                    cmd,
+                    true,
+                    &format!("api/v1/research/access?session={session}"),
+                    None,
+                );
+                output(json!({
+                    "version":2,"session":session,"subject":"alice",
+                    "serviceId":"service","expiresIn":30,"ticket":ID
+                }))
+            };
+            let err = client
+                .connect::<()>(HOST, &mut out, &mut ticket, |host, token| {
+                    assert_eq!((host, token), (HOST, ID));
+                    Err(problem.into())
+                })
+                .unwrap_err()
+                .to_string();
+            cfg.observe(Phase::Failed);
+            assert_eq!(calls, 1);
+            assert_eq!(original, load(&cfg));
+            assert_eq!(
+                serde_json::from_slice::<Value>(&out).unwrap(),
+                json!({"type":"error","requestId":null,"code":"upgrade_failed"})
+            );
+            let run = &diagnostics::report(&cfg.state)["run"];
+            assert_eq!(run["phase"], "upgrade_failed");
+            let at = run["last_failure"]["at"].as_u64().unwrap();
+            let log =
+                fs::read_to_string(cfg.state.join(format!("watch-{}.jsonl", at / 86_400))).unwrap();
+            let row: Value = serde_json::from_str(log.lines().last().unwrap()).unwrap();
+            fs::remove_dir_all(&cfg.state).unwrap();
+            assert_eq!(run["last_failure"]["upgrade"], expected);
+            assert_eq!(
+                row,
+                json!({"phase":"upgrade_failed","at":at,"upgrade":expected})
+            );
+            assert!(!err.contains("Check the signed connection"));
+            for private in [
+                ID,
+                "private-cookie",
+                "private-body",
+                "private-host",
+                "fixture-key",
+            ] {
+                assert!(!format!("{err}{run}{log}").contains(private));
+            }
+        }
     }
 
     #[test]

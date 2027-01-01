@@ -2,7 +2,7 @@
 name: lean4human-publication-review
 description: Review a Lean4Human short note for mathematical substance, clarity and DOI deposit under delegated administrator authority. Return it for revision when needed, make authorized note-only corrections and review the rebuilt edition.
 metadata:
-  version: "2.22.5"
+  version: "2.22.6"
 ---
 
 # Review a topic release for DOI deposit
