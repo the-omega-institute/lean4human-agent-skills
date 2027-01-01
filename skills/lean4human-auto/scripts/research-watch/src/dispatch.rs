@@ -7,6 +7,7 @@ use std::os::{
     fd::{AsFd, AsRawFd},
     unix::net::UnixDatagram,
 };
+use std::sync::atomic::{AtomicBool, Ordering};
 
 #[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct Journal {
@@ -601,16 +602,19 @@ impl<'a> Client<'a> {
         Ok(false)
     }
 
-    // verus-boundary ac516aedc098eecead32b61e0ccccb02a1bcc2ed69e121c3449f698f67544d1e Multiplex coordinator input and dispatch datagrams until stop or disconnect.
+    // verus-boundary cd872a398bc10ae8d234fddbc6794417ba48d05965735a579a42050f60140cad Multiplex coordinator input and dispatch datagrams until stop or disconnect.
     fn converse(
         &mut self,
         channel: &UnixDatagram,
+        ended: &AtomicBool,
         input: &mut File,
         output: &mut impl Write,
         updates: &mut Option<updates::Updates>,
     ) -> Result<bool> {
         let send = |msg: &Value| -> Result<()> {
-            channel.send(&serde_json::to_vec(msg)?)?;
+            if !ended.load(Ordering::Acquire) {
+                channel.send(&serde_json::to_vec(msg)?)?;
+            }
             Ok(())
         };
         send(&self.hello()?)?;
@@ -625,7 +629,11 @@ impl<'a> Client<'a> {
                 )?;
                 deadline = deadline.min(u.deadline());
             }
-            if session::input_ready(input.as_raw_fd(), channel.as_raw_fd(), deadline)? {
+            // Drain already queued frames before reconnecting. Even the final
+            // wakeup can fail when the bounded datagram queue fills.
+            let draining = ended.load(Ordering::Acquire);
+            if !draining && session::input_ready(input.as_raw_fd(), channel.as_raw_fd(), deadline)?
+            {
                 if self.read_input(input, output, Some(channel))? {
                     return Ok(true);
                 }
@@ -634,6 +642,9 @@ impl<'a> Client<'a> {
                 let n = match channel.recv(&mut buf) {
                     Ok(0) => return Ok(false),
                     Ok(n) => n,
+                    Err(e) if draining && e.kind() == io::ErrorKind::WouldBlock => {
+                        return Ok(false)
+                    }
                     Err(e) if e.kind() == io::ErrorKind::WouldBlock => continue,
                     Err(e) => return Err(e.into()),
                 };
@@ -649,11 +660,12 @@ impl<'a> Client<'a> {
 
 // Keep the WebSocket and heartbeat independent of slow checks and explicit NyxID claims.
 // One local datagram carries exactly one bounded text frame. Empty signals shutdown.
-// verus-boundary abc42634228c9077c738fc87c748bb25375e6e9fd8db9334ac3db58818926070 Forward WebSocket traffic and heartbeats on a dedicated thread.
+// verus-boundary 92c4aac954e9e17c54b9e002dc3893bd7515db0f485a32e0d82eb69b1c8df260 Forward WebSocket traffic and heartbeats on a dedicated thread.
 fn pump<S: Read + Write>(
     mut ws: WebSocket<S>,
     fd: i32,
     channel: &UnixDatagram,
+    ended: &AtomicBool,
     idle: Duration,
 ) -> DisconnectKind {
     use DisconnectKind::*;
@@ -704,12 +716,15 @@ fn pump<S: Read + Write>(
             _ => break Unknown,
         }
     };
+    // Publish completion before waking the coordinator. A saturated queue is
+    // already readable, so no second notification or timer is needed.
+    ended.store(true, Ordering::Release);
     let _ = channel.send(&[]);
     let _ = ws.close(None);
     kind
 }
 
-// verus-boundary f02122a198392ee9f6917eaacb5db18011d80c128170aa557cdd68d692c595cb Connect the private dispatch socket and coordinate reconnection and shutdown.
+// verus-boundary 4ddd000f63711d5670206a7ab5c3e893226d057b063fdb1130b9f40195b1c78d Connect the private dispatch socket and coordinate reconnection and shutdown.
 pub(super) fn run(config: &Config, mut history: History) -> Result<()> {
     let host = if config.staging { STAGING } else { HOST };
     bind(config, &mut history, host)?;
@@ -761,15 +776,16 @@ pub(super) fn run(config: &Config, mut history: History) -> Result<()> {
         let (local, remote) = UnixDatagram::pair()?;
         local.set_nonblocking(true)?;
         remote.set_write_timeout(Some(Duration::from_secs(5)))?;
+        let finished = AtomicBool::new(false);
         let (result, ended) = thread::scope(|scope| {
             // Borrow the endpoint until the coordinator drains the queued frames and
             // disconnect marker. An offer can still require a journaled receipt after
             // pump returns. Closing its peer early aborts recovery with ECONNRESET.
             let worker = scope.spawn(|| {
-                let kind = pump(socket, fd, &remote, IDLE_TIMEOUT);
+                let kind = pump(socket, fd, &remote, &finished, IDLE_TIMEOUT);
                 (kind, started.elapsed())
             });
-            let result = client.converse(&local, &mut input, &mut out, &mut updates);
+            let result = client.converse(&local, &finished, &mut input, &mut out, &mut updates);
             let _ = local.send(&[]);
             (result, worker.join())
         });
@@ -1798,7 +1814,13 @@ mod tests {
                 (writer, events, pending)
             });
             let stopped = client
-                .converse(&channel, &mut input, &mut output, &mut None)
+                .converse(
+                    &channel,
+                    &AtomicBool::new(false),
+                    &mut input,
+                    &mut output,
+                    &mut None,
+                )
                 .unwrap();
             let server_result = server.join().unwrap();
             assert!(!stopped);
@@ -1848,7 +1870,13 @@ mod tests {
                 );
             });
             assert!(client
-                .converse(&channel, &mut input, &mut output, &mut None)
+                .converse(
+                    &channel,
+                    &AtomicBool::new(false),
+                    &mut input,
+                    &mut output,
+                    &mut None
+                )
                 .unwrap());
             server.join().unwrap();
         });
@@ -2285,6 +2313,66 @@ mod tests {
     }
 
     #[test]
+    fn full_shutdown_queue_cannot_leave_the_coordinator_waiting() {
+        use std::os::unix::net::UnixStream;
+        use tungstenite::protocol::Role;
+
+        let cfg = fixture();
+        let mut client = start(&cfg, History::default());
+        let (local, remote) = UnixDatagram::pair().unwrap();
+        local.set_nonblocking(true).unwrap();
+        remote.set_nonblocking(true).unwrap();
+        let mut queued = 0;
+        loop {
+            match remote.send(&[]) {
+                Ok(_) => {
+                    queued += 1;
+                    assert!(queued < 8192);
+                }
+                Err(e)
+                    if e.kind() == io::ErrorKind::WouldBlock
+                        || e.raw_os_error() == Some(libc::ENOBUFS) =>
+                {
+                    break
+                }
+                Err(e) => panic!("{e}"),
+            }
+        }
+        let (a, b) = UnixStream::pair().unwrap();
+        let mut peer = WebSocket::from_raw_socket(b, Role::Server, None);
+        peer.close(None).unwrap();
+        let fd = a.as_raw_fd();
+        let ws = WebSocket::from_raw_socket(a, Role::Client, None);
+        let finished = AtomicBool::new(false);
+        assert_eq!(
+            pump(ws, fd, &remote, &finished, IDLE_TIMEOUT),
+            DisconnectKind::PeerClose
+        );
+        for _ in 0..queued {
+            assert_eq!(local.recv(&mut [0]).unwrap(), 0);
+        }
+        assert_eq!(
+            local.recv(&mut [0]).unwrap_err().kind(),
+            io::ErrorKind::WouldBlock
+        );
+        // A stop bounds the old behavior. Recovery must see the completed worker
+        // first, leaving stop for the existing offline command handler.
+        let (mut input, mut writer) = coordinator_input();
+        writer.write_all(b"stop\n").unwrap();
+        assert!(!client
+            .converse(&local, &finished, &mut input, &mut vec![], &mut None)
+            .unwrap());
+        assert!(client
+            .wait_to_reconnect(
+                &mut input,
+                &mut vec![],
+                Instant::now() + Duration::from_millis(100)
+            )
+            .unwrap());
+        cleanup(&cfg);
+    }
+
+    #[test]
     fn queued_offer_at_disconnect_keeps_the_original_receipt_for_recovery() {
         use std::os::unix::net::UnixStream;
         use tungstenite::protocol::Role;
@@ -2301,7 +2389,7 @@ mod tests {
         let ws = WebSocket::from_raw_socket(a, Role::Client, None);
         // Delay the coordinator until the worker has already queued its final marker.
         assert_eq!(
-            pump(ws, fd, &remote, IDLE_TIMEOUT),
+            pump(ws, fd, &remote, &AtomicBool::new(false), IDLE_TIMEOUT),
             DisconnectKind::PeerClose
         );
         let mut buf = [0; 1024];
@@ -2349,7 +2437,7 @@ mod tests {
         let ws = WebSocket::from_raw_socket(a, Role::Client, None);
         let mut peer = WebSocket::from_raw_socket(b, Role::Server, None);
         thread::scope(|scope| {
-            scope.spawn(move || pump(ws, fd, &remote, IDLE_TIMEOUT));
+            scope.spawn(move || pump(ws, fd, &remote, &AtomicBool::new(false), IDLE_TIMEOUT));
             local.send(b"request").unwrap();
             assert_eq!(peer.read().unwrap(), Message::text("request"));
             peer.send(Message::text("reply")).unwrap();
@@ -2396,7 +2484,10 @@ mod tests {
         ] {
             let (local, remote) = UnixDatagram::pair().unwrap();
             let ws = WebSocket::from_raw_socket(Input(input), Role::Client, None);
-            assert_eq!(pump(ws, -1, &remote, Duration::ZERO), expected);
+            assert_eq!(
+                pump(ws, -1, &remote, &AtomicBool::new(false), Duration::ZERO),
+                expected
+            );
             local.set_nonblocking(true).unwrap();
             assert_eq!(local.recv(&mut [0; 8]).unwrap(), 0);
         }
