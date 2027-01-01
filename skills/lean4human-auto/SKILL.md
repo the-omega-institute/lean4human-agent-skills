@@ -2,7 +2,7 @@
 name: lean4human-auto
 description: Continuously seek and solve open questions in parallel by default. Research public topics and literature, submit eligible proofs and papers through GitHub and resume saved work. With a signed account, also review and revise inventories and submit works. Supports one pass, a single round, follow-ups and problems-research requests.
 metadata:
-  version: "2.22.6"
+  version: "2.22.7"
 ---
 
 # Participate continuously in community research

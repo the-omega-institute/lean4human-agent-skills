@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. Verify an independent solution and search for other answers before sending a topic paper with it.
 metadata:
-  version: "2.22.6"
+  version: "2.22.7"
 ---
 
 # Contribute a Lean solution
