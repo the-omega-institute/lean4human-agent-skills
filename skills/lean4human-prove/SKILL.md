@@ -2,7 +2,7 @@
 name: lean4human-prove
 description: Prove or disprove a Lean4Human question, formalize a result or update a solution. Verify an independent solution and search for other answers before sending a topic paper with it.
 metadata:
-  version: "2.22.6"
+  version: "2.22.7"
 ---
 
 # Contribute a Lean solution
@@ -29,7 +29,7 @@ Use these rules for fresh Auto, Prove and supplement tasks. Archive inherits the
 - **Check optional inputs.** If supplied, verify `site` as the exact HTTPS origin, `problem` as the permanent ID and `target` as the 64-digit lowercase digest. A supplement's `merge` identifies the first accepted solution merge. Archive's `commit` identifies the merge containing the note. Verify both as full 40-digit lowercase Git SHAs against their own evidence. Resolve missing identifiers from the selected topic and its receipts. Reject malformed, duplicate, conflicting or unknown options before writes. Do not guess missing facts.
 - **Respect narrower limits.** Explicit Lean-only work (including `paper=lean`), updates, reviews, audits and other non-solution tasks skip bylines, writing and archiving. A paper-only limit (`paper=paper`) omits platform deposit. Preview, readback, private drafts and read-only work stay within their stated limits. Preserve an explicit individual choice or existing track. No authorship argument is needed. Keep byline fields private and inert until writing.
 - **[Choose the paper scope](#choose-the-paper-scope) before the startup notice.** Describe the actual scope, applicable public GitHub files and CC BY 4.0 terms, and how to decline or stop in the user’s language. For writing, explain responsibility for accuracy and corrections and the applicable byline (propose joint credit only for documented contributions, with verified author order). Mention a version DOI or Sandbox testing only for the corresponding publication scope. For public pairs explain combined submission or, on a verified legacy topic, Lean first, then any necessary official upgrade after acceptance, then the note. Reuse applicable terms, exit on refusal and otherwise proceed without per-step approval. Respect combined-only and upgrade opt-outs. Defaults cannot supply rights or another person's consent. Ask only for an unavailable required fact or permission.
-- **Keep one private record per target.** Save the scope, limits, terms, account, site, verified package, problem, frozen target, branch, PR, solution and merge SHAs, edition digests and receipts as known. Carry them through each handoff. Keep all targets from one user submission tied to the same original task without widening its scope.
+- **Keep one private record per target.** Save the scope, limits, terms, account, site, verified package, problem, frozen target, branch, exact PR URL, checked proof head, accepted merge SHA, verification release URL, edition digests and receipts as known. Carry them through each handoff. [Restore original proof evidence](../lean4human-auto/references/public-evidence.md#restore-proof-evidence) before reporting after resume. Keep all targets from one user submission tied to the same original task without widening its scope.
 
 ### Choose the paper scope
 

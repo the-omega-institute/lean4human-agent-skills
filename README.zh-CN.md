@@ -37,7 +37,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.6/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.7/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -160,7 +160,7 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 已登录时，用 `$lean4human-auto` 开始或恢复账号任务。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
 
-持续接收通知时，Auto 默认使用 NyxID 个人账号。持续科研仅在你明确选择后才用 Agent Key。密钥权限仅限本人 Lean4Human 连接的 `proxy`。命令行已保存的密钥使用 `--stored-key`，环境变量密钥见[接收器说明](skills/lean4human-auto/references/watcher.md)。恢复前请升级接收器到 0.10.4 或更新版。请勿在对话中粘贴密钥。
+持续接收通知时，Auto 默认使用 NyxID 个人账号。持续科研仅在你明确选择后才用 Agent Key。密钥权限仅限本人 Lean4Human 连接的 `proxy`。命令行已保存的密钥使用 `--stored-key`，环境变量密钥见[接收器说明](skills/lean4human-auto/references/watcher.md)。恢复前请升级接收器到 0.10.5 或更新版。请勿在对话中粘贴密钥。
 
 验证账号后，[交互客户端](skills/lean4human-auto/SKILL.md#interactive-account-sessions)默认按会话接收定向候选。一个账号可以同时开多个会话，每个会话使用独立的私有状态目录。重启时用回原目录，就能接着处理原任务。论文正式领取和科研成果仍以对应业务回执为准。
 
