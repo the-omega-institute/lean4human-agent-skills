@@ -135,39 +135,102 @@ struct Client<'a> {
     queries: BTreeMap<String, String>,
 }
 
+// verus-boundary c8c6902f81057e861c6be5a19f2f3ca6f9d6e320bd3aed53f7d5db3f501887af Decode NyxID's structured stderr for policy::access_failure without retaining any text.
+fn access_error(out: &Output) -> policy::AccessFailure {
+    let err: Value = if out.status.success() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&out.stderr).unwrap_or(Value::Null)
+    };
+    let diagnostic = &err["diagnostic"];
+    policy::access_failure(
+        out.status.code() == Some(3) || err["status"] == 401 || diagnostic["http_status"] == 401,
+        err["status"] == 403 || diagnostic["http_status"] == 403,
+        out.status.success(),
+        out.status.code() == Some(1)
+            && out.stdout.is_empty()
+            && err["error"] == "cli_error"
+            && err.get("status").is_none()
+            && err.get("exit_code").is_none()
+            && err.get("action").is_none()
+            && diagnostic.get("http_status").is_none()
+            && diagnostic.get("server_error_code").is_none(),
+        diagnostic["stage"] == "connect"
+            || (diagnostic["stage"] == "request" && diagnostic["timeout"] == "request"),
+    )
+}
+
 impl<'a> Client<'a> {
-    // verus-boundary c71a39d2584e4a1581f7f1e560f3968b069cc31716cfa3cd420f05536e51b262 Obtain a one-use ticket for the saved session on every socket open.
-    fn connect<T>(
+    // verus-boundary 5ffa259ff34f5828c32c0d8a4e8bb42adb89a7b6fade3a0fcc206fc0b05136b6 mechanical: Observe the command exit on the original profile and ticket reads without logging raw replies.
+    fn access(
         &self,
+        execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
+    ) -> std::result::Result<String, diagnostics::Access> {
+        let mut reason = policy::AccessFailure::Unknown;
+        let mut read = |cmd: &mut Command| {
+            let result = execute(cmd);
+            // A successful exit is relevant only if the original validator rejects its reply.
+            reason = result
+                .as_ref()
+                .map(access_error)
+                .unwrap_or(policy::AccessFailure::Unknown);
+            result
+        };
+        if self.config.catalog_key.is_none()
+            && super::require_login(self.config, &mut read).is_err()
+        {
+            return Err(diagnostics::Access {
+                stage: diagnostics::ReadStage::Profile,
+                reason,
+            });
+        }
+        ticket(self.config, &self.journal().session, &mut read).map_err(|_| diagnostics::Access {
+            stage: diagnostics::ReadStage::Ticket,
+            reason,
+        })
+    }
+
+    // verus-boundary a43b7d2afde65e7c8e6605f244dd0f2e4b829084bd044f428e36e049a062c817 Obtain a one-use ticket for the saved session and apply policy::access_backoff before opening one socket.
+    fn connect<T, W: Write>(
+        &mut self,
         host: &'static str,
-        out: &mut impl Write,
+        out: &mut W,
         execute: &mut impl FnMut(&mut Command) -> io::Result<Output>,
         open: impl FnOnce(&'static str, &str) -> std::result::Result<T, diagnostics::Upgrade>,
-    ) -> Result<T> {
-        self.config.observe(Phase::Authorizing);
-        let access = if self.config.catalog_key.is_some() {
-            Ok(None)
-        } else {
-            super::require_login(self.config, execute)
-        };
-        let token = match access.and_then(|_| ticket(self.config, &self.journal().session, execute))
-        {
-            Ok(token) => token,
-            Err(_) => {
-                self.config.observe(Phase::IdentityUnavailable);
-                emit(&error(None, "identity_unavailable"), out)?;
-                if self.config.agent_connection.is_some() {
-                    return Err(super::AGENT_HELP.into());
+        reconnect: bool,
+        mut wait: impl FnMut(&mut Self, &mut W, Duration) -> Result<bool>,
+    ) -> Result<Option<T>> {
+        let mut retries = 0;
+        let token = loop {
+            self.config.observe(Phase::Authorizing);
+            let failure = match self.access(execute) {
+                Ok(token) => break token,
+                Err(failure) => failure,
+            };
+            self.config.access_failed(failure);
+            let seconds = policy::access_backoff(reconnect, failure.reason, retries);
+            if seconds > 0 {
+                if wait(self, out, Duration::from_secs(seconds))? {
+                    return Ok(None);
                 }
-                if self.config.catalog_key.is_some() {
-                    return Err("Cannot verify dispatch access. Check NYXID_API_KEY, the site, catalog service and account.".into());
-                }
-                return Err("Cannot verify the personal dispatch credential. Check the site, service and account. If signed out, run `nyxid login`.".into());
+                retries += 1;
+                continue;
             }
+            emit(&error(None, "identity_unavailable"), out)?;
+            if failure.reason == policy::AccessFailure::Transport {
+                return Err(format!("Dispatch {:?} read failed after {retries} retries. Check network reachability and resume the same session.", failure.stage).into());
+            }
+            if self.config.agent_connection.is_some() {
+                return Err(super::AGENT_HELP.into());
+            }
+            if self.config.catalog_key.is_some() {
+                return Err("Cannot verify dispatch access. Check NYXID_API_KEY, the site, catalog service and account.".into());
+            }
+            return Err("Cannot verify the personal dispatch credential. Check the site, service and account. If signed out, run `nyxid login`.".into());
         };
         self.config.observe(Phase::Connecting);
         match open(host, &token) {
-            Ok(socket) => Ok(socket),
+            Ok(socket) => Ok(Some(socket)),
             Err(problem) => {
                 self.config.upgrade_failed(problem);
                 emit(&error(None, "upgrade_failed"), out)?;
@@ -646,7 +709,7 @@ fn pump<S: Read + Write>(
     kind
 }
 
-// verus-boundary 9cde64c48efefdf3d83499ceb2a7f09687401508e95b53525382d0030bd3123a Connect the private dispatch socket and coordinate reconnection and shutdown.
+// verus-boundary f02122a198392ee9f6917eaacb5db18011d80c128170aa557cdd68d692c595cb Connect the private dispatch socket and coordinate reconnection and shutdown.
 pub(super) fn run(config: &Config, mut history: History) -> Result<()> {
     let host = if config.staging { STAGING } else { HOST };
     bind(config, &mut history, host)?;
@@ -674,8 +737,20 @@ pub(super) fn run(config: &Config, mut history: History) -> Result<()> {
         )?)
     };
     let mut delay = Duration::from_secs(2);
+    let mut reconnect = false;
     loop {
-        let socket = client.connect(host, &mut out, &mut Command::output, open_socket)?;
+        let Some(socket) = client.connect(
+            host,
+            &mut out,
+            &mut Command::output,
+            open_socket,
+            reconnect,
+            |client, out, delay| client.wait_to_reconnect(&mut input, out, Instant::now() + delay),
+        )?
+        else {
+            return Ok(());
+        };
+        reconnect = true;
         let started = Instant::now();
         let MaybeTlsStream::Rustls(stream) = socket.get_ref() else {
             unreachable!()
@@ -687,7 +762,10 @@ pub(super) fn run(config: &Config, mut history: History) -> Result<()> {
         local.set_nonblocking(true)?;
         remote.set_write_timeout(Some(Duration::from_secs(5)))?;
         let (result, ended) = thread::scope(|scope| {
-            let worker = scope.spawn(move || {
+            // Borrow the endpoint until the coordinator drains the queued frames and
+            // disconnect marker. An offer can still require a journaled receipt after
+            // pump returns. Closing its peer early aborts recovery with ECONNRESET.
+            let worker = scope.spawn(|| {
                 let kind = pump(socket, fd, &remote, IDLE_TIMEOUT);
                 (kind, started.elapsed())
             });
@@ -953,9 +1031,9 @@ mod tests {
         ] {
             let mut cfg = routed_watch(true);
             cfg.start_diagnostics();
-            let client = bound(&cfg, History::default());
+            let mut client = bound(&cfg, History::default());
             let original = load(&cfg);
-            let session = &client.journal().session;
+            let session = client.journal().session.clone();
             let mut out = Vec::new();
             let mut calls = 0;
             let mut ticket = |cmd: &mut Command| {
@@ -972,10 +1050,17 @@ mod tests {
                 }))
             };
             let err = client
-                .connect::<()>(HOST, &mut out, &mut ticket, |host, token| {
-                    assert_eq!((host, token), (HOST, ID));
-                    Err(problem.into())
-                })
+                .connect::<(), _>(
+                    HOST,
+                    &mut out,
+                    &mut ticket,
+                    |host, token| {
+                        assert_eq!((host, token), (HOST, ID));
+                        Err(problem.into())
+                    },
+                    true,
+                    no_wait,
+                )
                 .unwrap_err()
                 .to_string();
             cfg.observe(Phase::Failed);
@@ -1131,8 +1216,8 @@ mod tests {
             cfg.service.as_deref(),
             Some("agent:personal:official:service")
         );
-        let c = bound(&cfg, History::default());
-        let session = &c.journal().session;
+        let mut c = bound(&cfg, History::default());
+        let session = c.journal().session.clone();
         for token in [ID, "25e68a84-1f4b-4f6b-9706-e43542b1c316"] {
             c.connect(HOST, &mut Vec::new(), &mut |cmd| {
                 if cmd.get_args().next().unwrap() == "whoami" {
@@ -1144,16 +1229,258 @@ mod tests {
                     "--via-service", "personal", "--output", "json",
                 ]);
                 output(json!({"version":2,"session":session,"subject":"alice","serviceId":"service","expiresIn":30,"ticket":token}))
-            }, |_, ticket| {assert_eq!(ticket, token); Ok(())}).unwrap();
+            }, |_, ticket| {assert_eq!(ticket, token); Ok(())},true,no_wait).unwrap().unwrap();
         }
         let err = c
-            .connect::<()>(HOST, &mut Vec::new(), &mut |_| denied(403), |_, _| {
-                panic!("unauthorized socket")
-            })
+            .connect::<(), _>(
+                HOST,
+                &mut Vec::new(),
+                &mut |_| denied(403),
+                |_, _| panic!("unauthorized socket"),
+                true,
+                no_wait,
+            )
             .unwrap_err()
             .to_string();
         assert!(err.contains("Agent Key") && !err.contains("nyxid login"));
         cleanup(&cfg);
+    }
+
+    fn no_wait(_: &mut Client<'_>, _: &mut Vec<u8>, _: Duration) -> Result<bool> {
+        panic!("unexpected retry")
+    }
+
+    fn cli_failure(exit: i32, stderr: Value) -> io::Result<Output> {
+        Ok(Output {
+            status: std::process::ExitStatus::from_raw(exit << 8),
+            stdout: Vec::new(),
+            stderr: serde_json::to_vec(&stderr).unwrap(),
+        })
+    }
+
+    #[test]
+    fn reconnect_recovers_profile_and_ticket_reads_on_the_original_route() {
+        let mut cfg = routed_watch(false);
+        cfg.start_diagnostics();
+        let mut client = bound(&cfg, History::default());
+        let mut out = vec![];
+        let hello = client.hello().unwrap();
+        client.frame(json!({"type":"ready","requestId":hello["requestId"],"version":2,"session":hello["session"],"tasks":["review"]}), &mut out).unwrap();
+        let mut offer = offer("accepted");
+        offer["delivery"]["candidate"] =
+            json!({"id":"A","task":"review","event_id":"review:A:pending"});
+        client.frame(offer, &mut out).unwrap();
+        let pending = command(&mut client, &format!("complete original {ID}"));
+        let before = load(&cfg);
+        assert_eq!(
+            before.dispatch.as_ref().unwrap().unresolved.as_ref(),
+            Some(&pending)
+        );
+        let session = client.journal().session.clone();
+        client.ready = false;
+        let mut reads = 0;
+        let mut execute = |cmd: &mut Command| {
+            reads += 1;
+            if cmd.get_args().next().unwrap() == "whoami" {
+                isolated_credentials(cmd, false);
+                assert_eq!(
+                    cmd.get_args().collect::<Vec<_>>(),
+                    ["whoami", "--output", "json"]
+                );
+                if reads == 1 {
+                    return cli_failure(
+                        1,
+                        json!({"error":"cli_error","diagnostic":{"stage":"connect","causes":["tls handshake eof","private-host"]}}),
+                    );
+                }
+                return output(json!({"id":"alice"}));
+            }
+            check_proxy(
+                cmd,
+                false,
+                &format!("api/v1/research/access?session={session}"),
+                None,
+            );
+            if reads == 3 {
+                return cli_failure(
+                    1,
+                    json!({"error":"cli_error","diagnostic":{"stage":"request","timeout":"request"}}),
+                );
+            }
+            output(
+                json!({"version":2,"session":session,"subject":"alice","serviceId":"service","expiresIn":30,"ticket":ID}),
+            )
+        };
+        let mut frames = vec![];
+        let mut waits = vec![];
+        let result = client.connect(
+            HOST,
+            &mut frames,
+            &mut execute,
+            |host, ticket| {
+                assert_eq!((host, ticket), (HOST, ID));
+                Ok(())
+            },
+            true,
+            |_, _, delay| {
+                let failure = diagnostics::report(&cfg.state)["run"]["last_failure"].clone();
+                waits.push((delay.as_secs(), failure["access"].clone()));
+                assert_eq!(load(&cfg), before);
+                Ok(false)
+            },
+        );
+        assert_eq!(result.unwrap(), Some(()));
+        assert_eq!(reads, 5);
+        assert_eq!(
+            waits,
+            [
+                (2, json!({"stage":"profile","reason":"transport"})),
+                (4, json!({"stage":"ticket","reason":"transport"})),
+            ]
+        );
+        assert!(frames.is_empty());
+        let hello = client.hello().unwrap();
+        assert_eq!(hello["session"], session);
+        client.frame(json!({"type":"ready","requestId":hello["requestId"],"version":2,"session":session,"tasks":["review"]}), &mut out).unwrap();
+        assert_eq!(client.history, before);
+        assert_eq!(load(&cfg), before);
+        assert_eq!(
+            diagnostics::report(&cfg.state)["run"]["last_failure"],
+            Value::Null
+        );
+        fs::remove_dir_all(&cfg.state).unwrap();
+    }
+
+    #[test]
+    fn authorization_backoff_is_bounded_and_obeys_stop_without_replaying_commands() {
+        for (reconnect, stop, expected) in [
+            (false, false, vec![]),
+            (true, false, vec![2, 4, 8]),
+            (true, true, vec![2]),
+        ] {
+            let mut cfg = routed_watch(true);
+            cfg.start_diagnostics();
+            let mut client = bound(&cfg, History::default());
+            let session = client.journal().session.clone();
+            let mut frames = vec![];
+            let mut attempts = 0;
+            let mut delays = vec![];
+            let (mut input, mut writer) = coordinator_input();
+            writer.write_all(b"stop\n").unwrap();
+            let result = client.connect::<(),_>(HOST, &mut frames, &mut |cmd| {
+                attempts += 1;
+                assert!(attempts <= 4);
+                check_proxy(cmd, true, &format!("api/v1/research/access?session={session}"), None);
+                cli_failure(1, json!({"error":"cli_error","diagnostic":{"stage":"connect","causes":["private-host"]}}))
+            },|_,_| panic!("no valid ticket"),reconnect,|client, output, delay| {
+                delays.push(delay.as_secs());
+                if stop {
+                    return client.wait_to_reconnect(&mut input,output,Instant::now()+delay);
+                }
+                Ok(false)
+            });
+            assert_eq!(delays, expected);
+            if stop {
+                assert_eq!(attempts, 1);
+                assert_eq!(result.unwrap(), None);
+                assert!(!String::from_utf8(frames)
+                    .unwrap()
+                    .contains("identity_unavailable"));
+            } else {
+                assert_eq!(attempts, 1 + expected.len());
+                let err = result.unwrap_err().to_string();
+                assert!(err.contains(&format!("after {} retries", expected.len())));
+                assert!(!err.contains("private-host"));
+                assert_eq!(
+                    serde_json::from_slice::<Value>(&frames).unwrap(),
+                    error(None, "identity_unavailable")
+                );
+            }
+            assert_eq!(load(&cfg), client.history);
+            fs::remove_dir_all(&cfg.state).unwrap();
+        }
+    }
+
+    #[test]
+    fn terminal_access_failures_override_transient_hints_and_redact_private_data() {
+        let mut cfg = routed_watch(true);
+        cfg.start_diagnostics();
+        let mut client = bound(&cfg, History::default());
+        let mut conflict = cli_failure(
+            1,
+            json!({"error":"cli_error","diagnostic":{"stage":"connect"}}),
+        )
+        .unwrap();
+        conflict.stdout = b"private-host".to_vec();
+        for (reply, reason) in [
+            (
+                cli_failure(
+                    1,
+                    json!({"error":"http_error","status":401,"body":"private-host"}),
+                ),
+                "unauthorized",
+            ),
+            (
+                cli_failure(
+                    1,
+                    json!({"error":"cli_error","diagnostic":{"stage":"connect","http_status":403}}),
+                ),
+                "forbidden",
+            ),
+            (
+                cli_failure(
+                    3,
+                    json!({"error":"cli_error","diagnostic":{"stage":"connect"}}),
+                ),
+                "unauthorized",
+            ),
+            (
+                cli_failure(1, json!({"error":"cli_error","diagnostic":{"stage":"tls"}})),
+                "unknown",
+            ),
+            (
+                cli_failure(
+                    1,
+                    json!({"error":"cli_error","message":"tls handshake eof"}),
+                ),
+                "unknown",
+            ),
+            (Ok(conflict), "unknown"),
+            (Err(io::ErrorKind::NotFound.into()), "unknown"),
+            (
+                output(json!({"subject":"private-host","ticket":ID})),
+                "invalid_response",
+            ),
+        ] {
+            let mut reply = Some(reply);
+            let mut frames = vec![];
+            let err = client
+                .connect::<(), _>(
+                    HOST,
+                    &mut frames,
+                    &mut |_| reply.take().unwrap(),
+                    |_, _| panic!("unexpected socket"),
+                    true,
+                    no_wait,
+                )
+                .unwrap_err();
+            assert!(reply.is_none());
+            let failure = &diagnostics::report(&cfg.state)["run"]["last_failure"];
+            assert_eq!(failure["access"], json!({"stage":"ticket","reason":reason}));
+            let at = failure["at"].as_u64().unwrap();
+            let log =
+                fs::read_to_string(cfg.state.join(format!("watch-{}.jsonl", at / 86_400))).unwrap();
+            let last: Value = serde_json::from_str(log.lines().last().unwrap()).unwrap();
+            assert_eq!(last, *failure);
+            assert_eq!(
+                serde_json::from_slice::<Value>(&frames).unwrap(),
+                error(None, "identity_unavailable")
+            );
+            for private in [ID, "fixture-key", "private-host", &client.journal().session] {
+                assert!(!format!("{err}{failure}{log}").contains(private));
+            }
+        }
+        fs::remove_dir_all(&cfg.state).unwrap();
     }
 
     #[test]
@@ -1171,7 +1498,7 @@ mod tests {
                 .unwrap();
             let snapshot = load(&cfg);
             let mut calls = 0;
-            let result = client.connect::<()>(HOST, &mut Vec::new(), &mut |cmd| {
+            let result = client.connect::<(),_>(HOST, &mut Vec::new(), &mut |cmd| {
                 calls += 1;
                 assert_eq!(cmd.get_args().next().unwrap(), "whoami");
                 isolated_credentials(cmd, false);
@@ -1179,7 +1506,7 @@ mod tests {
                     output(json!({"id":"alice","credential_type":"agent_key","status":"active",
                         "scopes":["proxy"],"allow_all_services":false,"allowed_service_ids":["personal"]}))
                 }
-            }, |_, _| panic!("unexpected socket"));
+            }, |_, _| panic!("unexpected socket"),true,no_wait);
             assert!(result.is_err());
             assert_eq!(calls, 1);
             assert_eq!(snapshot, load(&cfg));
@@ -1214,7 +1541,7 @@ mod tests {
                 }, |host, actual| {
                     assert_eq!((host, actual), (HOST, token));
                     Ok(())
-                }).unwrap();
+                },true,no_wait).unwrap().unwrap();
                 let hello = c.hello().unwrap();
                 assert!(!c.ready);
                 assert_eq!(hello["clientVersion"], env!("CARGO_PKG_VERSION"));
@@ -1300,7 +1627,7 @@ mod tests {
         let mut c = bound(&cfg, History::default());
         c.remember(Some(json!({"requestId":"pending"}))).unwrap();
         let snapshot = load(&cfg);
-        let session = &c.journal().session;
+        let session = c.journal().session.clone();
         let access = json!({"version":2,"session":session,"subject":"alice","serviceId":"service","expiresIn":30,"ticket":ID});
         let mut failures = vec![denied(401), denied(403)];
         for (key, value) in [
@@ -1317,7 +1644,7 @@ mod tests {
             let mut response = Some(response);
             let mut out = Vec::new();
             let err = c
-                .connect::<()>(
+                .connect::<(), _>(
                     HOST,
                     &mut out,
                     &mut |cmd| {
@@ -1330,6 +1657,8 @@ mod tests {
                         response.take().unwrap()
                     },
                     |_, _| panic!("socket opened without a valid ticket"),
+                    true,
+                    no_wait,
                 )
                 .unwrap_err()
                 .to_string();
@@ -1951,6 +2280,57 @@ mod tests {
         assert_eq!(
             load(&cfg).dispatch.unwrap().current.unwrap().delivery_id,
             next_id
+        );
+        cleanup(&cfg);
+    }
+
+    #[test]
+    fn queued_offer_at_disconnect_keeps_the_original_receipt_for_recovery() {
+        use std::os::unix::net::UnixStream;
+        use tungstenite::protocol::Role;
+
+        let cfg = fixture();
+        let mut client = start(&cfg, History::default());
+        let (local, remote) = UnixDatagram::pair().unwrap();
+        let (a, b) = UnixStream::pair().unwrap();
+        let mut peer = WebSocket::from_raw_socket(b, Role::Server, None);
+        peer.send(Message::text(offer("offered").to_string()))
+            .unwrap();
+        peer.close(None).unwrap();
+        let fd = a.as_raw_fd();
+        let ws = WebSocket::from_raw_socket(a, Role::Client, None);
+        // Delay the coordinator until the worker has already queued its final marker.
+        assert_eq!(
+            pump(ws, fd, &remote, IDLE_TIMEOUT),
+            DisconnectKind::PeerClose
+        );
+        let mut buf = [0; 1024];
+        let n = local.recv(&mut buf).unwrap();
+        let pending = client
+            .frame(serde_json::from_slice(&buf[..n]).unwrap(), &mut vec![])
+            .unwrap()
+            .unwrap();
+        local.send(&serde_json::to_vec(&pending).unwrap()).unwrap();
+        assert_eq!(local.recv(&mut buf).unwrap(), 0);
+        assert_eq!(pending["type"], "received");
+        let saved = load(&cfg);
+        assert_eq!(
+            saved.dispatch.as_ref().unwrap().unresolved.as_ref(),
+            Some(&pending)
+        );
+        let mut resumed = start(&cfg, saved);
+        assert_eq!(resumed.journal().session, client.journal().session);
+        assert_eq!(
+            resumed.frame(offer("offered"), &mut vec![]).unwrap(),
+            Some(pending.clone())
+        );
+        resumed
+            .frame(reply(&pending, "received"), &mut vec![])
+            .unwrap();
+        assert!(resumed.journal().unresolved.is_none());
+        assert_eq!(
+            resumed.journal().current.as_ref().unwrap().state,
+            "received"
         );
         cleanup(&cfg);
     }

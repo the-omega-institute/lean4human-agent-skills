@@ -106,6 +106,72 @@ pub fn matches_dispatch(version: u64, same_session: bool) -> bool {
     version == 2 && same_session
 }
 
+#[cfg_attr(
+    not(verus_keep_ghost),
+    derive(
+        serde::Serialize,
+        serde::Deserialize,
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq
+    )
+)]
+#[cfg_attr(not(verus_keep_ghost), serde(rename_all = "snake_case"))]
+pub enum AccessFailure {
+    Unauthorized,
+    Forbidden,
+    InvalidResponse,
+    Transport,
+    Unknown,
+}
+
+#[cfg_attr(verus_keep_ghost, verus_spec(result =>
+    ensures
+        (result == AccessFailure::Unauthorized) == unauthorized,
+        (result == AccessFailure::Forbidden) == (!unauthorized && forbidden),
+        (result == AccessFailure::InvalidResponse) == (!unauthorized && !forbidden && invalid_response),
+        (result == AccessFailure::Transport) == (!unauthorized && !forbidden && !invalid_response && isolated_cli_error && transport),
+        (result == AccessFailure::Unknown) == (!unauthorized && !forbidden && !invalid_response && !(isolated_cli_error && transport))
+))]
+pub fn access_failure(
+    unauthorized: bool,
+    forbidden: bool,
+    invalid_response: bool,
+    isolated_cli_error: bool,
+    transport: bool,
+) -> AccessFailure {
+    if unauthorized {
+        AccessFailure::Unauthorized
+    } else if forbidden {
+        AccessFailure::Forbidden
+    } else if invalid_response {
+        AccessFailure::InvalidResponse
+    } else if isolated_cli_error && transport {
+        AccessFailure::Transport
+    } else {
+        AccessFailure::Unknown
+    }
+}
+
+#[cfg_attr(verus_keep_ghost, verus_spec(seconds =>
+    ensures seconds == (if !reconnect || failure != AccessFailure::Transport || retries >= 3 {
+        0u64
+    } else if retries == 0 { 2u64 } else if retries == 1 { 4u64 } else { 8u64 })
+))]
+pub fn access_backoff(reconnect: bool, failure: AccessFailure, retries: u8) -> u64 {
+    if !reconnect || !matches!(failure, AccessFailure::Transport) {
+        return 0;
+    }
+    match retries {
+        0 => 2,
+        1 => 4,
+        2 => 8,
+        _ => 0,
+    }
+}
+
 pub enum Ack {
     AlreadySeen,
     ClaimPending,
