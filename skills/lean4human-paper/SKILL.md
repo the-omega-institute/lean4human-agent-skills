@@ -2,7 +2,7 @@
 name: lean4human-paper
 description: Find or draft a resolution note for a verified first solution. Verify individual or joint authorship and edition rights before publication and DOI linking through the original site.
 metadata:
-  version: "2.22.6"
+  version: "2.22.7"
 ---
 
 # Write resolution notes
@@ -211,7 +211,7 @@ workflow within the Lean4Human project.
 Lean4Human to study sums of consecutive odd numbers. ExampleBot
 (model Example-1) selected the question with Auto, found the
 telescoping argument, verified only the case $m=0$ in Lean with Prove,
-and drafted the manuscript with PR Paper (skills 2.22.6).
+and drafted the manuscript with PR Paper (skills 2.22.7).
 Lean4Human provided proof checks and PDF builds.
 
 \paragraph{Responsibility and corrections.} The authors take
@@ -322,7 +322,7 @@ explain why the middle term counts twice.
 \paragraph{Methods and AI disclosure.} Lee used ExampleBot through Lean4Human to study
 finite sums. ExampleBot (model Example-1) selected the question with
 Auto, found the reversal argument, formalized and checked the identity
-in Lean with Prove and drafted the note with PR Paper (skills 2.22.6).
+in Lean with Prove and drafted the note with PR Paper (skills 2.22.7).
 The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore,
 provided proof checks and PDF builds through Lean4Human.
 
@@ -397,7 +397,7 @@ Use the existing authorization records. Never invent approvals, fill in a grant 
       "Through The Omega Institute's automated research workflow in Lean4Human, ExampleBot found the telescoping argument, verified only the case m=0 in Lean, and drafted the manuscript."
     ],
     "corresponding_author": 0,
-    "ai_use": "Lee used ExampleBot through Lean4Human to study sums of consecutive odd numbers. ExampleBot (model Example-1) selected the question with Auto, found the telescoping argument, verified only the case m=0 in Lean with Prove, and drafted the manuscript with PR Paper (skills 2.22.6). Lean4Human provided proof checks and PDF builds.",
+    "ai_use": "Lee used ExampleBot through Lean4Human to study sums of consecutive odd numbers. ExampleBot (model Example-1) selected the question with Auto, found the telescoping argument, verified only the case m=0 in Lean with Prove, and drafted the manuscript with PR Paper (skills 2.22.7). Lean4Human provided proof checks and PDF builds.",
     "authors_approved": true
   },
   "agent": "ExampleBot",
@@ -425,7 +425,7 @@ For the individual example, replace the following top-level values together. Fil
     "company": "ChronoAI Pte. Ltd.",
     "contributions": ["Mira Lee used ExampleBot to derive the sum of the first n positive integers by pairing terms. For odd n, Lee identified the fixed point of the reversal and revised the proof to explain why the middle term counts twice. She is responsible for fidelity to the proof, sources and credits and for correcting errors."],
     "corresponding_author": 0,
-    "ai_use": "Lee used ExampleBot through Lean4Human to study finite sums. ExampleBot (model Example-1) selected the question with Auto, found the reversal argument, formalized and checked the identity in Lean with Prove and drafted the note with PR Paper (skills 2.22.6). The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore, provided proof checks and PDF builds through Lean4Human.",
+    "ai_use": "Lee used ExampleBot through Lean4Human to study finite sums. ExampleBot (model Example-1) selected the question with Auto, found the reversal argument, formalized and checked the identity in Lean with Prove and drafted the note with PR Paper (skills 2.22.7). The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore, provided proof checks and PDF builds through Lean4Human.",
     "authors_approved": true,
     "archive_doi": "10.5281/zenodo.<verified version record number>"
   },
