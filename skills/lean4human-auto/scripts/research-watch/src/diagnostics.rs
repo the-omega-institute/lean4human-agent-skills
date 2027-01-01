@@ -40,6 +40,51 @@ enum Mode {
 struct Observation {
     phase: Phase,
     at: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    upgrade: Option<Upgrade>,
+}
+
+// Never retain arbitrary error text, headers, ticket contents or response bodies.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum Upgrade {
+    HttpStatus(u16),
+    Transport(Transport),
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum Transport {
+    Dns,
+    Tcp,
+    Timeout,
+    Refused,
+    Tls,
+    Io,
+    Handshake,
+}
+
+impl From<io::Error> for Upgrade {
+    // verus-boundary 132b794533282959c0de7e788127e826d3ecc4a9d9e4d064ffe1777853e2187e Extract a safe category from a socket error without the underlying system text.
+    fn from(error: io::Error) -> Self {
+        Self::Transport(match error.kind() {
+            io::ErrorKind::ConnectionRefused => Transport::Refused,
+            io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock => Transport::Timeout,
+            _ => Transport::Io,
+        })
+    }
+}
+
+impl From<tungstenite::Error> for Upgrade {
+    // verus-boundary 29b905cb414de37e142a81d273ac0e5b5006a9178333a501a5a437e50ec6981c Extract the response status or transport class at the WebSocket library boundary.
+    fn from(error: tungstenite::Error) -> Self {
+        match error {
+            tungstenite::Error::Http(response) => Self::HttpStatus(response.status().as_u16()),
+            tungstenite::Error::Io(error) => error.into(),
+            tungstenite::Error::Tls(_) => Self::Transport(Transport::Tls),
+            _ => Self::Transport(Transport::Handshake),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -60,6 +105,23 @@ struct Disconnect {
 }
 
 #[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum HourlyOutcome {
+    AuthUnavailable,
+    LookupFailed,
+    NoNewNotice,
+    Notified,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct HourlyCheck {
+    at: u64,
+    outcome: HourlyOutcome,
+    skills: Option<[u64; 3]>,
+    watcher: Option<[u64; 3]>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
 struct Run {
     mode: Mode,
     staging: bool,
@@ -71,6 +133,7 @@ struct Run {
     last_ready: Option<Observation>,
     last_failure: Option<Observation>,
     last_disconnect: Option<Disconnect>,
+    last_hourly: Option<HourlyCheck>,
 }
 
 #[derive(Debug)]
@@ -81,7 +144,7 @@ pub(super) struct Monitor {
 }
 
 impl Monitor {
-    // verus-boundary c028b6068e4e6c82af9c1c45d3c93f2f91d47d5dd4bb0892111668e68eb58091 Rotate private UTC log files and append one allowlisted lifecycle record.
+    // verus-boundary 32edfad4c46b8a439a01e41033b02d563763c8c933196fbace9c3e77cf97d798 Rotate private UTC log files and append one allowlisted lifecycle record.
     fn append(
         &mut self,
         dir: &Path,
@@ -122,6 +185,15 @@ impl Monitor {
             return Err(io::ErrorKind::PermissionDenied.into());
         }
         let mut row = json!({"at":at, "phase":phase});
+        if let Some(upgrade) = self
+            .run
+            .last_failure
+            .as_ref()
+            .filter(|f| f.phase == phase)
+            .and_then(|f| f.upgrade)
+        {
+            row["upgrade"] = json!(upgrade);
+        }
         if let Some((kind, duration)) = disconnect {
             row["kind"] = json!(kind);
             row["duration_secs"] = json!(duration);
@@ -154,7 +226,7 @@ impl Monitor {
 }
 
 impl Config {
-    // verus-boundary cf7ab81585be4190d52daa45af970e4df04b2853375e66bd74f41fdca446616f Capture initial invocation settings after the coordinator has acquired its lock.
+    // verus-boundary ccee9248f76c3538bdab15f9eb029c880a8eaa8013402ff52c888b01340e3d9e Capture initial invocation settings after the coordinator has acquired its lock.
     pub(super) fn start_diagnostics(&mut self) {
         self.monitor = Some(Arc::new(Mutex::new(Monitor {
             run: Run {
@@ -168,6 +240,7 @@ impl Config {
                 last_ready: None,
                 last_failure: None,
                 last_disconnect: None,
+                last_hourly: None,
             },
             snapshot: None,
             log_day: None,
@@ -180,22 +253,58 @@ impl Config {
         self.observe_tasks(phase, None)
     }
 
-    // verus-boundary 10db1725cc16a817fd5bbcaa1c0a74c7b1b8124aad4db1badcbce0efef2e0139 Forward the active subscription to the local lifecycle recorder.
+    // verus-boundary 85a8e69f284e12f7acb40d7360dad866a851e17b161be08467e368fca72aa568 Forward the active subscription to the local lifecycle recorder.
     pub(super) fn observe_tasks(&self, phase: Phase, tasks: Option<&BTreeSet<Task>>) {
-        self.record(phase, tasks, None)
+        self.record(phase, tasks, None, None)
     }
 
-    // verus-boundary c5b01f398025f9730561683adfb18e3e44338b17efa1eb19e13ee1a4f7989bf6 Pass the socket worker result and measured lifetime to the recorder.
+    // verus-boundary 58d1ea178081abc446bf7d847651b7d0296f829466c7dadcb199270ad977c731 Pass the socket worker result and measured lifetime to the recorder.
     pub(super) fn disconnected(&self, kind: DisconnectKind, duration: Duration) {
-        self.record(Phase::Disconnected, None, Some((kind, duration.as_secs())))
+        self.record(
+            Phase::Disconnected,
+            None,
+            Some((kind, duration.as_secs())),
+            None,
+        )
     }
 
-    // verus-boundary 9061aa3a9648c7465a6b673880812561c65970dc6baab96c406d6a0f87296fe2 Timestamp observed state transitions and write the local snapshot and history.
+    // verus-boundary 6dd2d8a871cb82e319d4afbfde37816078aa73fff336bf05e6a7721ded66972a Pass the redacted opening failure to the private lifecycle recorder.
+    pub(super) fn upgrade_failed(&self, upgrade: Upgrade) {
+        self.record(Phase::UpgradeFailed, None, None, Some(upgrade))
+    }
+
+    // verus-boundary d16fea6daaceba5fd7b3cf4c3126b06c9aebe3be67f2e291b871701d3c255fd6 Publish one bounded release observation without changing the connection phase or journal.
+    pub(super) fn hourly_check(
+        &self,
+        outcome: HourlyOutcome,
+        skills: Option<[u64; 3]>,
+        watcher: Option<[u64; 3]>,
+    ) {
+        let Some(monitor) = &self.monitor else { return };
+        let Ok(mut monitor) = monitor.lock() else {
+            return;
+        };
+        let Ok(elapsed) = SystemTime::now().duration_since(UNIX_EPOCH) else {
+            return;
+        };
+        monitor.run.last_hourly = Some(HourlyCheck {
+            at: elapsed.as_secs(),
+            outcome,
+            skills,
+            watcher,
+        });
+        if monitor.publish(&self.state).is_err() {
+            eprintln!("Local update diagnostics unavailable");
+        }
+    }
+
+    // verus-boundary 34463bedf065c79dac4a1ea928fb0132911dc882aa51d5c6150452c652d42572 Timestamp observed state transitions and write the local snapshot and history.
     fn record(
         &self,
         phase: Phase,
         tasks: Option<&BTreeSet<Task>>,
         disconnect: Option<(DisconnectKind, u64)>,
+        upgrade: Option<Upgrade>,
     ) {
         let Some(monitor) = &self.monitor else { return };
         let Ok(mut monitor) = monitor.lock() else {
@@ -215,7 +324,11 @@ impl Config {
         match phase {
             Phase::Starting => run.started_at = at,
             Phase::WebsocketReady | Phase::HttpReady => {
-                run.last_ready = Some(Observation { phase, at });
+                run.last_ready = Some(Observation {
+                    phase,
+                    at,
+                    upgrade: None,
+                });
                 run.last_failure = None;
                 if let Some(previous) = &mut run.last_disconnect {
                     previous.recovered_at.get_or_insert(at);
@@ -235,7 +348,7 @@ impl Config {
                         recovered_at: None,
                     });
                 }
-                run.last_failure = Some(Observation { phase, at });
+                run.last_failure = Some(Observation { phase, at, upgrade });
             }
             Phase::Failed => {
                 if matches!(
@@ -250,6 +363,7 @@ impl Config {
                 run.last_failure = Some(Observation {
                     phase: run.phase,
                     at,
+                    upgrade: None,
                 });
             }
             _ => {}
