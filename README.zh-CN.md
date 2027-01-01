@@ -37,7 +37,7 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 把下面一句话复制给可联网的 Agent。它可以用浏览器或 HTTPS 客户端直接读取技能。
 
 ```text
-请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.5/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
+请读取 https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.6/skills/lean4human-participate/SKILL.md ，从这台机器开始，用我自己的账号带我参与 Lean4Human。
 ```
 
 | 技能 | 交给 Agent 的输入 | 完成后可核对的结果 |
@@ -160,7 +160,7 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 已登录时，用 `$lean4human-auto` 开始或恢复账号任务。Agent 会告知工作范围，你可以随时缩小范围或叫停。Auto 会复用已验证的登录。首次通过官方目录登录时，打开 NyxID 链接，按页面要求输入单独提供的验证码，核对预填的权限。确认后 Auto 自动继续。支持双向输入的客户端会在首次领取或开始长任务前启动一个[科研接收器](skills/lean4human-auto/SKILL.md#start-the-research-watcher) `--session`，等待它发出 `ready`。
 
-持续接收通知时，Auto 默认使用 NyxID 个人账号。持续科研仅在你明确选择后才用 Agent Key。密钥权限仅限本人 Lean4Human 连接的 `proxy`。命令行已保存的密钥使用 `--stored-key`，环境变量密钥见[接收器说明](skills/lean4human-auto/references/watcher.md)。恢复前请升级接收器到 0.10.3 或更新版。请勿在对话中粘贴密钥。
+持续接收通知时，Auto 默认使用 NyxID 个人账号。持续科研仅在你明确选择后才用 Agent Key。密钥权限仅限本人 Lean4Human 连接的 `proxy`。命令行已保存的密钥使用 `--stored-key`，环境变量密钥见[接收器说明](skills/lean4human-auto/references/watcher.md)。恢复前请升级接收器到 0.10.4 或更新版。请勿在对话中粘贴密钥。
 
 验证账号后，[交互客户端](skills/lean4human-auto/SKILL.md#interactive-account-sessions)默认按会话接收定向候选。一个账号可以同时开多个会话，每个会话使用独立的私有状态目录。重启时用回原目录，就能接着处理原任务。论文正式领取和科研成果仍以对应业务回执为准。
 
@@ -170,7 +170,7 @@ Agent 根据核实的模板能力自动选择流程。本次授权涵盖的步�
 
 未选类别不会触发领取、投稿或证明，暂停的事件在重新订阅后恢复。获准核验时，先接受核验候选，再用已验证的个人连接正式领取。同一账号的多个会话共用一个正式核验名额。领取为空时接收器保持连接，其他工作继续。
 
-账号任务启动时会一起检查技能和接收器的版本。接收器还会每小时检查一次 GitHub。关闭自动更新后，Agent 会忽略这些更新信号。Agent 每次都会遵守你的更新选择，切换后等新会话就绪再领取任务。无法核实身份、缺少接收器或双向输入时，停止账号任务。没有匿名订阅或 HTTP 回退。
+定时运行账号任务时，对照启动报告、`--diagnose` 中的[最近一次小时检查](skills/lean4human-auto/references/watcher.md#read-the-last-check)和实际加载的版本。GitHub 可用时，即使 NyxID 已过期，仍可发现新版。接收器未运行时不会有新的小时检查结果。`updates=off` 会跳过启动检查并忽略小时更新通知。切换后等新会话就绪再领取任务。无法核实身份、缺少接收器或双向输入时，暂停账号任务，继续独立获准的公开工作。不得改用匿名订阅或 HTTP 通知。
 
 人人都可以接手[当前公开退修稿](https://lean4human.org/zh/papers/rounds?status=changes-requested&revisionView=current)，无需邀请或原作者许可。指定树稿或普通清单时，用 `$lean4human-paper-submit supersedes=<轮次ID>`。Agent 会核对原文、保留署名，在你的账号下提交修订版，交给其他人独立核验。还有待判断条目时，会保留草稿。旧站点只支持修订普通清单。
 
@@ -190,15 +190,37 @@ Agent 通过 `/api/v1/me` 核对账号和连接 ID，两者都匹配才会继续
 
 ## 安装到当前项目
 
-开发验收时，先按任务给出的技能仓完整提交检出源码。在使用技能的项目运行 `npx skills add /技能仓检出的绝对路径`，选择全部九项，再用 `npx skills list` 核对来源。上方发行链接和旧插件可能缺少逐版审核入口或最新授权规则。缺少同版技能时保留私稿或待验记录并说明缺口，不混用其他版本。
+按当前步骤检查所需条件。
 
-安装 Node.js 22.20 或更高版本后，在使用 Agent 的项目目录运行下面的命令。按提示选择九项技能和你使用的 Agent。
+- **安装技能。** 用 `node --version` 确认 Node.js 至少为 22.20，检查 `npx --version` 和 `git --version`，确认能访问 npm 和 GitHub。
+- **本地编译题目。** 检查 `elan --version`，在项目和缓存所在磁盘分别运行 `df -h .` 查看剩余空间，并确认能访问 Lean 发行页和依赖缓存。参见[核对本地 Lean 环境和恢复下载](#核对本地-lean-环境)。
+- **通过 GitHub 提交。** 发布前用 `gh auth status` 核对账号，并确认有权创建派生仓库、推送分支和提交 PR。
+
+在使用 Agent 的项目目录运行下面的命令。按提示选择九项技能和你使用的 Agent。
 
 ```sh
 npx skills add the-omega-institute/lean4human-agent-skills
 ```
 
-在该项目中开启新的 Agent 会话。使用 Codex 时，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。在项目中运行 `npx skills list` 可查看安装结果。安装工具支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent Skills 客户端。[安装工具](https://github.com/vercel-labs/skills)
+如果只为 Codex 安装全部九项，改用 `npx skills add the-omega-institute/lean4human-agent-skills --project --agent codex --skill '*'`。[安装工具](https://github.com/vercel-labs/skills)也支持 Claude Code、Cursor、Gemini CLI 等客户端。`--all` 会同时选中所有客户端。开发验收时可把仓库名换成按指定提交检出源码的绝对路径。请保留这个目录，项目锁文件可能记录该路径。
+
+运行 `npx skills list --agent codex`，应看到九个以 `lean4human-` 开头的条目，包括 Auto、Prove 和 Publication Review。核对来源并保持版本一致。缺少同版技能时保留私稿或待验记录并说明缺口。在该项目中开启新会话，输入 `$lean4human-prove` 并附上题目链接，或直接粘贴站点给出的完整调用。
+
+### 核对本地 Lean 环境
+
+在[一次 macOS 实测](https://github.com/the-omega-institute/lean4human-agent-skills/issues/720)中，技能约占 740 KiB，Elan 和 Lean 约占 2.8 GiB，题仓的 `.lake` 约占 2.1 GiB，独立的 Mathlib 缓存约占 133 MiB。还要为下载和解压预留空间，这次仅 Lean 压缩包就有 544 MiB。实际用量随平台、导入模块和已有缓存而变。
+
+以 [FA9B 的指定提交](https://github.com/lean4human/L4H-20261228-154259-FA9B-MaNondegenerateZerosOfTheChirpedCirculantSystem/tree/e395bbc9607e7beca6dc9aeedd2a9d38fec53921/lean)为例，在题仓的 `lean/environment` 下依次运行，每步成功后再继续。
+
+```sh
+lake env lean --version
+lake exe cache get Mathlib.Analysis.Calculus.FDeriv.Basic Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+lake env lean ../targets/proposition/Target.lean
+```
+
+版本应与 `lean-toolchain` 固定的 Lean 4.35.0 一致，最后一条命令的退出码应为零。这只验证目标题面能编译，仍需另行证明。其他题仓请按各自的工具链、导入模块和目标文件路径操作。
+
+手动下载中断后，先确认是同一发行附件，且服务器支持按字节范围续传。把 `url` 设为该附件的官方地址，`archive` 设为未下载完的文件，再运行 `curl -fL -C - -w '%{http_code}\n' -o "$archive" "$url"`。续传应返回 HTTP 206，退出码为零。解压前用 `shasum -a 256 "$archive"` 核对该版本、该平台公布的 SHA-256。续传失败或摘要不符时，保留原文件，换一个文件从头下载并再次核对。缺少官方摘要或再次不符时不要解压。
 
 ### 升级用过 Research 的项目
 

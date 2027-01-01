@@ -14,13 +14,13 @@ Keep the verified site, mode, subject, slug and service ID in the private run re
 
 **Environment key only.** The watcher runs `nyxid proxy request "$review_slug" api/v1/me --method GET --access-token-env NYXID_API_KEY --output json`. Keep that option after the path for every private Lean4Human request, changing only the path and operation options. Omit `--via-service`. Keep the key value out of logs, arguments, saved state and handoff messages. If the same key is unavailable, stop.
 
-Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.3 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
+Set `watch_state` to a private, stable subdirectory of the run record for its site and account. Use the release repository that supplied this skill. A watcher older than 0.10.4 cannot run continuous work. Preserve the journal for recovery. If upgrades are disabled, stop and explain the version requirement.
 
-For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.3` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated archive procedure](../SKILL.md#handle-candidates-and-upgrades) and tag `research-watch-v0.10.3`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
+For all fresh starts, set `watch_bin` to the absolute path of a verified `0.10.4` watcher. Reuse a verified local binary or download the release asset from the supplying repository using the [authenticated REST procedure](#stage-and-switch-the-watcher) and tag `research-watch-v0.10.4`. The matching assets are `lean4human-research-watch-darwin-arm64.tar.gz` and `lean4human-research-watch-linux-x86_64.tar.gz`. If the matching release is unavailable and you have a current checkout, build the watcher there.
 
-Require watcher 0.10.3 or newer at startup and replacement. Version 0.10.2 fixed account selection but claims only flat rounds. From 0.10.3 every v2 `subscribe`, including reconnects and task changes, carries the running binary version in `clientVersion`. Older clients can omit it. Expect the same `ready` as before. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
+Require watcher 0.10.4 or newer at startup and replacement. Version 0.10.2 fixed account selection but claims only flat rounds. From 0.10.3 every v2 `subscribe`, including reconnects and task changes, carries the running binary version in `clientVersion`. Older clients can omit it. Expect the same `ready` as before. If an asset is unavailable and source builds are allowed, build from the verified skill commit. Otherwise preserve the journal and stop.
 
-To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.3` for a fresh start.
+To build from a checkout of this skill, use Rust 1.89 or later. Set `watch_manifest` to the absolute path of [the Cargo manifest](../scripts/research-watch/Cargo.toml). Require `--version` to report `0.10.4` for a fresh start.
 
 ```sh
 cargo build --locked --release --manifest-path "$watch_manifest" --target-dir "$watch_state/build"
@@ -29,6 +29,27 @@ watch_bin="$watch_state/build/release/lean4human-research-watch"
 ```
 
 For all sources omit `--task`. For a subset pass one `--task NAME` per selected source. Never omit the flags for an invalid or empty subset. Use the loaded skills version. Add `--release-repo OWNER/REPO` for a fork.
+
+## Stage and switch the watcher
+
+For an authorized install or upgrade use Auto's [credential check and trusted supplier](../SKILL.md#handle-candidates-and-upgrades). Preserve the working binary. Read the exact published stable tag with `gh api --hostname github.com 'repos/OWNER/REPO/releases/tags/TAG'`. Use the unique matching platform asset's numeric ID from that response. In a fresh private staging directory run `gh api --hostname github.com -H 'Accept: application/octet-stream' 'repos/OWNER/REPO/releases/assets/ID' > ARCHIVE`. Require success and compare SHA-256 to that asset's published `digest` before extraction. Reject missing evidence, mismatches and unexpected files. Require the extracted executable's `--version` to match the tag. Never activate a partial download.
+
+Recheck the choice. Stage watcher 0.10.4 or newer before activating this package for signed continuous work. If a session is running and one or both changes are verified, send `stop` to the old session, drain output, save any final events and join it before starting one replacement. Reuse the same `--state-dir`, account, authorized sources, transport, release repository and privacy choices. Pass the verified target `--skills-version` or the unchanged version for a binary-only update. Wait for a fresh `ready` before activating the new combination. For a completion-only watcher, switch commands between waits. Never start a session solely for an update.
+
+## Read the last check
+
+On the [local snapshot](../SKILL.md#inspect-the-existing-watcher), compare `active`, the saved startup time and lookup result with `run.last_hourly.at` (Unix seconds) and `outcome`. A missing or null observation supplies no completed check. Staging does no hourly lookup. A scheduled run that ends before an hour can have only the startup result.
+
+| Hourly outcome | What the participant can verify |
+| --- | --- |
+| `auth_unavailable` | No authenticated release read was possible. |
+| `lookup_failed` | No usable release response. Preserve active versions. |
+| `no_new_notice` | No new notice was due. The same candidate may already have been announced. |
+| `notified` | The session emitted an update hint. |
+
+`skills` and `watcher` are the highest stable versions found in that response as numeric triples when available. Only the loaded skill metadata and verified running binary establish activation. With updates off the coordinator skips the startup lookup and ignores hourly hints. Keep private results on the existing record.
+
+For `upgrade_failed`, read `run.last_failure.upgrade` or the corresponding private day log. Report the observed `http_status` or `transport` category. An HTTP refusal alone cannot identify the rejecting party. Preserve the journal and resume the same binding when the environment supports the private WebSocket and access is restored. Never switch to public or HTTP notifications. Keep separately authorized public work running.
 
 ## Interactive account sessions
 
@@ -44,7 +65,7 @@ Use the connection ID for personal login. Only for an explicitly chosen CLI-stor
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.22.5 \
+  --state-dir "$watch_state" --skills-version 2.22.6 \
   --nyxid-slug "$review_slug" --nyxid-service "$review_service" --nyxid-subject "$review_subject"
 ```
 
@@ -52,7 +73,7 @@ For the environment key replace `--nyxid-service ID` with `--catalog-key`. Both 
 
 ```sh
 "$watch_bin" --session --interactive --family "$model_family" \
-  --state-dir "$watch_state" --skills-version 2.22.5 \
+  --state-dir "$watch_state" --skills-version 2.22.6 \
   --catalog-key --nyxid-slug "$review_slug" --nyxid-subject "$review_subject"
 ```
 

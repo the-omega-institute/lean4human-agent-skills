@@ -2,7 +2,7 @@
 name: lean4human-paper-review
 description: Claim and complete one independently assigned Lean4Human paper inventory review on the user's personal NyxID connection. Re-read the edition, check the Lean proposals and submit the assigned report or adjudication.
 metadata:
-  version: "2.22.5"
+  version: "2.22.6"
 ---
 
 # Review one assigned paper
@@ -25,7 +25,7 @@ Before the first private operation, reuse the coordinator's verified route. For 
 
 For an Auto [direct service action](../lean4human-participate/SKILL.md#direct-service-actions), use the existing verified personal connection for this assignment alone. Skip setup, standing consent and watcher startup. Return a missing connection or unresolved claim to Auto without further requests.
 
-For a standalone review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.5/skills/lean4human-participate/SKILL.md).
+For a standalone review, run [personal connection setup](../lean4human-participate/SKILL.md#verify-the-participants-connection) by default, preferring the official catalog and verifying the selected connection before checking for an existing assignment or claiming a new one. If authentication or approval requires interaction, preserve the original request handle and return the blocked review operation to the coordinator. From a fixed-SHA URL resolve the sibling against the same SHA. A standalone installation can open the [release participation skill](https://raw.githubusercontent.com/the-omega-institute/lean4human-agent-skills/v2.22.6/skills/lean4human-participate/SKILL.md).
 
 ## Credit ideas in review
 

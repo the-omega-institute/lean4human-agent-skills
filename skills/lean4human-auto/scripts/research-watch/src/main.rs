@@ -552,29 +552,46 @@ fn personal_activity(
     })
 }
 
-// verus-boundary bba5cfd5202ddaa0d7f04fb695b12721edb781f1afce833cc14904d431bc4d8e Connect a timed TLS socket and perform the selected WebSocket handshake.
-fn open_socket(host: &'static str, ticket: &str) -> Result<WebSocket<MaybeTlsStream<TcpStream>>> {
+// verus-boundary 98dc271b44f8ca10bf27b033054a0677862f0f4f60d4bc0ef76741d7d51ac1ba Connect a timed TLS socket and perform the selected WebSocket handshake.
+fn open_socket(
+    host: &'static str,
+    ticket: &str,
+) -> std::result::Result<WebSocket<MaybeTlsStream<TcpStream>>, diagnostics::Upgrade> {
+    use diagnostics::{Transport, Upgrade};
     use tungstenite::client::IntoClientRequest;
     let deadline = Instant::now() + CONNECT_TIMEOUT;
+    let mut last = Upgrade::Transport(Transport::Tcp);
     let stream = (host, 443)
-        .to_socket_addrs()?
+        .to_socket_addrs()
+        .map_err(|_| Upgrade::Transport(Transport::Dns))?
         .find_map(|addr| {
             let budget = deadline.saturating_duration_since(Instant::now());
-            TcpStream::connect_timeout(&addr, budget.min(Duration::from_secs(5))).ok()
+            if budget.is_zero() {
+                last = Upgrade::Transport(Transport::Timeout);
+                return None;
+            }
+            TcpStream::connect_timeout(&addr, budget.min(Duration::from_secs(5)))
+                .map_err(|e| last = e.into())
+                .ok()
         })
-        .ok_or("could not connect to the research feed")?;
+        .ok_or(last)?;
     stream.set_write_timeout(Some(CONNECT_TIMEOUT))?;
     stream.set_read_timeout(Some(CONNECT_TIMEOUT))?;
     let options = WebSocketConfig::default()
         .max_message_size(Some(1024))
         .max_frame_size(Some(1024));
     let mut request = format!("wss://{host}/api/v1/research/dispatch").into_client_request()?;
-    let mut header = tungstenite::http::HeaderValue::from_str(&format!("Bearer {ticket}"))?;
+    let mut header = tungstenite::http::HeaderValue::from_str(&format!("Bearer {ticket}"))
+        .map_err(|_| Upgrade::Transport(Transport::Handshake))?;
     header.set_sensitive(true);
     request.headers_mut().insert("authorization", header);
-    let (socket, _) = tungstenite::client_tls_with_config(request, stream, Some(options), None)?;
+    let (socket, _) = tungstenite::client_tls_with_config(request, stream, Some(options), None)
+        .map_err(|failure| match failure {
+            tungstenite::HandshakeError::Failure(error) => error.into(),
+            tungstenite::HandshakeError::Interrupted(_) => Upgrade::Transport(Transport::Handshake),
+        })?;
     let MaybeTlsStream::Rustls(stream) = socket.get_ref() else {
-        return Err("research feed requires TLS".into());
+        return Err(Upgrade::Transport(Transport::Tls));
     };
     stream.get_ref().set_read_timeout(Some(IDLE_TIMEOUT))?;
     Ok(socket)
